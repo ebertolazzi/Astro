@@ -240,7 +240,6 @@ namespace AstroLib {
 
     if constexpr ( N > 0 ) {
 
-      real_type bf     = sqrt(m_muS/p)/(1+h2+k2);
       real_type cosL_D = -bf*sinL*L[1];
       real_type sinL_D =  bf*cosL*L[1];
       real_type y_acc  = I*(1-h2+k2)*cosL_D - 2*hk*sinL_D;

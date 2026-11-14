@@ -664,7 +664,10 @@ if(ASTRO_INSTALL)
     DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
   )
 
-  install(CODE
+  # CMake 4.5 accetta una sola stringa dopo install(CODE): le righe si
+  # concatenano prima in _pins_install_code.
+  set(_pins_install_code "")
+  string(APPEND _pins_install_code
     "file(REMOVE_RECURSE \"${CMAKE_CURRENT_SOURCE_DIR}/lib/Users\")\n"
     "file(REMOVE \"${CMAKE_CURRENT_SOURCE_DIR}/lib/lib/libGenericContainer${CMAKE_STATIC_LIBRARY_SUFFIX}\")\n"
     "file(REMOVE \"${CMAKE_CURRENT_SOURCE_DIR}/lib/lib/libGenericContainer${CMAKE_SHARED_LIBRARY_SUFFIX}\")\n"
@@ -691,6 +694,7 @@ if(ASTRO_INSTALL)
     "file(REMOVE \"${CMAKE_CURRENT_SOURCE_DIR}/lib/lib/libUtilsLite_${ASTRO_PLATFORM_SUFFIX}_static${CMAKE_STATIC_LIBRARY_SUFFIX}\")\n"
     "file(REMOVE \"${CMAKE_CURRENT_SOURCE_DIR}/lib/lib/libUtilsLite_${ASTRO_PLATFORM_SUFFIX}_static${CMAKE_SHARED_LIBRARY_SUFFIX}\")\n"
   )
+  install(CODE "${_pins_install_code}")
 
   # Optional source/binary package generation through CPack.
   set(CPACK_PACKAGE_NAME "${PROJECT_NAME}")
