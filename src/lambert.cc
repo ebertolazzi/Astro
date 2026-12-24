@@ -393,7 +393,9 @@ namespace AstroLib {
         real_type x  = sqrt( TmTM / (Tpp/2 + TmTM/power2(1-xM)) );
         real_type W  = xM + x;
         W  = 4*W/(4 + TmTM) + power2(1 - W);
-        x0 = x*(1 - (1 + m + (dth - 1/2)) / (1 + 0.15*m)*x*(W/2 + 0.03*x*sqrt(W))) + xM;
+        x0 = x*(1 - (1 + m + (phr/m_2pi - 0.5)) / (1 + 0.15*m)*x*(W/2 + 0.03*x*sqrt(W))) + xM;
+        // Gooding (1990) uses THR2 - 0.5 with THR2 = phr/(2*pi); the MATLAB port used
+        // (dth - 1/2): turn angle in radians and, in C++, an integer division (1/2 == 0)
 
         // first estimate might not be able to yield possible solution
         if ( x0 > 1 ) return -1;
@@ -407,7 +409,7 @@ namespace AstroLib {
           real_type x03 = x00;
           if ( W < 0 ) x03 -= sqrt(pow(-W,1./8.))*(x00 + sqrt(-Td/(1.5*T0 - Td)));
           W  = 4/(4 - Td);
-          x0 = x03*(1 + (1 + m + 0.24*(dth - 1/2)) / (1 + 0.15*m)*x03*(W/2 - 0.03*x03*sqrt(W)));
+          x0 = x03*(1 + (1 + m + 0.24*(phr/m_2pi - 0.5)) / (1 + 0.15*m)*x03*(W/2 - 0.03*x03*sqrt(W))); // Gooding: THR2 - 0.5, THR2 = phr/(2*pi)
         }
         // estimate might not give solutions
         if ( x0 < -1 ) return -1;
@@ -430,9 +432,18 @@ namespace AstroLib {
         Lancaster_Blanchard(x, q, m, TT, 2);
         // find the root of the *difference* between the function value [T_x] and the required time [T]
         Tx -= T;
-        // new value of x
+        // new value of x: Halley step h = N/(1-r) with N = Tx/Tp the Newton
+        // step and r = Tx*Tpp/(2*Tp^2). When |r| is not small the Halley
+        // denominator can vanish or change sign (it happens for an initial
+        // guess on the wrong side of the parabolic value x = 1) and the
+        // iteration diverges: fall back to Newton in that case.
         real_type xp = x;
-        x -= 2*Tx*Tp / (2*power2(Tp) - Tx*Tpp);
+        real_type N  = Tx/Tp;
+        real_type r  = Tx*Tpp/(2*power2(Tp));
+        x -= std::abs(r) < 0.5 ? N/(1-r) : N;
+        // keep x inside the domain: x > -1 (and x < 1 for multi-revolution)
+        if ( x <= -1 )          x = (xp-1)/2;
+        if ( m > 0 && x >= 1 )  x = (xp+1)/2;
         // escape clause
         if ( (iterations%7) == 0 ) x = (xp+x)/2;
         // Halley's method might fail
@@ -540,7 +551,7 @@ namespace AstroLib {
       real_type pm1 = sign( r1*r1*evec.dot(V1) - evec.dot(r1vec)*V1.dot(r1vec) );
       real_type pm2 = sign( r2*r2*evec.dot(V2) - evec.dot(r2vec)*V2.dot(r2vec) );
       // make 100.4% sure it's in (-1 <= theta12 <= +1)
-      real_type theta1 = r1vec.dot(r1vec)/(r1*e);
+      real_type theta1 = r1vec.dot(evec)/(r1*e); // true anomaly of r1 (was r1.r1)
       if      ( theta1 <= -1 ) theta1 = m_pi;
       else if ( theta1 >=  1 ) theta1 = 0;
       else                     theta1 = acos(theta1);
@@ -557,7 +568,7 @@ namespace AstroLib {
       // [theta1] and [theta2]
       if ( theta1*theta2 < 0) {
         // if |th1| + |th2| = turnangle, we know that the pericenter was passed
-        if ( abs(std::abs(theta1)+std::abs(theta2)-dth) < 5*eps ) {
+        if ( std::abs(std::abs(theta1)+std::abs(theta2)-dth) < 5*eps ) {
           minimum_distance = pericenter;
           // this condition can only be false for elliptic cases, and when it is
           // indeed false, we know that the orbit passed apocenter

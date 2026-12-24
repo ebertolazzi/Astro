@@ -27,6 +27,12 @@
   #include "GenericContainer/GenericContainer.hh"
 #endif
 
+#include <cmath>
+#include <numbers>
+#include <string>
+#include <string_view>
+#include <vector>
+
 #if defined(__clang__)
 #pragma clang diagnostic ignored "-Wsign-compare"
 #elif defined(__llvm__) || defined(__GNUC__)
@@ -85,19 +91,19 @@ namespace AstroLib {
   //! Convert angle in degrees to radiants.
   //!
   template <typename T>
-  inline
-  auto 
+  constexpr
+  auto
   degrees_to_radiants( T const & deg )
-  { return 0.01745329251994329576923690768488612713443*deg; } // Pi/180*deg
+  { return (std::numbers::pi_v<real_type>/180)*deg; }
 
   //!
   //! Convert angle in radiants to degrees.
   //!
   template <typename T>
-  inline
+  constexpr
   auto
   radiants_to_degrees( T const & rad )
-  { return 57.29577951308232087679815481410517033240*rad; } // (180/Pi)*rad
+  { return (180/std::numbers::pi_v<real_type>)*rad; }
 
   /*  _             __  _              __     _
   // |_)  /\  |\ | /__ |_ __ /\  |\ | /__ |  |_
@@ -165,12 +171,12 @@ namespace AstroLib {
   public:
 
     Astro( );
-    Astro( string_view );
-    Astro( Astro const & );
-
-    Astro & operator = ( Astro const & ast );
-
-    ~Astro();
+    explicit Astro( string_view );
+    Astro( Astro const & )             = default;
+    Astro( Astro && )                  = default;
+    Astro & operator = ( Astro const & ) = default;
+    Astro & operator = ( Astro && )      = default;
+    ~Astro()                           = default;
 
     string_view name() const { return m_name; }
 
@@ -322,6 +328,9 @@ namespace AstroLib {
 
     void position     ( real_type t, real_type & x,  real_type & y,  real_type & z  ) const;
     void velocity     ( real_type t, real_type & vx, real_type & vy, real_type & vz ) const;
+
+    //! position and velocity at time t solving the Kepler equation only once
+    void position_and_velocity( real_type t, dvec3_t & P, dvec3_t & V ) const;
     void acceleration ( real_type t, real_type & ax, real_type & ay, real_type & az ) const;
     void jerk         ( real_type t, real_type & jx, real_type & jy, real_type & jz ) const;
 
@@ -505,8 +514,8 @@ namespace AstroLib {
     real_type H_EQ_gradient( real_type t, real_type grad[6] ) const;
 
     /*!
-     * Compute the Jacobian of L(t;p,f,g,h,k,L0) as a function of
-     * equinoctial coordinates.
+     * Compute the gradient of L(t;p,f,g,h,k,L0) as a function of
+     * equinoctial coordinates (analytic). Returns L(t).
      */
     real_type L_orbital_EQ_gradient( real_type t, real_type grad[6] ) const;
 
@@ -587,14 +596,14 @@ namespace AstroLib {
     return check_EQ_for_consistency( EQ.p, EQ.f, EQ.g, EQ.h, EQ.k, L0 );
   }
 
-  typedef struct {
-    bool      long_path;   // true se il minimo è sulla "long path"
-    bool      left_branch; // true se il minimo è sul "left branch"
-    real_type optimal_travel_time;
-    real_type period;
-    dvec3_t   W1;
-    dvec3_t   W2;
-  } minimum_DeltaV_extra;
+  struct minimum_DeltaV_extra {
+    bool      long_path{false};   // true se il minimo è sulla "long path"
+    bool      left_branch{false}; // true se il minimo è sul "left branch"
+    real_type optimal_travel_time{0};
+    real_type period{0};
+    dvec3_t   W1{dvec3_t::Zero()};
+    dvec3_t   W2{dvec3_t::Zero()};
+  };
 
   // return min |DV1|+|DV2|
   real_type
@@ -623,60 +632,42 @@ namespace AstroLib {
 
   class minimum_DeltaV_trip {
   public:
-    real_type t_begin;
-    real_type t_end;
-    dvec3_t   P1, V1, W1;
-    dvec3_t   P2, V2, W2;
-    real_type DeltaV1;
-    real_type DeltaV2;
+    real_type t_begin{0};
+    real_type t_end{0};
+    dvec3_t   P1{dvec3_t::Zero()}, V1{dvec3_t::Zero()}, W1{dvec3_t::Zero()};
+    dvec3_t   P2{dvec3_t::Zero()}, V2{dvec3_t::Zero()}, W2{dvec3_t::Zero()};
+    real_type DeltaV1{0};
+    real_type DeltaV2{0};
 
-    minimum_DeltaV_trip( ) { }
+    minimum_DeltaV_trip() = default;
 
     explicit
     minimum_DeltaV_trip(
-      real_type _t1,
-      dvec3_t   _P1,
-      dvec3_t   _V1,
-      dvec3_t   _W1,
-      real_type _t2,
-      dvec3_t   _P2,
-      dvec3_t   _V2,
-      dvec3_t   _W2
+      real_type       t1,
+      dvec3_t const & _P1,
+      dvec3_t const & _V1,
+      dvec3_t const & _W1,
+      real_type       t2,
+      dvec3_t const & _P2,
+      dvec3_t const & _V2,
+      dvec3_t const & _W2
     )
-    : t_begin(_t1)
-    , t_end(_t2)
+    : t_begin(t1)
+    , t_end(t2)
     , P1(_P1), V1(_V1), W1(_W1)
     , P2(_P2), V2(_V2), W2(_W2)
-    {
-      DeltaV1 = (V1-W1).norm();
-      DeltaV2 = (V2-W2).norm();
-    }
+    , DeltaV1( (_V1-_W1).norm() )
+    , DeltaV2( (_V2-_W2).norm() )
+    {}
 
-    minimum_DeltaV_trip const &
-    operator = ( minimum_DeltaV_trip const & rhs ) {
-      this->t_begin = rhs.t_begin;
-      this->t_end   = rhs.t_end;
-      this->P1      = rhs.P1;
-      this->V1      = rhs.V1;
-      this->W1      = rhs.W1;
-      this->P2      = rhs.P2;
-      this->V2      = rhs.V2;
-      this->W2      = rhs.W2;
-      this->DeltaV1 = rhs.DeltaV1;
-      this->DeltaV2 = rhs.DeltaV2;
-      return *this;
-    }
-
-    minimum_DeltaV_trip( minimum_DeltaV_trip const & rhs ) {
-      *this = rhs;
-    }
-
+    [[nodiscard]] real_type DeltaV() const { return DeltaV1+DeltaV2; }
   };
 
+  //! two trips are "equal" when departure and arrival differ less than 0.1 days
   inline
   bool
   operator == ( minimum_DeltaV_trip const & A,  minimum_DeltaV_trip const & B ) {
-    return abs( A.t_begin-B.t_begin ) < 0.1 && abs( A.t_end-B.t_end ) < 0.1;
+    return std::abs( A.t_begin-B.t_begin ) < 0.1 && std::abs( A.t_end-B.t_end ) < 0.1;
   }
 
   void
@@ -704,20 +695,7 @@ namespace AstroLib {
     DV_collect( real_type _DV, real_type _L_from, real_type _L_to )
     : DV(_DV), L_from(_L_from), L_to(_L_to) {}
 
-    DV_collect( ) { }
-
-    DV_collect const &
-    operator = ( DV_collect const & rhs ) {
-      this->DV     = rhs.DV;
-      this->L_from = rhs.L_from;
-      this->L_to   = rhs.L_to;
-      return *this;
-    }
-
-    DV_collect( DV_collect const & rhs ) {
-      *this = rhs;
-    }
-
+    DV_collect() = default;
   };
 
   void

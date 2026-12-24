@@ -90,7 +90,7 @@ namespace AstroLib {
 
     real_type sin2_I_ba{ power2(D_SH_sin(delta_i)) + sin(a_i)*sin(b_i)*power2(D_SH_sin(delta_Omega)) };
     real_type sec_I_ba2{1/(sqrt(1-sin2_I_ba/4))};
-    real_type pi_ba = delta_omega + 2*sin(inrange(cos(ave_i) * sin(0.5*delta_Omega)*sec_I_ba2));
+    real_type pi_ba = delta_omega + 2*asin(inrange(cos(ave_i) * sin(0.5*delta_Omega)*sec_I_ba2));
 
     return delta_e*delta_e + delta_a*delta_a + sin2_I_ba + power2(ave_e*D_SH_sin(pi_ba));
   }

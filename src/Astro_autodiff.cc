@@ -28,7 +28,7 @@ namespace AstroLib {
   DualN<N>
   Astro::x_position( DualN<N> const & t ) const {
     real_type L[4];
-    eval_L( val(t), L, 0 );
+    eval_L( val(t), L, integer(N) ); // L[1], L[2] are needed for the derivatives
     real_type p    = m_EQ.p;
     real_type f    = m_EQ.f;
     real_type g    = m_EQ.g;
@@ -73,7 +73,7 @@ namespace AstroLib {
   DualN<N>
   Astro::y_position( DualN<N> const & t ) const {
     real_type L[4];
-    eval_L( val(t), L, 0 );
+    eval_L( val(t), L, integer(N) ); // L[1], L[2] are needed for the derivatives
     real_type cosL = cos(L[0]);
     real_type sinL = sin(L[0]);
     real_type p    = m_EQ.p;
@@ -121,7 +121,7 @@ namespace AstroLib {
   DualN<N> 
   Astro::z_position( DualN<N> const & t ) const {
     real_type L[4];
-    eval_L( val(t), L, 0 );
+    eval_L( val(t), L, integer(N) ); // L[1], L[2] are needed for the derivatives
     real_type cosL = cos(L[0]);
     real_type sinL = sin(L[0]);
     real_type p    = m_EQ.p;
@@ -170,7 +170,7 @@ namespace AstroLib {
   DualN<N>
   Astro::x_velocity( DualN<N> const & t ) const {
     real_type L[4];
-    eval_L( val(t), L, 0 );
+    eval_L( val(t), L, integer(N) ); // L[1], L[2] are needed for the derivatives
     real_type cosL  = cos(L[0]);
     real_type sinL  = sin(L[0]);
     real_type p     = m_EQ.p;
@@ -218,7 +218,7 @@ namespace AstroLib {
   DualN<N>
   Astro::y_velocity( DualN<N> const & t ) const {
     real_type L[4];
-    eval_L( val(t), L, 0 );
+    eval_L( val(t), L, integer(N) ); // L[1], L[2] are needed for the derivatives
     real_type cosL  = cos(L[0]);
     real_type sinL  = sin(L[0]);
     real_type p     = m_EQ.p;
@@ -265,7 +265,7 @@ namespace AstroLib {
   DualN<N>
   Astro::z_velocity( DualN<N> const & t ) const {
     real_type L[4];
-    eval_L( val(t), L, 0 );
+    eval_L( val(t), L, integer(N) ); // L[1], L[2] are needed for the derivatives
     real_type cosL  = cos(L[0]);
     real_type sinL  = sin(L[0]);
     real_type p     = m_EQ.p;

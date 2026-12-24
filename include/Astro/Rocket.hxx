@@ -51,7 +51,8 @@ namespace AstroLib {
     real_type       m,
     real_type       mu,
     real_type const Z[],
-    real_type       res[]
+    real_type       res[],
+    bool            retrograde = false
   );
 }
 

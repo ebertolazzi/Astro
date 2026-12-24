@@ -19,6 +19,10 @@
 
 #include "Astro.hh"
 
+#include <concepts>
+#include <limits>
+#include <utility>
+
 #ifdef __clang__
 #pragma clang diagnostic ignored "-Wglobal-constructors"
 #endif
@@ -110,24 +114,58 @@ namespace AstroLib {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  //!
+  //! Laplace-Runge-Lenz vector \f$ A = v \times L - \mu \hat{r} = \mu\, e_{vec} \f$.
+  //! The eccentricity vector is \f$ e_{vec} = f\,\hat{f} + g\,\hat{g} \f$
+  //! where \f$ (\hat{f},\hat{g},\hat{w}) \f$ is the equinoctial frame
+  //! (see equinoctial_to_reference), retrograde factor included.
+  //!
   void
   equinoctial_to_invariant_Avec(
     Equinoctial const & EQ,
     real_type           muS,
     real_type           A[3]
   ) {
-    // DA CONTROLLARE @@@@@@@@@@@@@@@@@@@@@@@@@
-    real_type f  = EQ.f;
-    real_type g  = EQ.g;
-    real_type h  = EQ.h;
-    real_type k  = EQ.k;
-    real_type hk = h*k;
-    real_type h2 = h*h;
-    real_type k2 = k*k;
-    real_type bf = muS/(1+h2+k2);
-    A[0] = bf*( (1+h2-k2)*f+2*hk*g );
-    A[1] = bf*( (1-h2+k2)*g+2*hk*f );
-    A[2] = bf*( 2*(h*g-k*f) );
+    real_type F[3], G[3], W[3];
+    equinoctial_to_reference( EQ, F, G, W );
+    for ( int i{0}; i < 3; ++i ) A[i] = muS*( EQ.f*F[i] + EQ.g*G[i] );
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  //!
+  //! Inverse of equinoctial_to_invariant_Lvec / equinoctial_to_invariant_Avec.
+  //! Given angular momentum \f$ L \f$ and Laplace-Runge-Lenz vector \f$ A \f$
+  //! compute \f$ p, f, g, h, k \f$ in the requested (prograde/retrograde)
+  //! representation.  Singular only for a retrograde representation of a
+  //! direct equatorial orbit (and vice versa).
+  //!
+  void
+  invariant_to_equinoctial(
+    real_type const L[3],
+    real_type const A[3],
+    real_type       muS,
+    bool            retrograde,
+    Equinoctial &   EQ
+  ) {
+    real_type normL2 = L[0]*L[0]+L[1]*L[1]+L[2]*L[2];
+    Utils::Check( normL2 > 0 && muS > 0, "invariant_to_equinoctial, |L|^2 = {}, muS = {}\n", normL2, muS );
+    real_type normL = std::sqrt(normL2);
+    real_type wz    = L[2]/normL;
+    real_type den   = retrograde ? 1-wz : 1+wz; // = 2/(1+h^2+k^2)
+    Utils::Check(
+      den > 0,
+      "invariant_to_equinoctial, singular {} representation (L = [{},{},{}])\n",
+      (retrograde?"retrograde":"prograde"), L[0], L[1], L[2]
+    );
+    EQ.retrograde = retrograde;
+    EQ.p = normL2/muS;
+    EQ.k =  L[0]/(normL*den);
+    EQ.h = -L[1]/(normL*den);
+    real_type F[3], G[3], W[3];
+    equinoctial_to_reference( EQ, F, G, W );
+    EQ.f = (A[0]*F[0]+A[1]*F[1]+A[2]*F[2])/muS;
+    EQ.g = (A[0]*G[0]+A[1]*G[1]+A[2]*G[2])/muS;
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -139,43 +177,6 @@ namespace AstroLib {
   ) {
     return muS*(EQ.g*EQ.g+EQ.f*EQ.f-1)/EQ.p/2;
   }
-
-  //////////////////////////////////////////////////////////
-
-#if 0
-  void
-  invariantLAEtoEquinoctial(
-    real_type const L[3],
-    real_type const A[3],
-    real_type       E,
-    real_type       muS,
-    Equinoctial &   EQ
-  ) {
-    real_type normL2 = L[0]*L[0]+L[1]*L[1]+L[2]*L[2];
-    EQ.p = normL2/muS;
-    normL2 = sqrt(normL2);
-
-    real_type e1 = (normL2+L[2])/(normL2-L[2]);
-    real_type k1 = L[0]*(1+e1)/(2*normL2);
-    real_type h1 = L[1]*(1+e1)/(2*normL2);
-    real_type f1 = (A[0]-k1*A[2])/muS;
-    real_type g1 = (A[1]+h1*A[2])/muS;
-    real_type E1 = muS*(g1*g1+f1*f1-1)/EQ.p/2;
-
-    real_type e2 = 1/e1;
-    real_type k2 = L[0]*(1+e2)/(2*normL2);
-    real_type h2 = L[1]*(1+e2)/(2*normL2);
-    real_type f2 = (A[0]-k2*A[2])/muS;
-    real_type g2 = (A[1]+h2*A[2])/muS;
-    real_type E2 = muS*(g2*g2+f2*f2-1)/EQ.p/2;
-
-    if ( abs(E-E1) < abs(E-E2) ) {
-      EQ.k = k1; EQ.h = EQ.h1; EQ.f = f1; EQ.g = g1;
-    } else {
-      EQ.k = k2; EQ.h = EQ.h2; EQ.f = f2; EQ.g = g2;
-    }
-  }
-#endif
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -328,34 +329,84 @@ namespace AstroLib {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   /*
-  void
-  angle_in_range( real_type & angle ) {
-    if ( angle > 0 ) {
-      integer n = integer( (angle+m_pi)/m_2pi );
-      angle -= n * m_2pi;
-    } else {
-      integer n = integer( (-angle+m_pi)/m_2pi );
-      angle += n * m_2pi;
-    }
-  }
+  //   _  __           _
+  //  | |/ /___ _ __ | | ___ _ __
+  //  | ' // _ \ '_ \| |/ _ \ '__|
+  //  | . \  __/ |_) | |  __/ |
+  //  |_|\_\___| .__/|_|\___|_|
+  //           |_|
   */
 
+  namespace {
+
+    //!
+    //! Safeguarded Newton iteration for an increasing function F on [a,b]
+    //! with F(a) <= 0 <= F(b).  `FdF(x)` returns the pair {F(x),F'(x)}.
+    //! A Newton step that leaves the current bracket is replaced by a
+    //! bisection step, so convergence is guaranteed and (locally) quadratic.
+    //!
+    template <typename FUN>
+    requires std::invocable<FUN,real_type>
+    real_type
+    safeguarded_newton(
+      FUN       && FdF,
+      real_type    x,
+      real_type    a,
+      real_type    b,
+      real_type  & last_step,
+      bool       & converged
+    ) {
+      constexpr real_type eps{ std::numeric_limits<real_type>::epsilon() };
+      if ( x <= a || x >= b ) x = (a+b)/2;
+      converged = false;
+      last_step = b-a;
+      for ( integer it{0}; it < 100; ++it ) {
+        auto [F,dF] = FdF(x);
+        if ( F == 0 ) { last_step = 0; converged = true; break; }
+        if ( F < 0 ) a = x; else b = x; // keep the root bracketed
+        real_type xn = x - F/dF;
+        if ( !(xn > a && xn < b) ) xn = (a+b)/2; // NaN/inf or out of bracket
+        last_step = xn-x;
+        x = xn;
+        real_type tol = 4*eps*std::max(real_type(1),std::abs(x));
+        if ( std::abs(last_step) <= tol || (b-a) <= tol ) { converged = true; break; }
+      }
+      return x;
+    }
+
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  //!
+  //! Solve the elliptic Kepler equation \f$ E - e\sin E = M \f$, \f$ 0\le e\le 1 \f$.
+  //! The mean anomaly is reduced to \f$ [0,2\pi) \f$ and the returned
+  //! eccentric anomaly lies in \f$ [0,2\pi] \f$.
+  //! The root is bracketed in \f$ [M-e,M+e] \f$ and found by a safeguarded
+  //! Newton method started from Danby's guess \f$ M + 0.85\,e\,{\rm sign}(\sin M) \f$.
+  //!
   real_type
   mean_anomaly_to_E( real_type M, real_type e ) {
 
-    angle_in_range(M);
+    Utils::Check(
+      e >= 0 && e <= 1,
+      "mean_anomaly_to_E( M = {}, e = {} ), e must be in [0,1]\n", M, e
+    );
 
-    real_type dE=0, E = M;
-    for ( integer k = 0; k < 100; ++k ) { // risolvo con Newton
-      dE = (E-e*sin(E)-M) / (1-e*cos(E));
-      if      ( dE >  0.1 ) dE = 0.1;
-      else if ( dE < -0.1 ) dE = -0.1; // scalo se passi troppo grandi
-      E -= dE; // per la convergenza quando e ~1
-      if ( abs( dE ) < 1E-12 ) break;
-    }
+    angle_in_range(M);
+    if ( e == 0 ) return M;
+
+    auto FdF = [M,e]( real_type E ) -> std::pair<real_type,real_type> {
+      return { E - e*sin(E) - M, 1 - e*cos(E) };
+    };
+    real_type sM = sin(M);
+    real_type E0 = M + (sM >= 0 ? 0.85 : -0.85)*e;
+    real_type dE;
+    bool      ok;
+    real_type E  = safeguarded_newton( FdF, E0, M-e, M+e, dE, ok );
 
     Utils::Check(
-      abs( dE ) < 1E-10,
+      ok,
       "mean_anomaly_to_E, do not converge:"
       "\nE  = {}"
       "\ndE = {}"
@@ -368,28 +419,44 @@ namespace AstroLib {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  //!
+  //! Solve the hyperbolic Kepler equation \f$ e\sinh H - H = M \f$, \f$ e>1 \f$.
+  //! The mean anomaly is NOT reduced (the motion is not periodic).
+  //! For \f$ M\ge0 \f$ the root lies in
+  //! \f$ [{\rm asinh}(M/e),{\rm asinh}(M/(e-1))] \f$;
+  //! the function is odd, so \f$ H(-M) = -H(M) \f$.
+  //!
   real_type
   mean_anomaly_to_H( real_type M, real_type e ) {
-    // M non va messo "in range"!!!
 
-    real_type absM = M > 0 ? M : -M;
-    real_type dH=0, H = 5*e-2.5 > absM ? pow( 6*absM/e, 1./3.) : log( 2*absM/e);
-    for ( integer k = 0; k < 100; ++k ) { // risolvo con Newton
-      dH = (e*sinh(H)-H-absM) / (e*cosh(H)-1);
-      H -= dH;
-      if ( abs( dH ) < 1E-12 ) break;
-    }
     Utils::Check(
-      abs( dH ) < 1E-10,
+      e > 1,
+      "mean_anomaly_to_H( M = {}, e = {} ), e must be > 1\n", M, e
+    );
+
+    real_type absM = abs(M);
+    if ( absM == 0 ) return 0;
+
+    auto FdF = [absM,e]( real_type H ) -> std::pair<real_type,real_type> {
+      return { e*sinh(H) - H - absM, e*cosh(H) - 1 };
+    };
+    real_type a  = std::asinh(absM/e);
+    real_type b  = std::asinh(absM/(e-1));
+    real_type H0 = 5*e-2.5 > absM ? std::cbrt( 6*absM/e ) : log( 2*absM/e );
+    real_type dH;
+    bool      ok;
+    real_type H  = safeguarded_newton( FdF, H0, a, b, dH, ok );
+
+    Utils::Check(
+      ok,
       "mean_anomaly_to_H, do not converge:"
       "\nH  = {}"
-      "\ndE = {}"
+      "\ndH = {}"
       "\nM  = {}"
       "\ne  = {}\n",
       H, dH, M, e
     );
-    if ( M < 0 ) H = -H;
-    return H;
+    return M < 0 ? -H : H;
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -445,6 +512,99 @@ namespace AstroLib {
       //real_type H = 2*atan( sqrt( (e-1)/(e+1) ) * tanh(th2) );
       return e*sinh(H)-H;
     }
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  //!
+  //! \f$ E(\theta) = \theta - 2\arctan\frac{\beta\sin\theta}{1+\beta\cos\theta} \f$,
+  //! \f$ \beta = e/(1+\sqrt{1-e^2}) \f$.  This form is continuous in
+  //! \f$ \theta \f$ and keeps the number of revolutions (E-theta is bounded).
+  //!
+  real_type
+  true_anomaly_to_eccentric_anomaly( real_type theta, real_type e ) {
+    Utils::Check( e >= 0 && e < 1, "true_anomaly_to_eccentric_anomaly, e = {} not in [0,1)\n", e );
+    real_type beta = e/(1+sqrt((1-e)*(1+e)));
+    return theta - 2*atan( beta*sin(theta)/(1+beta*cos(theta)) );
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  real_type
+  eccentric_anomaly_to_mean_anomaly( real_type E, real_type e ) {
+    return E - e*sin(E);
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  //!
+  //! \f$ H = 2\,{\rm atanh}\left(\sqrt{\frac{e-1}{e+1}}\tan\frac{\theta}{2}\right) \f$,
+  //! defined only below the asymptote \f$ |\theta| < \arccos(-1/e) \f$.
+  //!
+  real_type
+  true_anomaly_to_H( real_type theta, real_type e ) {
+    Utils::Check( e > 1, "true_anomaly_to_H, e = {} must be > 1\n", e );
+    real_type tmp = sqrt( (e-1)/(e+1) ) * tan(theta/2);
+    Utils::Check(
+      tmp > -1 && tmp < 1,
+      "true_anomaly_to_H( theta = {}, e = {} ), theta beyond the asymptote\n", theta, e
+    );
+    return 2*atanh(tmp);
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  real_type
+  H_to_mean_anomaly( real_type H, real_type e ) {
+    return e*sinh(H) - H;
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  //!
+  //! Mean anomaly to true anomaly (elliptic and hyperbolic).
+  //! For elliptic orbits the number of revolutions contained in M is kept.
+  //!
+  real_type
+  mean_anomaly_to_true_anomaly( real_type M, real_type e ) {
+    if ( e < 1 ) {
+      real_type nrev = floor(M/m_2pi);
+      real_type E    = mean_anomaly_to_E( M, e ); // in [0,2pi]
+      real_type beta = e/(1+sqrt((1-e)*(1+e)));
+      return E + 2*atan( beta*sin(E)/(1-beta*cos(E)) ) + nrev*m_2pi;
+    } else {
+      return H_to_true_anomaly( mean_anomaly_to_H( M, e ), e );
+    }
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  //!
+  //! Mean longitude \f$ \lambda = M + \varpi \f$, \f$ \varpi = {\rm atan2}(g,f) \f$,
+  //! from the true longitude \f$ L = \theta + \varpi \f$.
+  //! For elliptic orbits the map is continuous and keeps the revolutions.
+  //!
+  real_type
+  true_longitude_to_mean_longitude( Equinoctial const & EQ, real_type L ) {
+    real_type e      = hypot(EQ.f,EQ.g);
+    real_type varpi  = atan2(EQ.g,EQ.f);
+    real_type theta  = L - varpi;
+    if ( e < 1 ) {
+      real_type E = true_anomaly_to_eccentric_anomaly( theta, e );
+      return E - e*sin(E) + varpi;
+    } else {
+      angle_in_range_symm( theta );
+      return true_anomaly_to_mean_anomaly( theta, e ) + varpi;
+    }
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  real_type
+  mean_longitude_to_true_longitude( Equinoctial const & EQ, real_type lambda ) {
+    real_type e     = hypot(EQ.f,EQ.g);
+    real_type varpi = atan2(EQ.g,EQ.f);
+    return mean_anomaly_to_true_anomaly( lambda - varpi, e ) + varpi;
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -528,6 +688,23 @@ namespace AstroLib {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  //!
+  //! Equinoctial reference frame \f$ (\hat{f},\hat{g},\hat{w}) \f$:
+  //!
+  //! \f[
+  //!   \hat{f} = \frac{1}{s^2}\begin{pmatrix} 1+h^2-k^2 \\ 2hk \\ -2Ik \end{pmatrix},\quad
+  //!   \hat{g} = \frac{1}{s^2}\begin{pmatrix} 2Ihk \\ I(1-h^2+k^2) \\ 2h \end{pmatrix},\quad
+  //!   \hat{w} = \frac{1}{s^2}\begin{pmatrix} 2k \\ -2h \\ I(1-h^2-k^2) \end{pmatrix}
+  //! \f]
+  //!
+  //! with \f$ s^2 = 1+h^2+k^2 \f$ and \f$ I = \pm 1 \f$ (retrograde factor).
+  //! The position is \f$ r(\cos L\,\hat{f} + \sin L\,\hat{g}) \f$, the
+  //! eccentricity vector \f$ f\,\hat{f}+g\,\hat{g} \f$ and \f$ \hat{w} \f$
+  //! is the direction of the angular momentum.
+  //!
+  //! \note previous versions had \f$ h \f$ and \f$ k \f$ exchanged, giving a
+  //!       frame not consistent with equinoctial_to_point.
+  //!
   void
   equinoctial_to_reference(
     Equinoctial const & EQ,
@@ -535,35 +712,25 @@ namespace AstroLib {
     real_type           g[3],
     real_type           w[3]
   ) {
-    real_type h = EQ.h;
-    real_type k = EQ.k;
-    // h = g
-    // k = f
-    // p = h
-    // q = k
-    // a = p/(1-e^2)
+    real_type h  = EQ.h;
+    real_type k  = EQ.k;
     real_type h2 = h*h;
     real_type k2 = k*k;
     real_type hk = h*k;
+    real_type I  = EQ.retrograde ? -1 : 1;
+    real_type bf = 1/(1+h2+k2);
 
-    real_type I = EQ.retrograde ? -1 : 1;
+    f[0] = bf*(1+h2-k2);
+    f[1] = bf*2*hk;
+    f[2] = -bf*2*I*k;
 
-    f[0] = 1-h2+k2;
-    f[1] = 2*hk;
-    f[2] = -2*I*h;
+    g[0] = bf*2*I*hk;
+    g[1] = bf*I*(1-h2+k2);
+    g[2] = bf*2*h;
 
-    g[0] = 2*I*hk;
-    g[1] = I*(1+h2-k2);
-    g[2] = 2*k;
-
-    w[0] = 2*h;
-    w[1] = -2*k;
-    w[2] = I*(1-h2-k2);
-
-    real_type bf = 1+h2+k2;
-    f[0] /= bf; f[1] /= bf; f[2] /= bf;
-    g[0] /= bf; g[1] /= bf; g[2] /= bf;
-    w[0] /= bf; w[1] /= bf; w[2] /= bf;
+    w[0] = bf*2*k;
+    w[1] = -bf*2*h;
+    w[2] = bf*I*(1-h2-k2);
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -597,6 +764,22 @@ namespace AstroLib {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  //!
+  //! Cartesian state to equinoctial and Keplerian elements.
+  //!
+  //! The equinoctial elements are computed without passing through the
+  //! classical ones, so circular (e=0) and equatorial (i=0) orbits are handled
+  //! without singularities:
+  //!
+  //!  - \f$ p = |r\times v|^2/\mu \f$, \f$ \hat{w} = (r\times v)/|r\times v| \f$;
+  //!  - \f$ k = \hat{w}_x/(1+I\hat{w}_z) \f$, \f$ h = -\hat{w}_y/(1+I\hat{w}_z) \f$,
+  //!    with \f$ I=-1 \f$ (retrograde) when \f$ \hat{w}_z<0 \f$;
+  //!  - \f$ f = e_{vec}\cdot\hat{f} \f$, \f$ g = e_{vec}\cdot\hat{g} \f$,
+  //!    \f$ L = {\rm atan2}(r\cdot\hat{g}, r\cdot\hat{f}) \f$.
+  //!
+  //! Keplerian elements and true/mean anomaly follow from the equinoctial ones
+  //! (\f$ \theta \in (-\pi,\pi] \f$, \f$ \omega \in [0,2\pi) \f$).
+  //!
   void
   point_and_velocity_to_Equinoctial_and_Keplerian(
     dvec3_t const & P,
@@ -609,82 +792,55 @@ namespace AstroLib {
     real_type &     M0
   ) {
 
-    dvec3_t n = P.cross(V);
+    dvec3_t   n  = P.cross(V);
     real_type n2 = n.squaredNorm();
-    Utils::Check( n2 > 0, "n2 = {}\n", n2 );
+    real_type r  = P.norm();
+    Utils::Check(
+      n2 > 0 && r > 0 && muS > 0,
+      "point_and_velocity_to_Equinoctial_and_Keplerian, |r x v|^2 = {}, |r| = {}, mu = {}\n",
+      n2, r, muS
+    );
 
-    dvec3_t ecc = V.cross(n) / muS;
+    // eccentricity vector
+    dvec3_t ecc = V.cross(n) / muS - P / r;
 
     EQ.p = n2/muS;
-    n.normalize();
+    n /= sqrt(n2);
 
-    EQ.retrograde = n[2] < 0;
-    if ( EQ.retrograde ) {
-      EQ.h = -n[1]/(1-n[2]);
-      EQ.k =  n[0]/(1-n[2]);
-    } else {
-      EQ.h = -n[1]/(1+n[2]);
-      EQ.k =  n[0]/(1+n[2]);
-    }
+    EQ.retrograde = n.coeff(2) < 0;
+    real_type den = 1 + (EQ.retrograde ? -n.coeff(2) : n.coeff(2)); // in [1,2]
+    EQ.h = -n.coeff(1)/den;
+    EQ.k =  n.coeff(0)/den;
 
-    real_type r = P.norm();
-    dvec3_t d = P/r;
+    real_type F[3], G[3], W[3];
+    equinoctial_to_reference( EQ, F, G, W );
+    dvec3_t Fv( F[0], F[1], F[2] ), Gv( G[0], G[1], G[2] );
 
-    ecc -= d;
+    EQ.f = ecc.dot(Fv);
+    EQ.g = ecc.dot(Gv);
+    L    = atan2( P.dot(Gv), P.dot(Fv) );
 
-    K.i = 2*atan(hypot(EQ.k,EQ.h));
-    if ( EQ.retrograde ) K.i = m_pi - K.i;
-    K.Omega = atan2(EQ.k,EQ.h);
-    K.e     = ecc.norm(); // NON NOTI
-
-
-    real_type tmp = (EQ.h * ecc.coeff(0)+ EQ.k * ecc.coeff(1))/(K.e*hypot(EQ.h,EQ.k));
-    if      ( tmp >=  1 ) K.omega = 0;
-    else if ( tmp <= -1 ) K.omega = m_pi;
-    else                  K.omega = acos(tmp);
-    if ( ecc.coeff(2) < 0 ) K.omega = m_2pi - K.omega;
-
-    //if ( EQ.retrograde ) K.omega += K.Omega;
-    //else                 K.omega -= K.Omega;
-
-    dvec3_t X, Y;
-
-    real_type SO = sin(K.Omega);
-    real_type CO = cos(K.Omega);
-    real_type so = sin(K.omega);
-    real_type co = cos(K.omega);
-    real_type Si = sin(K.i);
-    real_type Ci = cos(K.i);
-
-    X.coeffRef(0) = CO*co - SO*so*Ci;
-    X.coeffRef(1) = SO*co + CO*so*Ci;
-    X.coeffRef(2) = Si*so;
-
-    Y.coeffRef(0) = -CO*so - SO*co*Ci;
-    Y.coeffRef(1) = -SO*so + CO*co*Ci;
-    Y.coeffRef(2) = Si*co;
-
-    // compute true anomaly
-    real_type PcosTheta = P.dot(X);
-    real_type PsinTheta = P.dot(Y);
-    theta = atan2(PsinTheta,PcosTheta);
-
-    L = theta + K.omega;
-
-    if ( EQ.retrograde ) L -= K.Omega;
-    else                 L += K.Omega;
-
-    K.a = EQ.p/(1-K.e*K.e);
-
-    real_type A = d.dot(V)*sqrt(EQ.p/muS); // equal to -cos(L)*g+f*sin(L)
-    real_type B = EQ.p/r-1;                // equal to f*cos(L)+g*sin(L)
-    real_type cosL = cos(L);
-    real_type sinL = sin(L);
-
-    EQ.f = A*sinL+B*cosL;
-    EQ.g = B*sinL-A*cosL;
+    from_equinoctial_to_Keplerian( EQ, L, K, theta );
+    angle_in_range( K.omega );
+    angle_in_range_symm( theta );
 
     M0 = true_anomaly_to_mean_anomaly( theta, K.e );
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  void
+  Keplerian_to_point_and_velocity(
+    Keplerian const & K,
+    real_type         theta,
+    real_type         muS,
+    dvec3_t         & P,
+    dvec3_t         & V
+  ) {
+    Equinoctial EQ;
+    real_type   L;
+    from_Keplerian_to_Equinoctial( K, theta, EQ, L );
+    equinoctial_to_point_and_velocity( EQ, L, muS, P.data(), V.data() );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -834,6 +990,19 @@ namespace AstroLib {
     Dt.coeffRef(2) = (2*k*I*sinL+2*h*cosL)/bf;
   }
 
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  Eigen::Matrix<real_type,3,3>
+  equinoctial_to_RTN_matrix( Equinoctial const & EQ, real_type L ) {
+    dvec3_t Dr, Dt, Dn;
+    equinoctial_to_Frenet_RTN( EQ, L, Dr, Dt, Dn );
+    Eigen::Matrix<real_type,3,3> R;
+    R.row(0) = Dr.transpose();
+    R.row(1) = Dt.transpose();
+    R.row(2) = Dn.transpose();
+    return R;
+  }
+
   /*
   //                   _ _____
   //    _____   ____ _| |_   _|
@@ -903,8 +1072,18 @@ namespace AstroLib {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  // matrice
-  real_type // value of b^T
+  //!
+  //! Gauss variational equations in modified equinoctial elements:
+  //! \f$ \frac{d}{dt}(p,f,g,h,k,L)^T = A\,(a_r,a_t,a_n)^T + (0,0,0,0,0,b)^T \f$
+  //! where \f$ (a_r,a_t,a_n) \f$ is the perturbing acceleration in the RTN
+  //! frame.  The retrograde case (I=-1) is obtained by mirroring the prograde
+  //! one (z -> -z) and reversing time: only the out-of-plane column changes,
+  //! with \f$ (h\sin L - k\cos L) \to (I h\sin L - k\cos L) \f$ and
+  //! \f$ \dot{h} \to I\dot{h} \f$.
+  //!
+  //! \return \f$ b = \sqrt{\mu p}\,(w/p)^2 \f$, the unperturbed \f$ \dot{L} \f$.
+  //!
+  real_type
   equinoctial_matrix(
     Equinoctial const & EQ,
     real_type           L,
@@ -919,16 +1098,17 @@ namespace AstroLib {
     real_type sinL = sin(L);
     real_type cosL = cos(L);
 
+    real_type I   = EQ.retrograde ? -1 : 1;
     real_type w   = 1+(f*cosL+g*sinL);
     real_type s2  = 1+(h*h+k*k);
     real_type bf  = sqrt(p/muS);
     real_type bf1 = bf/w;
-    real_type bf2 = (h*sinL-k*cosL)*bf1;
+    real_type bf2 = (I*h*sinL-k*cosL)*bf1;
 
     A[0][0] = 0;        A[0][1] = bf1*2*p;            A[0][2] = 0;
     A[1][0] =  bf*sinL; A[1][1] = bf1*((w+1)*cosL+f); A[1][2] = -bf2*g;
     A[2][0] = -bf*cosL; A[2][1] = bf1*((w+1)*sinL+g); A[2][2] =  bf2*f;
-    A[3][0] = 0;        A[3][1] = 0;                  A[3][2] =  bf1*s2*cosL/2;
+    A[3][0] = 0;        A[3][1] = 0;                  A[3][2] =  I*bf1*s2*cosL/2;
     A[4][0] = 0;        A[4][1] = 0;                  A[4][2] =  bf1*s2*sinL/2;
     A[5][0] = 0;        A[5][1] = 0;                  A[5][2] =  bf2;
 

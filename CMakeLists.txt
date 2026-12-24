@@ -255,7 +255,27 @@ FetchContent_Declare(
   GIT_TAG        GC2.0
   GIT_SHALLOW    TRUE
 )
-astro_use_local_or_fetch(GenericContainer "${ASTRO_GC_LOCAL_DIR}")
+# Astro needs GenericContainer 2.x (targets GenericContainer and
+# GenericContainer::Yaml).  An older local checkout (1.x defines only the
+# ebertolazzi_GenericContainer* targets) would make the configuration fail
+# later with "non-existent target GenericContainer": detect it here and fall
+# back to FetchContent instead.
+set(_gc_dir "${ASTRO_GC_LOCAL_DIR}")
+if(EXISTS "${_gc_dir}/CMakeLists.txt")
+  file(STRINGS "${_gc_dir}/CMakeLists.txt" _gc_v2_marker
+       REGEX "add_library\\( *GenericContainer::GenericContainer ")
+  if(NOT _gc_v2_marker)
+    message(WARNING
+      "Local GenericContainer at ${_gc_dir} is not version 2.x "
+      "(no GenericContainer::GenericContainer target): ignored, using FetchContent (GC2.0). "
+      "Update that checkout or set ASTRO_GC_LOCAL_DIR to a GenericContainer 2.x tree.")
+    set(_gc_dir "${CMAKE_CURRENT_BINARY_DIR}/_no_local_GenericContainer")
+    unset(FETCHCONTENT_SOURCE_DIR_GENERICCONTAINER CACHE)
+  endif()
+  unset(_gc_v2_marker)
+endif()
+astro_use_local_or_fetch(GenericContainer "${_gc_dir}")
+unset(_gc_dir)
 
 # Clang compatibility patch.
 # The related projects historically expect libc++ when Clang is used.  Apply
@@ -625,6 +645,10 @@ if(BUILD_TESTING AND PROJECT_IS_TOP_LEVEL)
     test1-Lambert
     test2-DeltaV
     test3-DeltaV
+    test_kepler
+    test_astro
+    test_lambert
+    test_generated_derivatives
   )
 
   add_custom_target("${PROJECT_NAME}_all_tests" ALL)

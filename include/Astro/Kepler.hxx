@@ -124,17 +124,19 @@ namespace AstroLib {
     real_type           muS
   );
 
-#if 0
-  // da rivedere
+  //!
+  //! Inverse of equinoctial_to_invariant_Lvec/Avec: from the angular momentum
+  //! vector L and the Laplace-Runge-Lenz vector A (= mu * eccentricity vector)
+  //! compute p,f,g,h,k in the prograde or retrograde representation.
+  //!
   void
-  invariantLAEtoEquinoctial(
+  invariant_to_equinoctial(
     real_type const L[3],
     real_type const A[3],
-    real_type       E,
     real_type       muS,
+    bool            retrograde,
     Equinoctial &   EQ
   );
-#endif
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -181,6 +183,22 @@ namespace AstroLib {
   real_type E_to_true_anomaly( real_type E, real_type e );
   real_type H_to_true_anomaly( real_type H, real_type e );
   real_type true_anomaly_to_mean_anomaly( real_type theta, real_type e );
+
+  //! elliptic: continuous in theta, keeps the revolutions
+  real_type true_anomaly_to_eccentric_anomaly( real_type theta, real_type e );
+  //! \f$ M = E - e\sin E \f$
+  real_type eccentric_anomaly_to_mean_anomaly( real_type E, real_type e );
+  //! hyperbolic: valid below the asymptote \f$ |\theta|<\arccos(-1/e) \f$
+  real_type true_anomaly_to_H( real_type theta, real_type e );
+  //! \f$ M = e\sinh H - H \f$
+  real_type H_to_mean_anomaly( real_type H, real_type e );
+  //! elliptic or hyperbolic (solve Kepler equation)
+  real_type mean_anomaly_to_true_anomaly( real_type M, real_type e );
+
+  //! mean longitude \f$ \lambda = M + \varpi \f$ from true longitude \f$ L = \theta + \varpi \f$
+  real_type true_longitude_to_mean_longitude( Equinoctial const & EQ, real_type L );
+  //! true longitude \f$ L \f$ from mean longitude \f$ \lambda \f$
+  real_type mean_longitude_to_true_longitude( Equinoctial const & EQ, real_type lambda );
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -250,6 +268,18 @@ namespace AstroLib {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  //! Cartesian state from Keplerian elements and true anomaly
+  void
+  Keplerian_to_point_and_velocity(
+    Keplerian const & K,
+    real_type         theta,
+    real_type         muS,
+    dvec3_t         & P,
+    dvec3_t         & V
+  );
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   void
   equinoctial_to_point(
     Equinoctial const & EQ,
@@ -299,6 +329,12 @@ namespace AstroLib {
     dvec3_t           & Dt,
     dvec3_t           & Dn
   );
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  //! rotation matrix XYZ -> RTN (rows are the unit vectors r, t, n)
+  Eigen::Matrix<real_type,3,3>
+  equinoctial_to_RTN_matrix( Equinoctial const & EQ, real_type L );
 
   /*
   //                   _ _____

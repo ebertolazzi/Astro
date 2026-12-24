@@ -22,6 +22,10 @@
 #include "Utils_minimize_HJPatternSearch.hh"
 #include "PolynomialRoots.hh"
 
+#include <algorithm>
+#include <functional>
+#include <ranges>
+
 #ifdef __clang__
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
@@ -35,6 +39,33 @@ namespace AstroLib {
   using std::atan2;
   using std::floor;
   using std::ceil;
+
+  namespace {
+
+    //! distance between two angles (modulo 2*pi)
+    inline real_type
+    angle_distance( real_type a, real_type b )
+    { return std::abs( std::remainder( a-b, m_2pi ) ); }
+
+    //!
+    //! Sort `v` by increasing `key` and remove every element that is `close`
+    //! to an element already kept (the best one of each cluster survives).
+    //! Replaces std::sort with a tolerance based comparator, which is not a
+    //! strict weak ordering (undefined behaviour), followed by std::unique.
+    //!
+    template <typename T, typename KEY, typename CLOSE>
+    void
+    keep_best_distinct( std::vector<T> & v, KEY key, CLOSE close ) {
+      std::ranges::stable_sort( v, std::ranges::less{}, key );
+      std::vector<T> kept;
+      kept.reserve( v.size() );
+      for ( T const & x : v )
+        if ( std::ranges::none_of( kept, [&]( T const & y ) { return close(x,y); } ) )
+          kept.push_back( x );
+      v = std::move( kept );
+    }
+
+  }
 
   /*\
    |
@@ -85,6 +116,17 @@ namespace AstroLib {
     real_type K           = mu*c/(r1*r2+R1.dot(R2)); // equation (7)
     real_type cos__phi__1 = ch.dot(rr1);
     real_type cos__phi__2 = ch.dot(rr2);
+
+    // The stationarity polynomial is homogeneous in the velocity units:
+    // work with velocities scaled by sqrt(K) so that all the coefficients
+    // are O(1) and the (dimensionless) tolerance does not depend on the
+    // units (in AU/day the unscaled polynomial was too ill conditioned and
+    // no minimum passed the test |DF| < tolerance).
+    real_type const vsc    = sqrt(K);
+    real_type const K_phys = K;
+    V__1 /= vsc; V__1r /= vsc; V__1c /= vsc;
+    V__2 /= vsc; V__2r /= vsc; V__2c /= vsc;
+    K = 1;
 
     real_type t1 = K*K;
     real_type t2 = t1*t1;
@@ -219,10 +261,10 @@ namespace AstroLib {
 
       // fmt::print( "F = {:10.4} DF = {:10.4} DDF = {:10.4}\n", F, DF, DDF );
 
-      if ( abs(DF) < tolerance && DDF >= 0 && F < minDV ) { // trovato minimo
-        minDV   = F;
-        DeltaV1 = DV1;
-        DeltaV2 = DV2;
+      if ( abs(DF) < tolerance && DDF >= 0 && F*vsc < minDV ) { // trovato minimo
+        minDV   = F*vsc;
+        DeltaV1 = DV1*vsc;
+        DeltaV2 = DV2*vsc;
         if ( extra != nullptr ) {
           bool      & long_path   = extra->long_path;
           bool      & left_branch = extra->left_branch;
@@ -231,9 +273,10 @@ namespace AstroLib {
           dvec3_t   & W1          = extra->W1;
           dvec3_t   & W2          = extra->W2;
 
-          real_type Kc = K/omega__c;
-          W1.noalias() = omega__c*ch+Kc*rr1;
-          W2.noalias() = omega__c*ch-Kc*rr2;
+          real_type const omega_phys = omega__c*vsc; // back to physical units
+          real_type Kc = K_phys/omega_phys;
+          W1.noalias() = omega_phys*ch+Kc*rr1;
+          W2.noalias() = omega_phys*ch-Kc*rr2;
 
           // calcolo alpha e beta
           real_type a     = mu*r1/(2*mu-r1*W1.squaredNorm()); // equation (18)
@@ -244,7 +287,7 @@ namespace AstroLib {
           // Gang Zhang - Di Zhou -  Daniele Mortari
           // per determinare long/short part calcolo p (eq. 6)
           dvec3_t r1_x_r2 = R1.cross(R2);
-          real_type p = (omega__c/c);
+          real_type p = (omega_phys/c);
           p = r1_x_r2.squaredNorm()*p*p/mu;
 
           // calcolo pm da equazione (21)
@@ -319,6 +362,17 @@ namespace AstroLib {
     real_type cos__phi__1 = ch.dot(rr1);
     real_type cos__phi__2 = ch.dot(rr2);
 
+    // The stationarity polynomial is homogeneous in the velocity units:
+    // work with velocities scaled by sqrt(K) so that all the coefficients
+    // are O(1) and the (dimensionless) tolerance does not depend on the
+    // units (in AU/day the unscaled polynomial was too ill conditioned and
+    // no minimum passed the test |DF| < tolerance).
+    real_type const vsc    = sqrt(K);
+    real_type const K_phys = K;
+    V__1 /= vsc; V__1r /= vsc; V__1c /= vsc;
+    V__2 /= vsc; V__2r /= vsc; V__2c /= vsc;
+    K = 1;
+
     real_type poly0 = -4*K*K;
     real_type poly1 = 2*K*(V__1r-V__2r);
     real_type poly2 = 0;
@@ -355,10 +409,10 @@ namespace AstroLib {
       real_type DV_DD = 4+12*t5/t36+4*(V__2r-V__1r)*t40;
 
       //fmt::print( "DV = {} DV_D = {} DV_DD = {}\n", DV, DV_D, DV_DD );
-      if ( abs(DV_D) < tolerance && DV_DD >= 0 && DV < minDV2 ) {
-        minDV2  = DV; // trovato minimo
-        DeltaV1 = sqrt(DV1);
-        DeltaV2 = sqrt(DV2);
+      if ( abs(DV_D) < tolerance && DV_DD >= 0 && DV*K_phys < minDV2 ) {
+        minDV2  = DV*K_phys; // trovato minimo (vsc^2 == K_phys)
+        DeltaV1 = sqrt(DV1)*vsc;
+        DeltaV2 = sqrt(DV2)*vsc;
       }
     }
     return minDV2;
@@ -418,7 +472,7 @@ namespace AstroLib {
     auto fun = [ &a_from, &a_to, &L_from_min, &L_from_max, &L_to_min, &L_to_max, muS ] ( real_type const X[] )->real_type {
       real_type La = X[0];
       real_type Lb = X[1];
-      if ( La < L_from_min || La > L_from_max || Lb < L_to_min || Lb > L_to_max ) Utils::Inf<real_type>();
+      if ( La < L_from_min || La > L_from_max || Lb < L_to_min || Lb > L_to_max ) return Utils::Inf<real_type>();
       dvec3_t P1, V1, P2, V2;
       real_type DV1, DV2;
       a_from.position_by_L( La, P1 );  a_from.velocity_by_L( La, V1 );
@@ -490,32 +544,13 @@ namespace AstroLib {
       }
     }
 
-    std::sort(
-      v_DV.begin(), v_DV.end(),
+    // sort by DV and remove duplicates (angles compared modulo 2*pi)
+    keep_best_distinct(
+      v_DV, &DV_collect::DV,
       [L_equal]( DV_collect const & A, DV_collect const & B ) -> bool {
-        real_type dL = B.L_from-A.L_from;
-        if ( abs(dL) < L_equal ) return B.L_to > A.L_to;
-        else                     return dL > 0;
+        return angle_distance( A.L_from, B.L_from ) <= L_equal &&
+               angle_distance( A.L_to,   B.L_to   ) <= L_equal;
       }
-    );
-
-    // remove duplicates
-    v_DV.erase(
-      std::unique(
-        v_DV.begin(), v_DV.end(),
-        [L_equal]( DV_collect const & A, DV_collect const & B ) -> bool {
-          real_type dL1 = B.L_from-A.L_from;
-          real_type dL2 = B.L_to-A.L_to;
-          return abs(dL1) <= L_equal && abs(dL2) <= L_equal;
-        }
-      ),
-      v_DV.end()
-    );
-
-    // sort by DV
-    std::sort(
-      v_DV.begin(), v_DV.end(),
-      []( DV_collect const & A, DV_collect const & B ) -> bool { return A.DV < B.DV; }
     );
   }
 
@@ -558,8 +593,8 @@ namespace AstroLib {
            tb < t_to_min   || tb > t_to_max   ||
            ta > tb ) return Utils::Inf<real_type>();
       dvec3_t P1, V1, VV1, P2, V2, VV2;
-      a_from.position( ta, P1 );  a_from.velocity( ta, V1 );
-      a_to.position( tb, P2 );    a_to.velocity( tb, V2 );
+      a_from.position_and_velocity( ta, P1, V1 );
+      a_to.position_and_velocity( tb, P2, V2 );
       integer okk = Lambert( P1, P2, tb-ta, 0, muS, VV1, VV2 );
       if ( okk != 1 ) return Utils::Inf<real_type>();
       return (V1-VV1).norm()+(V2-VV2).norm();
@@ -600,10 +635,8 @@ namespace AstroLib {
           real_type tt2 = X[1];
 
           dvec3_t  P1, V1, W1, P2, V2, W2;
-          a_from.position( tt1, P1 );
-          a_from.velocity( tt1, V1 );
-          a_to.position( tt2, P2 );
-          a_to.velocity( tt2, V2 );
+          a_from.position_and_velocity( tt1, P1, V1 );
+          a_to.position_and_velocity( tt2, P2, V2 );
 
           if ( Lambert( P1, P2, tt2-tt1, 0, muS, W1, W2 ) != 1 ) continue;
           trips.emplace_back( tt1, P1, V1, W1, tt2, P2, V2, W2 );
@@ -611,24 +644,12 @@ namespace AstroLib {
       }
     }
 
-    // sort by DV
-    std::sort(
-      trips.begin(), trips.end(),
-      []( minimum_DeltaV_trip const & A, minimum_DeltaV_trip const & B ) -> bool
-      { return A.DeltaV1+A.DeltaV2 < B.DeltaV1+B.DeltaV2; }
-    );
-
-    // remove duplicates
-    trips.erase(
-      std::unique(
-        trips.begin(), trips.end(),
-        [T_equal]( minimum_DeltaV_trip const & A, minimum_DeltaV_trip const & B ) -> bool {
-          real_type dT1 = B.t_begin-A.t_begin;
-          real_type dT2 = B.t_end-A.t_end;
-          return abs(dT1) <= T_equal && abs(dT2) <= T_equal;
-        }
-      ),
-      trips.end()
+    // sort by DV and remove duplicates
+    keep_best_distinct(
+      trips, &minimum_DeltaV_trip::DeltaV,
+      [T_equal]( minimum_DeltaV_trip const & A, minimum_DeltaV_trip const & B ) -> bool {
+        return abs(B.t_begin-A.t_begin) <= T_equal && abs(B.t_end-A.t_end) <= T_equal;
+      }
     );
 
   }
@@ -687,7 +708,7 @@ namespace AstroLib {
     auto fun = [ &a_from, &a_to, &L_from_min, &L_from_max, &L_to_min, &L_to_max, muS ] ( real_type const X[] )->real_type {
       real_type La = X[0];
       real_type Lb = X[1];
-      if ( La < L_from_min || La > L_from_max || Lb < L_to_min || Lb > L_to_max ) Utils::Inf<real_type>();
+      if ( La < L_from_min || La > L_from_max || Lb < L_to_min || Lb > L_to_max ) return Utils::Inf<real_type>();
       dvec3_t P1, V1, P2, V2;
       real_type DV1, DV2;
       a_from.position_by_L( La, P1 ); a_from.velocity_by_L( La, V1 );
@@ -758,32 +779,13 @@ namespace AstroLib {
       }
     }
 
-    std::sort(
-      v_DV.begin(), v_DV.end(),
+    // sort by DV and remove duplicates (angles compared modulo 2*pi)
+    keep_best_distinct(
+      v_DV, &DV_collect::DV,
       [L_equal]( DV_collect const & A, DV_collect const & B ) -> bool {
-        real_type dL = B.L_from-A.L_from;
-        if ( abs(dL) < L_equal ) return B.L_to > A.L_to;
-        else                     return dL > 0;
+        return angle_distance( A.L_from, B.L_from ) <= L_equal &&
+               angle_distance( A.L_to,   B.L_to   ) <= L_equal;
       }
-    );
-
-    // remove duplicates
-    v_DV.erase(
-      std::unique(
-        v_DV.begin(), v_DV.end(),
-        [L_equal]( DV_collect const & A, DV_collect const & B ) -> bool {
-          real_type dL1 = B.L_from-A.L_from;
-          real_type dL2 = B.L_to-A.L_to;
-          return abs(dL1) <= L_equal && abs(dL2) <= L_equal;
-        }
-      ),
-      v_DV.end()
-    );
-
-    // sort by DV
-    std::sort(
-      v_DV.begin(), v_DV.end(),
-      []( DV_collect const & A, DV_collect const & B ) -> bool { return A.DV < B.DV; }
     );
   }
 
@@ -826,8 +828,8 @@ namespace AstroLib {
            tb < t_to_min   || tb > t_to_max   ||
            ta > tb ) return Utils::Inf<real_type>();
       dvec3_t P1, V1, VV1, P2, V2, VV2;
-      a_from.position( ta, P1 );  a_from.velocity( ta, V1 );
-      a_to.position( tb, P2 );    a_to.velocity( tb, V2 );
+      a_from.position_and_velocity( ta, P1, V1 );
+      a_to.position_and_velocity( tb, P2, V2 );
       integer okk = Lambert( P1, P2, tb-ta, 0, muS, VV1, VV2 );
       if ( okk != 1 ) return Utils::Inf<real_type>();
       return (V1-VV1).norm()+(V2-VV2).norm();
@@ -868,10 +870,8 @@ namespace AstroLib {
           real_type tt2 = X[1];
 
           dvec3_t  P1, V1, W1, P2, V2, W2;
-          a_from.position( tt1, P1 );
-          a_from.velocity( tt1, V1 );
-          a_to.position( tt2, P2 );
-          a_to.velocity( tt2, V2 );
+          a_from.position_and_velocity( tt1, P1, V1 );
+          a_to.position_and_velocity( tt2, P2, V2 );
 
           if ( Lambert( P1, P2, tt2-tt1, 0, muS, W1, W2 ) != 1 ) continue;
           trips.emplace_back( tt1, P1, V1, W1, tt2, P2, V2, W2 );
@@ -879,24 +879,12 @@ namespace AstroLib {
       }
     }
 
-    // sort by DV
-    std::sort(
-      trips.begin(), trips.end(),
-      []( minimum_DeltaV_trip const & A, minimum_DeltaV_trip const & B ) -> bool
-      { return A.DeltaV1+A.DeltaV2 < B.DeltaV1+B.DeltaV2; }
-    );
-
-    // remove duplicates
-    trips.erase(
-      std::unique(
-        trips.begin(), trips.end(),
-        [T_equal]( minimum_DeltaV_trip const & A, minimum_DeltaV_trip const & B ) -> bool {
-          real_type dT1 = B.t_begin-A.t_begin;
-          real_type dT2 = B.t_end-A.t_end;
-          return abs(dT1) <= T_equal && abs(dT2) <= T_equal;
-        }
-      ),
-      trips.end()
+    // sort by DV and remove duplicates
+    keep_best_distinct(
+      trips, &minimum_DeltaV_trip::DeltaV,
+      [T_equal]( minimum_DeltaV_trip const & A, minimum_DeltaV_trip const & B ) -> bool {
+        return abs(B.t_begin-A.t_begin) <= T_equal && abs(B.t_end-A.t_end) <= T_equal;
+      }
     );
   }
 
@@ -952,10 +940,8 @@ namespace AstroLib {
     for ( integer i = 0; i <= N_TABLE; ++i ) {
       real_type t = t_begin+i*dt;
       t_table.coeffRef(i) = t;
-      a_from.position( t, R1_vec[i] );
-      a_from.velocity( t, V1_vec[i] );
-      a_to.position( t, R2_vec[i] );
-      a_to.velocity( t, V2_vec[i] );
+      a_from.position_and_velocity( t, R1_vec[i], V1_vec[i] );
+      a_to.position_and_velocity( t, R2_vec[i], V2_vec[i] );
     }
 
     real_type muS = a_from.get_muS();
@@ -966,10 +952,8 @@ namespace AstroLib {
       real_type t2 = X[1];
       if ( ! ( t_begin <= t1 && t1 < t2 && t2 <= t_end ) ) return DV;
       dvec3_t P1, V1, P2, V2, VV1, VV2;
-      a_from.position( t1, P1 );
-      a_from.velocity( t1, V1 );
-      a_to.position( t2, P2 );
-      a_to.velocity( t2, V2 );
+      a_from.position_and_velocity( t1, P1, V1 );
+      a_to.position_and_velocity( t2, P2, V2 );
       integer okk = Lambert( P1, P2, t2-t1, 0, muS, VV1, VV2 );
       if ( okk == 1 ) {
         real_type DV1 = (V1-VV1).norm();
@@ -1034,11 +1018,10 @@ namespace AstroLib {
         // trovato minimo locale, raffino con Nelder Mead
         real_type t2 = t_table.coeff(j);
 
-        Utils::Console console(&std::cout,0);
         //Utils::NelderMead<real_type> solver("NMsolver");
         Utils::HJPatternSearch<real_type> solver("HJPatternSearch");
 
-        solver.setup( 2, F, &console );
+        solver.setup( 2, F, nullptr ); // silent
         solver.set_tolerance( day_tolerance );
         solver.set_max_iterations( max_subiter );
         real_type X[2] = {t1,t2};
@@ -1057,10 +1040,8 @@ namespace AstroLib {
         //trip.t_begin = tt1;
         //trip.t_end   = tt2;
 
-        a_from.position( tt1, P1 );
-        a_from.velocity( tt1, V1 );
-        a_to.position( tt2, P2 );
-        a_to.velocity( tt2, V2 );
+        a_from.position_and_velocity( tt1, P1, V1 );
+        a_to.position_and_velocity( tt2, P2, V2 );
 
         if ( Lambert( P1, P2, tt2-tt1, 0, muS, W1, W2 ) != 1 ) continue;
         //trip.DeltaV1 = (V1-trip.W1).norm();
@@ -1070,26 +1051,26 @@ namespace AstroLib {
       }
     }
 
-    std::sort(
-      trips.begin(), trips.end(),
+    // remove duplicates keeping the best trip (with respect to `who`) ...
+    auto cost = [who]( minimum_DeltaV_trip const & T ) -> real_type {
+      switch ( who ) {
+        case -1: return T.DeltaV1;
+        case  1: return T.DeltaV2;
+        default: return T.DeltaV1+T.DeltaV2;
+      }
+    };
+    keep_best_distinct(
+      trips, cost,
       [day_equal]( minimum_DeltaV_trip const & A, minimum_DeltaV_trip const & B ) -> bool {
-        real_type dt = B.t_end-A.t_end;
-        if ( abs(dt) < day_equal ) return B.t_begin > A.t_begin;
-        else                       return dt > 0;
+        return abs(B.t_end-A.t_end) <= day_equal && abs(B.t_begin-A.t_begin) <= day_equal;
       }
     );
-
-    // remove duplicates
-    trips.erase(
-      std::unique(
-        trips.begin(), trips.end(),
-        [day_equal]( minimum_DeltaV_trip const & A, minimum_DeltaV_trip const & B ) -> bool {
-          real_type dt1 = B.t_end-A.t_end;
-          real_type dt2 = B.t_begin-A.t_begin;
-          return abs(dt1) <= day_equal && abs(dt2) <= day_equal;
-        }
-      ),
-      trips.end()
+    // ... then sort by arrival and departure time
+    std::ranges::sort(
+      trips,
+      []( minimum_DeltaV_trip const & A, minimum_DeltaV_trip const & B ) -> bool {
+        return A.t_end < B.t_end || ( A.t_end == B.t_end && A.t_begin < B.t_begin );
+      }
     );
   }
 

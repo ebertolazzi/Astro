@@ -48,7 +48,8 @@ namespace AstroLib {
     bool ok = p > 0 && hk < 1;
     if ( ok && e > 1 ) {
       real_type theta0  = L0-atan2(g,f);
-      real_type max_ang = 2*atan( sqrt( (e+1)/(e-1) ) );
+      angle_in_range_symm(theta0); // L0 may contain extra revolutions
+      real_type max_ang = 2*atan( sqrt( (e+1)/(e-1) ) ); // = acos(-1/e)
       ok = abs(theta0) < max_ang;
     }
     return ok;
@@ -67,36 +68,6 @@ namespace AstroLib {
   {}
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  Astro::Astro( Astro const & ast ) {
-    *this = ast;
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  Astro::~Astro() {
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  Astro &
-  Astro::operator = ( Astro const & ast ) {
-    this->m_name = ast.m_name;
-    m_EQ        = ast.m_EQ;
-    m_K         = ast.m_K;
-    m_t0        = ast.m_t0; // days
-    m_M0        = ast.m_M0; // Angle corresponding to time t0
-    m_M0_theta0 = ast.m_M0_theta0;
-    m_M0_e      = ast.m_M0_e;
-    m_L0        = ast.m_L0;
-    m_theta0    = ast.m_theta0;
-    m_Mdot      = ast.m_Mdot;
-    m_Mdot_p    = ast.m_Mdot_p;
-    m_Mdot_f    = ast.m_Mdot_f;
-    m_Mdot_g    = ast.m_Mdot_g;
-    m_muS       = ast.m_muS;
-    return *this;
-  }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -125,6 +96,35 @@ namespace AstroLib {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  //!
+  //! Partial derivatives of the mean anomaly \f$ M(\theta,e) \f$ with
+  //! respect to the true anomaly and the eccentricity:
+  //!
+  //!  - elliptic:   \f$ M_\theta = (1-e^2)^{3/2}/(1+e\cos\theta)^2 \f$,
+  //!                \f$ M_e = -\sin\theta(2+e\cos\theta)\sqrt{1-e^2}/(1+e\cos\theta)^2 \f$
+  //!  - hyperbolic: \f$ M_\theta = (e^2-1)^{3/2}/(1+e\cos\theta)^2 \f$,
+  //!                \f$ M_e = \sin\theta(2+e\cos\theta)\sqrt{e^2-1}/(1+e\cos\theta)^2 \f$
+  //!
+  static
+  void
+  mean_anomaly_theta_e_derivatives(
+    real_type   theta,
+    real_type   e,
+    real_type & M_theta,
+    real_type & M_e
+  ) {
+    real_type C  = cos(theta);
+    real_type S  = sin(theta);
+    real_type t1 = e <= 1 ? (1-e)*(1+e) : (e-1)*(e+1);
+    real_type t2 = sqrt(t1);
+    real_type t3 = C*e;
+    real_type t4 = 1/(1+t3); t4 *= t4 * t2;
+    M_theta = t1 * t4;
+    M_e     = (e <= 1 ? -S : S) * (t3+2) * t4;
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   void
   Astro::M0_Mdot_grad_eval() {
     real_type f    = m_EQ.f;
@@ -145,54 +145,23 @@ namespace AstroLib {
 
       m_Mdot = t1 * t2;
 
+      // Mdot = sqrt(mu) |a|^(-3/2),  |a| = p/|1-e^2|,  e^2 = f^2+g^2
+      //   dMdot/dp = -3/2 Mdot/p
+      //   dMdot/df = -3 Mdot f/(1-e^2)   (the same expression for e<1 and
+      //                                    e>1, since d log|u| = du/u)
       real_type t5 = -3 * m_Mdot * t3;
 
-      m_Mdot_p = -1.5 * t1 * t2 * t3 / absa;
+      m_Mdot_p = -1.5 * m_Mdot / m_EQ.p;
       m_Mdot_f = t5 * f;
       m_Mdot_g = t5 * g;
-      if ( m_K.a < 0 ) {
-        m_Mdot_p = -m_Mdot_p;
-        m_Mdot_f = -m_Mdot_f;
-        m_Mdot_g = -m_Mdot_g;
-      }
     }
 
-    real_type C0 = cos(m_theta0);
-    real_type S0 = sin(m_theta0);
-
-    if ( e <= 1 ) {
-
-      /*
-        E(t) - e*sin(E(t)) = M0 + (t-t0)* Mdot
-        for t = t0 -->  M0 = E0 - e*sin(E0)
-        E0 = 2*arctan( sqrt(1-e)/sqrt(1+e) * tan( theta0/2 ) )
-        theta0 = L0 - arctan(g,f);
-
-        M0(theta0,e) == M0(L0 - arctan(g,f),sqrt(f^2+g^2))
-       */
-      real_type t1 = 1-e*e;
-      real_type t2 = sqrt(t1);
-      real_type t3 = C0*e;
-      real_type t4 = 1/(1+t3); t4 *= t4 * t2;
-      m_M0_theta0 = t1 * t4;
-      m_M0_e      = -S0 * (t3+2) * t4;
-
-    } else {
-
-      /*
-        e*sinh(E(t)) - E(t) = M0 + (t-t0)* Mdot
-        for t = t0 -->  M0 = e*sinh(E0) - E0
-        E0 = 2*arctanh( sqrt(e-1)/sqrt(1+e) * tan( theta0/2 ) )
-        theta0 = L0 - arctan(g,f);
-       */
-
-      real_type t1 = e*e - 1;
-      real_type t2 = sqrt(t1);
-      real_type t3 = C0*e;
-      real_type t4 = 1/(1+t3); t4 *= t4 * t2;
-      m_M0_theta0 = t1 * t4;
-      m_M0_e      = S0 * (t3 + 2) * t4;
-    }
+    /*
+      elliptic:   E(t) - e*sin(E(t))  = M0 + (t-t0)* Mdot
+      hyperbolic: e*sinh(H(t)) - H(t) = M0 + (t-t0)* Mdot
+      for t = t0 -->  M0 = M0(theta0,e) = M0( L0 - arctan(g,f), sqrt(f^2+g^2) )
+    */
+    mean_anomaly_theta_e_derivatives( m_theta0, e, m_M0_theta0, m_M0_e );
   }
 
   /*
@@ -424,6 +393,24 @@ namespace AstroLib {
   // solve E'-e*cos(E)E'=Mdot
   // solve E''-e*cos(E)E''=-e*sin(E)(E')^2
   //
+  //
+  // L(t) = theta(t) + omega +/- Omega, theta = true anomaly
+  //
+  // elliptic   (s = sqrt(1-e^2), D = 1-e*cos(E)):
+  //   d theta/dE     =  s/D
+  //   d^2 theta/dE^2 = -s*e*sin(E)/D^2
+  //   d^3 theta/dE^3 = -s*e*(cos(E)*(1+e*cos(E))-2*e)/D^3
+  //
+  // hyperbolic (s = sqrt(e^2-1), D = e*cosh(H)-1):
+  //   d theta/dH     =  s/D
+  //   d^2 theta/dH^2 = -s*e*sinh(H)/D^2
+  //   d^3 theta/dH^3 =  s*e*(cosh(H)*(1+e*cosh(H))-2*e)/D^3
+  //
+  // chain rule (Faa di Bruno), th_k = d^k theta/dE^k, E_k = d^k E/dt^k:
+  //   L_1 = th_1 E_1
+  //   L_2 = th_1 E_2 + th_2 E_1^2
+  //   L_3 = th_1 E_3 + 3 th_2 E_1 E_2 + th_3 E_1^3
+  //
   void
   Astro::eval_L(
     real_type t,
@@ -432,73 +419,44 @@ namespace AstroLib {
   ) const {
     real_type e = m_K.e;
     real_type M = m_M0 + (t-m_t0) * m_Mdot;
+    real_type X[4]{0,0,0,0}; // eccentric (or hyperbolic) anomaly and derivatives
+    real_type theta, th1{0}, th2{0}, th3{0};
     if ( e <= 1 ) { // caso ellittico
-      real_type E_values[4];
-      mean_anomaly_to_E( M, E_values, nderiv );
-      real_type E     = E_values[0];
-      real_type E_D   = E_values[1];
-      real_type E_DD  = E_values[2];
-      real_type E_DDD = E_values[3];
-
-      // da E calcolo theta = 2 * atan( sqrt(1+e)/sqrt(1-e)*tan(E/2))
-      real_type theta = E_to_true_anomaly(E,e);
-
-      Lvalues[0] = theta + m_K.omega; // L = theta + omega + Omega
-      if ( m_EQ.retrograde ) Lvalues[0] -= m_K.Omega; // L = theta + omega + Omega
-      else                   Lvalues[0] += m_K.Omega; // L = theta + omega + Omega
-
-      if ( nderiv < 1 ) return;
-
-      real_type cosE      = cos(E);
-      real_type tmp       = 1-e*cosE;
-      real_type tmp1      = sqrt(1-e*e);
-      real_type dtheta_dE = tmp1/tmp;
-      Lvalues[1] = dtheta_dE*E_D;
-      if ( nderiv < 2 ) return;
-
-      real_type sinE        = sin(E_D);
-      real_type d2theta_d2E = -tmp1*e*sinE/power2(tmp);
-      Lvalues[2] = dtheta_dE * E_DD + d2theta_d2E*power2(E_D);
-      if ( nderiv < 3 ) return;
-
-      real_type d3theta_d3E = e*tmp1*(cosE*(cosE*e+1)-2*e)/power3(tmp);
-      Lvalues[3] = d3theta_d3E*E_DDD+3*d2theta_d2E*E_D*power2(E_DD)+dtheta_dE*E_DDD;
-
+      mean_anomaly_to_E( M, X, nderiv );
+      theta = E_to_true_anomaly( X[0], e );
+      if ( nderiv >= 1 ) {
+        real_type s  = sqrt((1-e)*(1+e));
+        real_type cE = cos(X[0]);
+        real_type sE = sin(X[0]);
+        real_type D  = 1-e*cE;
+        th1 = s/D;
+        th2 = -s*e*sE/power2(D);
+        th3 = -s*e*(cE*(1+e*cE)-2*e)/power3(D);
+      }
     } else {
-
-      real_type H_values[4];
-      mean_anomaly_to_H( M, H_values, nderiv );
-      real_type H     = H_values[0];
-      real_type H_D   = H_values[1];
-      real_type H_DD  = H_values[2];
-      real_type H_DDD = H_values[3];
-
-      // da F calcolo theta = 2 * atan( sqrt(1+e)/sqrt(1-e)*tanh(F/2))
-      real_type theta = H_to_true_anomaly( H, e );
-
-      Lvalues[0] = theta + m_K.omega; // L = theta + omega + Omega
-      if ( m_EQ.retrograde ) Lvalues[0] -= m_K.Omega; // L = theta + omega + Omega
-      else                   Lvalues[0] += m_K.Omega; // L = theta + omega + Omega
-
-      if ( nderiv < 1 ) return;
-
-      real_type cosh_H    = cosh(H);
-      real_type tmp       = e*cosh_H-1;
-      real_type tmp1      = sqrt(e*e-1);
-      real_type dtheta_dH = tmp1/tmp;
-      Lvalues[1] = dtheta_dH*H_D;
-      if ( nderiv < 2 ) return;
-
-      real_type tmp2        = tmp1*e/power2(tmp);
-      real_type sinh_H      = sinh(H);
-      real_type d2theta_d2H = -tmp2*sinh_H;
-      Lvalues[2] = dtheta_dH * H_values[2] + d2theta_d2H*power2(H_D);
-      if ( nderiv < 3 ) return;
-
-      real_type d3theta_d3H = ((cosh_H*e+1)*cosh_H-2*e)*tmp2/tmp;
-      Lvalues[3] = d3theta_d3H*H_DDD+3*d2theta_d2H*H_values[1]*power2(H_DD)+dtheta_dH*H_values[3];
-
+      mean_anomaly_to_H( M, X, nderiv );
+      theta = H_to_true_anomaly( X[0], e );
+      if ( nderiv >= 1 ) {
+        real_type s  = sqrt((e-1)*(e+1));
+        real_type cH = cosh(X[0]);
+        real_type sH = sinh(X[0]);
+        real_type D  = e*cH-1;
+        th1 = s/D;
+        th2 = -s*e*sH/power2(D);
+        th3 = s*e*(cH*(1+e*cH)-2*e)/power3(D);
+      }
     }
+
+    Lvalues[0] = theta + m_K.omega; // L = theta + omega + Omega
+    if ( m_EQ.retrograde ) Lvalues[0] -= m_K.Omega; // L = theta + omega - Omega
+    else                   Lvalues[0] += m_K.Omega; // L = theta + omega + Omega
+
+    if ( nderiv < 1 ) return;
+    Lvalues[1] = th1*X[1];
+    if ( nderiv < 2 ) return;
+    Lvalues[2] = th1*X[2] + th2*power2(X[1]);
+    if ( nderiv < 3 ) return;
+    Lvalues[3] = th1*X[3] + 3*th2*X[1]*X[2] + th3*power3(X[1]);
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -521,55 +479,31 @@ namespace AstroLib {
   ) const {
 
     real_type e = m_K.e;
-
-    angle_in_range(M);
-
+    // robust safeguarded Newton (E in [0,2pi])
     real_type & E = Evalues[0];
-    real_type dE = 0, t1 = (1-e)*(1+e);
-    E = M;
-    for ( integer k = 0; k < 100; ++k ) { // risolvo con Newton
-      real_type SE = e*sin(E);
-      real_type CE = e*cos(E);
-      dE = (E-SE-M)*(1+CE)/(t1+SE*SE);
-      //dE = (E-e*sin(E)-M) / (1-e*cos(E));
-      if      ( dE >  0.25 ) dE =  0.25;
-      else if ( dE < -0.25 ) dE = -0.25; // scalo se passi troppo grandi
-      E -= dE; // per la convergenza quando e ~1
-      if ( abs( dE ) < 1E-12 ) break;
-    }
-
-    // 1- e^2 cos^2 = 1-e^2 + e^2(1-cos^2) = 1-e^2+e^2*sin^2;
-
-    Utils::Check(
-      abs( dE ) < 1E-10,
-      "Astro::mean_anomaly_to_E, do not converge:"
-      "\nE  = {}"
-      "\ndE = {}"
-      "\nM  = {}"
-      "\ne  = {}\n"
-      "{}\n",
-      E, dE, M, e, info()
-    );
+    E = AstroLib::mean_anomaly_to_E( M, e );
 
     if ( nderiv < 1 ) return;
 
+    // (1-e*cos(E)) E' = Mdot  and its derivatives
     real_type & E_D = Evalues[1];
     real_type cos_E = cos(E);
-    real_type bf = 1 - e*cos_E;
+    real_type bf    = 1 - e*cos_E;
     E_D = m_Mdot/bf;
     if ( nderiv < 2 ) return;
 
     real_type & E_DD = Evalues[2];
-    real_type sin_E = sin(E);
+    real_type sin_E  = sin(E);
     E_DD = -e*sin_E*power2(E_D)/bf;
     if ( nderiv < 3 ) return;
 
-    Evalues[3] = e*E_D*(cos_E*power2(E_D)+3*sin_E*E_DD)/bf;
+    // e*cos(E) E'^3 + 3*e*sin(E) E' E'' + (1-e*cos(E)) E''' = 0
+    Evalues[3] = -e*E_D*(cos_E*power2(E_D)+3*sin_E*E_DD)/bf;
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  // F = Hyperbolic Eccentric Anomaly
+  // H = Hyperbolic Eccentric Anomaly
   // M = Mean Anomaly
   //
   // solve e*sinh(H)-H=M
@@ -587,28 +521,7 @@ namespace AstroLib {
 
     real_type e = m_K.e;
     real_type & H = Hvalues[0];
-    // M non va messo "in range"!!!
-
-    real_type absM = M > 0 ? M : -M;
-    real_type dH   = 0;
-
-    H = 5*e-2.5 > absM ? pow( 6*absM/e, 1./3.) : log( 2*absM/e);
-    for ( integer k = 0; k < 100; ++k ) { // risolvo con Newton
-      dH = (e*sinh(H)-H-absM) / (e*cosh(H)-1);
-      H -= dH;
-      if ( abs( dH ) < 1E-12 ) break;
-    }
-    Utils::Check(
-      abs( dH ) < 1E-10,
-      "Astro::mean_anomaly_to_H, do not converge:"
-      "\nH  = {}"
-      "\ndE = {}"
-      "\nM  = {}"
-      "\ne  = {}\n"
-      "{}\n",
-      H, dH, M, e, info()
-    );
-    if ( M < 0 ) H = -H;
+    H = AstroLib::mean_anomaly_to_H( M, e ); // M non va messo "in range"!!!
 
     if ( nderiv < 1 ) return;
 
@@ -655,21 +568,18 @@ namespace AstroLib {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  //
+  // L(t0+dt) with the revolutions counted from L(t0):
+  // the true anomaly is a continuous function of the (unreduced) mean anomaly.
+  //
   real_type
   Astro::L_orbital( real_type _t0, real_type dt ) const {
     if ( m_K.e < 1 ) {
-      real_type L0 = L_orbital( _t0 );
-      real_type dL = L_orbital( _t0 + dt ) - L0;
-      real_type pf = dt / period(); // frazione di periodo da aggiungere togliere
-      // cerco rivoluzioni angolo
-      if ( dt > 0 ) {
-        while ( dL < 0 ) dL += m_2pi;
-        while ( pf > 1 ) { dL += m_2pi; pf -= 1; }
-      } else {
-        while ( dL > 0  ) dL -= m_2pi;
-        while ( pf < -1 ) { dL -= m_2pi; pf += 1; }
-      }
-      return L0 + dL;
+      real_type M0 = m_M0 + (_t0-m_t0) * m_Mdot;
+      real_type M1 = M0 + dt * m_Mdot;
+      real_type dL = mean_anomaly_to_true_anomaly( M1, m_K.e ) -
+                     mean_anomaly_to_true_anomaly( M0, m_K.e );
+      return L_orbital( _t0 ) + dL;
     } else {
       return L_orbital( _t0 + dt );
     }
@@ -771,6 +681,13 @@ namespace AstroLib {
     real_type L[4];
     eval_L( t, L, 0 );
     position_by_L( L[0], x, y, z );
+  }
+
+  void
+  Astro::position_and_velocity( real_type t, dvec3_t & P, dvec3_t & V ) const {
+    real_type L[4];
+    eval_L( t, L, 0 );
+    equinoctial_to_point_and_velocity( m_EQ, L[0], m_muS, P.data(), V.data() );
   }
 
   /*
@@ -1336,6 +1253,9 @@ namespace AstroLib {
     m_EQ.h = cos(m_K.Omega)/tg;
     m_EQ.k = sin(m_K.Omega)/tg;
     m_EQ.retrograde = true;
+    // same physical orbit: L = theta + omega - Omega, M0 and theta0 unchanged
+    m_L0 = m_theta0 + atan2(m_EQ.g,m_EQ.f);
+    M0_Mdot_grad_eval(); // the cached gradients depend on f, g
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -1349,6 +1269,9 @@ namespace AstroLib {
     m_EQ.h = tg*cos(m_K.Omega);
     m_EQ.k = tg*sin(m_K.Omega);
     m_EQ.retrograde = false;
+    // same physical orbit: L = theta + omega + Omega, M0 and theta0 unchanged
+    m_L0 = m_theta0 + atan2(m_EQ.g,m_EQ.f);
+    M0_Mdot_grad_eval(); // the cached gradients depend on f, g
   }
 
   /*
@@ -1434,40 +1357,27 @@ namespace AstroLib {
     real_type E0 = E0_values[0];
 
     //
-    // M = E-e*sin(E) = E - sqrt(f^2+g^2) * E
+    // M0 = E0 - e*sin(E0),  e = sqrt(f^2+g^2)
     //
-    // dM0      dMdot                            dE            d sqrt(f^2+g^2)
-    // --- + DT ----- = (1-sqrt(f^2+g^2)*cos(E)) --- -  sin(E) ---------------
-    // d{}       d{}                             d{}                 d{}
+    // dM0/d{} = (1-e*cos(E0)) dE0/d{} - sin(E0) de/d{}
     //
 
-    //real_type tmp   = 1-e*cos(E);
-    //real_type sinEe = sin(E)/e;
-
-    real_type grad_theta0[6];
-    theta0_EQ_gradient( grad_theta0 );
-
-    real_type e  = m_K.e;
-    real_type ep = sqrt(1+e);
-    real_type em = sqrt(1-e);
-    real_type t1 = (1+cos(E0_values[0]))/ep;
-    real_type t2 = (1+cos(m_theta0))/em;
-    real_type t3 = t1/t2;
-
-    grad[0] = t3*grad_theta0[0];
-    grad[1] = t3*grad_theta0[1];
-    grad[2] = t3*grad_theta0[2];
-    grad[3] = t3*grad_theta0[3];
-    grad[4] = t3*grad_theta0[4];
-    grad[5] = t3*grad_theta0[5];
-
+    real_type e = m_K.e;
     real_type f = m_EQ.f;
     real_type g = m_EQ.g;
-    if ( e > 0 ) {
-      real_type t4 = (t1/(2*e))*(tan(m_theta0/2)/em+tan(E0_values[0]/2)/ep);
-      grad[1] -= f*t4;
-      grad[2] -= g*t4;
-    }
+
+    real_type grad_M0[6];
+    M0_EQ_gradient( grad_M0 );
+
+    real_type tmp = 1-e*cos(E0);
+    real_type sE  = e > 0 ? sin(E0)/e : 0;
+
+    grad[0] = grad_M0[0]/tmp;
+    grad[1] = ( grad_M0[1] + sE*f )/tmp;
+    grad[2] = ( grad_M0[2] + sE*g )/tmp;
+    grad[3] = grad_M0[3]/tmp;
+    grad[4] = grad_M0[4]/tmp;
+    grad[5] = grad_M0[5]/tmp;
     return E0;
   }
 
@@ -1554,7 +1464,7 @@ namespace AstroLib {
     real_type H = H_values[0];
 
     //
-    // |M| = e*sinh(H) - H = sqrt(f^2+g^2)e*sinh(H) - H
+    // M = e*sinh(H) - H = sqrt(f^2+g^2)*sinh(H) - H
     //
     // dM0      dMdot                             dH             d sqrt(f^2+g^2)
     // --- + DT ----- = (sqrt(f^2+g^2)*cosh(H)-1) --- -  sinh(H) ---------------
@@ -1570,139 +1480,72 @@ namespace AstroLib {
     real_type grad_M0[6];
     M0_EQ_gradient( grad_M0 );
 
-    real_type signM = M < 0 ? -1 : 1;
-
-    grad[0] = ( signM*(grad_M0[0] + DT*m_Mdot_p)            )/tmp;
-    grad[1] = ( signM*(grad_M0[1] + DT*m_Mdot_f) - sinhHe*f )/tmp;
-    grad[2] = ( signM*(grad_M0[2] + DT*m_Mdot_g) - sinhHe*g )/tmp;
-    grad[3] = signM*grad_M0[3]/tmp;
-    grad[4] = signM*grad_M0[4]/tmp;
-    grad[5] = signM*grad_M0[5]/tmp;
+    // e*sinh(H) - H = M holds with the sign of M (H is an odd function of M)
+    grad[0] = ( grad_M0[0] + DT*m_Mdot_p            )/tmp;
+    grad[1] = ( grad_M0[1] + DT*m_Mdot_f - sinhHe*f )/tmp;
+    grad[2] = ( grad_M0[2] + DT*m_Mdot_g - sinhHe*g )/tmp;
+    grad[3] = grad_M0[3]/tmp;
+    grad[4] = grad_M0[4]/tmp;
+    grad[5] = grad_M0[5]/tmp;
 
     return H;
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  //!
+  //! Analytic gradient of \f$ L(t;p,f,g,h,k,L_0) \f$ (returns \f$ L(t) \f$).
+  //!
+  //!  - \f$ \varpi = {\rm atan2}(g,f) \f$, \f$ e = \sqrt{f^2+g^2} \f$,
+  //!    \f$ \theta_0 = L_0 - \varpi \f$, \f$ L = \theta + \varpi \f$
+  //!  - \f$ M(\theta(t),e) = M_0(\theta_0,e) + (t-t_0)\dot{M}(p,f,g) \f$
+  //!  - \f$ \theta_x = (M_{0,x} + (t-t_0)\dot{M}_x - M_e e_x)/M_\theta \f$
+  //!
+  //! The decomposition has removable \f$ 1/e \f$ singularities: for
+  //! \f$ e < \sqrt{\epsilon} \f$ the circular limit
+  //! \f$ L = L_0 + \dot{M}(t-t_0) + 2(f\sin L-g\cos L) - 2(f\sin L_0-g\cos L_0) + O(e^2) \f$
+  //! is used (both branches have relative error \f$ O(\sqrt{\epsilon}) \f$ there).
+  //!
+  //! \note previous versions used finite differences and returned \f$ L(t_0) \f$.
+  //!
   real_type
   Astro::L_orbital_EQ_gradient( real_type t, real_type grad[6] ) const {
+    real_type const DT = t-m_t0;
+    real_type const e  = m_K.e;
+    real_type const f  = m_EQ.f;
+    real_type const g  = m_EQ.g;
+    real_type L[4];
+    eval_L( t, L, 0 );
 
-    //real_type p = m_EQ.p;
-    real_type p  = m_EQ.p;
-    real_type f  = m_EQ.f;
-    real_type g  = m_EQ.g;
-    real_type h  = m_EQ.h;
-    real_type k  = m_EQ.k;
-    real_type L0 = m_L0;
-    bool retrograde = m_EQ.retrograde;
+    constexpr real_type e_small{ 1.4901161193847656e-08 }; // sqrt(machine epsilon)
+    if ( e < e_small ) {
+      grad[0] = DT*m_Mdot_p;
+      grad[1] = 2*(sin(L[0])-sin(m_L0)) + DT*m_Mdot_f;
+      grad[2] = 2*(cos(m_L0)-cos(L[0])) + DT*m_Mdot_g;
+      grad[3] = 0;
+      grad[4] = 0;
+      grad[5] = 1;
+      return L[0];
+    }
 
-    Astro P,M;
+    real_type const e2 = e*e;
+    real_type const e_f{ f/e },    e_g{ g/e };
+    real_type const varpi_f{ -g/e2 }, varpi_g{ f/e2 };
 
-    real_type DT = t-m_t0;
+    real_type grad_M0[6];
+    M0_EQ_gradient( grad_M0 );
 
-    real_type dp = 1e-6*p;
-    P.setup_Equinoctial("plus",m_t0,p+dp,f,g,h,k,retrograde,L0,m_muS);
-    M.setup_Equinoctial("minus",m_t0,p-dp,f,g,h,k,retrograde,L0,m_muS);
-    grad[0] = (P.L_orbital(m_t0,DT)-M.L_orbital(m_t0,DT))/(2*dp);
+    real_type M_theta, M_e;
+    mean_anomaly_theta_e_derivatives( L[0] - atan2(g,f), e, M_theta, M_e );
 
-    real_type df = 1e-7;
-    P.setup_Equinoctial("plus",m_t0,p,f+df,g,h,k,retrograde,L0,m_muS);
-    M.setup_Equinoctial("minus",m_t0,p,f-df,g,h,k,retrograde,L0,m_muS);
-    grad[1] = (P.L_orbital(m_t0,DT)-M.L_orbital(m_t0,DT))/(2*df);
+    grad[0] = ( grad_M0[0] + DT*m_Mdot_p )/M_theta;
+    grad[1] = ( grad_M0[1] + DT*m_Mdot_f - M_e*e_f )/M_theta + varpi_f;
+    grad[2] = ( grad_M0[2] + DT*m_Mdot_g - M_e*e_g )/M_theta + varpi_g;
+    grad[3] = 0;
+    grad[4] = 0;
+    grad[5] = grad_M0[5]/M_theta;
 
-    real_type dg = 1e-7;
-    P.setup_Equinoctial("plus",m_t0,p,f,g+dg,h,k,retrograde,L0,m_muS);
-    M.setup_Equinoctial("minus",m_t0,p,f,g-dg,h,k,retrograde,L0,m_muS);
-    grad[2] = (P.L_orbital(m_t0,DT)-M.L_orbital(m_t0,DT))/(2*dg);
-
-    real_type dh = 1e-7;
-    P.setup_Equinoctial("plus",m_t0,p,f,g,h+dh,k,retrograde,L0,m_muS);
-    M.setup_Equinoctial("minus",m_t0,p,f,g,h-dh,k,retrograde,L0,m_muS);
-    grad[3] = (P.L_orbital(m_t0,DT)-M.L_orbital(m_t0,DT))/(2*dh);
-
-    real_type dk = 1e-7;
-    P.setup_Equinoctial("plus",m_t0,p,f,g,h,k+dk,retrograde,L0,m_muS);
-    M.setup_Equinoctial("minus",m_t0,p,f,g,h,k-dk,retrograde,L0,m_muS);
-    grad[4] = (P.L_orbital(m_t0,DT)-M.L_orbital(m_t0,DT))/(2*dk);
-
-    real_type dL = 1e-5;
-    P.setup_Equinoctial("plus",m_t0,p,f,g,h,k,retrograde,L0+dL,m_muS);
-    M.setup_Equinoctial("minus",m_t0,p,f,g,h,k,retrograde,L0-dL,m_muS);
-    grad[5] = (P.L_orbital(m_t0,DT)-M.L_orbital(m_t0,DT))/(2*dL);
-
-    /*\
-
-      E(t) - e*sin(E(t))  = M0( theta0, e ) + (t-t0)* Mdot( p, f, g )
-      e*sinh(H(t)) - H(t) = M0( theta0, e ) + (t-t0)* Mdot( p, f, g )
-
-      E = 2*arctan( sqrt(1-e)/sqrt(1+e) * tan( theta/2 ) )
-      H = 2*arctanh( sqrt(e-1)/sqrt(1+e) * tan( theta/2 ) )
-
-      L  = theta  + arctan(g,f);
-      L0 = theta0 + arctan(g,f);
-
-      theta(E,e) = 2*arctan( sqrt(1+e)/sqrt(1-e)*tan(E/2) )
-      theta(H,e) = 2*arctan( sqrt(1+e)/sqrt(e-1)*tanh(H/2) )
-
-      theta0(L0,f,g) = L0 - arctan(g,f)
-      e(f,g)         = sqrt(f^2+g^2)
-
-      E(p,f,g,L0) - e*sin(E(p,f,g,L0))  = M0( theta0, e ) + (t-t0)* Mdot( p, f, g )
-      e*sinh(H(p,f,g,L0)) - H(p,f,g,L0) = M0( theta0, e ) + (t-t0)* Mdot( p, f, g )
-
-      L_p  = theta_E * E_p
-      L_f  = theta_E * E_f + theta_e * e_f
-      L_g  = theta_E * E_g + theta_e * e_g
-      L_h  = theta_E * 0
-      L_k  = theta_E * 0
-      L_L0 = theta_E * E_L0
-
-      L_p  = theta_H * H_p
-      L_f  = theta_H * H_f + theta_e * e_f
-      L_g  = theta_H * H_g + theta_e * e_g
-      L_h  = theta_H * 0
-      L_k  = theta_H * 0
-      L_L0 = theta_H * H_L0
-
-    \*/
-
-
-
-    /*\
-
-      E0(p,f,g,L0) - e*sin(E0(p,f,g,L0)) = M0( theta0, e )
-
-      L0 = theta0 + arctan(g,f);
-
-      theta(E0(p,f,g,L0),e) = 2*arctan( sqrt(1+e)/sqrt(1-e)*tan(E0/2) )
-                            = L0 - arctan(g,f)
-
-      theta_E * E0_p = 0
-      theta_E * E0_f + theta_e * e_f
-
-      theta0(L0,f,g) = L0 - arctan(g,f)
-      e(f,g)         = sqrt(f^2+g^2)
-
-      E(p,f,g,L0) - e*sin(E(p,f,g,L0))  = M0( theta0, e ) + (t-t0)* Mdot( p, f, g )
-      e*sinh(H(p,f,g,L0)) - H(p,f,g,L0) = M0( theta0, e ) + (t-t0)* Mdot( p, f, g )
-
-      L_p  = theta_E * E_p
-      L_f  = theta_E * E_f + theta_e * e_f
-      L_g  = theta_E * E_g + theta_e * e_g
-      L_h  = theta_E * 0
-      L_k  = theta_E * 0
-      L_L0 = theta_E * E_L0
-
-      L_p  = theta_H * H_p
-      L_f  = theta_H * H_f + theta_e * e_f
-      L_g  = theta_H * H_g + theta_e * e_g
-      L_h  = theta_H * 0
-      L_k  = theta_H * 0
-      L_L0 = theta_H * H_L0
-
-    \*/
-
-    return L_orbital(m_t0);
+    return L[0];
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
