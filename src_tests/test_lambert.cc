@@ -178,6 +178,59 @@ namespace {
   }
 
   // ---------------------------------------------------------------------------
+  //  Stress test ported from PyKEP's lambert_test.cc (c++test/lambert_test.cc,
+  //  written for an older API): random geometries in [-2,2]^3, mu = 1,
+  //  time of flight in [0.1,100.1], every number of revolutions that admits
+  //  a solution, both branches and both directions; every solution is
+  //  checked by Keplerian propagation (PyKEP requires max error < 1e-6).
+  // ---------------------------------------------------------------------------
+
+  void
+  test_lambert_pykep_stress() {
+    Rand R(2017);
+    real_type const mu = 1;
+    real_type err_max = 0, err_acc = 0;
+    integer   n_sol = 0, n_lb = 0, max_rev = 0;
+    for ( int trial = 0; trial < 4000; ++trial ) {
+      dvec3_t R1 = R.vec(-2,2), R2 = R.vec(-2,2);
+      real_type ang = std::acos( std::clamp( R1.normalized().dot(R2.normalized()), -1.0, 1.0 ) );
+      if ( R1.norm() < 0.05 || R2.norm() < 0.05 || ang < 1e-3 || ang > m_pi-1e-3 ) continue;
+      real_type tof = R(0,100) + 0.1;
+      int way = R(0,1) < 0.5 ? 1 : -1; // PyKEP: random cw
+      for ( integer m = 0; m <= 30; ++m ) {
+        bool any = false;
+        for ( integer branch : { 1, -1 } ) {
+          if ( m == 0 && branch < 0 ) continue;
+          dvec3_t V1, V2, Rp, Vp;
+          if ( Lambert( R1, R2, way*tof, branch*m, mu, V1, V2 ) != 1 ) continue;
+          any = true;
+          Astro A;
+          A.setup_using_point_and_velocity( R1, V1, mu, 0 );
+          A.position_and_velocity( tof, Rp, Vp );
+          real_type err = (Rp-R2).norm();
+          err_max = std::max( err_max, err ); err_acc += err; ++n_sol;
+          max_rev = std::max( max_rev, m );
+          check( err < 1e-6*(1+R2.norm()),
+                 fmt::format( "PyKEP stress: |r(tof)-R2| = {:.3g} (trial={}, m={}, branch={}, way={})",
+                              err, trial, m, branch, way ) );
+          check_vec( Vp, V2, 1e-6, "PyKEP stress: arrival velocity" );
+          // the Lancaster-Blanchard solver, when it converges, gives the same arc
+          dvec3_t W1, W2;
+          if ( Lambert_Lancaster_Blanchard( R1, R2, way*tof, branch*m, mu, W1, W2 ) == 1 ) {
+            ++n_lb;
+            check_vec( W1, V1, 1e-6, fmt::format("PyKEP stress: Izzo == Lancaster-Blanchard (m={},branch={})",m,branch) );
+          }
+        }
+        if ( !any && m > 0 ) break; // no solution with m revolutions -> none with more
+      }
+    }
+    fmt::print( "    PyKEP stress: {} solutions (max revolutions {}), max error {:.3g}, mean {:.3g}; {} cross-checked with Lancaster-Blanchard\n",
+                n_sol, max_rev, err_max, n_sol > 0 ? err_acc/n_sol : 0.0, n_lb );
+    check( n_sol > 20000, fmt::format( "PyKEP stress: enough solutions ({})", n_sol ) );
+    check( max_rev >= 10, fmt::format( "PyKEP stress: many revolutions reached ({})", max_rev ) );
+  }
+
+  // ---------------------------------------------------------------------------
   //  minimum DeltaV
   // ---------------------------------------------------------------------------
 
@@ -363,6 +416,7 @@ main() {
   fmt::print( "test_lambert\n" );
   guarded( "Lambert single revolution", []{ test_lambert_single_revolution(); } );
   guarded( "Lambert multi revolution",  []{ test_lambert_multi_revolution(); } );
+  guarded( "Lambert PyKEP stress test", []{ test_lambert_pykep_stress(); } );
   guarded( "Lambert min/max distances", []{ test_minmax_distances(); } );
   guarded( "minimum DeltaV",            []{ test_minimum_DeltaV(); } );
   guarded( "global searches",           []{ test_global_searches(); } );
