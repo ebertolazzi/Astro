@@ -1,0 +1,21 @@
+.. meta::2085d73b801338e5f988ecfcc404536924adfbdc6b5a2504b5a8343bdd99e22cc69fd4f1bfd55e9e25e7d4ca4f656b6e36db26d7e14f59e37182243f337ace14
+
+:orphan:
+
+.. title:: Astro: Astro MATLAB toolbox
+
+Astro
+=====
+
+.. toctree::
+   :caption: Main Page
+   :maxdepth: 2
+   :hidden:
+
+   Classes <annotated_classes>
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: index.html

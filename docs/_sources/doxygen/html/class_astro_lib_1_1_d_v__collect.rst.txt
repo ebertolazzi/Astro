@@ -1,0 +1,14 @@
+.. meta::4eecd38e0723e16694aa6d219083ee3f0ce8073e287162177c83df212d4ef3da6a0dae3bde06f8b8bb61452bc2e481b336e7e78e5795fa0108e959f322067c98
+
+:orphan:
+
+.. title:: Astro: AstroLib::DV_collect Class Reference
+
+DV\_collect Class Reference
+===========================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_astro_lib_1_1_d_v__collect.html

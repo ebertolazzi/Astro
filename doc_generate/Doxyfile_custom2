@@ -1,0 +1,52 @@
+@INCLUDE = Doxyfile
+
+PROJECT_NAME           = "Astro"
+INPUT                  = ../toolbox/lib matlab_mainpage.md
+USE_MDFILE_AS_MAINPAGE = matlab_mainpage.md
+RECURSIVE              = YES
+USE_MATHJAX            = YES
+MATHJAX_VERSION        = MathJax_3
+SEARCHENGINE           = NO   # deactivate search engine (as sphinx has it's own search)
+SOURCE_BROWSER         = NO
+INLINE_SOURCES         = NO
+REFERENCES_LINK_SOURCE = NO
+# doxygen 1.18 crashes randomly (bus error) with parallel threads; one
+# thread is reliable and takes about a second
+NUM_PROC_THREADS       = 1
+EXTENSION_MAPPING      = .m=C++
+FILE_PATTERNS          = *.m
+FILTER_PATTERNS        = *.m=./m2cpp.pl
+INCLUDE_FILE_PATTERNS  =
+
+OUTPUT_DIRECTORY       = doxygen2
+GENERATE_TAGFILE       = doxygen2/html/tagfile.xml  # generate a tag file
+                              # this could be stored anywhere, however we recommend to put it into the
+                              # documentation output folder which is the value of the OUTPUT_DIRECTORY variable
+                              # + the value of the HTML_OUTPUT variable (your have to expand it for yourself
+                              # because doxygen has no mechanism to reference config settings that were defined
+                              # beforehand.
+                              # The tagfile is also needed for the doxylink extension
+
+PREDEFINED = DOXYGEN_SHOULD_SKIP_THIS
+
+# doxysphinx refuses to run unless these two are set (do not comment them out)
+DOT_IMAGE_FORMAT       = svg  # generates nicer svg images
+INTERACTIVE_SVG        = YES  # to be able to scroll and zoom into big images
+
+# if you want to use aliases instead of markdown fences for commenting (see syntax guide) you have to add
+# something like this (which doesn't hurt either):
+#ALIASES               = html_image{2}="\htmlonly<div class='image'><img src='\1' \2/></div>\endhtmlonly"
+ALIASES               = html_image{2}="\image html \1' \2"
+HTML_EXTRA_STYLESHEET = doxygen-awesome.css
+# AUTO_LIGHT keeps the colors in CSS variables; doxysphinx scopes the
+# stylesheet so its own dark block never applies, and the dark palette is bound
+# to the Sphinx theme switch in _static/doxygen-dark.css
+HTML_COLORSTYLE       = AUTO_LIGHT
+HTML_OUTPUT           = html
+
+# Keep the warnings of the MATLAB reference in a log, as for the C++ one.
+WARN_LOGFILE           = doxygen2_warnings.log
+WARN_IF_UNDOCUMENTED   = YES
+
+# LaTeX/PDF output is never consumed (Sphinx is the published site).
+GENERATE_LATEX         = NO

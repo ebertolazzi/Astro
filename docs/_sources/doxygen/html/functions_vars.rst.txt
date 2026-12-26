@@ -1,0 +1,14 @@
+.. meta::1e80cb63b0b4fdb740981cd691ca9c5c6f35a20c67687c1e8c513a3766a05ab542f1a97da036de80d502bf2bd41a473cfd6a1834fb30b6140d4e44846f25175a
+
+:orphan:
+
+.. title:: Astro: Class Members - Variables
+
+Class Members - Variables
+=========================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: functions_vars.html

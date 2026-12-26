@@ -1,0 +1,14 @@
+.. meta::e4f5f185d2f3a08a09c1742633e019ffceca52e80715025135a866042e030473c7ec50d7265f6ee50f10cd96840b690febec3d4d46ded75d4fbf95a4cb61eee4
+
+:orphan:
+
+.. title:: Astro: AstroLib::minimum_DeltaV_trip Class Reference
+
+minimum\_DeltaV\_trip Class Reference
+=====================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_astro_lib_1_1minimum___delta_v__trip.html

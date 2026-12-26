@@ -53,6 +53,10 @@
   #include <Utils_autodiff.hh>
 #endif
 
+//!
+//! Orbital mechanics: Keplerian orbits, element conversions, Kepler
+//! equation, Lambert problem and minimum DeltaV transfers.
+//!
 namespace AstroLib {
   using GC_namespace::GenericContainer;
   using GC_namespace::ostream_type;

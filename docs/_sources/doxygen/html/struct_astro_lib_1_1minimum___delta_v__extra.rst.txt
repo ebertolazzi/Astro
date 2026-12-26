@@ -1,0 +1,14 @@
+.. meta::66ba470c04a7b017c7cea22ebf9d092de3f8ab633ca5977dc5a9c419f78b1b3bc684f223edd3a8371d524f51d100885ce2b3a63ae6f54da811b2a863499cbf8f
+
+:orphan:
+
+.. title:: Astro: AstroLib::minimum_DeltaV_extra Struct Reference
+
+minimum\_DeltaV\_extra Struct Reference
+=======================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: struct_astro_lib_1_1minimum___delta_v__extra.html

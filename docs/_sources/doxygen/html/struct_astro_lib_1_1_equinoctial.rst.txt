@@ -1,0 +1,14 @@
+.. meta::0b2838e71cf674cdd16fa7023161f6eaea6c2f3b56e1322dd40015caf6b7177e41025803871fb45ed97d592178ee753011923eab17b3cb9b228caf455587fa8a
+
+:orphan:
+
+.. title:: Astro: AstroLib::Equinoctial Struct Reference
+
+Equinoctial Struct Reference
+============================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: struct_astro_lib_1_1_equinoctial.html

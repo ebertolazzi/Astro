@@ -1,0 +1,14 @@
+.. meta::8a29b568a96d89f3eadfdd0752bb2b3d32ef9872182a80dc73b78451f65a4fa58f29dc255b841d919724dcb76e7906eae5d3a855800f129a215bcab2c276cd28
+
+:orphan:
+
+.. title:: Astro: include/Astro/Kepler.hxx Source File
+
+include/Astro/Kepler.hxx Source File
+====================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: _kepler_8hxx_source.html

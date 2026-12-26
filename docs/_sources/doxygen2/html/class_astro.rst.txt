@@ -1,0 +1,14 @@
+.. meta::160e001c66d06396fe697abef3416b83645be9f261c89be030af82c2e9d0db675bbccb3bd0c333190d5dfab6361a4930fb1be5bbc2d17754c454b6a4323282ff
+
+:orphan:
+
+.. title:: Astro: Astro Class Reference
+
+Astro Class Reference
+=====================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_astro.html

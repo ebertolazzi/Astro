@@ -1,0 +1,23 @@
+.. meta::9c94cecb58d693aa52f7f1e7e4984587ac032764788004b677508bfd989fbe01dd00f25bf823dacc1a451627b458b1265cdeff766687ffdf835c2a949f17bc5f
+
+:orphan:
+
+.. title:: Astro: Astro: Getting Started
+
+Astro
+=====
+
+.. toctree::
+   :caption: Main Page
+   :maxdepth: 2
+   :hidden:
+
+   Namespaces <namespaces_namespaces>
+   Classes <annotated_classes>
+   Files <files>
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: index.html
