@@ -16,3 +16,14 @@ src/.vscode
 .DS_Store
 .cache
 astro.xcodeproj
+
+# LaTeX auxiliary files (doc_latex/)
+doc_latex/*.aux
+doc_latex/*.log
+doc_latex/*.out
+doc_latex/*.toc
+doc_latex/*.listing
+doc_latex/*.fls
+doc_latex/*.fdb_latexmk
+doc_latex/*.synctex.gz
+.DS_Store
