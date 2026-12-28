@@ -41,7 +41,7 @@ namespace {
     check_close( radiusEarth_UA*one_UA_to_km, radiusEarth_km, 1e-14, "Earth radius UA<->km" );
     check_close( radiusSun_UA*one_UA_to_km,   radiusSun_km,   1e-14, "Sun radius UA<->km" );
     check_close( radiusMoon_UA*one_UA_to_km,  radiusMoon_km,  1e-14, "Moon radius UA<->km" );
-    check_close( muMoon_km3s2, 4904.8695, 1e-14, "muMoon km3/s2 (4.9048695e12 m3/s2)" );
+    check_close( muMoon_km3s2, 4902.800066, 1e-14, "muMoon km3/s2 (DE430/GRAIL)" );
     check_close( muMoon_UA3DAY2, muMoon_km3s2*km3s2_to_UA3DAY2, 1e-15, "muMoon UA3DAY2" );
     // mu/M = G: same for the three bodies within the accuracy of the data
     real_type const G = 6.6743e-20; // km^3/(kg s^2)
@@ -69,10 +69,10 @@ namespace {
     check_close( KE.e, 0.01671022, 1e-15, "Earth e" );
     check_close( KE.i, 0.00005*deg, 1e-15, "Earth i" );
     check_close( KE.Omega, -11.26064*deg, 1e-15, "Earth Omega" );
-    check_close( KE.omega, 102.93768193*deg, 1e-15, "Earth omega" );
+    check_close( KE.omega, 114.20783*deg, 1e-15, "Earth omega = varpi - Omega" );
     check( KE.sanity_check(), "Earth elements are valid" );
     check( KE.is_nonsingular() && KE.is_singular(1e-5), "Earth i = 5e-5 deg: singular only with a loose tolerance" );
-    check_close( Earth_M0_J2000_deg, 100.46435, 1e-15, "Earth M0 deg" );
+    check_close( Earth_M0_J2000_deg, 357.51716, 1e-15, "Earth M0 = L - varpi" );
     check_close( Moon_M0_J2000_deg, 134.96340251, 1e-15, "Moon M0 deg" );
     real_type TE = 2*pi*std::sqrt( KE.a*KE.a*KE.a/muSun_UA3DAY2 );
     check_close( TE, 365.25, 2e-4, "Earth period [days]" );

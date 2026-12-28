@@ -220,7 +220,7 @@ namespace AstroLib {
       0.01671022,                       // e
       degrees_to_radiants(0.00005),     // i
       degrees_to_radiants(-11.26064),   // Omega
-      degrees_to_radiants(102.93768193) // omega
+      degrees_to_radiants(114.20783)    // omega = varpi - Omega = 102.94719 + 11.26064
     };
   }
 

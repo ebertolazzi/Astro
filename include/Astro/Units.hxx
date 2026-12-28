@@ -106,10 +106,10 @@ namespace AstroLib {
   //!
   constexpr real_type const J2Earth{1.08262668E-3};
 
-  constexpr real_type const massMoon_kg{7.34767309E22};                              //!< Mass of the Moon [kg]
+  constexpr real_type const massMoon_kg{7.3458E22};                              //!< Mass of the Moon [kg]
   constexpr real_type const radiusMoon_km{1737.400};                                 //!< Radius of the Moon [km]
   constexpr real_type const radiusMoon_UA{radiusMoon_km*one_km_to_UA};               //!< Radius of the Moon [UA]
-  constexpr real_type const muMoon_m3s2{4.9048695E12};                               //!< Gravitational parameter of the Moon [m^3/s^2]
+  constexpr real_type const muMoon_m3s2{4.902800066E12};                               //!< Gravitational parameter of the Moon [m^3/s^2]
   constexpr real_type const muMoon_km3s2{muMoon_m3s2/1.0E9};                         //!< Gravitational parameter of the Moon [km^3/s^2]
   constexpr real_type const muMoon_UA3DAY2{muMoon_km3s2*km3s2_to_UA3DAY2};           //!< Gravitational parameter of the Moon [UA^3/day^2]
 

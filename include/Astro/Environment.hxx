@@ -258,21 +258,24 @@ namespace AstroLib {
   */
 
   //!
-  //! J2000 Keplerian elements of the Earth around the Sun (`a` in UA, angles
-  //! in rad): \f$ a=1.00000011 \f$ UA, \f$ e=0.01671022 \f$,
-  //! \f$ i=0.00005^\circ \f$, \f$ \Omega=-11.26064^\circ \f$,
-  //! \f$ \omega=102.93768193^\circ \f$ (values of Astro-main/Planets.hh).
-  //! The mean anomaly of Astro-main is Earth_M0_J2000_deg.
-  //! \warning The listed \f$ \omega=102.93768193^\circ \f$ and
-  //!          \f$ M_0=100.46435^\circ \f$ look like the longitude of the
-  //!          perihelion and the mean longitude of the usual tables (JPL
-  //!          "Keplerian elements for approximate positions"), not the
-  //!          argument of periapsis and the mean anomaly; the values are
-  //!          imported unchanged from Astro-main.
+  //! J2000 Keplerian elements of the Earth--Moon barycenter around the Sun
+  //! (`a` in UA, angles in rad), mean ecliptic and equinox of J2000, from
+  //! E. M. Standish, JPL "Keplerian Elements for Approximate Positions of the
+  //! Major Planets" (J2000 table): \f$ a=1.00000011 \f$ UA,
+  //! \f$ e=0.01671022 \f$, \f$ i=0.00005^\circ \f$,
+  //! \f$ \Omega=-11.26064^\circ \f$, longitude of perihelion
+  //! \f$ \varpi=102.94719^\circ \f$, mean longitude \f$ L=100.46435^\circ \f$.
+  //! The argument of periapsis is \f$ \omega=\varpi-\Omega=114.20783^\circ \f$
+  //! and the mean anomaly at J2000 is
+  //! \f$ M_0=L-\varpi=-2.48284^\circ \equiv 357.51716^\circ \f$
+  //! (Earth_M0_J2000_deg).
+  //! \note Astro-main/Planets.hh stored \f$ \varpi \f$ (from a different
+  //!       table) as \f$ \omega \f$ and \f$ L \f$ as \f$ M_0 \f$;
+  //!       corrected here.
   //!
   Keplerian earth_keplerian_J2000();
 
-  constexpr real_type const Earth_M0_J2000_deg{100.46435};  //!< Mean anomaly of the Earth at J2000 [deg], value of Astro-main/Planets.hh (see earth_keplerian_J2000()).
+  constexpr real_type const Earth_M0_J2000_deg{357.51716};  //!< Mean anomaly of the Earth at J2000 [deg], \f$ L-\varpi \f$ (see earth_keplerian_J2000()).
 
   //!
   //! J2000 Keplerian elements of the Moon around the Earth (`a` in UA, angles
