@@ -145,7 +145,7 @@ sets, Lambert/minimum ΔV and Jacobian checks.
 | `src/`          | implementation                                       |
 | `src_tests/`    | C++ tests (`test_kepler`, `test_conversions`, `test_dynamics`, `test_environment`, `test_astro`, `test_lambert`, `test_generated_derivatives`, ΔV) |
 | `toolbox/`      | MATLAB class, MEX sources and tests                  |
-| `doc/`          | LaTeX notes on the algorithms                        |
+| `doc_latex/`    | LaTeX manual of the MATLAB toolbox, algorithm notes  |
 | `doc_generate/` | Doxygen + Sphinx sources of the documentation        |
 | `docs/`         | published documentation (GitHub Pages)               |
 
