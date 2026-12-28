@@ -148,6 +148,15 @@ Enrico Bertolazzi
 Dipartimento di Ingegneria Industriale — Università degli Studi di Trento  
 <enrico.bertolazzi@unitn.it> · [homepage](https://e.bertolazzi.dii.unitn.it)
 
+## Credits
+
+The quaternionic orbital elements, the Gauss variational equations
+(`include/Astro/Dynamics.hxx`) and the perturbation, ephemeris and
+planetary models are ported from the refactored header-only
+[Astro](https://github.com/StoccoDavide/Astro) library by
+**Davide Stocco** (Copyright (c) 2025 Davide Stocco and Enrico
+Bertolazzi, BSD 2-Clause License).
+
 ## License
 
 BSD 2-Clause, see [license.txt](license.txt).
