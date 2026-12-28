@@ -43,7 +43,9 @@ namespace AstroLib {
   //!
   //! The orbital plane is described by the unit quaternion
   //! \f$ \mathbf{q}=[q_0,q_1,q_2,q_3] \f$ (scalar first) of the rotation from
-  //! the inertial frame to an *ideal frame*
+  //! an *ideal frame* to the inertial frame (the columns of
+  //! \f$ R(\mathbf{q}) \f$ are the ideal axes in inertial coordinates); the
+  //! ideal frame
   //! \f$ \{\hat{x}_I,\hat{y}_I,\hat{h}\} \f$ whose third axis is the direction
   //! of the angular momentum and which never rotates about it (no twist).
   //! In the ideal frame the motion is planar and described by the planar

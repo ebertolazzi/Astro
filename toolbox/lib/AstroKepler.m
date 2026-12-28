@@ -565,7 +565,7 @@ classdef AstroKepler
     end
     % - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
     function R = equinoctial_to_RTN_matrix( EQ, L )
-      % EQUINOCTIAL_TO_RTN_MATRIX  Rotation matrix whose columns are Dr, Dt, Dn.
+      % EQUINOCTIAL_TO_RTN_MATRIX  Rotation matrix whose rows are Dr, Dt, Dn.
       %
       %   R = AstroKepler.equinoctial_to_RTN_matrix( EQ, L )
       %

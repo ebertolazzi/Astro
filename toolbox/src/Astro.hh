@@ -1313,14 +1313,14 @@ namespace AstroLib {
   //! *Remarks on the meteor orbital similarity D-criterion*, Icarus 106:603-607, 1993)
   //! between the orbits of `a` and `b`; it returns the **square** of the distance,
   //! \f[
-  //!   D^2 = (e_b-e_a)^2+(a_b-a_a)^2+\sin^2 I_{ba}+\left(\frac{e_a+e_b}{2}\,2\sin\frac{\Pi_{ba}}{2}\right)^2
+  //!   D^2 = (e_b-e_a)^2+(a_b-a_a)^2+\left(2\sin\frac{I_{ba}}{2}\right)^2+\left(\frac{e_a+e_b}{2}\,2\sin\frac{\Pi_{ba}}{2}\right)^2
   //! \f]
   //! where \f$ I_{ba} \f$ is the angle between the orbital planes and
   //! \f$ \Pi_{ba} \f$ the angle between the apsidal lines (here the semi-major
   //! axes difference replaces the perihelion distance of the original criterion;
-  //! the terms \f$ \sin^2 I_{ba} \f$ and \f$ 2\sin(\cdot/2) \f$ are computed exactly
-  //! as in the source).
-  //! \todo verify the definition of the plane term against the cited reference.
+  //! the plane term is the standard \f$ (2\sin(I_{ba}/2))^2 =
+  //! (2\sin\frac{\Delta i}{2})^2+\sin i_a\sin i_b(2\sin\frac{\Delta\Omega}{2})^2 \f$,
+  //! stored in the source in the variable `sin2_I_ba`).
   //! \return \f$ D^2 \f$ (dimensionless if the semi-major axes are)
   //!
   real_type
