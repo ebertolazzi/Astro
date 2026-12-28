@@ -503,33 +503,497 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a8ce528016b758e7c46fc30ea5059c78d" id="r_a8ce528016b758e7c46fc30ea5059c78d"><td class="memItemLeft"><a id="a8ce528016b758e7c46fc30ea5059c78d" name="a8ce528016b758e7c46fc30ea5059c78d"></a>
-static function&#160;</td><td class="memItemRight"><b>make_quaternionic</b> (in p, in f, in g, in q0, in q1, in q2, in q3, in theta)</td></tr>
-<tr class="memitem:add64ebc198741198d5e23d5f7cefed12" id="r_add64ebc198741198d5e23d5f7cefed12"><td class="memItemLeft"><a id="add64ebc198741198d5e23d5f7cefed12" name="add64ebc198741198d5e23d5f7cefed12"></a>
-static function&#160;</td><td class="memItemRight"><b>quaternion_to_rotation</b> (in q)</td></tr>
-<tr class="memitem:af31e3c217ad8b4f8dd5cfab38fc57721" id="r_af31e3c217ad8b4f8dd5cfab38fc57721"><td class="memItemLeft"><a id="af31e3c217ad8b4f8dd5cfab38fc57721" name="af31e3c217ad8b4f8dd5cfab38fc57721"></a>
-static function&#160;</td><td class="memItemRight"><b>rotation_to_quaternion</b> (in R)</td></tr>
-<tr class="memitem:a4276a4e22433f35ca9038a6d9fdd395f" id="r_a4276a4e22433f35ca9038a6d9fdd395f"><td class="memItemLeft"><a id="a4276a4e22433f35ca9038a6d9fdd395f" name="a4276a4e22433f35ca9038a6d9fdd395f"></a>
-static function&#160;</td><td class="memItemRight"><b>quaternionic_to_point_and_velocity</b> (in Q, in muS)</td></tr>
-<tr class="memitem:ac953444c0c9e5918e323d2a0f19a8c71" id="r_ac953444c0c9e5918e323d2a0f19a8c71"><td class="memItemLeft"><a id="ac953444c0c9e5918e323d2a0f19a8c71" name="ac953444c0c9e5918e323d2a0f19a8c71"></a>
-static function&#160;</td><td class="memItemRight"><b>point_and_velocity_to_quaternionic</b> (in P, in V, in muS)</td></tr>
-<tr class="memitem:a0981ca0967a71ddd69c686b7de0db7d8" id="r_a0981ca0967a71ddd69c686b7de0db7d8"><td class="memItemLeft"><a id="a0981ca0967a71ddd69c686b7de0db7d8" name="a0981ca0967a71ddd69c686b7de0db7d8"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_to_quaternionic</b> (in EQ, in L)</td></tr>
-<tr class="memitem:ad16ff313803316cbb3a53682b07d7ecd" id="r_ad16ff313803316cbb3a53682b07d7ecd"><td class="memItemLeft"><a id="ad16ff313803316cbb3a53682b07d7ecd" name="ad16ff313803316cbb3a53682b07d7ecd"></a>
-static function&#160;</td><td class="memItemRight"><b>quaternionic_to_equinoctial</b> (in Q)</td></tr>
-<tr class="memitem:a1ffcb6804c528c695c8324f7385c9294" id="r_a1ffcb6804c528c695c8324f7385c9294"><td class="memItemLeft"><a id="a1ffcb6804c528c695c8324f7385c9294" name="a1ffcb6804c528c695c8324f7385c9294"></a>
-static function&#160;</td><td class="memItemRight"><b>cartesian_eom</b> (in P, in V, in Trtn, in muS)</td></tr>
-<tr class="memitem:a2cdcbfd594d2acdb6f4279d43be86dc1" id="r_a2cdcbfd594d2acdb6f4279d43be86dc1"><td class="memItemLeft"><a id="a2cdcbfd594d2acdb6f4279d43be86dc1" name="a2cdcbfd594d2acdb6f4279d43be86dc1"></a>
-static function&#160;</td><td class="memItemRight"><b>keplerian_eom</b> (in K, in M, in Trtn, in muS)</td></tr>
-<tr class="memitem:a1e6b118bc50d1b2d9b24de4889739b50" id="r_a1e6b118bc50d1b2d9b24de4889739b50"><td class="memItemLeft"><a id="a1e6b118bc50d1b2d9b24de4889739b50" name="a1e6b118bc50d1b2d9b24de4889739b50"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_eom</b> (in EQ, in L, in Trtn, in muS)</td></tr>
-<tr class="memitem:af4d5cbad06e8f243e7317a283a543a53" id="r_af4d5cbad06e8f243e7317a283a543a53"><td class="memItemLeft"><a id="af4d5cbad06e8f243e7317a283a543a53" name="af4d5cbad06e8f243e7317a283a543a53"></a>
-static function&#160;</td><td class="memItemRight"><b>quaternionic_eom</b> (in Q, in Trtn, in muS)</td></tr>
-<tr class="memitem:a5d60c8180d4c9ff596e3cd58b506d874" id="r_a5d60c8180d4c9ff596e3cd58b506d874"><td class="memItemLeft"><a id="a5d60c8180d4c9ff596e3cd58b506d874" name="a5d60c8180d4c9ff596e3cd58b506d874"></a>
-static function&#160;</td><td class="memItemRight"><b>quaternionic_sanity_check</b> (in Q, in varargin)</td></tr>
-<tr class="memitem:a5b03eb28722487dfce4d16bd386727a4" id="r_a5b03eb28722487dfce4d16bd386727a4"><td class="memItemLeft"><a id="a5b03eb28722487dfce4d16bd386727a4" name="a5b03eb28722487dfce4d16bd386727a4"></a>
-static function&#160;</td><td class="memItemRight"><b>quaternionic_info</b> (in Q)</td></tr>
+<tr class="memitem:a8ce528016b758e7c46fc30ea5059c78d" id="r_a8ce528016b758e7c46fc30ea5059c78d"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a8ce528016b758e7c46fc30ea5059c78d">make_quaternionic</a> (in p, in f, in g, in q0, in q1, in q2, in q3, in theta)</td></tr>
+<tr class="memitem:add64ebc198741198d5e23d5f7cefed12" id="r_add64ebc198741198d5e23d5f7cefed12"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#add64ebc198741198d5e23d5f7cefed12">quaternion_to_rotation</a> (in q)</td></tr>
+<tr class="memitem:af31e3c217ad8b4f8dd5cfab38fc57721" id="r_af31e3c217ad8b4f8dd5cfab38fc57721"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#af31e3c217ad8b4f8dd5cfab38fc57721">rotation_to_quaternion</a> (in R)</td></tr>
+<tr class="memitem:a4276a4e22433f35ca9038a6d9fdd395f" id="r_a4276a4e22433f35ca9038a6d9fdd395f"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a4276a4e22433f35ca9038a6d9fdd395f">quaternionic_to_point_and_velocity</a> (in Q, in muS)</td></tr>
+<tr class="memitem:ac953444c0c9e5918e323d2a0f19a8c71" id="r_ac953444c0c9e5918e323d2a0f19a8c71"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#ac953444c0c9e5918e323d2a0f19a8c71">point_and_velocity_to_quaternionic</a> (in P, in V, in muS)</td></tr>
+<tr class="memitem:a0981ca0967a71ddd69c686b7de0db7d8" id="r_a0981ca0967a71ddd69c686b7de0db7d8"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a0981ca0967a71ddd69c686b7de0db7d8">equinoctial_to_quaternionic</a> (in EQ, in L)</td></tr>
+<tr class="memitem:ad16ff313803316cbb3a53682b07d7ecd" id="r_ad16ff313803316cbb3a53682b07d7ecd"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#ad16ff313803316cbb3a53682b07d7ecd">quaternionic_to_equinoctial</a> (in Q)</td></tr>
+<tr class="memitem:a1ffcb6804c528c695c8324f7385c9294" id="r_a1ffcb6804c528c695c8324f7385c9294"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a1ffcb6804c528c695c8324f7385c9294">cartesian_eom</a> (in P, in V, in Trtn, in muS)</td></tr>
+<tr class="memitem:a2cdcbfd594d2acdb6f4279d43be86dc1" id="r_a2cdcbfd594d2acdb6f4279d43be86dc1"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a2cdcbfd594d2acdb6f4279d43be86dc1">keplerian_eom</a> (in K, in M, in Trtn, in muS)</td></tr>
+<tr class="memitem:a1e6b118bc50d1b2d9b24de4889739b50" id="r_a1e6b118bc50d1b2d9b24de4889739b50"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a1e6b118bc50d1b2d9b24de4889739b50">equinoctial_eom</a> (in EQ, in L, in Trtn, in muS)</td></tr>
+<tr class="memitem:af4d5cbad06e8f243e7317a283a543a53" id="r_af4d5cbad06e8f243e7317a283a543a53"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#af4d5cbad06e8f243e7317a283a543a53">quaternionic_eom</a> (in Q, in Trtn, in muS)</td></tr>
+<tr class="memitem:a5d60c8180d4c9ff596e3cd58b506d874" id="r_a5d60c8180d4c9ff596e3cd58b506d874"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a5d60c8180d4c9ff596e3cd58b506d874">quaternionic_sanity_check</a> (in Q, in varargin)</td></tr>
+<tr class="memitem:a5b03eb28722487dfce4d16bd386727a4" id="r_a5b03eb28722487dfce4d16bd386727a4"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a5b03eb28722487dfce4d16bd386727a4">quaternionic_info</a> (in Q)</td></tr>
 </table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Quaternions and equations of motion of the orbital elements.</p>
+<p>Static functions wrapping include/Astro/Dynamics.hxx: conversion between quaternions and rotation matrices, quaternionic elements (p,f,g,q0..q3,theta) and equations of motion (Cartesian, Keplerian, equinoctial and quaternionic) under a perturbing acceleration expressed in the RTN frame. Ported from the library <a class="el" href="class_astro.html">Astro</a> of Davide Stocco (<a href="https://github.com/StoccoDavide/Astro">https://github.com/StoccoDavide/Astro</a>).</p>
+<p>Q = AstroDynamics.point_and_velocity_to_quaternionic( P, V, muS ); dX = <a class="el" href="#af4d5cbad06e8f243e7317a283a543a53">AstroDynamics.quaternionic_eom</a>( Q, [0;1e-6;0], muS );</p>
+<p>Vectors are 3 x N matrices (one column for each item), the fields of the structs can be vectors.</p>
+<p>See also <a class="el" href="class_astro.html">Astro</a>, <a class="el" href="class_astro_kepler.html">AstroKepler</a>, <a class="el" href="class_astro_rocket.html">AstroRocket</a>. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a1ffcb6804c528c695c8324f7385c9294" name="a1ffcb6804c528c695c8324f7385c9294"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ffcb6804c528c695c8324f7385c9294">&#9670;&#160;</a></span>cartesian_eom()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroDynamics::cartesian_eom </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>P</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>V</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>Trtn</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>muS</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Equations of motion in Cartesian coordinates.</p>
+<p>dX = AstroDynamics.cartesian_eom( P, V, Trtn, muS )</p>
+<p>Right hand side dX = [V; -muS*P/|P|^3 + T] of the equations of motion under the perturbing acceleration Trtn given in the RTN frame (radial, transversal, normal; 3 x N). P, V: 3 x N; dX is 6 x N. </p>
+
+</div>
+</div>
+<a id="a1e6b118bc50d1b2d9b24de4889739b50" name="a1e6b118bc50d1b2d9b24de4889739b50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e6b118bc50d1b2d9b24de4889739b50">&#9670;&#160;</a></span>equinoctial_eom()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroDynamics::equinoctial_eom </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>L</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>Trtn</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>muS</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Equations of motion of the equinoctial elements and the true longitude.</p>
+<p>dX = AstroDynamics.equinoctial_eom( EQ, L, Trtn, muS )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k,retrograde); the fields can be scalars or vectors. L is the true longitude [rad], Trtn the perturbing acceleration in the RTN frame (3 x N). dX is 6 x N: time derivatives of (p,f,g,h,k,L). </p>
+
+</div>
+</div>
+<a id="a0981ca0967a71ddd69c686b7de0db7d8" name="a0981ca0967a71ddd69c686b7de0db7d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0981ca0967a71ddd69c686b7de0db7d8">&#9670;&#160;</a></span>equinoctial_to_quaternionic()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroDynamics::equinoctial_to_quaternionic </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>L</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Quaternionic elements from the equinoctial elements.</p>
+<p>Q = AstroDynamics.equinoctial_to_quaternionic( EQ, L )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k,retrograde); the fields can be scalars or vectors. L is the true longitude [rad]. </p>
+
+</div>
+</div>
+<a id="a2cdcbfd594d2acdb6f4279d43be86dc1" name="a2cdcbfd594d2acdb6f4279d43be86dc1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2cdcbfd594d2acdb6f4279d43be86dc1">&#9670;&#160;</a></span>keplerian_eom()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroDynamics::keplerian_eom </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>K</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>M</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>Trtn</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>muS</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Equations of motion of the Keplerian elements and the mean anomaly.</p>
+<p>dX = AstroDynamics.keplerian_eom( K, M, Trtn, muS )</p>
+<p>K is a struct with the Keplerian elements (fields a,e,i,Omega,omega); the fields can be scalars or vectors. M is the mean anomaly [rad], Trtn the perturbing acceleration in the RTN frame (3 x N). dX is 6 x N: time derivatives of (a,e,i,Omega,omega,M). </p>
+
+</div>
+</div>
+<a id="a8ce528016b758e7c46fc30ea5059c78d" name="a8ce528016b758e7c46fc30ea5059c78d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ce528016b758e7c46fc30ea5059c78d">&#9670;&#160;</a></span>make_quaternionic()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroDynamics::make_quaternionic </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>f</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>q0</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>q1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>q2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>q3</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>theta</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Struct with the quaternionic elements.</p>
+<p>Q = AstroDynamics.make_quaternionic( p, f, g, q0, q1, q2, q3, theta )</p>
+<p>p: semi-latus rectum; f, g: components of the eccentricity vector along the axes x_I, y_I of the ideal frame; q0..q3: unit quaternion (scalar part q0) of the rotation from the ideal frame to the inertial frame; theta: true longitude in the ideal frame, measured from x_I [rad]. </p>
+
+</div>
+</div>
+<a id="ac953444c0c9e5918e323d2a0f19a8c71" name="ac953444c0c9e5918e323d2a0f19a8c71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac953444c0c9e5918e323d2a0f19a8c71">&#9670;&#160;</a></span>point_and_velocity_to_quaternionic()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroDynamics::point_and_velocity_to_quaternionic </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>P</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>V</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>muS</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Quaternionic elements from the Cartesian state.</p>
+<p>Q = AstroDynamics.point_and_velocity_to_quaternionic( P, V, muS )</p>
+<p>P and V are 3 x N; the result is a struct Q. </p>
+
+</div>
+</div>
+<a id="add64ebc198741198d5e23d5f7cefed12" name="add64ebc198741198d5e23d5f7cefed12"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add64ebc198741198d5e23d5f7cefed12">&#9670;&#160;</a></span>quaternion_to_rotation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroDynamics::quaternion_to_rotation </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>q</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Rotation matrix of the unit quaternion q.</p>
+<p>R = AstroDynamics.quaternion_to_rotation( q )</p>
+<p>q is 4 x N (q0 q1 q2 q3, scalar part first); R is 3 x 3 (3 x 3 x N for N &gt; 1). </p>
+
+</div>
+</div>
+<a id="af4d5cbad06e8f243e7317a283a543a53" name="af4d5cbad06e8f243e7317a283a543a53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4d5cbad06e8f243e7317a283a543a53">&#9670;&#160;</a></span>quaternionic_eom()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroDynamics::quaternionic_eom </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>Q</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>Trtn</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>muS</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Equations of motion of the quaternionic elements.</p>
+<p>dX = AstroDynamics.quaternionic_eom( Q, Trtn, muS )</p>
+<p>Q is a struct with the fields p,f,g,q0,q1,q2,q3,theta (see <a class="el" href="#a8ce528016b758e7c46fc30ea5059c78d">AstroDynamics.make_quaternionic</a>); the fields can be scalars or vectors. Trtn is the perturbing acceleration in the RTN frame (3 x N). dX is 8 x N: time derivatives of (p,f,g,q0,q1,q2,q3,theta). </p>
+
+</div>
+</div>
+<a id="a5b03eb28722487dfce4d16bd386727a4" name="a5b03eb28722487dfce4d16bd386727a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b03eb28722487dfce4d16bd386727a4">&#9670;&#160;</a></span>quaternionic_info()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroDynamics::quaternionic_info </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>Q</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Text describing the quaternionic elements.</p>
+<p>txt = AstroDynamics.quaternionic_info( Q )</p>
+<p>Q must contain a single set of elements. </p>
+
+</div>
+</div>
+<a id="a5d60c8180d4c9ff596e3cd58b506d874" name="a5d60c8180d4c9ff596e3cd58b506d874"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d60c8180d4c9ff596e3cd58b506d874">&#9670;&#160;</a></span>quaternionic_sanity_check()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroDynamics::quaternionic_sanity_check </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>Q</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>varargin</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>True if the quaternionic elements are admissible.</p>
+<p>ok = AstroDynamics.quaternionic_sanity_check( Q [, tol] )</p>
+<p>Checks p&gt;0, f^2+g^2&lt;1, finite values and |q|=1 within tol (default 1e-8). Q is a struct with the fields p,f,g,q0,q1,q2,q3,theta (see <a class="el" href="#a8ce528016b758e7c46fc30ea5059c78d">AstroDynamics.make_quaternionic</a>); the fields can be scalars or vectors. </p>
+
+</div>
+</div>
+<a id="ad16ff313803316cbb3a53682b07d7ecd" name="ad16ff313803316cbb3a53682b07d7ecd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad16ff313803316cbb3a53682b07d7ecd">&#9670;&#160;</a></span>quaternionic_to_equinoctial()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroDynamics::quaternionic_to_equinoctial </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>Q</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Equinoctial elements from the quaternionic elements.</p>
+<p>[EQ,L] = AstroDynamics.quaternionic_to_equinoctial( Q )</p>
+<p>Q is a struct with the fields p,f,g,q0,q1,q2,q3,theta (see <a class="el" href="#a8ce528016b758e7c46fc30ea5059c78d">AstroDynamics.make_quaternionic</a>); the fields can be scalars or vectors. L is the true longitude [rad]. </p>
+
+</div>
+</div>
+<a id="a4276a4e22433f35ca9038a6d9fdd395f" name="a4276a4e22433f35ca9038a6d9fdd395f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4276a4e22433f35ca9038a6d9fdd395f">&#9670;&#160;</a></span>quaternionic_to_point_and_velocity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroDynamics::quaternionic_to_point_and_velocity </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>Q</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>muS</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Cartesian state from the quaternionic elements.</p>
+<p>[P,V] = AstroDynamics.quaternionic_to_point_and_velocity( Q, muS )</p>
+<p>Q is a struct with the fields p,f,g,q0,q1,q2,q3,theta (see <a class="el" href="#a8ce528016b758e7c46fc30ea5059c78d">AstroDynamics.make_quaternionic</a>); the fields can be scalars or vectors. P and V are 3 x N. </p>
+
+</div>
+</div>
+<a id="af31e3c217ad8b4f8dd5cfab38fc57721" name="af31e3c217ad8b4f8dd5cfab38fc57721"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af31e3c217ad8b4f8dd5cfab38fc57721">&#9670;&#160;</a></span>rotation_to_quaternion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroDynamics::rotation_to_quaternion </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>R</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Unit quaternion of a rotation matrix.</p>
+<p>q = AstroDynamics.rotation_to_quaternion( R )</p>
+<p>R is 3 x 3 (or 3 x 3 x N); q is 4 x N. The sign of q is the one chosen by the C++ function (q and -q are the same rotation). </p>
+
+</div>
+</div>
 <hr/>The documentation for this class was generated from the following file:<ul>
 <li>toolbox/lib/<b>AstroDynamics.m</b></li>
 </ul>

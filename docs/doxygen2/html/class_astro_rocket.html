@@ -503,11 +503,104 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:ab29fed71954e7d980fa64311164a6eb4" id="r_ab29fed71954e7d980fa64311164a6eb4"><td class="memItemLeft"><a id="ab29fed71954e7d980fa64311164a6eb4" name="ab29fed71954e7d980fa64311164a6eb4"></a>
-static function&#160;</td><td class="memItemRight"><b>odeXYZ</b> (in Thrust, in m, in mu, in Z)</td></tr>
-<tr class="memitem:afd975800382a859f3973afe2d3e5b69e" id="r_afd975800382a859f3973afe2d3e5b69e"><td class="memItemLeft"><a id="afd975800382a859f3973afe2d3e5b69e" name="afd975800382a859f3973afe2d3e5b69e"></a>
-static function&#160;</td><td class="memItemRight"><b>odeEQ</b> (in Thrust, in m, in mu, in Z, in varargin)</td></tr>
+<tr class="memitem:ab29fed71954e7d980fa64311164a6eb4" id="r_ab29fed71954e7d980fa64311164a6eb4"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#ab29fed71954e7d980fa64311164a6eb4">odeXYZ</a> (in Thrust, in m, in mu, in Z)</td></tr>
+<tr class="memitem:afd975800382a859f3973afe2d3e5b69e" id="r_afd975800382a859f3973afe2d3e5b69e"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#afd975800382a859f3973afe2d3e5b69e">odeEQ</a> (in Thrust, in m, in mu, in Z, in varargin)</td></tr>
 </table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Equations of motion of a rocket under thrust.</p>
+<p>Static functions wrapping include/Astro/Rocket.hxx: right hand side of the equations of motion of a body of mass m under the thrust T = (T_r,T_t,T_n) given in the RTN frame, in Cartesian coordinates and in modified equinoctial elements, ready for ode45:</p>
+<p>f = (t,Z) <a class="el" href="#afd975800382a859f3973afe2d3e5b69e">AstroRocket.odeEQ</a>( [0;1e-5;0], 1, mu, Z );</p>
+<p>See also <a class="el" href="class_astro_dynamics.html">AstroDynamics</a>, <a class="el" href="class_astro_kepler.html">AstroKepler</a>. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="afd975800382a859f3973afe2d3e5b69e" name="afd975800382a859f3973afe2d3e5b69e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd975800382a859f3973afe2d3e5b69e">&#9670;&#160;</a></span>odeEQ()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroRocket::odeEQ </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>Thrust</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>m</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>mu</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>Z</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>varargin</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Equations of motion of a rocket in modified equinoctial elements.</p>
+<p>res = AstroRocket.odeEQ( Thrust, m, mu, Z [, retrograde] )</p>
+<p>Thrust = (Thrust_r;Thrust_t;Thrust_n) is the thrust in the RTN frame (3 x N), m the mass, mu the gravitational parameter, Z = (p;f;g;h;k;L) (6 x N); retrograde selects the representation (default false). res is 6 x N: time derivatives of (p,f,g,h,k,L) (Gauss variational equations, see <a class="el" href="class_astro_kepler.html#a1600ef44c5f7eddb59b6720c27dedb85">AstroKepler.equinoctial_matrix</a>). </p>
+
+</div>
+</div>
+<a id="ab29fed71954e7d980fa64311164a6eb4" name="ab29fed71954e7d980fa64311164a6eb4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab29fed71954e7d980fa64311164a6eb4">&#9670;&#160;</a></span>odeXYZ()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroRocket::odeXYZ </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>Thrust</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>m</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>mu</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>Z</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Equations of motion of a rocket in Cartesian coordinates.</p>
+<p>res = AstroRocket.odeXYZ( Thrust, m, mu, Z )</p>
+<p>Thrust = (Thrust_r;Thrust_t;Thrust_n) is the thrust in the RTN frame (3 x N), m the mass, mu the gravitational parameter, Z = (x;y;z;vx;vy;vz) the state (6 x N). res is 6 x N: (v; T/m - mu r/|r|^3). </p>
+
+</div>
+</div>
 <hr/>The documentation for this class was generated from the following file:<ul>
 <li>toolbox/lib/<b>AstroRocket.m</b></li>
 </ul>

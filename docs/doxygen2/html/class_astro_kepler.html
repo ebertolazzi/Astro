@@ -503,123 +503,1999 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:af8f614b71debbf149ea0c04e1c987533" id="r_af8f614b71debbf149ea0c04e1c987533"><td class="memItemLeft"><a id="af8f614b71debbf149ea0c04e1c987533" name="af8f614b71debbf149ea0c04e1c987533"></a>
-static function&#160;</td><td class="memItemRight"><b>make_equinoctial</b> (in p, in f, in g, in h, in k, in varargin)</td></tr>
-<tr class="memitem:a1b3540c780a43057fd2ab5543bbdec18" id="r_a1b3540c780a43057fd2ab5543bbdec18"><td class="memItemLeft"><a id="a1b3540c780a43057fd2ab5543bbdec18" name="a1b3540c780a43057fd2ab5543bbdec18"></a>
-static function&#160;</td><td class="memItemRight"><b>make_keplerian</b> (in a, in e, in i, in Omega, in omega)</td></tr>
-<tr class="memitem:ada971dbd1aab28611fc3f9e3e22ff695" id="r_ada971dbd1aab28611fc3f9e3e22ff695"><td class="memItemLeft"><a id="ada971dbd1aab28611fc3f9e3e22ff695" name="ada971dbd1aab28611fc3f9e3e22ff695"></a>
-static function&#160;</td><td class="memItemRight"><b>mean_anomaly_to_E</b> (in M, in e)</td></tr>
-<tr class="memitem:ac23a3ed4835a6d0477671cd0908faeab" id="r_ac23a3ed4835a6d0477671cd0908faeab"><td class="memItemLeft"><a id="ac23a3ed4835a6d0477671cd0908faeab" name="ac23a3ed4835a6d0477671cd0908faeab"></a>
-static function&#160;</td><td class="memItemRight"><b>mean_anomaly_to_H</b> (in M, in e)</td></tr>
-<tr class="memitem:a4cd929d2a280b5f7160a6dd2006ab220" id="r_a4cd929d2a280b5f7160a6dd2006ab220"><td class="memItemLeft"><a id="a4cd929d2a280b5f7160a6dd2006ab220" name="a4cd929d2a280b5f7160a6dd2006ab220"></a>
-static function&#160;</td><td class="memItemRight"><b>eccentric_anomaly_to_true_anomaly</b> (in E, in e)</td></tr>
-<tr class="memitem:ae0e01d74bf1b1b52f5653d18ab375050" id="r_ae0e01d74bf1b1b52f5653d18ab375050"><td class="memItemLeft"><a id="ae0e01d74bf1b1b52f5653d18ab375050" name="ae0e01d74bf1b1b52f5653d18ab375050"></a>
-static function&#160;</td><td class="memItemRight"><b>E_to_true_anomaly</b> (in E, in e)</td></tr>
-<tr class="memitem:a64179a2fd238606b26208d1e26162e8a" id="r_a64179a2fd238606b26208d1e26162e8a"><td class="memItemLeft"><a id="a64179a2fd238606b26208d1e26162e8a" name="a64179a2fd238606b26208d1e26162e8a"></a>
-static function&#160;</td><td class="memItemRight"><b>H_to_true_anomaly</b> (in H, in e)</td></tr>
-<tr class="memitem:a7bd9fcc2a9e25a1ccba9a48eca576753" id="r_a7bd9fcc2a9e25a1ccba9a48eca576753"><td class="memItemLeft"><a id="a7bd9fcc2a9e25a1ccba9a48eca576753" name="a7bd9fcc2a9e25a1ccba9a48eca576753"></a>
-static function&#160;</td><td class="memItemRight"><b>true_anomaly_to_mean_anomaly</b> (in theta, in e)</td></tr>
-<tr class="memitem:a4be7626e6f1f1091663995b992b0519a" id="r_a4be7626e6f1f1091663995b992b0519a"><td class="memItemLeft"><a id="a4be7626e6f1f1091663995b992b0519a" name="a4be7626e6f1f1091663995b992b0519a"></a>
-static function&#160;</td><td class="memItemRight"><b>true_anomaly_to_eccentric_anomaly</b> (in theta, in e)</td></tr>
-<tr class="memitem:ac979b4d4aef807c7f364bee9aa5865b0" id="r_ac979b4d4aef807c7f364bee9aa5865b0"><td class="memItemLeft"><a id="ac979b4d4aef807c7f364bee9aa5865b0" name="ac979b4d4aef807c7f364bee9aa5865b0"></a>
-static function&#160;</td><td class="memItemRight"><b>eccentric_anomaly_to_mean_anomaly</b> (in E, in e)</td></tr>
-<tr class="memitem:af2ec27bc37499715d3cee41d2c6b3c7c" id="r_af2ec27bc37499715d3cee41d2c6b3c7c"><td class="memItemLeft"><a id="af2ec27bc37499715d3cee41d2c6b3c7c" name="af2ec27bc37499715d3cee41d2c6b3c7c"></a>
-static function&#160;</td><td class="memItemRight"><b>true_anomaly_to_H</b> (in theta, in e)</td></tr>
-<tr class="memitem:a325cd1fc9ed1402add3ddbb270efd274" id="r_a325cd1fc9ed1402add3ddbb270efd274"><td class="memItemLeft"><a id="a325cd1fc9ed1402add3ddbb270efd274" name="a325cd1fc9ed1402add3ddbb270efd274"></a>
-static function&#160;</td><td class="memItemRight"><b>H_to_mean_anomaly</b> (in H, in e)</td></tr>
-<tr class="memitem:a08cd3e374e63bc05967e7a516ca1b81a" id="r_a08cd3e374e63bc05967e7a516ca1b81a"><td class="memItemLeft"><a id="a08cd3e374e63bc05967e7a516ca1b81a" name="a08cd3e374e63bc05967e7a516ca1b81a"></a>
-static function&#160;</td><td class="memItemRight"><b>mean_anomaly_to_true_anomaly</b> (in M, in e)</td></tr>
-<tr class="memitem:ab8037f818095abce361ee445a888dd6c" id="r_ab8037f818095abce361ee445a888dd6c"><td class="memItemLeft"><a id="ab8037f818095abce361ee445a888dd6c" name="ab8037f818095abce361ee445a888dd6c"></a>
-static function&#160;</td><td class="memItemRight"><b>true_longitude_to_mean_longitude</b> (in EQ, in L)</td></tr>
-<tr class="memitem:a2598fae6cd54aca66fcb068fb13009df" id="r_a2598fae6cd54aca66fcb068fb13009df"><td class="memItemLeft"><a id="a2598fae6cd54aca66fcb068fb13009df" name="a2598fae6cd54aca66fcb068fb13009df"></a>
-static function&#160;</td><td class="memItemRight"><b>mean_longitude_to_true_longitude</b> (in EQ, in lambda)</td></tr>
-<tr class="memitem:aa38e53fbdd90cefcf2af3214f9110469" id="r_aa38e53fbdd90cefcf2af3214f9110469"><td class="memItemLeft"><a id="aa38e53fbdd90cefcf2af3214f9110469" name="aa38e53fbdd90cefcf2af3214f9110469"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_to_invariant_A</b> (in EQ)</td></tr>
-<tr class="memitem:a56e6108aefffa68fde10972aac649fe5" id="r_a56e6108aefffa68fde10972aac649fe5"><td class="memItemLeft"><a id="a56e6108aefffa68fde10972aac649fe5" name="a56e6108aefffa68fde10972aac649fe5"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_to_invariant_E</b> (in EQ)</td></tr>
-<tr class="memitem:aea9f6ae4699b0e6a2d74088551d5bfb2" id="r_aea9f6ae4699b0e6a2d74088551d5bfb2"><td class="memItemLeft"><a id="aea9f6ae4699b0e6a2d74088551d5bfb2" name="aea9f6ae4699b0e6a2d74088551d5bfb2"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_to_invariant_I</b> (in EQ)</td></tr>
-<tr class="memitem:a437965ee4378f32050d189c9ef2a73f9" id="r_a437965ee4378f32050d189c9ef2a73f9"><td class="memItemLeft"><a id="a437965ee4378f32050d189c9ef2a73f9" name="a437965ee4378f32050d189c9ef2a73f9"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_to_invariant_lowercase_omega</b> (in EQ)</td></tr>
-<tr class="memitem:aa85bea7896be5bb1703562f356fffa00" id="r_aa85bea7896be5bb1703562f356fffa00"><td class="memItemLeft"><a id="aa85bea7896be5bb1703562f356fffa00" name="aa85bea7896be5bb1703562f356fffa00"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_to_invariant_uppercase_Omega</b> (in EQ)</td></tr>
-<tr class="memitem:a2c9ac78886903f1164f3b52dd92ce66c" id="r_a2c9ac78886903f1164f3b52dd92ce66c"><td class="memItemLeft"><a id="a2c9ac78886903f1164f3b52dd92ce66c" name="a2c9ac78886903f1164f3b52dd92ce66c"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_to_apoapsis</b> (in EQ)</td></tr>
-<tr class="memitem:abba6232d83095c13a6c181d381af10ee" id="r_abba6232d83095c13a6c181d381af10ee"><td class="memItemLeft"><a id="abba6232d83095c13a6c181d381af10ee" name="abba6232d83095c13a6c181d381af10ee"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_to_periapsis</b> (in EQ)</td></tr>
-<tr class="memitem:a0f02c23f4dd7081dd2a2a8f2bde6a32a" id="r_a0f02c23f4dd7081dd2a2a8f2bde6a32a"><td class="memItemLeft"><a id="a0f02c23f4dd7081dd2a2a8f2bde6a32a" name="a0f02c23f4dd7081dd2a2a8f2bde6a32a"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_to_orbit_energy</b> (in EQ, in muS)</td></tr>
-<tr class="memitem:a8116caa6e96f149d07244373a80790ea" id="r_a8116caa6e96f149d07244373a80790ea"><td class="memItemLeft"><a id="a8116caa6e96f149d07244373a80790ea" name="a8116caa6e96f149d07244373a80790ea"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_to_invariant_Lvec</b> (in EQ, in muS)</td></tr>
-<tr class="memitem:aea9eca55e39cac21bb935eac761c1f78" id="r_aea9eca55e39cac21bb935eac761c1f78"><td class="memItemLeft"><a id="aea9eca55e39cac21bb935eac761c1f78" name="aea9eca55e39cac21bb935eac761c1f78"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_to_invariant_Avec</b> (in EQ, in muS)</td></tr>
-<tr class="memitem:a83eac45c8402245228737595a91a17ba" id="r_a83eac45c8402245228737595a91a17ba"><td class="memItemLeft"><a id="a83eac45c8402245228737595a91a17ba" name="a83eac45c8402245228737595a91a17ba"></a>
-static function&#160;</td><td class="memItemRight"><b>invariant_to_equinoctial</b> (in L, in A, in muS, in retrograde)</td></tr>
-<tr class="memitem:a597beceefcc64f26b4ee99c0960602a7" id="r_a597beceefcc64f26b4ee99c0960602a7"><td class="memItemLeft"><a id="a597beceefcc64f26b4ee99c0960602a7" name="a597beceefcc64f26b4ee99c0960602a7"></a>
-static function&#160;</td><td class="memItemRight"><b>eccentricity_vector</b> (in P, in V, in muS)</td></tr>
-<tr class="memitem:ab69175ca88417aa3ed7f22f49346c61e" id="r_ab69175ca88417aa3ed7f22f49346c61e"><td class="memItemLeft"><a id="ab69175ca88417aa3ed7f22f49346c61e" name="ab69175ca88417aa3ed7f22f49346c61e"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_to_x</b> (in EQ, in L)</td></tr>
-<tr class="memitem:a8bbc348c6496277e2dcc171152b267b9" id="r_a8bbc348c6496277e2dcc171152b267b9"><td class="memItemLeft"><a id="a8bbc348c6496277e2dcc171152b267b9" name="a8bbc348c6496277e2dcc171152b267b9"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_to_y</b> (in EQ, in L)</td></tr>
-<tr class="memitem:ad91d9e93f0ad1111545fb7149ebb99a8" id="r_ad91d9e93f0ad1111545fb7149ebb99a8"><td class="memItemLeft"><a id="ad91d9e93f0ad1111545fb7149ebb99a8" name="ad91d9e93f0ad1111545fb7149ebb99a8"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_to_z</b> (in EQ, in L)</td></tr>
-<tr class="memitem:aa3c660c9e150aee6a6a5ad91ea975419" id="r_aa3c660c9e150aee6a6a5ad91ea975419"><td class="memItemLeft"><a id="aa3c660c9e150aee6a6a5ad91ea975419" name="aa3c660c9e150aee6a6a5ad91ea975419"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_to_vx</b> (in EQ, in L, in muS)</td></tr>
-<tr class="memitem:a913c6d38d147945b6df5f73bb98d667c" id="r_a913c6d38d147945b6df5f73bb98d667c"><td class="memItemLeft"><a id="a913c6d38d147945b6df5f73bb98d667c" name="a913c6d38d147945b6df5f73bb98d667c"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_to_vy</b> (in EQ, in L, in muS)</td></tr>
-<tr class="memitem:a10e587984290060cabe666bbdcf4e063" id="r_a10e587984290060cabe666bbdcf4e063"><td class="memItemLeft"><a id="a10e587984290060cabe666bbdcf4e063" name="a10e587984290060cabe666bbdcf4e063"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_to_vz</b> (in EQ, in L, in muS)</td></tr>
-<tr class="memitem:a47747fa795c6af2d17c1d8a843140c5d" id="r_a47747fa795c6af2d17c1d8a843140c5d"><td class="memItemLeft"><a id="a47747fa795c6af2d17c1d8a843140c5d" name="a47747fa795c6af2d17c1d8a843140c5d"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_to_radius</b> (in EQ, in L)</td></tr>
-<tr class="memitem:a8ec74629725062fb393b5e19574c4b59" id="r_a8ec74629725062fb393b5e19574c4b59"><td class="memItemLeft"><a id="a8ec74629725062fb393b5e19574c4b59" name="a8ec74629725062fb393b5e19574c4b59"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_to_speed</b> (in EQ, in L, in muS)</td></tr>
-<tr class="memitem:a97c54b6d4e231cff8393950dd5a3c69d" id="r_a97c54b6d4e231cff8393950dd5a3c69d"><td class="memItemLeft"><a id="a97c54b6d4e231cff8393950dd5a3c69d" name="a97c54b6d4e231cff8393950dd5a3c69d"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_to_point</b> (in EQ, in L)</td></tr>
-<tr class="memitem:ac6ea7d59f3b43c701273955e2cb1b328" id="r_ac6ea7d59f3b43c701273955e2cb1b328"><td class="memItemLeft"><a id="ac6ea7d59f3b43c701273955e2cb1b328" name="ac6ea7d59f3b43c701273955e2cb1b328"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_to_velocity</b> (in EQ, in L, in muS)</td></tr>
-<tr class="memitem:a41fcf1ea97fa9437a2326e27320b0248" id="r_a41fcf1ea97fa9437a2326e27320b0248"><td class="memItemLeft"><a id="a41fcf1ea97fa9437a2326e27320b0248" name="a41fcf1ea97fa9437a2326e27320b0248"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_to_point_and_velocity</b> (in EQ, in L, in muS)</td></tr>
-<tr class="memitem:a3b46a19dde718de991c17c9b2dd3ddfd" id="r_a3b46a19dde718de991c17c9b2dd3ddfd"><td class="memItemLeft"><a id="a3b46a19dde718de991c17c9b2dd3ddfd" name="a3b46a19dde718de991c17c9b2dd3ddfd"></a>
-static function&#160;</td><td class="memItemRight"><b>point_and_velocity_to_Equinoctial_and_Keplerian</b> (in P, in V, in muS)</td></tr>
-<tr class="memitem:a88090567bc8d261e1cc96e6f4aecb8fe" id="r_a88090567bc8d261e1cc96e6f4aecb8fe"><td class="memItemLeft"><a id="a88090567bc8d261e1cc96e6f4aecb8fe" name="a88090567bc8d261e1cc96e6f4aecb8fe"></a>
-static function&#160;</td><td class="memItemRight"><b>Keplerian_to_point_and_velocity</b> (in K, in theta, in muS)</td></tr>
-<tr class="memitem:a8ee474105a759870b35046ae19fb6d64" id="r_a8ee474105a759870b35046ae19fb6d64"><td class="memItemLeft"><a id="a8ee474105a759870b35046ae19fb6d64" name="a8ee474105a759870b35046ae19fb6d64"></a>
-static function&#160;</td><td class="memItemRight"><b>from_Keplerian_to_Equinoctial</b> (in K, in varargin)</td></tr>
-<tr class="memitem:aa3ba6ce8a8bf75df86dfe67779594e04" id="r_aa3ba6ce8a8bf75df86dfe67779594e04"><td class="memItemLeft"><a id="aa3ba6ce8a8bf75df86dfe67779594e04" name="aa3ba6ce8a8bf75df86dfe67779594e04"></a>
-static function&#160;</td><td class="memItemRight"><b>from_equinoctial_to_Keplerian</b> (in EQ, in varargin)</td></tr>
-<tr class="memitem:a057681e5287a17ca8d68a4c26f4cb58d" id="r_a057681e5287a17ca8d68a4c26f4cb58d"><td class="memItemLeft"><a id="a057681e5287a17ca8d68a4c26f4cb58d" name="a057681e5287a17ca8d68a4c26f4cb58d"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_to_reference</b> (in EQ)</td></tr>
-<tr class="memitem:a53ae856fa632d46b2c2ee77b69f95e84" id="r_a53ae856fa632d46b2c2ee77b69f95e84"><td class="memItemLeft"><a id="a53ae856fa632d46b2c2ee77b69f95e84" name="a53ae856fa632d46b2c2ee77b69f95e84"></a>
-static function&#160;</td><td class="memItemRight"><b>Keplerian_to_reference</b> (in K)</td></tr>
-<tr class="memitem:a512bf3de3f602b611c3edc27f5953e0a" id="r_a512bf3de3f602b611c3edc27f5953e0a"><td class="memItemLeft"><a id="a512bf3de3f602b611c3edc27f5953e0a" name="a512bf3de3f602b611c3edc27f5953e0a"></a>
-static function&#160;</td><td class="memItemRight"><b>point_and_velocity_to_Frenet_RTN</b> (in P, in V)</td></tr>
-<tr class="memitem:a1df77945db087e79a4e7dcd76299a120" id="r_a1df77945db087e79a4e7dcd76299a120"><td class="memItemLeft"><a id="a1df77945db087e79a4e7dcd76299a120" name="a1df77945db087e79a4e7dcd76299a120"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_to_Frenet_RTN</b> (in EQ, in L)</td></tr>
-<tr class="memitem:a96db9c36e2cc3e7ee42e4c8eab6ebd27" id="r_a96db9c36e2cc3e7ee42e4c8eab6ebd27"><td class="memItemLeft"><a id="a96db9c36e2cc3e7ee42e4c8eab6ebd27" name="a96db9c36e2cc3e7ee42e4c8eab6ebd27"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_to_RTN_matrix</b> (in EQ, in L)</td></tr>
-<tr class="memitem:a67a5e464f2418cb2f7fc9cac5e932207" id="r_a67a5e464f2418cb2f7fc9cac5e932207"><td class="memItemLeft"><a id="a67a5e464f2418cb2f7fc9cac5e932207" name="a67a5e464f2418cb2f7fc9cac5e932207"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_Trtn_to_Txyz</b> (in EQ, in L, in Trtn)</td></tr>
-<tr class="memitem:a5005c365a72255b484d43f6fe544d891" id="r_a5005c365a72255b484d43f6fe544d891"><td class="memItemLeft"><a id="a5005c365a72255b484d43f6fe544d891" name="a5005c365a72255b484d43f6fe544d891"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_Txyz_to_Trtn</b> (in EQ, in L, in Txyz)</td></tr>
-<tr class="memitem:a188312587d64b5f5e53b5d32b9807eab" id="r_a188312587d64b5f5e53b5d32b9807eab"><td class="memItemLeft"><a id="a188312587d64b5f5e53b5d32b9807eab" name="a188312587d64b5f5e53b5d32b9807eab"></a>
-static function&#160;</td><td class="memItemRight"><b>point_and_velocity_Trtn_to_Txyz</b> (in P, in V, in Trtn)</td></tr>
-<tr class="memitem:af6a1b861c97be287c7fea992987f0064" id="r_af6a1b861c97be287c7fea992987f0064"><td class="memItemLeft"><a id="af6a1b861c97be287c7fea992987f0064" name="af6a1b861c97be287c7fea992987f0064"></a>
-static function&#160;</td><td class="memItemRight"><b>point_and_velocity_Txyz_to_Trtn</b> (in P, in V, in Txyz)</td></tr>
-<tr class="memitem:a1600ef44c5f7eddb59b6720c27dedb85" id="r_a1600ef44c5f7eddb59b6720c27dedb85"><td class="memItemLeft"><a id="a1600ef44c5f7eddb59b6720c27dedb85" name="a1600ef44c5f7eddb59b6720c27dedb85"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_matrix</b> (in EQ, in L, in muS)</td></tr>
-<tr class="memitem:a599d9effc26ca400849391dea08e9619" id="r_a599d9effc26ca400849391dea08e9619"><td class="memItemLeft"><a id="a599d9effc26ca400849391dea08e9619" name="a599d9effc26ca400849391dea08e9619"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_sanity_check</b> (in EQ)</td></tr>
-<tr class="memitem:a725edc42da704dfe550950f7c83d1d7d" id="r_a725edc42da704dfe550950f7c83d1d7d"><td class="memItemLeft"><a id="a725edc42da704dfe550950f7c83d1d7d" name="a725edc42da704dfe550950f7c83d1d7d"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_is_singular</b> (in EQ, in varargin)</td></tr>
-<tr class="memitem:a131414148a635e318641d7707f2443b7" id="r_a131414148a635e318641d7707f2443b7"><td class="memItemLeft"><a id="a131414148a635e318641d7707f2443b7" name="a131414148a635e318641d7707f2443b7"></a>
-static function&#160;</td><td class="memItemRight"><b>keplerian_sanity_check</b> (in K, in varargin)</td></tr>
-<tr class="memitem:a9a7eb16f02b4f275af02634a26107a4c" id="r_a9a7eb16f02b4f275af02634a26107a4c"><td class="memItemLeft"><a id="a9a7eb16f02b4f275af02634a26107a4c" name="a9a7eb16f02b4f275af02634a26107a4c"></a>
-static function&#160;</td><td class="memItemRight"><b>keplerian_is_singular</b> (in K, in varargin)</td></tr>
-<tr class="memitem:a00c6f2ec88f32177edfd39111a0157bb" id="r_a00c6f2ec88f32177edfd39111a0157bb"><td class="memItemLeft"><a id="a00c6f2ec88f32177edfd39111a0157bb" name="a00c6f2ec88f32177edfd39111a0157bb"></a>
-static function&#160;</td><td class="memItemRight"><b>equinoctial_info</b> (in EQ)</td></tr>
-<tr class="memitem:a09ee02206d42935eb093eb0ce1581a22" id="r_a09ee02206d42935eb093eb0ce1581a22"><td class="memItemLeft"><a id="a09ee02206d42935eb093eb0ce1581a22" name="a09ee02206d42935eb093eb0ce1581a22"></a>
-static function&#160;</td><td class="memItemRight"><b>keplerian_info</b> (in K)</td></tr>
+<tr class="memitem:af8f614b71debbf149ea0c04e1c987533" id="r_af8f614b71debbf149ea0c04e1c987533"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#af8f614b71debbf149ea0c04e1c987533">make_equinoctial</a> (in p, in f, in g, in h, in k, in varargin)</td></tr>
+<tr class="memitem:a1b3540c780a43057fd2ab5543bbdec18" id="r_a1b3540c780a43057fd2ab5543bbdec18"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a1b3540c780a43057fd2ab5543bbdec18">make_keplerian</a> (in a, in e, in i, in Omega, in omega)</td></tr>
+<tr class="memitem:ada971dbd1aab28611fc3f9e3e22ff695" id="r_ada971dbd1aab28611fc3f9e3e22ff695"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#ada971dbd1aab28611fc3f9e3e22ff695">mean_anomaly_to_E</a> (in M, in e)</td></tr>
+<tr class="memitem:ac23a3ed4835a6d0477671cd0908faeab" id="r_ac23a3ed4835a6d0477671cd0908faeab"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#ac23a3ed4835a6d0477671cd0908faeab">mean_anomaly_to_H</a> (in M, in e)</td></tr>
+<tr class="memitem:a4cd929d2a280b5f7160a6dd2006ab220" id="r_a4cd929d2a280b5f7160a6dd2006ab220"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a4cd929d2a280b5f7160a6dd2006ab220">eccentric_anomaly_to_true_anomaly</a> (in E, in e)</td></tr>
+<tr class="memitem:ae0e01d74bf1b1b52f5653d18ab375050" id="r_ae0e01d74bf1b1b52f5653d18ab375050"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#ae0e01d74bf1b1b52f5653d18ab375050">E_to_true_anomaly</a> (in E, in e)</td></tr>
+<tr class="memitem:a64179a2fd238606b26208d1e26162e8a" id="r_a64179a2fd238606b26208d1e26162e8a"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a64179a2fd238606b26208d1e26162e8a">H_to_true_anomaly</a> (in H, in e)</td></tr>
+<tr class="memitem:a7bd9fcc2a9e25a1ccba9a48eca576753" id="r_a7bd9fcc2a9e25a1ccba9a48eca576753"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a7bd9fcc2a9e25a1ccba9a48eca576753">true_anomaly_to_mean_anomaly</a> (in theta, in e)</td></tr>
+<tr class="memitem:a4be7626e6f1f1091663995b992b0519a" id="r_a4be7626e6f1f1091663995b992b0519a"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a4be7626e6f1f1091663995b992b0519a">true_anomaly_to_eccentric_anomaly</a> (in theta, in e)</td></tr>
+<tr class="memitem:ac979b4d4aef807c7f364bee9aa5865b0" id="r_ac979b4d4aef807c7f364bee9aa5865b0"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#ac979b4d4aef807c7f364bee9aa5865b0">eccentric_anomaly_to_mean_anomaly</a> (in E, in e)</td></tr>
+<tr class="memitem:af2ec27bc37499715d3cee41d2c6b3c7c" id="r_af2ec27bc37499715d3cee41d2c6b3c7c"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#af2ec27bc37499715d3cee41d2c6b3c7c">true_anomaly_to_H</a> (in theta, in e)</td></tr>
+<tr class="memitem:a325cd1fc9ed1402add3ddbb270efd274" id="r_a325cd1fc9ed1402add3ddbb270efd274"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a325cd1fc9ed1402add3ddbb270efd274">H_to_mean_anomaly</a> (in H, in e)</td></tr>
+<tr class="memitem:a08cd3e374e63bc05967e7a516ca1b81a" id="r_a08cd3e374e63bc05967e7a516ca1b81a"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a08cd3e374e63bc05967e7a516ca1b81a">mean_anomaly_to_true_anomaly</a> (in M, in e)</td></tr>
+<tr class="memitem:ab8037f818095abce361ee445a888dd6c" id="r_ab8037f818095abce361ee445a888dd6c"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#ab8037f818095abce361ee445a888dd6c">true_longitude_to_mean_longitude</a> (in EQ, in L)</td></tr>
+<tr class="memitem:a2598fae6cd54aca66fcb068fb13009df" id="r_a2598fae6cd54aca66fcb068fb13009df"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a2598fae6cd54aca66fcb068fb13009df">mean_longitude_to_true_longitude</a> (in EQ, in lambda)</td></tr>
+<tr class="memitem:aa38e53fbdd90cefcf2af3214f9110469" id="r_aa38e53fbdd90cefcf2af3214f9110469"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#aa38e53fbdd90cefcf2af3214f9110469">equinoctial_to_invariant_A</a> (in EQ)</td></tr>
+<tr class="memitem:a56e6108aefffa68fde10972aac649fe5" id="r_a56e6108aefffa68fde10972aac649fe5"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a56e6108aefffa68fde10972aac649fe5">equinoctial_to_invariant_E</a> (in EQ)</td></tr>
+<tr class="memitem:aea9f6ae4699b0e6a2d74088551d5bfb2" id="r_aea9f6ae4699b0e6a2d74088551d5bfb2"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#aea9f6ae4699b0e6a2d74088551d5bfb2">equinoctial_to_invariant_I</a> (in EQ)</td></tr>
+<tr class="memitem:a437965ee4378f32050d189c9ef2a73f9" id="r_a437965ee4378f32050d189c9ef2a73f9"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a437965ee4378f32050d189c9ef2a73f9">equinoctial_to_invariant_lowercase_omega</a> (in EQ)</td></tr>
+<tr class="memitem:aa85bea7896be5bb1703562f356fffa00" id="r_aa85bea7896be5bb1703562f356fffa00"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#aa85bea7896be5bb1703562f356fffa00">equinoctial_to_invariant_uppercase_Omega</a> (in EQ)</td></tr>
+<tr class="memitem:a2c9ac78886903f1164f3b52dd92ce66c" id="r_a2c9ac78886903f1164f3b52dd92ce66c"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a2c9ac78886903f1164f3b52dd92ce66c">equinoctial_to_apoapsis</a> (in EQ)</td></tr>
+<tr class="memitem:abba6232d83095c13a6c181d381af10ee" id="r_abba6232d83095c13a6c181d381af10ee"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#abba6232d83095c13a6c181d381af10ee">equinoctial_to_periapsis</a> (in EQ)</td></tr>
+<tr class="memitem:a0f02c23f4dd7081dd2a2a8f2bde6a32a" id="r_a0f02c23f4dd7081dd2a2a8f2bde6a32a"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a0f02c23f4dd7081dd2a2a8f2bde6a32a">equinoctial_to_orbit_energy</a> (in EQ, in muS)</td></tr>
+<tr class="memitem:a8116caa6e96f149d07244373a80790ea" id="r_a8116caa6e96f149d07244373a80790ea"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a8116caa6e96f149d07244373a80790ea">equinoctial_to_invariant_Lvec</a> (in EQ, in muS)</td></tr>
+<tr class="memitem:aea9eca55e39cac21bb935eac761c1f78" id="r_aea9eca55e39cac21bb935eac761c1f78"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#aea9eca55e39cac21bb935eac761c1f78">equinoctial_to_invariant_Avec</a> (in EQ, in muS)</td></tr>
+<tr class="memitem:a83eac45c8402245228737595a91a17ba" id="r_a83eac45c8402245228737595a91a17ba"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a83eac45c8402245228737595a91a17ba">invariant_to_equinoctial</a> (in L, in A, in muS, in retrograde)</td></tr>
+<tr class="memitem:a597beceefcc64f26b4ee99c0960602a7" id="r_a597beceefcc64f26b4ee99c0960602a7"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a597beceefcc64f26b4ee99c0960602a7">eccentricity_vector</a> (in P, in V, in muS)</td></tr>
+<tr class="memitem:ab69175ca88417aa3ed7f22f49346c61e" id="r_ab69175ca88417aa3ed7f22f49346c61e"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#ab69175ca88417aa3ed7f22f49346c61e">equinoctial_to_x</a> (in EQ, in L)</td></tr>
+<tr class="memitem:a8bbc348c6496277e2dcc171152b267b9" id="r_a8bbc348c6496277e2dcc171152b267b9"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a8bbc348c6496277e2dcc171152b267b9">equinoctial_to_y</a> (in EQ, in L)</td></tr>
+<tr class="memitem:ad91d9e93f0ad1111545fb7149ebb99a8" id="r_ad91d9e93f0ad1111545fb7149ebb99a8"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#ad91d9e93f0ad1111545fb7149ebb99a8">equinoctial_to_z</a> (in EQ, in L)</td></tr>
+<tr class="memitem:aa3c660c9e150aee6a6a5ad91ea975419" id="r_aa3c660c9e150aee6a6a5ad91ea975419"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#aa3c660c9e150aee6a6a5ad91ea975419">equinoctial_to_vx</a> (in EQ, in L, in muS)</td></tr>
+<tr class="memitem:a913c6d38d147945b6df5f73bb98d667c" id="r_a913c6d38d147945b6df5f73bb98d667c"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a913c6d38d147945b6df5f73bb98d667c">equinoctial_to_vy</a> (in EQ, in L, in muS)</td></tr>
+<tr class="memitem:a10e587984290060cabe666bbdcf4e063" id="r_a10e587984290060cabe666bbdcf4e063"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a10e587984290060cabe666bbdcf4e063">equinoctial_to_vz</a> (in EQ, in L, in muS)</td></tr>
+<tr class="memitem:a47747fa795c6af2d17c1d8a843140c5d" id="r_a47747fa795c6af2d17c1d8a843140c5d"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a47747fa795c6af2d17c1d8a843140c5d">equinoctial_to_radius</a> (in EQ, in L)</td></tr>
+<tr class="memitem:a8ec74629725062fb393b5e19574c4b59" id="r_a8ec74629725062fb393b5e19574c4b59"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a8ec74629725062fb393b5e19574c4b59">equinoctial_to_speed</a> (in EQ, in L, in muS)</td></tr>
+<tr class="memitem:a97c54b6d4e231cff8393950dd5a3c69d" id="r_a97c54b6d4e231cff8393950dd5a3c69d"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a97c54b6d4e231cff8393950dd5a3c69d">equinoctial_to_point</a> (in EQ, in L)</td></tr>
+<tr class="memitem:ac6ea7d59f3b43c701273955e2cb1b328" id="r_ac6ea7d59f3b43c701273955e2cb1b328"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#ac6ea7d59f3b43c701273955e2cb1b328">equinoctial_to_velocity</a> (in EQ, in L, in muS)</td></tr>
+<tr class="memitem:a41fcf1ea97fa9437a2326e27320b0248" id="r_a41fcf1ea97fa9437a2326e27320b0248"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a41fcf1ea97fa9437a2326e27320b0248">equinoctial_to_point_and_velocity</a> (in EQ, in L, in muS)</td></tr>
+<tr class="memitem:a3b46a19dde718de991c17c9b2dd3ddfd" id="r_a3b46a19dde718de991c17c9b2dd3ddfd"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a3b46a19dde718de991c17c9b2dd3ddfd">point_and_velocity_to_Equinoctial_and_Keplerian</a> (in P, in V, in muS)</td></tr>
+<tr class="memitem:a88090567bc8d261e1cc96e6f4aecb8fe" id="r_a88090567bc8d261e1cc96e6f4aecb8fe"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a88090567bc8d261e1cc96e6f4aecb8fe">Keplerian_to_point_and_velocity</a> (in K, in theta, in muS)</td></tr>
+<tr class="memitem:a8ee474105a759870b35046ae19fb6d64" id="r_a8ee474105a759870b35046ae19fb6d64"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a8ee474105a759870b35046ae19fb6d64">from_Keplerian_to_Equinoctial</a> (in K, in varargin)</td></tr>
+<tr class="memitem:aa3ba6ce8a8bf75df86dfe67779594e04" id="r_aa3ba6ce8a8bf75df86dfe67779594e04"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#aa3ba6ce8a8bf75df86dfe67779594e04">from_equinoctial_to_Keplerian</a> (in EQ, in varargin)</td></tr>
+<tr class="memitem:a057681e5287a17ca8d68a4c26f4cb58d" id="r_a057681e5287a17ca8d68a4c26f4cb58d"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a057681e5287a17ca8d68a4c26f4cb58d">equinoctial_to_reference</a> (in EQ)</td></tr>
+<tr class="memitem:a53ae856fa632d46b2c2ee77b69f95e84" id="r_a53ae856fa632d46b2c2ee77b69f95e84"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a53ae856fa632d46b2c2ee77b69f95e84">Keplerian_to_reference</a> (in K)</td></tr>
+<tr class="memitem:a512bf3de3f602b611c3edc27f5953e0a" id="r_a512bf3de3f602b611c3edc27f5953e0a"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a512bf3de3f602b611c3edc27f5953e0a">point_and_velocity_to_Frenet_RTN</a> (in P, in V)</td></tr>
+<tr class="memitem:a1df77945db087e79a4e7dcd76299a120" id="r_a1df77945db087e79a4e7dcd76299a120"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a1df77945db087e79a4e7dcd76299a120">equinoctial_to_Frenet_RTN</a> (in EQ, in L)</td></tr>
+<tr class="memitem:a96db9c36e2cc3e7ee42e4c8eab6ebd27" id="r_a96db9c36e2cc3e7ee42e4c8eab6ebd27"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a96db9c36e2cc3e7ee42e4c8eab6ebd27">equinoctial_to_RTN_matrix</a> (in EQ, in L)</td></tr>
+<tr class="memitem:a67a5e464f2418cb2f7fc9cac5e932207" id="r_a67a5e464f2418cb2f7fc9cac5e932207"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a67a5e464f2418cb2f7fc9cac5e932207">equinoctial_Trtn_to_Txyz</a> (in EQ, in L, in Trtn)</td></tr>
+<tr class="memitem:a5005c365a72255b484d43f6fe544d891" id="r_a5005c365a72255b484d43f6fe544d891"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a5005c365a72255b484d43f6fe544d891">equinoctial_Txyz_to_Trtn</a> (in EQ, in L, in Txyz)</td></tr>
+<tr class="memitem:a188312587d64b5f5e53b5d32b9807eab" id="r_a188312587d64b5f5e53b5d32b9807eab"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a188312587d64b5f5e53b5d32b9807eab">point_and_velocity_Trtn_to_Txyz</a> (in P, in V, in Trtn)</td></tr>
+<tr class="memitem:af6a1b861c97be287c7fea992987f0064" id="r_af6a1b861c97be287c7fea992987f0064"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#af6a1b861c97be287c7fea992987f0064">point_and_velocity_Txyz_to_Trtn</a> (in P, in V, in Txyz)</td></tr>
+<tr class="memitem:a1600ef44c5f7eddb59b6720c27dedb85" id="r_a1600ef44c5f7eddb59b6720c27dedb85"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a1600ef44c5f7eddb59b6720c27dedb85">equinoctial_matrix</a> (in EQ, in L, in muS)</td></tr>
+<tr class="memitem:a599d9effc26ca400849391dea08e9619" id="r_a599d9effc26ca400849391dea08e9619"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a599d9effc26ca400849391dea08e9619">equinoctial_sanity_check</a> (in EQ)</td></tr>
+<tr class="memitem:a725edc42da704dfe550950f7c83d1d7d" id="r_a725edc42da704dfe550950f7c83d1d7d"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a725edc42da704dfe550950f7c83d1d7d">equinoctial_is_singular</a> (in EQ, in varargin)</td></tr>
+<tr class="memitem:a131414148a635e318641d7707f2443b7" id="r_a131414148a635e318641d7707f2443b7"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a131414148a635e318641d7707f2443b7">keplerian_sanity_check</a> (in K, in varargin)</td></tr>
+<tr class="memitem:a9a7eb16f02b4f275af02634a26107a4c" id="r_a9a7eb16f02b4f275af02634a26107a4c"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a9a7eb16f02b4f275af02634a26107a4c">keplerian_is_singular</a> (in K, in varargin)</td></tr>
+<tr class="memitem:a00c6f2ec88f32177edfd39111a0157bb" id="r_a00c6f2ec88f32177edfd39111a0157bb"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a00c6f2ec88f32177edfd39111a0157bb">equinoctial_info</a> (in EQ)</td></tr>
+<tr class="memitem:a09ee02206d42935eb093eb0ce1581a22" id="r_a09ee02206d42935eb093eb0ce1581a22"><td class="memItemLeft">static function&#160;</td><td class="memItemRight"><a class="el" href="#a09ee02206d42935eb093eb0ce1581a22">keplerian_info</a> (in K)</td></tr>
 </table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Keplerian orbits: anomalies, element conversions, RTN frames.</p>
+<p>Static functions (nothing to instantiate) wrapping the free functions of include/Astro/Kepler.hxx. Example:</p>
+<p>K = <a class="el" href="#a1b3540c780a43057fd2ab5543bbdec18">AstroKepler.make_keplerian</a>( 1.5, 0.1, 0.2, 0.3, 0.4 ); EQ = AstroKepler.from_Keplerian_to_Equinoctial( K ); [P,V] = <a class="el" href="#a41fcf1ea97fa9437a2326e27320b0248">AstroKepler.equinoctial_to_point_and_velocity</a>( EQ, 1.2, <a class="el" href="class_astro_units.html#a90dd516a9d169218304c6780346f17e6" title="Gravitational parameter of the Sun [UA^3/day^2].">AstroUnits.muSun_UA3DAY2</a> );</p>
+<p>Conventions</p>
+<ul>
+<li>Equinoctial elements: struct EQ with fields p, f, g, h, k and retrograde (see <a class="el" href="#af8f614b71debbf149ea0c04e1c987533">AstroKepler.make_equinoctial</a>); Keplerian elements: struct K with fields a, e, i, Omega, omega (see <a class="el" href="#a1b3540c780a43057fd2ab5543bbdec18">AstroKepler.make_keplerian</a>). The fields of the structs can be vectors: the functions are then evaluated item by item (a scalar field or argument is repeated).</li>
+<li>Vectors are 3 x N matrices (one column for each item); a 3 x 3 matrix is 3 x 3 x N for N &gt; 1. Angles are in radians; muS is the gravitational parameter of the attractor, in units consistent with lengths and times.</li>
+</ul>
+<p>See also <a class="el" href="class_astro.html">Astro</a>, <a class="el" href="class_astro_dynamics.html">AstroDynamics</a>, <a class="el" href="class_astro_units.html">AstroUnits</a>. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="ae0e01d74bf1b1b52f5653d18ab375050" name="ae0e01d74bf1b1b52f5653d18ab375050"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0e01d74bf1b1b52f5653d18ab375050">&#9670;&#160;</a></span>E_to_true_anomaly()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::E_to_true_anomaly </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>E</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>e</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Convert the eccentric anomaly E into the true anomaly theta.</p>
+<p>res = AstroKepler.E_to_true_anomaly( E, e )</p>
+<p>E [rad] and the eccentricity e are arrays of the same size or one of them is a scalar. Intended for elliptic (e&lt;1) orbits; the range of the result and the treatment of the revolutions are those of the C++ function (see include/Astro/Kepler.hxx). </p>
+
+</div>
+</div>
+<a id="ac979b4d4aef807c7f364bee9aa5865b0" name="ac979b4d4aef807c7f364bee9aa5865b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac979b4d4aef807c7f364bee9aa5865b0">&#9670;&#160;</a></span>eccentric_anomaly_to_mean_anomaly()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::eccentric_anomaly_to_mean_anomaly </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>E</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>e</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Convert the eccentric anomaly E into the mean anomaly M.</p>
+<p>res = AstroKepler.eccentric_anomaly_to_mean_anomaly( E, e )</p>
+<p>E [rad] and the eccentricity e are arrays of the same size or one of them is a scalar. Intended for elliptic (e&lt;1) orbits; the range of the result and the treatment of the revolutions are those of the C++ function (see include/Astro/Kepler.hxx). </p>
+
+</div>
+</div>
+<a id="a4cd929d2a280b5f7160a6dd2006ab220" name="a4cd929d2a280b5f7160a6dd2006ab220"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4cd929d2a280b5f7160a6dd2006ab220">&#9670;&#160;</a></span>eccentric_anomaly_to_true_anomaly()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::eccentric_anomaly_to_true_anomaly </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>E</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>e</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Convert the eccentric anomaly E into the true anomaly theta.</p>
+<p>res = AstroKepler.eccentric_anomaly_to_true_anomaly( E, e )</p>
+<p>E [rad] and the eccentricity e are arrays of the same size or one of them is a scalar. Intended for elliptic (e&lt;1) orbits; the range of the result and the treatment of the revolutions are those of the C++ function (see include/Astro/Kepler.hxx). </p>
+
+</div>
+</div>
+<a id="a597beceefcc64f26b4ee99c0960602a7" name="a597beceefcc64f26b4ee99c0960602a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a597beceefcc64f26b4ee99c0960602a7">&#9670;&#160;</a></span>eccentricity_vector()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::eccentricity_vector </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>P</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>V</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>muS</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Eccentricity vector of the orbit through the state (P,V).</p>
+<p>e = AstroKepler.eccentricity_vector( P, V, muS )</p>
+<p>P and V are 3 x N position and velocity; the result is 3 x N. </p>
+
+</div>
+</div>
+<a id="a00c6f2ec88f32177edfd39111a0157bb" name="a00c6f2ec88f32177edfd39111a0157bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00c6f2ec88f32177edfd39111a0157bb">&#9670;&#160;</a></span>equinoctial_info()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_info </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Text describing the equinoctial elements.</p>
+<p>txt = AstroKepler.equinoctial_info( EQ )</p>
+<p>EQ must contain a single set of elements. </p>
+
+</div>
+</div>
+<a id="a725edc42da704dfe550950f7c83d1d7d" name="a725edc42da704dfe550950f7c83d1d7d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a725edc42da704dfe550950f7c83d1d7d">&#9670;&#160;</a></span>equinoctial_is_singular()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_is_singular </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>varargin</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>True if the equinoctial representation is (nearly) singular.</p>
+<p>res = AstroKepler.equinoctial_is_singular( EQ [, tol_i] )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). tol_i is the tolerance on the inclination (default 1e-8). </p>
+
+</div>
+</div>
+<a id="a1600ef44c5f7eddb59b6720c27dedb85" name="a1600ef44c5f7eddb59b6720c27dedb85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1600ef44c5f7eddb59b6720c27dedb85">&#9670;&#160;</a></span>equinoctial_matrix()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_matrix </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>L</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>muS</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Matrix of the Gauss variational equations in equinoctial elements.</p>
+<p>[A,b] = AstroKepler.equinoctial_matrix( EQ, L, muS )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). A is 6 x 3 (6 x 3 x N for N &gt; 1): d(p,f,g,h,k,L)/dt = A*Trtn + [0;0;0;0;0;b] where Trtn is the acceleration in the RTN frame. </p>
+
+</div>
+</div>
+<a id="a599d9effc26ca400849391dea08e9619" name="a599d9effc26ca400849391dea08e9619"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a599d9effc26ca400849391dea08e9619">&#9670;&#160;</a></span>equinoctial_sanity_check()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_sanity_check </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>True if the equinoctial elements are finite and admissible.</p>
+<p>ok = AstroKepler.equinoctial_sanity_check( EQ )</p>
+<p>Checks p&gt;0, f^2+g^2&lt;1 and that all the elements are finite. EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). </p>
+
+</div>
+</div>
+<a id="a2c9ac78886903f1164f3b52dd92ce66c" name="a2c9ac78886903f1164f3b52dd92ce66c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c9ac78886903f1164f3b52dd92ce66c">&#9670;&#160;</a></span>equinoctial_to_apoapsis()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_to_apoapsis </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Equinoctial elements to the apoapsis distance p/(1-e).</p>
+<p>res = AstroKepler.equinoctial_to_apoapsis( EQ )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). </p>
+
+</div>
+</div>
+<a id="a1df77945db087e79a4e7dcd76299a120" name="a1df77945db087e79a4e7dcd76299a120"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1df77945db087e79a4e7dcd76299a120">&#9670;&#160;</a></span>equinoctial_to_Frenet_RTN()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_to_Frenet_RTN </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>L</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Radial, transversal and normal unit vectors from the elements.</p>
+<p>[Dr,Dt,Dn] = AstroKepler.equinoctial_to_Frenet_RTN( EQ, L )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). Dr, Dt, Dn are 3 x N. </p>
+
+</div>
+</div>
+<a id="aa38e53fbdd90cefcf2af3214f9110469" name="aa38e53fbdd90cefcf2af3214f9110469"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa38e53fbdd90cefcf2af3214f9110469">&#9670;&#160;</a></span>equinoctial_to_invariant_A()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_to_invariant_A </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Equinoctial elements to the invariant A.</p>
+<p>res = AstroKepler.equinoctial_to_invariant_A( EQ )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). </p>
+
+</div>
+</div>
+<a id="aea9eca55e39cac21bb935eac761c1f78" name="aea9eca55e39cac21bb935eac761c1f78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea9eca55e39cac21bb935eac761c1f78">&#9670;&#160;</a></span>equinoctial_to_invariant_Avec()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_to_invariant_Avec </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>muS</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Invariant Laplace-Runge-Lenz (eccentricity) vector from the equinoctial elements.</p>
+<p>res = AstroKepler.equinoctial_to_invariant_Avec( EQ, muS )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). The result is 3 x N. </p>
+
+</div>
+</div>
+<a id="a56e6108aefffa68fde10972aac649fe5" name="a56e6108aefffa68fde10972aac649fe5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56e6108aefffa68fde10972aac649fe5">&#9670;&#160;</a></span>equinoctial_to_invariant_E()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_to_invariant_E </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Equinoctial elements to the invariant E.</p>
+<p>res = AstroKepler.equinoctial_to_invariant_E( EQ )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). </p>
+
+</div>
+</div>
+<a id="aea9f6ae4699b0e6a2d74088551d5bfb2" name="aea9f6ae4699b0e6a2d74088551d5bfb2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea9f6ae4699b0e6a2d74088551d5bfb2">&#9670;&#160;</a></span>equinoctial_to_invariant_I()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_to_invariant_I </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Equinoctial elements to the invariant I.</p>
+<p>res = AstroKepler.equinoctial_to_invariant_I( EQ )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). </p>
+
+</div>
+</div>
+<a id="a437965ee4378f32050d189c9ef2a73f9" name="a437965ee4378f32050d189c9ef2a73f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a437965ee4378f32050d189c9ef2a73f9">&#9670;&#160;</a></span>equinoctial_to_invariant_lowercase_omega()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_to_invariant_lowercase_omega </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Equinoctial elements to the invariant lowercase omega (argument of the periapsis).</p>
+<p>res = AstroKepler.equinoctial_to_invariant_lowercase_omega( EQ )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). </p>
+
+</div>
+</div>
+<a id="a8116caa6e96f149d07244373a80790ea" name="a8116caa6e96f149d07244373a80790ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8116caa6e96f149d07244373a80790ea">&#9670;&#160;</a></span>equinoctial_to_invariant_Lvec()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_to_invariant_Lvec </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>muS</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Invariant angular momentum vector from the equinoctial elements.</p>
+<p>res = AstroKepler.equinoctial_to_invariant_Lvec( EQ, muS )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). The result is 3 x N. </p>
+
+</div>
+</div>
+<a id="aa85bea7896be5bb1703562f356fffa00" name="aa85bea7896be5bb1703562f356fffa00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa85bea7896be5bb1703562f356fffa00">&#9670;&#160;</a></span>equinoctial_to_invariant_uppercase_Omega()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_to_invariant_uppercase_Omega </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Equinoctial elements to the invariant uppercase Omega (longitude of the node).</p>
+<p>res = AstroKepler.equinoctial_to_invariant_uppercase_Omega( EQ )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). </p>
+
+</div>
+</div>
+<a id="a0f02c23f4dd7081dd2a2a8f2bde6a32a" name="a0f02c23f4dd7081dd2a2a8f2bde6a32a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f02c23f4dd7081dd2a2a8f2bde6a32a">&#9670;&#160;</a></span>equinoctial_to_orbit_energy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_to_orbit_energy </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>muS</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Specific orbital energy -muS/(2a).</p>
+<p>E = AstroKepler.equinoctial_to_orbit_energy( EQ, muS )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). </p>
+
+</div>
+</div>
+<a id="abba6232d83095c13a6c181d381af10ee" name="abba6232d83095c13a6c181d381af10ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abba6232d83095c13a6c181d381af10ee">&#9670;&#160;</a></span>equinoctial_to_periapsis()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_to_periapsis </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Equinoctial elements to the periapsis distance p/(1+e).</p>
+<p>res = AstroKepler.equinoctial_to_periapsis( EQ )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). </p>
+
+</div>
+</div>
+<a id="a97c54b6d4e231cff8393950dd5a3c69d" name="a97c54b6d4e231cff8393950dd5a3c69d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97c54b6d4e231cff8393950dd5a3c69d">&#9670;&#160;</a></span>equinoctial_to_point()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_to_point </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>L</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Position from the equinoctial elements and the true longitude.</p>
+<p>P = AstroKepler.equinoctial_to_point( EQ, L )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). The result is 3 x N. </p>
+
+</div>
+</div>
+<a id="a41fcf1ea97fa9437a2326e27320b0248" name="a41fcf1ea97fa9437a2326e27320b0248"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41fcf1ea97fa9437a2326e27320b0248">&#9670;&#160;</a></span>equinoctial_to_point_and_velocity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_to_point_and_velocity </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>L</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>muS</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Position and velocity from the equinoctial elements.</p>
+<p>[P,V] = AstroKepler.equinoctial_to_point_and_velocity( EQ, L, muS )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). P and V are 3 x N. </p>
+
+</div>
+</div>
+<a id="a47747fa795c6af2d17c1d8a843140c5d" name="a47747fa795c6af2d17c1d8a843140c5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47747fa795c6af2d17c1d8a843140c5d">&#9670;&#160;</a></span>equinoctial_to_radius()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_to_radius </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>L</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Equinoctial elements to the distance from the attractor.</p>
+<p>res = AstroKepler.equinoctial_to_radius( EQ, L )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). L is the true longitude [rad]. </p>
+
+</div>
+</div>
+<a id="a057681e5287a17ca8d68a4c26f4cb58d" name="a057681e5287a17ca8d68a4c26f4cb58d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a057681e5287a17ca8d68a4c26f4cb58d">&#9670;&#160;</a></span>equinoctial_to_reference()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_to_reference </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Unit vectors (f,g,w) of the equinoctial reference frame.</p>
+<p>[f,g,w] = AstroKepler.equinoctial_to_reference( EQ )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). f, g, w are 3 x N, expressed in the inertial frame. </p>
+
+</div>
+</div>
+<a id="a96db9c36e2cc3e7ee42e4c8eab6ebd27" name="a96db9c36e2cc3e7ee42e4c8eab6ebd27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96db9c36e2cc3e7ee42e4c8eab6ebd27">&#9670;&#160;</a></span>equinoctial_to_RTN_matrix()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_to_RTN_matrix </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>L</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Rotation matrix whose rows are Dr, Dt, Dn.</p>
+<p>R = AstroKepler.equinoctial_to_RTN_matrix( EQ, L )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). R is 3 x 3 (3 x 3 x N for N &gt; 1); the rows are the unit vectors (radial, transversal, normal) in the inertial frame: Trtn = R*Txyz, Txyz = R'*Trtn. </p>
+
+</div>
+</div>
+<a id="a8ec74629725062fb393b5e19574c4b59" name="a8ec74629725062fb393b5e19574c4b59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ec74629725062fb393b5e19574c4b59">&#9670;&#160;</a></span>equinoctial_to_speed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_to_speed </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>L</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>muS</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Equinoctial elements to the speed |v|.</p>
+<p>res = AstroKepler.equinoctial_to_speed( EQ, L, muS )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). L is the true longitude [rad]. muS is the gravitational parameter. </p>
+
+</div>
+</div>
+<a id="ac6ea7d59f3b43c701273955e2cb1b328" name="ac6ea7d59f3b43c701273955e2cb1b328"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6ea7d59f3b43c701273955e2cb1b328">&#9670;&#160;</a></span>equinoctial_to_velocity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_to_velocity </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>L</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>muS</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Velocity vector from the equinoctial elements.</p>
+<p>V = AstroKepler.equinoctial_to_velocity( EQ, L, muS )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). The result is 3 x N (use equinoctial_to_speed for |v|). </p>
+
+</div>
+</div>
+<a id="aa3c660c9e150aee6a6a5ad91ea975419" name="aa3c660c9e150aee6a6a5ad91ea975419"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3c660c9e150aee6a6a5ad91ea975419">&#9670;&#160;</a></span>equinoctial_to_vx()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_to_vx </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>L</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>muS</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Equinoctial elements to the x component of the velocity.</p>
+<p>res = AstroKepler.equinoctial_to_vx( EQ, L, muS )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). L is the true longitude [rad]. muS is the gravitational parameter. </p>
+
+</div>
+</div>
+<a id="a913c6d38d147945b6df5f73bb98d667c" name="a913c6d38d147945b6df5f73bb98d667c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a913c6d38d147945b6df5f73bb98d667c">&#9670;&#160;</a></span>equinoctial_to_vy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_to_vy </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>L</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>muS</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Equinoctial elements to the y component of the velocity.</p>
+<p>res = AstroKepler.equinoctial_to_vy( EQ, L, muS )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). L is the true longitude [rad]. muS is the gravitational parameter. </p>
+
+</div>
+</div>
+<a id="a10e587984290060cabe666bbdcf4e063" name="a10e587984290060cabe666bbdcf4e063"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10e587984290060cabe666bbdcf4e063">&#9670;&#160;</a></span>equinoctial_to_vz()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_to_vz </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>L</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>muS</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Equinoctial elements to the z component of the velocity.</p>
+<p>res = AstroKepler.equinoctial_to_vz( EQ, L, muS )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). L is the true longitude [rad]. muS is the gravitational parameter. </p>
+
+</div>
+</div>
+<a id="ab69175ca88417aa3ed7f22f49346c61e" name="ab69175ca88417aa3ed7f22f49346c61e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab69175ca88417aa3ed7f22f49346c61e">&#9670;&#160;</a></span>equinoctial_to_x()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_to_x </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>L</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Equinoctial elements to the x component of the position.</p>
+<p>res = AstroKepler.equinoctial_to_x( EQ, L )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). L is the true longitude [rad]. </p>
+
+</div>
+</div>
+<a id="a8bbc348c6496277e2dcc171152b267b9" name="a8bbc348c6496277e2dcc171152b267b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8bbc348c6496277e2dcc171152b267b9">&#9670;&#160;</a></span>equinoctial_to_y()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_to_y </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>L</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Equinoctial elements to the y component of the position.</p>
+<p>res = AstroKepler.equinoctial_to_y( EQ, L )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). L is the true longitude [rad]. </p>
+
+</div>
+</div>
+<a id="ad91d9e93f0ad1111545fb7149ebb99a8" name="ad91d9e93f0ad1111545fb7149ebb99a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad91d9e93f0ad1111545fb7149ebb99a8">&#9670;&#160;</a></span>equinoctial_to_z()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_to_z </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>L</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Equinoctial elements to the z component of the position.</p>
+<p>res = AstroKepler.equinoctial_to_z( EQ, L )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). L is the true longitude [rad]. </p>
+
+</div>
+</div>
+<a id="a67a5e464f2418cb2f7fc9cac5e932207" name="a67a5e464f2418cb2f7fc9cac5e932207"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67a5e464f2418cb2f7fc9cac5e932207">&#9670;&#160;</a></span>equinoctial_Trtn_to_Txyz()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_Trtn_to_Txyz </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>L</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>Trtn</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Transform a vector from RTN components to inertial components (orbit given by EQ,L).</p>
+<p>Txyz = AstroKepler.equinoctial_Trtn_to_Txyz( EQ, L, Trtn )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). Trtn is 3 x N, the result is 3 x N. </p>
+
+</div>
+</div>
+<a id="a5005c365a72255b484d43f6fe544d891" name="a5005c365a72255b484d43f6fe544d891"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5005c365a72255b484d43f6fe544d891">&#9670;&#160;</a></span>equinoctial_Txyz_to_Trtn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::equinoctial_Txyz_to_Trtn </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>L</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>Txyz</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Transform a vector from inertial components to RTN components (orbit given by EQ,L).</p>
+<p>Trtn = AstroKepler.equinoctial_Txyz_to_Trtn( EQ, L, Txyz )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). Txyz is 3 x N, the result is 3 x N. </p>
+
+</div>
+</div>
+<a id="aa3ba6ce8a8bf75df86dfe67779594e04" name="aa3ba6ce8a8bf75df86dfe67779594e04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3ba6ce8a8bf75df86dfe67779594e04">&#9670;&#160;</a></span>from_equinoctial_to_Keplerian()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::from_equinoctial_to_Keplerian </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>varargin</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Equinoctial elements to Keplerian elements.</p>
+<p>K = AstroKepler.from_equinoctial_to_Keplerian( EQ ) [K,theta] = AstroKepler.from_equinoctial_to_Keplerian( EQ, L )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). With L (true longitude [rad]) the true anomaly theta is also returned. </p>
+
+</div>
+</div>
+<a id="a8ee474105a759870b35046ae19fb6d64" name="a8ee474105a759870b35046ae19fb6d64"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ee474105a759870b35046ae19fb6d64">&#9670;&#160;</a></span>from_Keplerian_to_Equinoctial()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::from_Keplerian_to_Equinoctial </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>K</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>varargin</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Keplerian elements to equinoctial elements.</p>
+<p>EQ = AstroKepler.from_Keplerian_to_Equinoctial( K ) [EQ,L] = AstroKepler.from_Keplerian_to_Equinoctial( K, theta )</p>
+<p>K is a struct with the Keplerian elements (fields a,e,i,Omega,omega); the fields can be scalars or vectors (a scalar field is repeated). With theta (true anomaly [rad]) the true longitude L is also returned. </p>
+
+</div>
+</div>
+<a id="a325cd1fc9ed1402add3ddbb270efd274" name="a325cd1fc9ed1402add3ddbb270efd274"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a325cd1fc9ed1402add3ddbb270efd274">&#9670;&#160;</a></span>H_to_mean_anomaly()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::H_to_mean_anomaly </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>H</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>e</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Convert the hyperbolic anomaly H into the mean anomaly M.</p>
+<p>res = AstroKepler.H_to_mean_anomaly( H, e )</p>
+<p>H [rad] and the eccentricity e are arrays of the same size or one of them is a scalar. Intended for hyperbolic (e&gt;1) orbits; the range of the result and the treatment of the revolutions are those of the C++ function (see include/Astro/Kepler.hxx). </p>
+
+</div>
+</div>
+<a id="a64179a2fd238606b26208d1e26162e8a" name="a64179a2fd238606b26208d1e26162e8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64179a2fd238606b26208d1e26162e8a">&#9670;&#160;</a></span>H_to_true_anomaly()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::H_to_true_anomaly </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>H</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>e</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Convert the hyperbolic anomaly H into the true anomaly theta.</p>
+<p>res = AstroKepler.H_to_true_anomaly( H, e )</p>
+<p>H [rad] and the eccentricity e are arrays of the same size or one of them is a scalar. Intended for hyperbolic (e&gt;1) orbits; the range of the result and the treatment of the revolutions are those of the C++ function (see include/Astro/Kepler.hxx). </p>
+
+</div>
+</div>
+<a id="a83eac45c8402245228737595a91a17ba" name="a83eac45c8402245228737595a91a17ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83eac45c8402245228737595a91a17ba">&#9670;&#160;</a></span>invariant_to_equinoctial()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::invariant_to_equinoctial </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>L</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>A</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>muS</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>retrograde</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Equinoctial elements from the invariant vectors.</p>
+<p>EQ = AstroKepler.invariant_to_equinoctial( L, A, muS, retrograde )</p>
+<p>L and A are 3 x N invariant vectors (see equinoctial_to_invariant_Lvec and equinoctial_to_invariant_Avec); retrograde selects the representation. The result is a struct EQ. </p>
+
+</div>
+</div>
+<a id="a09ee02206d42935eb093eb0ce1581a22" name="a09ee02206d42935eb093eb0ce1581a22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09ee02206d42935eb093eb0ce1581a22">&#9670;&#160;</a></span>keplerian_info()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::keplerian_info </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>K</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Text describing the Keplerian elements.</p>
+<p>txt = AstroKepler.keplerian_info( K )</p>
+<p>K must contain a single set of elements; the angles are printed in radians and degrees. </p>
+
+</div>
+</div>
+<a id="a9a7eb16f02b4f275af02634a26107a4c" name="a9a7eb16f02b4f275af02634a26107a4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a7eb16f02b4f275af02634a26107a4c">&#9670;&#160;</a></span>keplerian_is_singular()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::keplerian_is_singular </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>K</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>varargin</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>True if the Keplerian elements are (nearly) singular.</p>
+<p>res = AstroKepler.keplerian_is_singular( K [, tol_i [, tol_e]] )</p>
+<p>K is a struct with the Keplerian elements (fields a,e,i,Omega,omega); the fields can be scalars or vectors (a scalar field is repeated). Singular: sin(i), e or e-1 smaller than the tolerances (default 1e-8). </p>
+
+</div>
+</div>
+<a id="a131414148a635e318641d7707f2443b7" name="a131414148a635e318641d7707f2443b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a131414148a635e318641d7707f2443b7">&#9670;&#160;</a></span>keplerian_sanity_check()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::keplerian_sanity_check </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>K</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>varargin</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>True if the Keplerian elements are finite and admissible.</p>
+<p>ok = AstroKepler.keplerian_sanity_check( K [, allow_hyperbolic] )</p>
+<p>K is a struct with the Keplerian elements (fields a,e,i,Omega,omega); the fields can be scalars or vectors (a scalar field is repeated). With allow_hyperbolic = true the hyperbolic orbits (a&lt;0, e&gt;1) are accepted. </p>
+
+</div>
+</div>
+<a id="a88090567bc8d261e1cc96e6f4aecb8fe" name="a88090567bc8d261e1cc96e6f4aecb8fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a88090567bc8d261e1cc96e6f4aecb8fe">&#9670;&#160;</a></span>Keplerian_to_point_and_velocity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::Keplerian_to_point_and_velocity </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>K</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>theta</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>muS</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Cartesian state from the Keplerian elements and the true anomaly.</p>
+<p>[P,V] = AstroKepler.Keplerian_to_point_and_velocity( K, theta, muS )</p>
+<p>K is a struct with the Keplerian elements (fields a,e,i,Omega,omega); the fields can be scalars or vectors (a scalar field is repeated). theta is the true anomaly [rad]. </p>
+
+</div>
+</div>
+<a id="a53ae856fa632d46b2c2ee77b69f95e84" name="a53ae856fa632d46b2c2ee77b69f95e84"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53ae856fa632d46b2c2ee77b69f95e84">&#9670;&#160;</a></span>Keplerian_to_reference()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::Keplerian_to_reference </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>K</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Unit vectors (X,Y,Z) of the orbital reference frame.</p>
+<p>[X,Y,Z] = AstroKepler.Keplerian_to_reference( K )</p>
+<p>K is a struct with the Keplerian elements (fields a,e,i,Omega,omega); the fields can be scalars or vectors (a scalar field is repeated). X (towards the periapsis), Y and Z (normal) are 3 x N. </p>
+
+</div>
+</div>
+<a id="af8f614b71debbf149ea0c04e1c987533" name="af8f614b71debbf149ea0c04e1c987533"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8f614b71debbf149ea0c04e1c987533">&#9670;&#160;</a></span>make_equinoctial()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::make_equinoctial </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>f</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>h</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>k</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>varargin</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Struct with the equinoctial elements.</p>
+<p>EQ = AstroKepler.make_equinoctial( p, f, g, h, k [, retrograde] )</p>
+<p>The struct has the fields p, f, g, h, k and retrograde (logical, default false). p = a(1-e^2), f = e cos(omega+I Omega), g = e sin(omega+I Omega), h = tan^I(i/2) cos(Omega), k = tan^I(i/2) sin(Omega), I = +1 (prograde) or -1 (retrograde). </p>
+
+</div>
+</div>
+<a id="a1b3540c780a43057fd2ab5543bbdec18" name="a1b3540c780a43057fd2ab5543bbdec18"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b3540c780a43057fd2ab5543bbdec18">&#9670;&#160;</a></span>make_keplerian()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::make_keplerian </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>e</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>i</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>Omega</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>omega</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Struct with the Keplerian elements.</p>
+<p>K = AstroKepler.make_keplerian( a, e, i, Omega, omega )</p>
+<p>a: semi-major axis (negative for hyperbolic orbits); e: eccentricity; i: inclination [rad]; Omega: longitude of the ascending node [rad]; omega: argument of the periapsis [rad]. </p>
+
+</div>
+</div>
+<a id="ada971dbd1aab28611fc3f9e3e22ff695" name="ada971dbd1aab28611fc3f9e3e22ff695"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada971dbd1aab28611fc3f9e3e22ff695">&#9670;&#160;</a></span>mean_anomaly_to_E()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::mean_anomaly_to_E </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>M</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>e</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Convert the mean anomaly M into the eccentric anomaly E.</p>
+<p>res = AstroKepler.mean_anomaly_to_E( M, e )</p>
+<p>M [rad] and the eccentricity e are arrays of the same size or one of them is a scalar. Intended for elliptic (e&lt;1) orbits; the range of the result and the treatment of the revolutions are those of the C++ function (see include/Astro/Kepler.hxx). </p>
+
+</div>
+</div>
+<a id="ac23a3ed4835a6d0477671cd0908faeab" name="ac23a3ed4835a6d0477671cd0908faeab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac23a3ed4835a6d0477671cd0908faeab">&#9670;&#160;</a></span>mean_anomaly_to_H()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::mean_anomaly_to_H </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>M</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>e</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Convert the mean anomaly M into the hyperbolic anomaly H.</p>
+<p>res = AstroKepler.mean_anomaly_to_H( M, e )</p>
+<p>M [rad] and the eccentricity e are arrays of the same size or one of them is a scalar. Intended for hyperbolic (e&gt;1) orbits; the range of the result and the treatment of the revolutions are those of the C++ function (see include/Astro/Kepler.hxx). </p>
+
+</div>
+</div>
+<a id="a08cd3e374e63bc05967e7a516ca1b81a" name="a08cd3e374e63bc05967e7a516ca1b81a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08cd3e374e63bc05967e7a516ca1b81a">&#9670;&#160;</a></span>mean_anomaly_to_true_anomaly()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::mean_anomaly_to_true_anomaly </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>M</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>e</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Convert the mean anomaly M into the true anomaly theta.</p>
+<p>res = AstroKepler.mean_anomaly_to_true_anomaly( M, e )</p>
+<p>M [rad] and the eccentricity e are arrays of the same size or one of them is a scalar. Intended for elliptic (e&lt;1) orbits; the range of the result and the treatment of the revolutions are those of the C++ function (see include/Astro/Kepler.hxx). </p>
+
+</div>
+</div>
+<a id="a2598fae6cd54aca66fcb068fb13009df" name="a2598fae6cd54aca66fcb068fb13009df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2598fae6cd54aca66fcb068fb13009df">&#9670;&#160;</a></span>mean_longitude_to_true_longitude()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::mean_longitude_to_true_longitude </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>lambda</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>True longitude L from the mean longitude lambda.</p>
+<p>L = AstroKepler.mean_longitude_to_true_longitude( EQ, lambda )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). lambda [rad]. </p>
+
+</div>
+</div>
+<a id="a3b46a19dde718de991c17c9b2dd3ddfd" name="a3b46a19dde718de991c17c9b2dd3ddfd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b46a19dde718de991c17c9b2dd3ddfd">&#9670;&#160;</a></span>point_and_velocity_to_Equinoctial_and_Keplerian()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::point_and_velocity_to_Equinoctial_and_Keplerian </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>P</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>V</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>muS</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Equinoctial and Keplerian elements from the Cartesian state.</p>
+<p>[EQ,L,K,theta,M0] = AstroKepler.point_and_velocity_to_Equinoctial_and_Keplerian( P, V, muS )</p>
+<p>P and V are 3 x N position and velocity. EQ and K are structs, L is the true longitude, theta the true anomaly and M0 the mean anomaly [rad]. Circular and equatorial orbits are handled without singularities. </p>
+
+</div>
+</div>
+<a id="a512bf3de3f602b611c3edc27f5953e0a" name="a512bf3de3f602b611c3edc27f5953e0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a512bf3de3f602b611c3edc27f5953e0a">&#9670;&#160;</a></span>point_and_velocity_to_Frenet_RTN()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::point_and_velocity_to_Frenet_RTN </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>P</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>V</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Radial, transversal and normal unit vectors from the state.</p>
+<p>[Dr,Dt,Dn] = AstroKepler.point_and_velocity_to_Frenet_RTN( P, V )</p>
+<p>P and V are 3 x N; Dr, Dt, Dn are 3 x N. </p>
+
+</div>
+</div>
+<a id="a188312587d64b5f5e53b5d32b9807eab" name="a188312587d64b5f5e53b5d32b9807eab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a188312587d64b5f5e53b5d32b9807eab">&#9670;&#160;</a></span>point_and_velocity_Trtn_to_Txyz()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::point_and_velocity_Trtn_to_Txyz </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>P</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>V</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>Trtn</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Transform a vector from RTN components to inertial components (state P,V).</p>
+<p>Txyz = AstroKepler.point_and_velocity_Trtn_to_Txyz( P, V, Trtn )</p>
+<p>P, V and Trtn are 3 x N, the result is 3 x N. </p>
+
+</div>
+</div>
+<a id="af6a1b861c97be287c7fea992987f0064" name="af6a1b861c97be287c7fea992987f0064"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6a1b861c97be287c7fea992987f0064">&#9670;&#160;</a></span>point_and_velocity_Txyz_to_Trtn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::point_and_velocity_Txyz_to_Trtn </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>P</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>V</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>Txyz</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Transform a vector from inertial components to RTN components (state P,V).</p>
+<p>Trtn = AstroKepler.point_and_velocity_Txyz_to_Trtn( P, V, Txyz )</p>
+<p>P, V and Txyz are 3 x N, the result is 3 x N. </p>
+
+</div>
+</div>
+<a id="a4be7626e6f1f1091663995b992b0519a" name="a4be7626e6f1f1091663995b992b0519a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4be7626e6f1f1091663995b992b0519a">&#9670;&#160;</a></span>true_anomaly_to_eccentric_anomaly()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::true_anomaly_to_eccentric_anomaly </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>theta</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>e</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Convert the true anomaly theta into the eccentric anomaly E.</p>
+<p>res = AstroKepler.true_anomaly_to_eccentric_anomaly( theta, e )</p>
+<p>theta [rad] and the eccentricity e are arrays of the same size or one of them is a scalar. Intended for elliptic (e&lt;1) orbits; the range of the result and the treatment of the revolutions are those of the C++ function (see include/Astro/Kepler.hxx). </p>
+
+</div>
+</div>
+<a id="af2ec27bc37499715d3cee41d2c6b3c7c" name="af2ec27bc37499715d3cee41d2c6b3c7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2ec27bc37499715d3cee41d2c6b3c7c">&#9670;&#160;</a></span>true_anomaly_to_H()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::true_anomaly_to_H </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>theta</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>e</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Convert the true anomaly theta into the hyperbolic anomaly H.</p>
+<p>res = AstroKepler.true_anomaly_to_H( theta, e )</p>
+<p>theta [rad] and the eccentricity e are arrays of the same size or one of them is a scalar. Intended for hyperbolic (e&gt;1) orbits; the range of the result and the treatment of the revolutions are those of the C++ function (see include/Astro/Kepler.hxx). </p>
+
+</div>
+</div>
+<a id="a7bd9fcc2a9e25a1ccba9a48eca576753" name="a7bd9fcc2a9e25a1ccba9a48eca576753"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7bd9fcc2a9e25a1ccba9a48eca576753">&#9670;&#160;</a></span>true_anomaly_to_mean_anomaly()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::true_anomaly_to_mean_anomaly </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>theta</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>e</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Convert the true anomaly theta into the mean anomaly M.</p>
+<p>res = AstroKepler.true_anomaly_to_mean_anomaly( theta, e )</p>
+<p>theta [rad] and the eccentricity e are arrays of the same size or one of them is a scalar. Intended for elliptic (e&lt;1) orbits; the range of the result and the treatment of the revolutions are those of the C++ function (see include/Astro/Kepler.hxx). </p>
+
+</div>
+</div>
+<a id="ab8037f818095abce361ee445a888dd6c" name="ab8037f818095abce361ee445a888dd6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8037f818095abce361ee445a888dd6c">&#9670;&#160;</a></span>true_longitude_to_mean_longitude()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroKepler::true_longitude_to_mean_longitude </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>EQ</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>L</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Mean longitude lambda from the true longitude L.</p>
+<p>lambda = AstroKepler.true_longitude_to_mean_longitude( EQ, L )</p>
+<p>EQ is a struct with the equinoctial elements (fields p,f,g,h,k and retrograde, default false); the fields can be scalars or vectors (the result has one item for each element, a scalar field is repeated). L [rad]. </p>
+
+</div>
+</div>
 <hr/>The documentation for this class was generated from the following file:<ul>
 <li>toolbox/lib/<b>AstroKepler.m</b></li>
 </ul>

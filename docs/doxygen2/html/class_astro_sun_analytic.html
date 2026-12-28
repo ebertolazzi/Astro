@@ -509,19 +509,153 @@ Inheritance diagram for AstroSunAnalytic:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a15bd1c5763be756f04bc10bb09f7b80b" id="r_a15bd1c5763be756f04bc10bb09f7b80b"><td class="memItemLeft"><a id="a15bd1c5763be756f04bc10bb09f7b80b" name="a15bd1c5763be756f04bc10bb09f7b80b"></a>
-function&#160;</td><td class="memItemRight"><b>AstroSunAnalytic</b> (in epoch_days, in time_unit)</td></tr>
-<tr class="memitem:afecbb1d8a509c1130aed9aa68da7f6de" id="r_afecbb1d8a509c1130aed9aa68da7f6de"><td class="memItemLeft"><a id="afecbb1d8a509c1130aed9aa68da7f6de" name="afecbb1d8a509c1130aed9aa68da7f6de"></a>
-function&#160;</td><td class="memItemRight"><b>copy</b> (in self)</td></tr>
-<tr class="memitem:ac356346cf4535f213c6742779833462a" id="r_ac356346cf4535f213c6742779833462a"><td class="memItemLeft"><a id="ac356346cf4535f213c6742779833462a" name="ac356346cf4535f213c6742779833462a"></a>
-function&#160;</td><td class="memItemRight"><b>epoch_days</b> (in self)</td></tr>
-<tr class="memitem:a70982942e922561c6832d2e6d24b3cb2" id="r_a70982942e922561c6832d2e6d24b3cb2"><td class="memItemLeft"><a id="a70982942e922561c6832d2e6d24b3cb2" name="a70982942e922561c6832d2e6d24b3cb2"></a>
-function&#160;</td><td class="memItemRight"><b>time_unit</b> (in self)</td></tr>
-<tr class="memitem:a08c87172c0f64b4632b335747f5c3dc2" id="r_a08c87172c0f64b4632b335747f5c3dc2"><td class="memItemLeft"><a id="a08c87172c0f64b4632b335747f5c3dc2" name="a08c87172c0f64b4632b335747f5c3dc2"></a>
-function&#160;</td><td class="memItemRight"><b>direction</b> (in self, in t)</td></tr>
-<tr class="memitem:a06b1ed7982facd1134c9a4d01de5f269" id="r_a06b1ed7982facd1134c9a4d01de5f269"><td class="memItemLeft"><a id="a06b1ed7982facd1134c9a4d01de5f269" name="a06b1ed7982facd1134c9a4d01de5f269"></a>
-function&#160;</td><td class="memItemRight"><b>rate</b> (in self, in t)</td></tr>
+<tr class="memitem:a15bd1c5763be756f04bc10bb09f7b80b" id="r_a15bd1c5763be756f04bc10bb09f7b80b"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a15bd1c5763be756f04bc10bb09f7b80b">AstroSunAnalytic</a> (in epoch_days, in time_unit)</td></tr>
+<tr class="memitem:afecbb1d8a509c1130aed9aa68da7f6de" id="r_afecbb1d8a509c1130aed9aa68da7f6de"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#afecbb1d8a509c1130aed9aa68da7f6de">copy</a> (in self)</td></tr>
+<tr class="memdesc:afecbb1d8a509c1130aed9aa68da7f6de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroy the underlying C++ object.  <br /></td></tr>
+<tr class="memitem:ac356346cf4535f213c6742779833462a" id="r_ac356346cf4535f213c6742779833462a"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#ac356346cf4535f213c6742779833462a">epoch_days</a> (in self)</td></tr>
+<tr class="memitem:a70982942e922561c6832d2e6d24b3cb2" id="r_a70982942e922561c6832d2e6d24b3cb2"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a70982942e922561c6832d2e6d24b3cb2">time_unit</a> (in self)</td></tr>
+<tr class="memitem:a08c87172c0f64b4632b335747f5c3dc2" id="r_a08c87172c0f64b4632b335747f5c3dc2"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a08c87172c0f64b4632b335747f5c3dc2">direction</a> (in self, in t)</td></tr>
+<tr class="memitem:a06b1ed7982facd1134c9a4d01de5f269" id="r_a06b1ed7982facd1134c9a4d01de5f269"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a06b1ed7982facd1134c9a4d01de5f269">rate</a> (in self, in t)</td></tr>
 </table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Analytic direction of the Sun seen from the Earth.</p>
+<p>sun = <a class="el" href="class_astro_sun_analytic.html">AstroSunAnalytic( epoch_days, time_unit )</a></p>
+<p>Handle class wrapping the C++ class AstroLib::SunAnalytic of include/Astro/Environment.hxx. The problem starts at epoch_days days after J2000.0 (TT) and the time unit of the problem is time_unit seconds; the methods give the unit vector towards the Sun and its time derivative. Ported from the library <a class="el" href="class_astro.html">Astro</a> of Davide Stocco (<a href="https://github.com/StoccoDavide/Astro">https://github.com/StoccoDavide/Astro</a>).</p>
+<p>sun = <a class="el" href="class_astro_sun_analytic.html">AstroSunAnalytic( 0, 86400 )</a>; % time in days from J2000.0 S = sun.direction( 0:10:365 );</p>
+<p>See also <a class="el" href="class_astro_environment.html">AstroEnvironment</a>. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a15bd1c5763be756f04bc10bb09f7b80b" name="a15bd1c5763be756f04bc10bb09f7b80b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15bd1c5763be756f04bc10bb09f7b80b">&#9670;&#160;</a></span>AstroSunAnalytic()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroSunAnalytic::AstroSunAnalytic </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>epoch_days</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>time_unit</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Create the model of the Sun.</p>
+<p>sun = <a class="el" href="class_astro_sun_analytic.html">AstroSunAnalytic( epoch_days, time_unit )</a></p>
+<p>epoch_days: days from J2000.0 (TT) at the time zero of the problem; time_unit: seconds per time unit of the problem. </p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="afecbb1d8a509c1130aed9aa68da7f6de" name="afecbb1d8a509c1130aed9aa68da7f6de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afecbb1d8a509c1130aed9aa68da7f6de">&#9670;&#160;</a></span>copy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroSunAnalytic::copy </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Destroy the underlying C++ object. </p>
+<p>Independent copy of the object.</p>
+<p>sun2 = sun.copy() </p>
+
+</div>
+</div>
+<a id="a08c87172c0f64b4632b335747f5c3dc2" name="a08c87172c0f64b4632b335747f5c3dc2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08c87172c0f64b4632b335747f5c3dc2">&#9670;&#160;</a></span>direction()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroSunAnalytic::direction </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>t</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Unit vector from the planet to the Sun at time t.</p>
+<p>S = sun.direction( t )</p>
+<p>Low-precision formula of the Astronomical Almanac (about 0.01 degrees between 1950 and 2050). t is an array of N times (time unit of the problem, from the time zero); S is 3 x N in the equatorial (GCRF) frame. </p>
+
+</div>
+</div>
+<a id="ac356346cf4535f213c6742779833462a" name="ac356346cf4535f213c6742779833462a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac356346cf4535f213c6742779833462a">&#9670;&#160;</a></span>epoch_days()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroSunAnalytic::epoch_days </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Days from J2000.0 (TT) at the time zero of the problem.</p>
+<p>res = sun.epoch_days() </p>
+
+</div>
+</div>
+<a id="a06b1ed7982facd1134c9a4d01de5f269" name="a06b1ed7982facd1134c9a4d01de5f269"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06b1ed7982facd1134c9a4d01de5f269">&#9670;&#160;</a></span>rate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroSunAnalytic::rate </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>t</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Time derivative of the direction of the Sun at time t.</p>
+<p>dS = sun.rate( t )</p>
+<p>t is an array of N times; dS is 3 x N (per time unit of the problem). </p>
+
+</div>
+</div>
+<a id="a70982942e922561c6832d2e6d24b3cb2" name="a70982942e922561c6832d2e6d24b3cb2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70982942e922561c6832d2e6d24b3cb2">&#9670;&#160;</a></span>time_unit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">function AstroSunAnalytic::time_unit </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Seconds per time unit of the problem.</p>
+<p>res = sun.time_unit() </p>
+
+</div>
+</div>
 <hr/>The documentation for this class was generated from the following file:<ul>
 <li>toolbox/lib/<b>AstroSunAnalytic.m</b></li>
 </ul>

@@ -37,11 +37,106 @@ else
 {
   @listeFic[0] = $fname;
 }
+# ---------------------------------------------------------------------------
+# matlab_help_to_doxygen: rewrite MATLAB-style help as %> comments.
+#  - the first comment block of a file (class/function H1 help) is moved
+#    right before the classdef line;
+#  - the help block that follows a "function" line is moved before it;
+#  - plain % comment lines just before a property inside a properties
+#    block become %> lines.
+# Existing %> comments are left untouched. The leading "NAME" token of an
+# H1 line is dropped so that the brief reads as a sentence.
+# ---------------------------------------------------------------------------
+sub strip_h1 {
+  my ($line, $name) = @_;
+  if (defined $name && $line =~ /^(\s*)%\s*([A-Za-z0-9_.]+)\s+(.*)$/s) {
+    my ($ind, $tok, $rest) = ($1, $2, $3);
+    $tok =~ s/.*\.//;
+    return "$ind% $rest" if uc($tok) eq uc($name);
+  }
+  return $line;
+}
+
+sub to_doxy {
+  my ($line, $indent) = @_;
+  my $l = $line;
+  $l =~ s/^\s*%(?!>)/$indent%>/;
+  return $l;
+}
+
+sub matlab_help_to_doxygen {
+  my @L = @_;
+  my @out;
+  my $n = scalar(@L);
+  my $i = 0;
+
+  # 1) leading comment block of the file -> before classdef
+  my @head;
+  while ($i < $n && $L[$i] =~ /^\s*$/) { push @out, $L[$i]; $i++; }
+  if ($i < $n && $L[$i] =~ /^\s*%(?!>)/) {
+    while ($i < $n && $L[$i] =~ /^\s*%/) { push @head, $L[$i]; $i++; }
+  }
+  my $has_classdef = grep { /^\s*classdef\b/ } @L;
+  my $head_pending = (@head && $has_classdef) ? 1 : 0;
+  push @out, @head if (@head && !$has_classdef);
+
+  my $in_props = 0;
+  my @pending;   # comment lines waiting to know what follows them
+  for (; $i < $n; $i++) {
+    my $line = $L[$i];
+
+    if ($line =~ /^\s*classdef\b/ && $head_pending) {
+      my ($cls) = $line =~ /classdef\s*(?:\([^)]*\))?\s*(\w+)/;
+      my ($ind) = $line =~ /^(\s*)/;
+      $head[0] = strip_h1($head[0], $cls);
+      push @out, map { to_doxy($_, $ind) } @head;
+      $head_pending = 0;
+    }
+
+    if ($line =~ /^\s*properties\b/) { $in_props = 1; push @out, $line; next; }
+    if ($in_props) {
+      if ($line =~ /^\s*%(?!>)/) { push @pending, $line; next; }
+      if ($line =~ /^\s*end\b/) { push @out, @pending; @pending = (); $in_props = 0; push @out, $line; next; }
+      if ($line =~ /^\s*$/) { push @out, @pending; @pending = (); push @out, $line; next; }
+      my ($ind) = $line =~ /^(\s*)/;
+      push @out, map { to_doxy($_, $ind) } @pending; @pending = ();
+      push @out, $line;
+      next;
+    }
+
+    if ($line =~ /^(\s*)function\b/) {
+      my $ind = $1;
+      my ($fname) = $line =~ /function\s*(?:\[[^\]]*\]\s*=|\w+\s*=)?\s*([\w.]+)/;
+      # collect continuation lines of the signature
+      my @sig = ($line);
+      while ($sig[-1] =~ /\.\.\.\s*$/ && $i + 1 < $n) { $i++; push @sig, $L[$i]; }
+      my @help;
+      while ($i + 1 < $n && $L[$i+1] =~ /^\s*%(?!>)/) { $i++; push @help, $L[$i]; }
+      if (@help) {
+        $help[0] = strip_h1($help[0], $fname);
+        push @out, map { to_doxy($_, $ind) } @help;
+      }
+      push @out, @sig;
+      next;
+    }
+
+    push @out, $line;
+  }
+  push @out, @pending;
+  return join('', @out);
+}
+
 $output = "";
 foreach $my_fic (@listeFic)
 {
 
-  open(my $in, $my_fic);
+  # Convert the standard MATLAB help into Doxygen (%>) comments, then parse
+  # the converted text exactly as before.
+  open(my $raw, '<', $my_fic);
+  my @src = <$raw>;
+  close($raw);
+  my $converted = matlab_help_to_doxygen(@src);
+  open(my $in, '<', \$converted);
 
   $declTypeDef="";
   $inClass = 0;

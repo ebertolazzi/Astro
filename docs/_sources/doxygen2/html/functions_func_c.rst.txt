@@ -1,0 +1,14 @@
+.. meta::e364e499e69e91a0cc377c30efb461bf9efa013dfe405a6d95b7efb0ce3e69bc16adf22eee02c3fb02d66df9e4168dfabb77042c3b16a72ca773a4c1acd9667e
+
+:orphan:
+
+.. title:: Astro: Class Members - Functions
+
+Class Members - Functions
+=========================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: functions_func_c.html
