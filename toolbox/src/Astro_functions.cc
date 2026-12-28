@@ -90,7 +90,7 @@ namespace AstroLib {
 
     real_type sin2_I_ba{ power2(D_SH_sin(delta_i)) + sin(a_i)*sin(b_i)*power2(D_SH_sin(delta_Omega)) };
     real_type sec_I_ba2{1/(sqrt(1-sin2_I_ba/4))};
-    real_type pi_ba = delta_omega + 2*sin(inrange(cos(ave_i) * sin(0.5*delta_Omega)*sec_I_ba2));
+    real_type pi_ba = delta_omega + 2*asin(inrange(cos(ave_i) * sin(0.5*delta_Omega)*sec_I_ba2));
 
     return delta_e*delta_e + delta_a*delta_a + sin2_I_ba + power2(ave_e*D_SH_sin(pi_ba));
   }
@@ -113,6 +113,10 @@ namespace AstroLib {
     return result__;
   }
 #endif
+
+  /// \cond ASTRO_GENERATED_DERIVATIVES
+  // The definitions below are generated code: they are documented once by the
+  // member groups of the declarations in include/Astro.hh.
 
   real_type
   astro_x_position__xo_D_1( real_type xo__p, real_type xo__f, real_type xo__g, real_type xo__h, real_type xo__k, real_type xo__L, real_type xo__retrograde ) {
@@ -5527,6 +5531,8 @@ namespace AstroLib {
     }
     return result__;
   }
+
+  /// \endcond
 
 }
 

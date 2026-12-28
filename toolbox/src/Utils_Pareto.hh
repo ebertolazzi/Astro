@@ -102,12 +102,11 @@ namespace Utils
    * front (expensive). b. If not dominated, remove any point in the partial
    * front that is strictly dominated by $C$. c. Add $C$ to the partial front.
    */
-  template <typename T, size_t N, typename Payload = void, size_t RebuildThreshold = 128>
-  class ParetoFront
+  template <typename T, size_t N, typename Payload = void, size_t RebuildThreshold = 128> class ParetoFront
   {
   public:
-    /// @brief Type alias for an N-dimensional point. $\mathbf{p} \in
-    /// \mathbb{R}^N$.
+    /// @brief Type alias for an N-dimensional point. \f$\mathbf{p} \in
+    /// \mathbb{R}^N\f$.
     using Point_type = std::array<T, N>;  // Eigen::Matrix<T,N,1>; // ;
     /// @brief Type alias for the payload, resolved to std::monostate if Payload
     /// is void.
@@ -119,11 +118,11 @@ namespace Utils
      */
     struct Entry
     {
-      Point_type   p;              ///< The N-dimensional point coordinates.
-      Payload_type payload;        ///< The auxiliary data associated with the point.
-      bool         alive{ true };  ///< Status flag: true if active, false if soft-deleted (tombstone).
-      size_t       id{ 0 };        ///< A unique identifier. Used for reliable
-                                   ///< deletion/payload retrieval.
+      Point_type   p;             ///< The N-dimensional point coordinates.
+      Payload_type payload;       ///< The auxiliary data associated with the point.
+      bool         alive = true;  ///< Status flag: true if active, false if soft-deleted (tombstone).
+      size_t       id    = 0;     ///< A unique identifier. Used for reliable
+                                  ///< deletion/payload retrieval.
     };
 
     /// @brief Type alias for a vector of point-payload pairs, representing the
@@ -136,9 +135,9 @@ namespace Utils
     std::vector<Entry> m_entries;
     /// @brief Counter for soft-deleted entries. When this reaches
     /// `RebuildThreshold`, a physical clean-up occurs.
-    size_t m_tombstones{ 0 };
+    size_t m_tombstones = 0;
     /// @brief Next unique ID to be assigned to a new entry.
-    size_t m_next_id{ 1 };
+    size_t m_next_id = 1;
 
     /**
      * @brief Checks for exact equality between two N-dimensional points.
@@ -146,10 +145,9 @@ namespace Utils
      * @param b The second point.
      * @return true if $a_i = b_i$ for all $i \in [0, N-1]$.
      */
-    static bool
-    equals( Point_type const & a, Point_type const & b )
+    static bool equals( Point_type const & a, Point_type const & b )
     {
-      for ( size_t i{ 0 }; i < N; ++i )
+      for ( size_t i = 0; i < N; ++i )
         if ( a[i] != b[i] ) return false;
       return true;
     }
@@ -166,11 +164,10 @@ namespace Utils
      * @param b The potentially dominated point.
      * @return true if $A \succ B$, false otherwise.
      */
-    bool
-    dominates( Point_type const & a, Point_type const & b ) const
+    bool dominates( Point_type const & a, Point_type const & b ) const
     {
-      bool any_strict{ false };
-      for ( size_t i{ 0 }; i < N; ++i )
+      bool any_strict = false;
+      for ( size_t i = 0; i < N; ++i )
       {
         if ( a[i] > b[i] ) return false;       // A is worse than B
         if ( a[i] < b[i] ) any_strict = true;  // A is strictly better
@@ -188,10 +185,9 @@ namespace Utils
      * @param b The potentially weakly dominated point.
      * @return true if $A \succeq B$, false otherwise.
      */
-    bool
-    dominates_weakly( Point_type const & a, Point_type const & b ) const
+    bool dominates_weakly( Point_type const & a, Point_type const & b ) const
     {
-      for ( size_t i{ 0 }; i < N; ++i )
+      for ( size_t i = 0; i < N; ++i )
         if ( a[i] > b[i] ) return false;
       return true;
     }
@@ -226,8 +222,7 @@ namespace Utils
      * }
      * \enddot
      */
-    void
-    maybe_rebuild()
+    void maybe_rebuild()
     {
       if ( m_tombstones >= RebuildThreshold )
       {
@@ -255,13 +250,12 @@ namespace Utils
      * @param b The second point.
      * @return true if a comes before b in the sorted order.
      */
-    static bool
-    compare_points( Point_type const & a, Point_type const & b )
+    static bool compare_points( Point_type const & a, Point_type const & b )
     {
       // Calculate L1 norm
       T norm_a = T( 0 );
       T norm_b = T( 0 );
-      for ( size_t i{ 0 }; i < N; ++i )
+      for ( size_t i = 0; i < N; ++i )
       {
         norm_a += std::abs( a[i] );
         norm_b += std::abs( b[i] );
@@ -271,7 +265,7 @@ namespace Utils
       if ( norm_a != norm_b ) return norm_a < norm_b;
 
       // 2. Lexicographical ordering as a tie-breaker
-      for ( size_t i{ 0 }; i < N; ++i )
+      for ( size_t i = 0; i < N; ++i )
         if ( a[i] != b[i] ) return a[i] < b[i];
 
       // Points are identical
@@ -282,32 +276,21 @@ namespace Utils
     static_assert( N > 0, "N must be > 0" );
 
     /**
-     * @brief Constructs a ParetoFront object.
-     * @param minimize An array of booleans defining the optimization direction
-     * for each dimension.
+     * @brief Constructs an empty ParetoFront object.
      */
     explicit ParetoFront() {}
 
     /// @brief Returns the number of **active** entries in the front.
-    size_t
-    size() const
-    {
-      return m_entries.size() - m_tombstones;
-    }
+    /// @return Number of active entries.
+    size_t size() const { return m_entries.size() - m_tombstones; }
 
     /// @brief Returns the total number of entries (active + tombstones).
-    size_t
-    raw_size() const
-    {
-      return m_entries.size();
-    }
+    /// @return Total number of stored entries.
+    size_t raw_size() const { return m_entries.size(); }
 
     /// @brief Checks if the front is empty (size() == 0).
-    bool
-    empty() const
-    {
-      return size() == 0;
-    }
+    /// @return `true` if there are no active entries.
+    bool empty() const { return size() == 0; }
 
     /**
      * @brief Iterates over all active entries and applies a function object.
@@ -315,9 +298,7 @@ namespace Utils
      * @param f The function to apply to each alive Entry. Signature must accept
      * a const Entry&.
      */
-    template <typename F>
-    void
-    for_each_alive( F && f ) const
+    template <typename F> void for_each_alive( F && f ) const
     {
       for ( auto const & e : m_entries )
         if ( e.alive ) f( e );
@@ -328,8 +309,7 @@ namespace Utils
      * current Pareto Front.
      * @return A vector of Front type.
      */
-    Front
-    front() const
+    Front front() const
     {
       Front out;
       out.reserve( size() );
@@ -350,8 +330,7 @@ namespace Utils
      * @return true if $p$ is weakly dominated by an existing point, false
      * otherwise.
      */
-    bool
-    is_dominated_by_front( Point_type const & p ) const
+    bool is_dominated_by_front( Point_type const & p ) const
     {
       for ( auto const & e : m_entries )
         if ( e.alive && dominates_weakly( e.p, p ) ) return true;
@@ -388,8 +367,7 @@ namespace Utils
      * }
      * \enddot
      */
-    std::pair<bool, size_t>
-    insert( Point_type const & p, Payload_type const & payload = Payload_type{} )
+    std::pair<bool, size_t> insert( Point_type const & p, Payload_type const & payload = Payload_type{} )
     {
       // 1. Controlla duplicati esatti
       for ( auto const & e : m_entries )
@@ -429,8 +407,7 @@ namespace Utils
      * @param id The unique identifier of the entry to erase. Must be > 0.
      * @return true if the entry was found and erased, false otherwise.
      */
-    bool
-    erase_by_id( size_t id )
+    bool erase_by_id( size_t id )
     {
       if ( id == 0 ) return false;
       for ( auto & e : m_entries )
@@ -452,14 +429,13 @@ namespace Utils
      *
      * The distance metric used is the **squared Euclidean distance** ($L_2^2$
      * norm):
-     * $$d(e, p)^2 = \sum_{i=0}^{N-1} (e.p[i] - p[i])^2$$
+     * \f[ d(e, p)^2 = \sum_{i=0}^{N-1} (e.p[i] - p[i])^2 \f]
      *
      * @param p The reference point.
      * @return A pair: {found\_status, unique\_id\_of\_nearest\_point}.
      * unique\_id is 0 if no alive entry is found.
      */
-    std::pair<bool, size_t>
-    find_nearest( Point_type const & p ) const
+    std::pair<bool, size_t> find_nearest( Point_type const & p ) const
     {
       double bestd  = std::numeric_limits<double>::infinity();
       size_t bestid = 0;
@@ -468,7 +444,7 @@ namespace Utils
       {
         if ( !e.alive ) continue;
         double d = 0.0;
-        for ( size_t i{ 0 }; i < N; ++i )
+        for ( size_t i = 0; i < N; ++i )
         {
           // Calculates squared Euclidean distance
           double diff = double( e.p[i] ) - double( p[i] );
@@ -490,8 +466,8 @@ namespace Utils
      *
      * This is the preferred method for initial construction or when the entire
      * set of points is available. The algorithm complexity is dominated by the
-     * initial sort $O(M \log M)$ where $M$ is the number of points, followed by
-     * a sweep $O(M^2)$ in the worst-case, but generally much faster in
+     * initial sort \f$O(M \log M)\f$ where \f$M\f$ is the number of points, followed by
+     * a sweep \f$O(M^2)\f$ in the worst-case, but generally much faster in
      * practice, especially for low-dimensional problems.
      *
      * @param pts A vector of (point, payload) pairs to build the front from.
@@ -520,16 +496,17 @@ namespace Utils
      * }
      * \enddot
      */
-    void
-    batch_build( Front pts )
+    void batch_build( Front pts )
     {
       m_entries.clear();
       m_tombstones = 0;
       m_next_id    = 1;
 
       // 1. Sort points using L1-norm based strict-weak ordering
-      std::sort( pts.begin(), pts.end(),
-                 []( auto const & a, auto const & b ) { return compare_points( a.first, b.first ); } );
+      std::sort(
+        pts.begin(),
+        pts.end(),
+        []( auto const & a, auto const & b ) { return compare_points( a.first, b.first ); } );
 
       std::vector<Entry> front;
       for ( auto const & pr : pts )
@@ -537,11 +514,11 @@ namespace Utils
         Point_type const &   candidate_point   = pr.first;
         Payload_type const & candidate_payload = pr.second;
 
-        bool dominated{ false };
+        bool dominated = false;
 
         // 2a. Check if the candidate is dominated by any point in the current
         // partial front (F)
-        for ( size_t j{ 0 }; j < front.size(); ++j )
+        for ( size_t j = 0; j < front.size(); ++j )
         {
           if ( dominates_weakly( front[j].p, candidate_point ) )
           {
@@ -553,7 +530,7 @@ namespace Utils
 
         // 2b. Remove points from F that are strictly dominated by the candidate
         // (C)
-        for ( size_t j{ 0 }; j < front.size(); )
+        for ( size_t j = 0; j < front.size(); )
         {
           if ( dominates( candidate_point, front[j].p ) )
           {
@@ -575,8 +552,7 @@ namespace Utils
 
     /// @brief Clears the entire Pareto Front, resetting internal state,
     /// entries, and counters.
-    void
-    clear()
+    void clear()
     {
       m_entries.clear();
       m_tombstones = 0;
@@ -589,8 +565,7 @@ namespace Utils
      * @return A pair: {found\_status, payload}. Payload is default-constructed
      * if not found.
      */
-    std::pair<bool, Payload_type>
-    get_payload_by_id( size_t id ) const
+    std::pair<bool, Payload_type> get_payload_by_id( size_t id ) const
     {
       for ( auto const & e : m_entries )
         if ( e.alive && e.id == id ) return { true, e.payload };

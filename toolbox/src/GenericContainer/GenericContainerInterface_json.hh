@@ -26,117 +26,103 @@
 
 #include <fstream>
 
-namespace GC_namespace {
+namespace GC_namespace
+{
 
   using std::ifstream;
 
   //!
-  //! \addtogroup JSON
+  //! \brief Read a JSON file into a `GenericContainer`.
   //!
-  //! @{
-
+  //! \param[in]  file_name Path of the JSON file.
+  //! \param[out] gc        Container receiving the data (cleared before parsing; untouched if the file cannot be opened).
+  //! \return `false` if the file cannot be opened or the parsing fails (message on stderr), `true` otherwise.
   //!
-  //! Convert a JSON file to a `GenericContainer`.
-  //!
-  //! This function reads JSON data from the provided input stream and
-  //! populates the given `GenericContainer` with the parsed data.
-  //!
-  //! \param[in]  file_name Input file name containing JSON data.
-  //! \param[out] gc        The `GenericContainer` to be populated.
-  //! \return     true      if the conversion was successful, false otherwise.
-  //!
-  inline
-  bool
-  file_JSON_to_GC(
-    string const     & file_name,
-    GenericContainer & gc
-  ) {
-    ifstream stream(file_name.data());
+  inline bool file_JSON_to_GC( string_view file_name, GenericContainer & gc )
+  {
+    // a string_view need not be NUL-terminated: never pass data() as a C string
+    ifstream stream{ std::string( file_name ) };
+    if ( !stream ) return false;
     gc.clear();
     return gc.from_json( stream );
   }
 
   //!
-  //! Convert a JSON file stream to a `GenericContainer`.
+  //! \brief Parse JSON read from a stream into a `GenericContainer`.
   //!
-  //! This function reads JSON data from the provided input stream and
-  //! populates the given `GenericContainer` with the parsed data.
+  //! \param[in]  stream Input stream with the JSON text.
+  //! \param[out] gc     Container receiving the data (cleared before parsing).
+  //! \return `true` on success, `false` if the parsing fails (message on stderr).
   //!
-  //! \param[in]  stream Input stream containing JSON data.
-  //! \param[out] gc     The `GenericContainer` to be populated.
-  //! \return    true    if the conversion was successful, false otherwise.
-  //!
-  inline
-  bool
-  JSON_to_GC(
-    istream_type     & stream,
-    GenericContainer & gc
-  ) {
+  inline bool JSON_to_GC( istream_type & stream, GenericContainer & gc )
+  {
     gc.clear();
     return gc.from_json( stream );
   }
 
   //!
-  //! Convert a JSON string to a `GenericContainer`.
+  //! \brief Parse a JSON string into a `GenericContainer`.
   //!
-  //! This function parses the given JSON string and populates the
-  //! specified `GenericContainer` with the resulting data.
+  //! \param[in]  data JSON text.
+  //! \param[out] gc   Container receiving the data (cleared before parsing).
+  //! \return `true` on success, `false` if the parsing fails (message on stderr).
   //!
-  //! \param[in]  DATA The JSON string to parse.
-  //! \param[out] gc   The `GenericContainer` to be populated.
-  //! \return     true if the conversion was successful, false otherwise.
-  //!
-  inline
-  bool
-  JSON_to_GC(
-    string const     & DATA,
-    GenericContainer & gc
-  ) {
-    istringstream stream(DATA);
+  inline bool JSON_to_GC( string const & data, GenericContainer & gc )
+  {
     gc.clear();
-    return gc.from_json(stream);
+    return gc.from_json( data );
   }
 
   //!
-  //! Convert a `GenericContainer` to a JSON string.
+  //! \brief Parse JSON text split in chunks into a `GenericContainer`.
   //!
-  //! This function converts the contents of the provided `GenericContainer`
-  //! into JSON format and stores it in the specified string.
+  //! The chunks are concatenated, in order, before parsing.
   //!
-  //! \param[in]  gc   The `GenericContainer` to convert.
-  //! \param[out] DATA String to store the JSON encoded GenericContainer.
+  //! \param[in]  chunks JSON text pieces.
+  //! \param[out] gc     Container receiving the data (cleared before parsing).
+  //! \return `true` on success, `false` if the parsing fails (message on stderr).
   //!
-  inline
-  void
-  GC_to_JSON( GenericContainer const & gc, std::string & res ) {
-    ostringstream stream;
+  inline bool JSON_to_GC( vec_string_type const & chunks, GenericContainer & gc )
+  {
+    string_type json;
+    for ( auto const & chunk : chunks ) json += chunk;
+    gc.clear();
+    return gc.from_json( json );
+  }
+
+  //!
+  //! \brief Write a `GenericContainer` as JSON text into a string.
+  //!
+  //! \param[in]  gc  Container to serialize.
+  //! \param[out] res String receiving the JSON text (overwritten).
+  //!
+  inline void GC_to_JSON( GenericContainer const & gc, std::string & res )
+  {
+    res = gc.to_json();
+  }
+
+  //!
+  //! \brief Write a `GenericContainer` as JSON text onto a stream.
+  //!
+  //! \param[in]  gc     Container to serialize.
+  //! \param[out] stream Output stream.
+  //!
+  inline void GC_to_JSON( GenericContainer const & gc, ostream_type & stream )
+  {
     gc.to_json( stream );
-    res = stream.str();
   }
 
   //!
-  //! Convert a `GenericContainer` to a JSON file stream.
+  //! \brief Write a `GenericContainer` as JSON text into a vector of strings.
   //!
-  //! This function converts the contents of the provided `GenericContainer`
-  //! into JSON format and writes it to the specified output stream.
+  //! \param[in]  gc     Container to serialize.
+  //! \param[out] chunks Vector replaced by a single element holding the whole JSON text.
   //!
-  //! \param[in]  gc     The `GenericContainer` to convert.
-  //! \param[out] stream Output stream to write the JSON data.
-  //!
-  inline
-  void
-  GC_to_JSON(
-    GenericContainer const & gc,
-    ostream_type           & stream
-  ) {
-    gc.to_json( stream );
+  inline void GC_to_JSON( GenericContainer const & gc, vec_string_type & chunks )
+  {
+    chunks.assign( 1, gc.to_json() );
   }
 
-  //!
-  //! @}
-  //!
-
-}
+}  // namespace GC_namespace
 
 #endif
-

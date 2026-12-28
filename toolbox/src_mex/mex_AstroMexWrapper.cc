@@ -1,5 +1,5 @@
 /****************************************************************************\
-  Copyright (c) Enrico Bertolazzi 2019
+  Copyright (c) Enrico Bertolazzi 2016-2026
   All Rights Reserved.
 
   This program is distributed in the hope that it will be useful,
@@ -8,592 +8,463 @@
   See the file license.txt for more details.
 \****************************************************************************/
 
-#include "Utils_mex.hh"
-#include "Astro.hh"
-#include "GenericContainerMatlabInterface.hh"
+//
+// file: mex_AstroMexWrapper.cc
+//
+// MEX wrapper of the class AstroLib::Astro (see lib/Astro.m):
+//
+//   obj = AstroMexWrapper( 'new' [, name] );
+//         AstroMexWrapper( 'delete', obj );
+//   res = AstroMexWrapper( 'command', obj, ... );
+//
+// Times, anomalies and longitudes are arrays (the result has the same shape),
+// vectors are returned as 3 x N, gradients as 6 x N, Jacobians as 3 x 6 (N=1).
+//
 
+#include "AstroMex.hh"
 
-/*
-// redirect stdout, found at
-// https://it.mathworks.com/matlabcentral/answers/132527-in-mex-files-where-does-output-to-stdout-and-stderr-go
-*/
+namespace AstroMex {
 
-#ifdef UTILS_OS_LINUX
+  // --------------------------------------------------------------------------
+  // building blocks of the table
+  // --------------------------------------------------------------------------
 
-class mystream : public std::streambuf {
-protected:
-  virtual
-  std::streamsize
-  xsputn(const char *s, std::streamsize n) override
-  { mexPrintf("%.*s", n, s); mexEvalString("drawnow;"); return n; }
+  // no argument -> scalar
+#define A_S0( NAME, ... )                                  \
+  { NAME, O( []( Ctx & c ) {                               \
+      Astro const & A = c.obj<Astro>();                    \
+      c.need( 0, 0 );                                      \
+      c.out_scalar( 0, ( __VA_ARGS__ ) );                  \
+    } ) }
 
-  virtual
-  int
-  overflow(int c=EOF) override
-  { if (c != EOF) { mexPrintf("%.1s", &c); } return 1; }
-};
+  // array x -> array (the expression uses A and x)
+#define A_X2S( NAME, ... )                                 \
+  { NAME, O( []( Ctx & c ) {                               \
+      Astro const & A = c.obj<Astro>();                    \
+      map1( c, [&]( double x ) { return ( __VA_ARGS__ ); } ); \
+    } ) }
 
-class scoped_redirect_cout {
-public:
-  scoped_redirect_cout()
-  { old_buf = std::cout.rdbuf(); std::cout.rdbuf(&mout); }
-  ~scoped_redirect_cout()
-  { std::cout.rdbuf(old_buf); }
-private:
-  mystream mout;
-  std::streambuf *old_buf;
-};
-static scoped_redirect_cout mycout_redirect;
+  // array x -> 3 x N (CALL uses A, x and the pointer V[3])
+#define A_X2V3( NAME, CALL )                               \
+  { NAME, O( []( Ctx & c ) {                               \
+      Astro const & A = c.obj<Astro>();                    \
+      c.need( 1, 1 );                                      \
+      Arr X = c.arr( 0 );                                  \
+      Arr R( 3, X.N );                                     \
+      for ( size_t j = 0; j < X.N; ++j ) {                 \
+        double x = X( 0, j );                              \
+        real_type * V = R.col( j );                        \
+        CALL;                                              \
+      }                                                    \
+      c.out( 0, R );                                       \
+    } ) }
 
-#endif
+  // array x -> [value, gradient 6 x N]  (CALL returns the value and fills G[6])
+#define A_X2G6( NAME, CALL )                               \
+  { NAME, O( []( Ctx & c ) {                               \
+      Astro const & A = c.obj<Astro>();                    \
+      c.need( 1, 1 );                                      \
+      Arr X = c.arr( 0 );                                  \
+      Arr R = Arr::like( X );                              \
+      Arr Gr( 6, X.N );                                    \
+      for ( size_t j = 0; j < X.N; ++j ) {                 \
+        double x = X( 0, j );                              \
+        real_type * G = Gr.col( j );                       \
+        R.at( 0, j ) = ( CALL );                           \
+      }                                                    \
+      c.out( 0, R );                                       \
+      c.out( 1, Gr );                                      \
+    } ) }
 
-#define CHECK_IN(N)  Utils::Check( nrhs == N, CMD ": expected {} argument(s), nrhs = {}\n", N, nrhs )
-#define CHECK_OUT(N) Utils::Check( nlhs == N, CMD ": expected {} argument(s), nlhs = {}\n", N, nlhs )
+  // no argument -> gradient 6 x 1
+#define A_G6( NAME, CALL )                                 \
+  { NAME, O( []( Ctx & c ) {                               \
+      Astro const & A = c.obj<Astro>();                    \
+      c.need( 0, 0 );                                      \
+      Arr Gr( 6, 1 );                                      \
+      real_type * G = Gr.col( 0 );                         \
+      CALL;                                                \
+      c.out( 0, Gr );                                      \
+    } ) }
 
-namespace AstroLib {
+  // array x -> 3 x 6 Jacobian (CALL uses A, x and J[3][6])
+#define A_X2J( NAME, CALL )                                \
+  { NAME, O( []( Ctx & c ) {                               \
+      Astro const & A = c.obj<Astro>();                    \
+      c.need( 1, 1 );                                      \
+      Arr X = c.arr( 0 );                                  \
+      check( X.N == 1, "the Jacobian is computed for one value at a time" ); \
+      double x = X( 0, 0 );                                \
+      real_type J[3][6];                                   \
+      CALL;                                                \
+      Arr R( 3, 6 );                                       \
+      R.rows = 3; R.N = 6;                                 \
+      for ( int r = 0; r < 3; ++r )                        \
+        for ( int k = 0; k < 6; ++k ) R.at( static_cast<size_t>(r), static_cast<size_t>(k) ) = J[r][k]; \
+      c.out( 0, R );                                       \
+    } ) }
 
-  /*\
-   *                      _____                 _   _
-   *  _ __ ___   _____  _|  ___|   _ _ __   ___| |_(_) ___  _ __
-   * | '_ ` _ \ / _ \ \/ / |_ | | | | '_ \ / __| __| |/ _ \| '_ \
-   * | | | | | |  __/>  <|  _|| |_| | | | | (__| |_| | (_) | | | |
-   * |_| |_| |_|\___/_/\_\_|   \__,_|_| |_|\___|\__|_|\___/|_| |_|
-   *
-  \*/
+  // --------------------------------------------------------------------------
+  // setup helpers
+  // --------------------------------------------------------------------------
 
-  /* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //   _ __   _____      __
-  //  | '_ \ / _ \ \ /\ / /
-  //  | | | |  __/\ V  V /
-  //  |_| |_|\___| \_/\_/
-  */
-  static
-  void
-  do_new(
-    int nlhs, mxArray       *plhs[],
-    int nrhs, mxArray const *prhs[]
-  ) {
-    #define MEX_ERROR_MESSAGE_001 "AstroMexWrapper('new'[,'name'])"
-    #define CMD MEX_ERROR_MESSAGE_001
-
-    Utils::Check( nlhs == 1, CMD "expected 1 output, nlhs = {}\n", nlhs );
-    Utils::Check( nrhs == 1 || nrhs == 2, CMD ": expected 1 or 2 input, nrhs = {}\n", nrhs );
-    Astro * ptr = nullptr;
-    if ( nrhs == 1 ) {
-      ptr = new Astro();
-    } else {
-      Utils::Check( mxIsChar(arg_in_1), CMD ": second argument must be a string" );
-      string name = mxArrayToString(arg_in_1);
-      ptr = new Astro(name);
-    }
-    arg_out_0 = Utils::mex_convert_ptr_to_mx<Astro>(ptr);
-    #undef CMD
+  static string struct_name( mxArray const * s, string const & def )
+  {
+    mxArray const * f = mxGetField( s, 0, "name" );
+    if ( f == nullptr ) return def;
+    check( mxIsChar( f ), "the field 'name' must be a string" );
+    char * n = mxArrayToString( f );
+    string r( n );
+    mxFree( n );
+    return r;
   }
 
-  /* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //       _      _      _
-  //    __| | ___| | ___| |_ ___
-  //   / _` |/ _ \ |/ _ \ __/ _ \
-  //  | (_| |  __/ |  __/ ||  __/
-  //   \__,_|\___|_|\___|\__\___|
-  */
-  static
-  void
-  do_delete(
-    int nlhs, mxArray       *[],
-    int nrhs, mxArray const *prhs[]
-  ) {
-    #define MEX_ERROR_MESSAGE_002 "AstroMexWrapper('delete',obj)"
-    #define CMD MEX_ERROR_MESSAGE_002
-    CHECK_IN(2);
-    CHECK_OUT(0);
-    Utils::mex_destroy_object<Astro>( arg_in_1 );
-    #undef CMD
+  static double sfield( mxArray const * s, char const * name ) { return field( s, name ).scalar(); }
+
+  static void setup_Keplerian_from_struct( Astro & A, mxArray const * s, string const & name )
+  {
+    check( mxIsStruct( s ) && mxGetNumberOfElements( s ) == 1, "a scalar struct was expected" );
+    A.setup_Keplerian(
+      struct_name( s, name ), sfield( s, "t0" ), sfield( s, "a" ), sfield( s, "e" ), sfield( s, "Omega" ), sfield( s, "omega" ), sfield( s, "i" ),
+      sfield( s, "M0" ), sfield( s, "muS" ) );
   }
 
-  // . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
-
-  static
-  void
-  do_copy(
-    int nlhs, mxArray       *plhs[],
-    int nrhs, mxArray const *prhs[]
-  ) {
-
-    #define MEX_ERROR_MESSAGE_003 "AstroMexWrapper('copy',obj)"
-    #define CMD MEX_ERROR_MESSAGE_003
-
-    CHECK_IN(2);
-    CHECK_OUT(1);
-
-    Astro const * ptr = Utils::mex_convert_mx_to_ptr<Astro>(arg_in_1);
-    arg_out_0 = Utils::mex_convert_ptr_to_mx<Astro>(new Astro( *ptr ));
-    #undef CMD
+  static void setup_Equinoctial_from_struct( Astro & A, mxArray const * s, string const & name )
+  {
+    check( mxIsStruct( s ) && mxGetNumberOfElements( s ) == 1, "a scalar struct was expected" );
+    Arr retro = field( s, "retrograde", 1, false, 0 );
+    // the true longitude at the epoch is the field L (or L0)
+    double L0 = field( s, mxGetField( s, 0, "L" ) != nullptr ? "L" : "L0" ).scalar();
+    A.setup_Equinoctial(
+      struct_name( s, name ), sfield( s, "t0" ), sfield( s, "p" ), sfield( s, "f" ), sfield( s, "g" ), sfield( s, "h" ), sfield( s, "k" ),
+      retro.scalar() != 0, L0, sfield( s, "muS" ) );
   }
 
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  // --------------------------------------------------------------------------
+  // the table
+  // --------------------------------------------------------------------------
 
-  static
-  void
-  do_name(
-    int nlhs, mxArray       *plhs[],
-    int nrhs, mxArray const *prhs[]
-  ) {
-    #define MEX_ERROR_MESSAGE_004 "res = AstroMexWrapper('do_name',obj)"
-    #define CMD MEX_ERROR_MESSAGE_004
+  static Table const & table()
+  {
+    static Table const T = {
+      // ---- life cycle ------------------------------------------------------
+      { "new", S( []( Ctx & c ) {
+          c.need( 0, 1 );
+          Astro * ptr = c.nargs() == 0 ? new Astro() : new Astro( c.str( 0 ) );
+          c.out( 0, Utils::mex_convert_ptr_to_mx<Astro>( ptr ) );
+        } ) },
+      { "delete", O( []( Ctx & c ) {
+          c.need( 0, 0 );
+          mxArray const * h = c.prhs[1];
+          Utils::mex_destroy_object<Astro>( h );
+        } ) },
+      { "copy", O( []( Ctx & c ) {
+          c.need( 0, 0 );
+          c.out( 0, Utils::mex_convert_ptr_to_mx<Astro>( new Astro( c.obj<Astro>() ) ) );
+        } ) },
+      { "name", O( []( Ctx & c ) {
+          c.need( 0, 0 );
+          c.out_str( 0, string( c.obj<Astro>().name() ) );
+        } ) },
+      { "info", O( []( Ctx & c ) {
+          c.need( 0, 0 );
+          c.out_str( 0, c.obj<Astro>().info() );
+        } ) },
+      { "check_for_consistency", O( []( Ctx & c ) {
+          c.need( 0, 0 );
+          c.out_bool( 0, c.obj<Astro>().check_for_consistency() );
+        } ) },
 
-    CHECK_IN(2);
-    CHECK_OUT(1);
-    Astro * ptr = Utils::mex_convert_mx_to_ptr<Astro>( arg_in_1 );
-    GC_namespace::to_mxArray(ptr->name(),arg_out_0);
-    #undef CMD
+      // ---- setup -----------------------------------------------------------
+      // ('setup_Keplerian',obj,name,t0,a,e,Omega,omega,i,M0,muS) or ('setup_Keplerian',obj,struct)
+      { "setup_Keplerian", O( []( Ctx & c ) {
+          Astro & A = c.obj<Astro>();
+          c.need( 1, 9 );
+          if ( c.nargs() == 1 )
+            setup_Keplerian_from_struct( A, c.arg( 0 ), string( A.name() ) );
+          else {
+            c.need( 9, 9 );
+            A.setup_Keplerian(
+              c.str( 0 ), c.scalar( 1 ), c.scalar( 2 ), c.scalar( 3 ), c.scalar( 4 ), c.scalar( 5 ), c.scalar( 6 ), c.scalar( 7 ), c.scalar( 8 ) );
+          }
+        } ) },
+      // ('setup_Equinoctial',obj,name,t0,p,f,g,h,k,retrograde,L,muS) or ('setup_Equinoctial',obj,struct)
+      { "setup_Equinoctial", O( []( Ctx & c ) {
+          Astro & A = c.obj<Astro>();
+          c.need( 1, 10 );
+          if ( c.nargs() == 1 )
+            setup_Equinoctial_from_struct( A, c.arg( 0 ), string( A.name() ) );
+          else {
+            c.need( 10, 10 );
+            A.setup_Equinoctial(
+              c.str( 0 ), c.scalar( 1 ), c.scalar( 2 ), c.scalar( 3 ), c.scalar( 4 ), c.scalar( 5 ), c.scalar( 6 ), c.flag( 7 ), c.scalar( 8 ),
+              c.scalar( 9 ) );
+          }
+        } ) },
+      // ('setup',obj,struct): Keplerian if the struct has the field 'i', equinoctial otherwise
+      { "setup", O( []( Ctx & c ) {
+          Astro & A = c.obj<Astro>();
+          c.need( 1, 1 );
+          mxArray const * s = c.arg( 0 );
+          check( mxIsStruct( s ) && mxGetNumberOfElements( s ) == 1, "a scalar struct was expected" );
+          if ( mxGetField( s, 0, "i" ) != nullptr )
+            setup_Keplerian_from_struct( A, s, string( A.name() ) );
+          else
+            setup_Equinoctial_from_struct( A, s, string( A.name() ) );
+        } ) },
+      // ('setup_using_point_and_velocity',obj,[name,]P,V,muS,t0)
+      { "setup_using_point_and_velocity", O( []( Ctx & c ) {
+          Astro & A = c.obj<Astro>();
+          c.need( 4, 5 );
+          int k = c.nargs() - 4;
+          Arr P = c.arr( k, 3 );
+          Arr V = c.arr( k + 1, 3 );
+          check( P.N == 1 && V.N == 1, "P and V must be 3-vectors" );
+          if ( k == 1 )
+            A.setup_using_point_and_velocity( c.str( 0 ), vec3( P, 0 ), vec3( V, 0 ), c.scalar( k + 2 ), c.scalar( k + 3 ) );
+          else
+            A.setup_using_point_and_velocity( vec3( P, 0 ), vec3( V, 0 ), c.scalar( k + 2 ), c.scalar( k + 3 ) );
+        } ) },
+      { "make_retrograde", O( []( Ctx & c ) { c.need( 0, 0 ); c.obj<Astro>().make_retrograde(); } ) },
+      { "make_not_retrograde", O( []( Ctx & c ) { c.need( 0, 0 ); c.obj<Astro>().make_not_retrograde(); } ) },
+
+      // ---- elements --------------------------------------------------------
+      { "get_EQ", O( []( Ctx & c ) {
+          c.need( 0, 0 );
+          Equinoctial const & E = c.obj<Astro>().get_EQ();
+          EQOut               o( Arr( 1, 1 ) );
+          o.set( 0, E );
+          c.out( 0, o.to_mx() );
+        } ) },
+      { "get_K", O( []( Ctx & c ) {
+          c.need( 0, 0 );
+          Keplerian const & K = c.obj<Astro>().get_K();
+          KOut              o( Arr( 1, 1 ) );
+          o.set( 0, K );
+          c.out( 0, o.to_mx() );
+        } ) },
+      { "get_Keplerian_orbital", O( []( Ctx & c ) {
+          c.need( 0, 0 );
+          real_type e, a, i, Om, om;
+          c.obj<Astro>().get_Keplerian_orbital( e, a, i, Om, om );
+          c.out_scalar( 0, e );
+          c.out_scalar( 1, a );
+          c.out_scalar( 2, i );
+          c.out_scalar( 3, Om );
+          c.out_scalar( 4, om );
+        } ) },
+      { "get_Equinoctial_orbital", O( []( Ctx & c ) {
+          c.need( 0, 0 );
+          real_type p, f, g, h, k;
+          c.obj<Astro>().get_Equinoctial_orbital( p, f, g, h, k );
+          c.out_scalar( 0, p );
+          c.out_scalar( 1, f );
+          c.out_scalar( 2, g );
+          c.out_scalar( 3, h );
+          c.out_scalar( 4, k );
+        } ) },
+      A_S0( "p_orbital", A.p_orbital() ),
+      A_S0( "f_orbital", A.f_orbital() ),
+      A_S0( "g_orbital", A.g_orbital() ),
+      A_S0( "h_orbital", A.h_orbital() ),
+      A_S0( "k_orbital", A.k_orbital() ),
+      { "retrograde", O( []( Ctx & c ) { c.need( 0, 0 ); c.out_bool( 0, c.obj<Astro>().retrograde() ); } ) },
+      A_S0( "a_orbital", A.a_orbital() ),
+      A_S0( "e_orbital", A.e_orbital() ),
+      A_S0( "i_orbital", A.i_orbital() ),
+      A_S0( "Omega_orbital", A.Omega_orbital() ),
+      A_S0( "omega_orbital", A.omega_orbital() ),
+      A_S0( "t0_orbital", A.t0_orbital() ),
+      A_S0( "M0_orbital", A.M0_orbital() ),
+      A_S0( "L0_orbital", A.L0_orbital() ),
+      A_S0( "theta0_orbital", A.theta0_orbital() ),
+      A_S0( "get_muS", A.get_muS() ),
+      A_S0( "period", A.period() ),
+      A_S0( "apoapsis", A.apoapsis() ),
+      A_S0( "periapsis", A.periapsis() ),
+      A_S0( "orbit_energy", A.orbit_energy() ),
+      A_S0( "latitude_of_periapsis", A.latitude_of_periapsis() ),
+      A_S0( "latitude_of_apoapsis", A.latitude_of_apoapsis() ),
+      A_S0( "E0_angle", A.E0_angle() ),
+      A_S0( "H0_angle", A.H0_angle() ),
+
+      // ---- anomalies, longitude, time --------------------------------------
+      A_X2S( "mean_anomaly", A.mean_anomaly( x ) ),
+      A_X2S( "true_anomaly", A.true_anomaly( x ) ),
+      A_X2S( "L_orbital", A.L_orbital( x ) ),
+      A_X2S( "L_orbital_D", A.L_orbital_D( x ) ),
+      A_X2S( "L_orbital_DD", A.L_orbital_DD( x ) ),
+      { "L_orbital2", O( []( Ctx & c ) {
+          Astro const & A = c.obj<Astro>();
+          map2( c, [&]( double t0, double dt ) { return A.L_orbital( t0, dt ); } );
+        } ) },
+      A_X2S( "number_of_revolution", static_cast<double>( A.number_of_revolution( x ) ) ),
+      { "time_from_L_angle", O( []( Ctx & c ) {
+          Astro const & A = c.obj<Astro>();
+          map2( c, [&]( double t, double L ) { return A.time_from_L_angle( t, L ); } );
+        } ) },
+      A_X2S( "radius", A.radius( x ) ),
+      A_X2S( "absolute_velocity", A.absolute_velocity( x ) ),
+      A_X2S( "absolute_velocity_by_angle", A.absolute_velocity_by_angle( x ) ),
+      A_X2S( "L_from_true_anomaly", A.L_from_true_anomaly( x ) ),
+      A_X2S( "radius_by_L", A.radius_by_L( x ) ),
+      A_X2S( "radius_by_L_D", A.radius_by_L_D( x ) ),
+      A_X2S( "radius_by_L_DD", A.radius_by_L_DD( x ) ),
+      A_X2S( "E_angle", A.E_angle( x ) ),
+      A_X2S( "H_angle", A.H_angle( x ) ),
+      // E = E(M) and its derivatives: ('mean_anomaly_to_E',obj,M,nderiv) -> (nderiv+1) x N
+      { "mean_anomaly_to_E", O( []( Ctx & c ) {
+          Astro const & A = c.obj<Astro>();
+          c.need( 2, 2 );
+          Arr     M = c.arr( 0 );
+          integer n = c.integer_arg( 1 );
+          check( n >= 0 && n <= 3, "nderiv must be in 0..3" );
+          Arr R( static_cast<size_t>( n ) + 1, M.N );
+          for ( size_t j = 0; j < M.N; ++j ) A.mean_anomaly_to_E( M( 0, j ), R.col( j ), n );
+          c.out( 0, R );
+        } ) },
+      { "mean_anomaly_to_H", O( []( Ctx & c ) {
+          Astro const & A = c.obj<Astro>();
+          c.need( 2, 2 );
+          Arr     M = c.arr( 0 );
+          integer n = c.integer_arg( 1 );
+          check( n >= 0 && n <= 3, "nderiv must be in 0..3" );
+          Arr R( static_cast<size_t>( n ) + 1, M.N );
+          for ( size_t j = 0; j < M.N; ++j ) A.mean_anomaly_to_H( M( 0, j ), R.col( j ), n );
+          c.out( 0, R );
+        } ) },
+      { "eval_E", O( []( Ctx & c ) {
+          Astro const & A = c.obj<Astro>();
+          c.need( 2, 2 );
+          Arr     t = c.arr( 0 );
+          integer n = c.integer_arg( 1 );
+          check( n >= 0 && n <= 3, "nderiv must be in 0..3" );
+          Arr R( static_cast<size_t>( n ) + 1, t.N );
+          for ( size_t j = 0; j < t.N; ++j ) A.eval_E( t( 0, j ), R.col( j ), n );
+          c.out( 0, R );
+        } ) },
+      { "eval_L", O( []( Ctx & c ) {
+          Astro const & A = c.obj<Astro>();
+          c.need( 2, 2 );
+          Arr     t = c.arr( 0 );
+          integer n = c.integer_arg( 1 );
+          check( n >= 0 && n <= 3, "nderiv must be in 0..3" );
+          Arr R( static_cast<size_t>( n ) + 1, t.N );
+          for ( size_t j = 0; j < t.N; ++j ) A.eval_L( t( 0, j ), R.col( j ), n );
+          c.out( 0, R );
+        } ) },
+
+      // ---- Cartesian state -------------------------------------------------
+      A_X2V3( "position", A.position( x, V ) ),
+      A_X2V3( "velocity", A.velocity( x, V ) ),
+      A_X2V3( "acceleration", A.acceleration( x, V ) ),
+      A_X2V3( "jerk", A.jerk( x, V ) ),
+      A_X2V3( "position_by_L", A.position_by_L( x, V ) ),
+      A_X2V3( "velocity_by_L", A.velocity_by_L( x, V ) ),
+      A_X2S( "x_position", A.x_position( x ) ),
+      A_X2S( "y_position", A.y_position( x ) ),
+      A_X2S( "z_position", A.z_position( x ) ),
+      A_X2S( "x_velocity", A.x_velocity( x ) ),
+      A_X2S( "y_velocity", A.y_velocity( x ) ),
+      A_X2S( "z_velocity", A.z_velocity( x ) ),
+      A_X2S( "x_acceleration", A.x_acceleration( x ) ),
+      A_X2S( "y_acceleration", A.y_acceleration( x ) ),
+      A_X2S( "z_acceleration", A.z_acceleration( x ) ),
+      A_X2S( "x_jerk", A.x_jerk( x ) ),
+      A_X2S( "y_jerk", A.y_jerk( x ) ),
+      A_X2S( "z_jerk", A.z_jerk( x ) ),
+      { "position_and_velocity", O( []( Ctx & c ) {
+          Astro const & A = c.obj<Astro>();
+          c.need( 1, 1 );
+          Arr t = c.arr( 0 );
+          Arr P( 3, t.N ), V( 3, t.N );
+          for ( size_t j = 0; j < t.N; ++j ) {
+            dvec3_t p, v;
+            A.position_and_velocity( t( 0, j ), p, v );
+            put3( P, j, p );
+            put3( V, j, v );
+          }
+          c.out( 0, P );
+          c.out( 1, V );
+        } ) },
+
+      // ---- frames ----------------------------------------------------------
+      { "normal", O( []( Ctx & c ) {
+          c.need( 0, 0 );
+          Arr R( 3, 1 );
+          c.obj<Astro>().normal( R.col( 0 ) );
+          c.out( 0, R );
+        } ) },
+      { "ellipse_frame", O( []( Ctx & c ) {
+          c.need( 0, 0 );
+          real_type M[3][3];
+          c.obj<Astro>().ellipse_frame( M );
+          Arr R( 9, 1 );
+          for ( size_t r = 0; r < 3; ++r ) for ( size_t k = 0; k < 3; ++k ) R.at( r + 3 * k, 0 ) = M[r][k];
+          c.out( 0, R.to_mx_3x3() );
+        } ) },
+      { "local_frame_by_L", O( []( Ctx & c ) {
+          Astro const & A = c.obj<Astro>();
+          c.need( 1, 1 );
+          Arr L = c.arr( 0 );
+          Arr R( 9, L.N );
+          for ( size_t j = 0; j < L.N; ++j ) {
+            real_type M[3][3];
+            A.local_frame_by_L( L( 0, j ), M );
+            for ( size_t r = 0; r < 3; ++r ) for ( size_t k = 0; k < 3; ++k ) R.at( r + 3 * k, j ) = M[r][k];
+          }
+          c.out( 0, R.to_mx_3x3() );
+        } ) },
+      { "local_frame", O( []( Ctx & c ) {
+          Astro const & A = c.obj<Astro>();
+          c.need( 1, 1 );
+          Arr t = c.arr( 0 );
+          Arr R( 9, t.N );
+          for ( size_t j = 0; j < t.N; ++j ) {
+            real_type M[3][3];
+            A.local_frame( t( 0, j ), M );
+            for ( size_t r = 0; r < 3; ++r ) for ( size_t k = 0; k < 3; ++k ) R.at( r + 3 * k, j ) = M[r][k];
+          }
+          c.out( 0, R.to_mx_3x3() );
+        } ) },
+
+      // ---- gradients and Jacobians with respect to (p,f,g,h,k,L) -----------
+      A_G6( "theta0_EQ_gradient", A.theta0_EQ_gradient( G ) ),
+      A_G6( "M0_EQ_gradient", A.M0_EQ_gradient( G ) ),
+      A_G6( "E0_EQ_gradient", (void) A.E0_EQ_gradient( G ) ),
+      A_G6( "H0_EQ_gradient", (void) A.H0_EQ_gradient( G ) ),
+      A_X2G6( "E_EQ_gradient", A.E_EQ_gradient( x, G ) ),
+      A_X2G6( "H_EQ_gradient", A.H_EQ_gradient( x, G ) ),
+      A_X2G6( "L_orbital_EQ_gradient", A.L_orbital_EQ_gradient( x, G ) ),
+      { "radius_EQ_gradient", O( []( Ctx & c ) {
+          Astro const & A = c.obj<Astro>();
+          c.need( 1, 1 );
+          Arr t = c.arr( 0 );
+          Arr G( 6, t.N );
+          for ( size_t j = 0; j < t.N; ++j ) A.radius_EQ_gradient( t( 0, j ), G.col( j ) );
+          c.out( 0, G );
+        } ) },
+      { "absolute_velocity_EQ_gradient", O( []( Ctx & c ) {
+          Astro const & A = c.obj<Astro>();
+          c.need( 1, 1 );
+          Arr t = c.arr( 0 );
+          Arr G( 6, t.N );
+          for ( size_t j = 0; j < t.N; ++j ) A.absolute_velocity_EQ_gradient( t( 0, j ), G.col( j ) );
+          c.out( 0, G );
+        } ) },
+      A_X2J( "position0_EQ_jacobian", A.position0_EQ_jacobian( J, x ) ),
+      A_X2J( "velocity0_EQ_jacobian", A.velocity0_EQ_jacobian( J, x ) ),
+      A_X2J( "position_EQ_jacobian", A.position_EQ_jacobian( x, J ) ),
+      A_X2J( "velocity_EQ_jacobian", A.velocity_EQ_jacobian( x, J ) ),
+      A_X2J( "position_EQ_jacobian_FD", A.position_EQ_jacobian_FD( x, J ) ),
+      A_X2J( "velocity_EQ_jacobian_FD", A.velocity_EQ_jacobian_FD( x, J ) ),
+    };
+    return T;
   }
 
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+}  // namespace AstroMex
 
-  static
-  void
-  do_check_for_consistency(
-    int nlhs, mxArray       *plhs[],
-    int nrhs, mxArray const *prhs[]
-  ) {
-    #define MEX_ERROR_MESSAGE_005 "ok = AstroMexWrapper('check_for_consistency',obj)"
-    #define CMD MEX_ERROR_MESSAGE_005
-
-    CHECK_IN(2);
-    CHECK_OUT(1);
-    Astro * ptr = Utils::mex_convert_mx_to_ptr<Astro>( arg_in_1 );
-    GC_namespace::to_mxArray(ptr->check_for_consistency(),arg_out_0);
-    #undef CMD
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  static
-  void
-  do_setup_Keplerian(
-    int nlhs, mxArray       *[],
-    int nrhs, mxArray const *prhs[]
-  ) {
-    #define MEX_ERROR_MESSAGE_006 "AstroMexWrapper('setup_Keplerian',obj,[name,t0,a,e,Omega,omega,i,M0,muS]||struct)"
-    #define CMD MEX_ERROR_MESSAGE_006
-
-    Utils::Check( nrhs == 3 || nrhs == 11, CMD ": expected 3 or 11 input, nrhs = {}\n", nrhs );
-    CHECK_OUT(0);
-    Astro * ptr = Utils::mex_convert_mx_to_ptr<Astro>( arg_in_1 );
-    string name = "no-name";
-    GC_namespace::real_type t0(0), a(0), e(0), Omega(0), omega(0), i(0), M0(0), muS(0);
-    if ( nrhs == 11 ) {
-      Utils::Check( mxIsChar(arg_in_2), CMD ": param 'name' must be a string" );
-      name  = mxArrayToString(arg_in_2);
-      t0    = Utils::mex_get_scalar_value( arg_in_3,  CMD ": param t0" );
-      a     = Utils::mex_get_scalar_value( arg_in_4,  CMD ": param a" );
-      e     = Utils::mex_get_scalar_value( arg_in_5,  CMD ": param e" );
-      Omega = Utils::mex_get_scalar_value( arg_in_6,  CMD ": param Omega" );
-      omega = Utils::mex_get_scalar_value( arg_in_7,  CMD ": param omega" );
-      i     = Utils::mex_get_scalar_value( arg_in_8,  CMD ": param i" );
-      M0    = Utils::mex_get_scalar_value( arg_in_9,  CMD ": param M0" );
-      muS   = Utils::mex_get_scalar_value( arg_in_10, CMD ": param muS" );
-    } else {
-      GC_namespace::GenericContainer gc;
-      try {
-        GC_namespace::mxArray_to_GenericContainer(arg_in_2,gc);
-        name = gc("name").get_string(CMD ": param struct field 'name'" );
-      } catch ( std::exception const & e ) {
-        mexErrMsgTxt( fmt::format( "Astro Error: {}", e.what() ).c_str() );
-      } catch (...) {
-        mexErrMsgTxt( "mxArray_to_GenericContainer failed" );
-      }
-      t0    = gc("t0").get_number();
-      a     = gc("a").get_number();
-      e     = gc("e").get_number();
-      Omega = gc("Omega").get_number();
-      omega = gc("omega").get_number();
-      i     = gc("i").get_number();
-      M0    = gc("M0").get_number();
-      muS   = gc("muS").get_number();
-    }
-    ptr->setup_Keplerian( name, t0, a, e, Omega, omega, i, M0, muS );
-    #undef CMD
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  static
-  void
-  do_setup_Equinoctial(
-    int nlhs, mxArray       *[],
-    int nrhs, mxArray const *prhs[]
-  ) {
-    #define MEX_ERROR_MESSAGE_007 "AstroMexWrapper('setup_Equinoctial',obj,[name,t0,p,f,g,h,k,retrograde,L0,muS]||struct)"
-    #define CMD MEX_ERROR_MESSAGE_007
-
-    Utils::Check( nrhs == 3 || nrhs == 12, CMD ": expected 3 or 12 input, nrhs = {}\n", nrhs );
-    CHECK_OUT(0);
-    Astro * ptr = Utils::mex_convert_mx_to_ptr<Astro>( arg_in_1 );
-    GC_namespace::real_type t0(0), p(0), f(0), g(0), h(0), k(0), L0(0), muS(0);
-    bool retrograde = false;
-    string name = "";
-    if ( nrhs == 12 ) {
-      Utils::Check( mxIsChar(arg_in_2), CMD ": param 'name' must be a string" );
-      name       = mxArrayToString(arg_in_2);
-      t0         = Utils::mex_get_scalar_value( arg_in_3,  CMD ": param t0" );
-      p          = Utils::mex_get_scalar_value( arg_in_4,  CMD ": param p" );
-      f          = Utils::mex_get_scalar_value( arg_in_5,  CMD ": param f" );
-      g          = Utils::mex_get_scalar_value( arg_in_6,  CMD ": param g" );
-      h          = Utils::mex_get_scalar_value( arg_in_7,  CMD ": param h" );
-      k          = Utils::mex_get_scalar_value( arg_in_8,  CMD ": param k" );
-      retrograde = Utils::mex_get_bool( arg_in_9, CMD ": param 'retrograde'" );
-      L0         = Utils::mex_get_scalar_value( arg_in_10, CMD ": param L0" );
-      muS        = Utils::mex_get_scalar_value( arg_in_11, CMD ": param muS" );
-    } else {
-      GC_namespace::GenericContainer gc;
-      try {
-        GC_namespace::mxArray_to_GenericContainer(arg_in_2,gc);
-        name = gc("name").get_string(CMD ": param struct field 'name'" );
-      } catch ( std::exception const & e ) {
-        mexErrMsgTxt( fmt::format( "Astro Error: {}", e.what() ).c_str() );
-      } catch (...) {
-        mexErrMsgTxt( "mxArray_to_GenericContainer failed" );
-      }
-      GenericContainer const & R = gc("retrograde");
-      retrograde = false;
-      if ( R.get_type() == GC_namespace::GC_type::BOOL ) {
-        retrograde = R.get_bool();
-      } else {
-        retrograde = R.get_as_int() != 0;
-      }
-      name = gc("name").get_string(CMD ": param struct field 'name'" );
-      t0   = gc("t0").get_number();
-      p    = gc("p").get_number();
-      f    = gc("f").get_number();
-      g    = gc("g").get_number();
-      h    = gc("h").get_number();
-      k    = gc("k").get_number();
-      L0   = gc("L0").get_number();
-      muS  = gc("muS").get_number();
-    }
-    ptr->setup_Equinoctial( name, t0, p, f, g, h, k, retrograde, L0, muS );
-    #undef CMD
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  static
-  void
-  do_setup_PV(
-    int nlhs, mxArray       *[],
-    int nrhs, mxArray const *prhs[]
-  ) {
-    #define MEX_ERROR_MESSAGE_008 "AstroMexWrapper('setup_PV',obj,name,P,V,t0,muS)"
-    #define CMD MEX_ERROR_MESSAGE_008
-
-    CHECK_IN(7);
-    CHECK_OUT(0);
-    Astro * ptr = Utils::mex_convert_mx_to_ptr<Astro>( arg_in_1 );
-    Utils::Check( mxIsChar(arg_in_2), CMD ": param name must be a string" );
-    string n = mxArrayToString(arg_in_2);
-    mwSize szP, szV;
-    GC_namespace::real_type const * PP = Utils::mex_vector_pointer( arg_in_3, szP, CMD ": param P" );
-    Utils::Check( szP == 3, CMD ": size |P| = {} expected 3\n", szP );
-    GC_namespace::real_type const * VV = Utils::mex_vector_pointer( arg_in_4, szV, CMD ": param V" );
-    Utils::Check( szV == 3, CMD ": size |V| = {} expected 3\n", szV );
-    GC_namespace::real_type t0  = Utils::mex_get_scalar_value( arg_in_5, CMD ": param t0" );
-    GC_namespace::real_type muS = Utils::mex_get_scalar_value( arg_in_6, CMD ": param muS" );
-    dvec3_t P, V;
-    P << PP[0], PP[1], PP[2];
-    V << VV[0], VV[1], VV[2];
-    ptr->setup_using_point_and_velocity( n, P, V, muS, t0 );
-    #undef CMD
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  static
-  void
-  do_get_PV(
-    int nlhs, mxArray       *plhs[],
-    int nrhs, mxArray const *prhs[]
-  ) {
-    #define MEX_ERROR_MESSAGE_009 "AstroMexWrapper('setup_PV',obj,t0)"
-    #define CMD MEX_ERROR_MESSAGE_009
-
-    CHECK_IN(3);
-    CHECK_OUT(2);
-    Astro * ptr = Utils::mex_convert_mx_to_ptr<Astro>( arg_in_1 );
-    GC_namespace::real_type t0 = Utils::mex_get_scalar_value( arg_in_2, CMD ": param t0" );
-
-    double * P = Utils::mex_create_matrix_value( arg_out_0, 3, 1 );
-    double * V = Utils::mex_create_matrix_value( arg_out_1, 3, 1 );
-
-    ptr->position( t0, P );
-    ptr->velocity( t0, V );
-
-    #undef CMD
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  static
-  void
-  do_info(
-    int nlhs, mxArray       *plhs[],
-    int nrhs, mxArray const *prhs[]
-  ) {
-    #define MEX_ERROR_MESSAGE_010 "info = AstroMexWrapper('info',obj)"
-    #define CMD MEX_ERROR_MESSAGE_010
-
-    CHECK_IN(2);
-    CHECK_OUT(1);
-    Astro * ptr = Utils::mex_convert_mx_to_ptr<Astro>( arg_in_1 );
-
-    GC_namespace::GenericContainer gc;
-    GC_namespace::GenericContainer & EQ = gc["Equinoctial"];
-    EQ["p"] = ptr->p_orbital();
-    EQ["f"] = ptr->f_orbital();
-    EQ["g"] = ptr->g_orbital();
-    EQ["h"] = ptr->h_orbital();
-    EQ["k"] = ptr->k_orbital();
-    EQ["retrograde"] = ptr->retrograde();
-    GC_namespace::GenericContainer & K = gc["Kepler"];
-    K["a"]     = ptr->a_orbital();
-    K["e"]     = ptr->e_orbital();
-    K["i"]     = ptr->i_orbital();
-    K["Omega"] = ptr->Omega_orbital();
-    K["omega"] = ptr->omega_orbital();
-
-    gc["t0"] = ptr->t0_orbital();
-    gc["M0"] = ptr->M0_orbital();
-
-    GC_namespace::GenericContainer_to_mxArray(gc,arg_out_0);
-    #undef CMD
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  static
-  void
-  do_print_info(
-    int nlhs, mxArray       *[],
-    int nrhs, mxArray const *prhs[]
-  ) {
-    #define MEX_ERROR_MESSAGE_011 "AstroMexWrapper('print_info',obj)"
-    #define CMD MEX_ERROR_MESSAGE_011
-
-    CHECK_IN(2);
-    CHECK_OUT(0);
-    Astro * ptr = Utils::mex_convert_mx_to_ptr<Astro>( arg_in_1 );
-    mexPrintf("%s\n",ptr->info().c_str());
-    #undef CMD
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  #include "mex_AstroPosition.cxx"
-  #include "mex_AstroOrbital.cxx"
-  #include "mex_AstroJacobian.cxx"
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  // . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
-
-  typedef void (*DO_CMD)( int nlhs, mxArray *plhs[], int nrhs, mxArray const *prhs[] );
-
-  // . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
-
-  static std::map<std::string,DO_CMD> cmd_to_fun = {
-    {"new",do_new},
-    {"delete",do_delete},
-    {"copy",do_copy},
-    {"name",do_name},
-    {"check_for_consistency",do_check_for_consistency},
-    {"position",do_position},
-    {"velocity",do_velocity},
-    {"acceleration",do_acceleration},
-    {"jerk",do_jerk},
-    {"setup_Keplerian",do_setup_Keplerian},
-    {"setup_Equinoctial",do_setup_Equinoctial},
-    {"setup_PV",do_setup_PV},
-    {"get_PV",do_get_PV},
-    {"mean_anomaly",do_mean_anomaly},
-    {"true_anomaly",do_true_anomaly},
-    {"p_orbital",do_p_orbital},
-    {"f_orbital",do_f_orbital},
-    {"g_orbital",do_g_orbital},
-    {"h_orbital",do_h_orbital},
-    {"k_orbital",do_k_orbital},
-    {"L_orbital",do_L_orbital},
-    {"L_orbital_D",do_L_orbital_D},
-    {"L_orbital_DD",do_L_orbital_DD},
-    {"latitude_of_periapsis",do_latitude_of_periapsis},
-    {"latitude_of_apoapsis",do_latitude_of_apoapsis},
-    {"info",do_info},
-    {"print_info",do_print_info},
-    {"number_of_revolution",do_number_of_revolution},
-    {"time_from_L_angle",do_time_from_L_angle},
-    {"radius",do_radius},
-    {"absolute_velocity",do_absolute_velocity},
-    {"muS",do_muS},
-    {"period",do_period},
-    {"apoapsis",do_apoapsis},
-    {"periapsis",do_periapsis},
-    {"orbit_energy",do_orbit_energy},
-    {"radius_by_L",do_radius_by_L},
-    {"radius_by_L_D",do_radius_by_L_D},
-    {"radius_by_L_DD",do_radius_by_L_DD},
-    {"M0",do_M0},
-    {"theta0",do_theta0},
-    {"E0_angle",do_E0_angle},
-    {"E_angle",do_E_angle},
-    {"H0_angle",do_H0_angle},
-    {"H_angle",do_H_angle},
-    {"position_EQ_jacobian",do_position_EQ_jacobian},
-    {"position_EQ_jacobian_FD",do_position_EQ_jacobian_FD},
-    {"position0_EQ_jacobian",do_position0_EQ_jacobian},
-    {"velocity_EQ_jacobian",do_velocity_EQ_jacobian},
-    {"velocity_EQ_jacobian_FD",do_velocity_EQ_jacobian_FD},
-    {"velocity0_EQ_jacobian",do_velocity0_EQ_jacobian},
-    {"absolute_velocity_by_angle",do_absolute_velocity_by_angle},
-
-    {"L_orbital_EQ_gradient",do_L_orbital_EQ_gradient},
-    {"M0_EQ_gradient",do_M0_EQ_gradient},
-    {"theta0_EQ_gradient",do_theta0_EQ_gradient},
-    {"E0_EQ_gradient",do_E0_EQ_gradient},
-    {"E_EQ_gradient",do_E_EQ_gradient},
-    {"H0_EQ_gradient",do_H0_EQ_gradient},
-    {"H_EQ_gradient",do_H_EQ_gradient},
-    {"radius_EQ_gradient",do_radius_EQ_gradient},
-    {"absolute_velocity_EQ_gradient",do_absolute_velocity_EQ_gradient},
-
-    {"L_from_true_anomaly",do_L_from_true_anomaly},
-    {"make_retrograde",do_make_retrograde},
-    {"make_not_retrograde",do_make_not_retrograde},
-    {"retrograde",do_retrograde},
-    {"normal",do_normal},
-    {"local_frame",do_local_frame},
-    {"local_frame_by_L",do_local_frame_by_L},
-    {"ellipse_frame",do_ellipse_frame},
-    {"eval_E",do_eval_E},
-    {"eval_L",do_eval_L}
-  };
-
-  // . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
-
-  #define MEX_ERROR_MESSAGE \
-"%======================================================================%\n" \
-"AstroMexWrapper\n" \
-"\n" \
-"USAGE:\n" \
-"\n" \
-MEX_ERROR_MESSAGE_001 "\n" \
-MEX_ERROR_MESSAGE_002 "\n" \
-MEX_ERROR_MESSAGE_003 "\n" \
-MEX_ERROR_MESSAGE_004 "\n" \
-MEX_ERROR_MESSAGE_005 "\n" \
-MEX_ERROR_MESSAGE_006 "\n" \
-MEX_ERROR_MESSAGE_007 "\n" \
-MEX_ERROR_MESSAGE_008 "\n" \
-MEX_ERROR_MESSAGE_009 "\n" \
-MEX_ERROR_MESSAGE_010 "\n" \
-MEX_ERROR_MESSAGE_011 "\n" \
-MEX_ERROR_MESSAGE_101 "\n" \
-MEX_ERROR_MESSAGE_102 "\n" \
-MEX_ERROR_MESSAGE_103 "\n" \
-MEX_ERROR_MESSAGE_104 "\n" \
-MEX_ERROR_MESSAGE_105 "\n" \
-MEX_ERROR_MESSAGE_106 "\n" \
-MEX_ERROR_MESSAGE_107 "\n" \
-MEX_ERROR_MESSAGE_201 "\n" \
-MEX_ERROR_MESSAGE_202 "\n" \
-MEX_ERROR_MESSAGE_203 "\n" \
-MEX_ERROR_MESSAGE_204 "\n" \
-MEX_ERROR_MESSAGE_205 "\n" \
-MEX_ERROR_MESSAGE_206 "\n" \
-MEX_ERROR_MESSAGE_207 "\n" \
-MEX_ERROR_MESSAGE_208 "\n" \
-MEX_ERROR_MESSAGE_209 "\n" \
-MEX_ERROR_MESSAGE_210 "\n" \
-MEX_ERROR_MESSAGE_211 "\n" \
-MEX_ERROR_MESSAGE_212 "\n" \
-MEX_ERROR_MESSAGE_213 "\n" \
-MEX_ERROR_MESSAGE_214 "\n" \
-MEX_ERROR_MESSAGE_215 "\n" \
-MEX_ERROR_MESSAGE_216 "\n" \
-MEX_ERROR_MESSAGE_217 "\n" \
-MEX_ERROR_MESSAGE_218 "\n" \
-MEX_ERROR_MESSAGE_219 "\n" \
-MEX_ERROR_MESSAGE_220 "\n" \
-MEX_ERROR_MESSAGE_221 "\n" \
-MEX_ERROR_MESSAGE_222 "\n" \
-MEX_ERROR_MESSAGE_223 "\n" \
-MEX_ERROR_MESSAGE_224 "\n" \
-MEX_ERROR_MESSAGE_225 "\n" \
-MEX_ERROR_MESSAGE_226 "\n" \
-MEX_ERROR_MESSAGE_227 "\n" \
-MEX_ERROR_MESSAGE_228 "\n" \
-MEX_ERROR_MESSAGE_229 "\n" \
-MEX_ERROR_MESSAGE_230 "\n" \
-MEX_ERROR_MESSAGE_231 "\n" \
-MEX_ERROR_MESSAGE_232 "\n" \
-MEX_ERROR_MESSAGE_233 "\n" \
-MEX_ERROR_MESSAGE_234 "\n" \
-MEX_ERROR_MESSAGE_235 "\n" \
-MEX_ERROR_MESSAGE_236 "\n" \
-MEX_ERROR_MESSAGE_237 "\n" \
-MEX_ERROR_MESSAGE_238 "\n" \
-MEX_ERROR_MESSAGE_301 "\n" \
-MEX_ERROR_MESSAGE_302 "\n" \
-MEX_ERROR_MESSAGE_303 "\n" \
-MEX_ERROR_MESSAGE_304 "\n" \
-MEX_ERROR_MESSAGE_305 "\n" \
-MEX_ERROR_MESSAGE_306 "\n" \
-MEX_ERROR_MESSAGE_307 "\n" \
-MEX_ERROR_MESSAGE_308 "\n" \
-MEX_ERROR_MESSAGE_309 "\n" \
-MEX_ERROR_MESSAGE_310 "\n" \
-MEX_ERROR_MESSAGE_311 "\n" \
-MEX_ERROR_MESSAGE_312 "\n" \
-MEX_ERROR_MESSAGE_313 "\n" \
-MEX_ERROR_MESSAGE_314 "\n" \
-MEX_ERROR_MESSAGE_315 "\n" \
-"\n" \
-"%======================================================================%\n" \
-"%                                                                      %\n" \
-"%  Autor: Enrico Bertolazzi                                            %\n" \
-"%         Department of Industrial Engineering                         %\n" \
-"%         University of Trento                                         %\n" \
-"%         enrico.bertolazzi@unitn.it                                   %\n" \
-"%                                                                      %\n" \
-"%======================================================================%\n"
-
-  // . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
-
-  extern "C"
-  void
-  mexFunction(
-    int nlhs, mxArray       *plhs[],
-    int nrhs, mxArray const *prhs[]
-  ) {
-
-    // the first argument must be a string
-    if ( nrhs == 0 ) {
-      mexErrMsgTxt(MEX_ERROR_MESSAGE);
-      return;
-    }
-
-    try {
-      Utils::Check( mxIsChar(arg_in_0), "AstroMexWrapper: first argument must be a string" );
-      string cmd = mxArrayToString(arg_in_0);
-      std::map<std::string,DO_CMD>::const_iterator it = cmd_to_fun.find(cmd);
-      if ( it != cmd_to_fun.end() ) {
-        it->second( nlhs, plhs, nrhs, prhs );
-      } else {
-        mexErrMsgTxt( fmt::format( "AstroMexWrapper Error: key {} unknown", cmd ).c_str() );
-      }
-    } catch ( std::exception const & e ) {
-      mexErrMsgTxt( fmt::format( "AstroMexWrapper Error: {}", e.what() ).c_str() );
-    } catch (...) {
-      mexErrMsgTxt( "AstroMexWrapper failed" );
-    }
-  }
+extern "C" void mexFunction( int nlhs, mxArray * plhs[], int nrhs, mxArray const * prhs[] )
+{
+  AstroMex::dispatch( "AstroMexWrapper", AstroMex::table(), nlhs, plhs, nrhs, prhs );
 }

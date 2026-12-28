@@ -54,7 +54,7 @@ namespace Utils
   class ThreadPool0 : public ThreadPoolBase
   {
     using ThreadPoolBase::FUN;
-    unsigned n_thread{ 1 };
+    unsigned n_thread = 1;
 
   public:
     //!
@@ -64,6 +64,8 @@ namespace Utils
     //!  This constructor initializes the thread pool with a specified number
     //!  of threads, although it does not actually create any threads.
     //!  The specified number is ignored.
+    //!
+    //!  \param n Number of threads (stored and returned by thread_count()).
     //!
     explicit ThreadPool0( unsigned n ) : ThreadPoolBase(), n_thread{ n } {}
 
@@ -78,11 +80,7 @@ namespace Utils
     //!
     //! \param fun The function to be executed.
     //!
-    void
-    exec( FUN && fun ) override
-    {
-      fun();
-    }
+    void exec( FUN && fun ) override { fun(); }
 
     //!
     //! \brief No-op method to wait for all tasks to complete.
@@ -90,24 +88,16 @@ namespace Utils
     //! This method does not perform any actions, as there are no
     //! threads or tasks to wait for.
     //!
-    void
-    wait() override
-    {
-    }
+    void wait() override {}
 
     //!
     //! \brief Returns the number of threads in the pool.
     //!
-    //! This method returns the number of threads in the pool,
-    //! which is always 1 for this fake thread pool.
+    //! This method returns the number of threads in the pool.
     //!
-    //! \return Always returns 1.
+    //! \return Number of allocated threads
     //!
-    unsigned
-    thread_count() const override
-    {
-      return n_thread;
-    }
+    unsigned thread_count() const override { return n_thread; }
 
     //!
     //! \brief Returns the name of the thread pool.
@@ -116,17 +106,13 @@ namespace Utils
     //!
     //! \return A string indicating that this is a "ThreadPool0 (fake thread)".
     //!
-    static char const *
-    Name()
-    {
-      return "ThreadPool0 (fake thread)";
-    }
+    static char const * Name() { return "ThreadPool0 (fake thread)"; }
 
-    char const *
-    name() const override
-    {
-      return Name();
-    }
+    //! Name of the thread pool, same as Name().
+    //!
+    //! \return A string describing the type of thread pool.
+    //!
+    char const * name() const override { return Name(); }
   };
 
   /*! @} */

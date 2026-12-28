@@ -62,7 +62,7 @@ namespace Utils
     //! the maximum hardware threads available.
     //!
     ThreadPool3( unsigned nthread = std::max( unsigned( 1 ), unsigned( std::thread::hardware_concurrency() - 1 ) ) )
-      : m_pool( nthread )
+      : m_pool( check_nthread( nthread ) )
     {
     }
 
@@ -71,55 +71,39 @@ namespace Utils
     //!
     //! Ensures all workers are stopped and joined before destruction.
     //!
-    virtual ~ThreadPool3() {}
+    virtual ~ThreadPool3() override {}
 
     //!
     //! \brief Executes a task and assigns it to an available worker.
     //!
     //! \param fun The function to be executed as a task.
     //!
-    void
-    exec( FUN && fun ) override
-    {
-      m_pool.detach_task( std::move( fun ) );
-    }
+    void exec( FUN && fun ) override { m_pool.detach_task( std::move( fun ) ); }
 
     //!
     //! \brief Waits for all tasks to be completed.
     //!
-    void
-    wait() override
-    {
-      m_pool.wait();
-    }
+    void wait() override { m_pool.wait(); }
 
     //!
     //! \brief Gets the current number of threads in the pool.
     //!
     //! \return The number of threads in the pool.
     //!
-    unsigned
-    thread_count() const override
-    {
-      return unsigned( m_pool.get_thread_count() );
-    }
+    unsigned thread_count() const override { return unsigned( m_pool.get_thread_count() ); }
 
     //!
     //! \brief Gets the name of the thread pool implementation.
     //!
     //! \return A constant character pointer to the name of the thread pool.
     //!
-    static char const *
-    Name()
-    {
-      return "ThreadPool3 [BS]";
-    }
+    static char const * Name() { return "ThreadPool3 [BS]"; }
 
-    char const *
-    name() const override
-    {
-      return Name();
-    }
+    //! Name of the thread pool.
+    /*!
+     * \return A string describing the type of thread pool.
+     */
+    char const * name() const override { return Name(); }
   };
 
   /*! @} */

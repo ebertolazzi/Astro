@@ -49,8 +49,8 @@ namespace Utils
   {
     using TYPE = std::function<void( void )>;
 
-    std::atomic_int  m_jobs_left{ 0 };
-    std::atomic_bool m_running{ true };
+    std::atomic_int  m_jobs_left = 0;
+    std::atomic_bool m_running   = true;
 
     std::condition_variable m_job_available_var;
     std::condition_variable m_wait_var;
@@ -64,8 +64,7 @@ namespace Utils
      *  Take the next job in the queue and run it.
      *  Notify the main thread that a job has completed.
      */
-    void
-    Task()
+    void Task()
     {
       TYPE job;
       while ( m_running )
@@ -84,8 +83,7 @@ namespace Utils
       }
     }
 
-    void
-    close_all()
+    void close_all()
     {
       wait();
       // note that we're done, and wake up any thread that's
@@ -103,35 +101,37 @@ namespace Utils
     //! \param nthread Number of threads to create (default: hardware
     //! concurrency - 1).
     //!
-    explicit ThreadPool2( unsigned nthread = std::max( unsigned( 1 ),
-                                                       unsigned( std::thread::hardware_concurrency() - 1 ) ) )
+    explicit ThreadPool2(
+      unsigned nthread = std::max( unsigned( 1 ), unsigned( std::thread::hardware_concurrency() - 1 ) ) )
     {
+      unsigned const nt{ check_nthread( nthread ) };
       m_threads.clear();
-      m_threads.reserve( nthread );
-      for ( unsigned i{ 0 }; i < nthread; ++i ) m_threads.emplace_back( [this] { this->Task(); } );
+      m_threads.reserve( nt );
+      for ( unsigned i = 0; i < nt; ++i ) m_threads.emplace_back( [this] { this->Task(); } );
     }
 
     //!
     //! \brief Destroys the ThreadPool1 and stops all worker threads.
     //!
-    virtual ~ThreadPool2() { close_all(); }
+    virtual ~ThreadPool2() override { close_all(); }
 
     //!
     //! \brief Executes a task in the thread pool.
     //!
-    //! \param job The function to be executed.
+    //! \param fun The function to be executed.
     //!
-    void
-    exec( FUN && fun ) override
+    void exec( FUN && fun ) override
     {
       std::unique_lock<std::mutex> lock( m_queue_mutex );
-      ++m_jobs_left;
       m_queue.emplace_back( std::move( fun ) );
+      // Count only successfully queued work. The queue mutex prevents a worker
+      // from consuming the job before this increment completes.
+      ++m_jobs_left;
       m_job_available_var.notify_one();
     }
 
-    void
-    wait() override
+    //! Wait until all the queued jobs have been completed.
+    void wait() override
     {
       std::unique_lock<std::mutex> lock( m_wait_mutex );
       while ( m_jobs_left > 0 ) m_wait_var.wait( lock );
@@ -142,23 +142,19 @@ namespace Utils
     //!
     //! \return The number of threads.
     //!
-    unsigned
-    thread_count() const override
-    {
-      return unsigned( m_threads.size() );
-    }
+    unsigned thread_count() const override { return unsigned( m_threads.size() ); }
 
-    static char const *
-    Name()
-    {
-      return "ThreadPool2";
-    }  //!< Returns the name of the thread pool
+    //! Name of the thread pool (static version).
+    /*!
+     * \return A string describing the type of thread pool.
+     */
+    static char const * Name() { return "ThreadPool2"; }
 
-    char const *
-    name() const override
-    {
-      return Name();
-    }
+    //! Name of the thread pool.
+    /*!
+     * \return A string describing the type of thread pool.
+     */
+    char const * name() const override { return Name(); }
   };
 
   /*! @} */

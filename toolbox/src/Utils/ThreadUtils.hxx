@@ -18,13 +18,8 @@
 \*--------------------------------------------------------------------------*/
 
 //
-// file: ThreadUtils.hxx
+// file: ThreadUtils.hxx (header-only)
 //
-
-#include <functional>
-#include <iostream>
-#include <type_traits>
-#include <utility>
 
 namespace Utils
 {
@@ -39,25 +34,40 @@ namespace Utils
 #define UTILS_MUTEX Utils::WinCriticalSection
 #define UTILS_SPINLOCK Utils::WinCriticalSection
 #define UTILS_BARRIER Utils::WinBarrier
-#else
-#define UTILS_SEMAPHORE Utils::SimpleSemaphore
-#define UTILS_MUTEX std::mutex
-#define UTILS_SPINLOCK Utils::SpinLock
-#define UTILS_BARRIER Utils::Barrier
-#endif
-
-#ifdef UTILS_OS_WINDOWS
 
   class WinMutex
   {
     HANDLE m_mutex;
 
   public:
-    WinMutex();
-    ~WinMutex() { CloseHandle( m_mutex ); }
+    WinMutex() : m_mutex( NULL )
+    {
+      m_mutex = CreateMutex(
+        NULL,   // no security descriptor
+        FALSE,  // mutex not owned
+        NULL    // object name
+      );
+      Utils::Check( m_mutex != NULL, "WinMutex(): error: {}.\n", GetLastError() );
+    }
 
-    void lock();
-    void unlock();
+    ~WinMutex()
+    {
+      if ( m_mutex ) CloseHandle( m_mutex );
+    }
+
+    void lock()
+    {
+      DWORD res = WaitForSingleObject( m_mutex, INFINITE );
+      Utils::Check( res == WAIT_OBJECT_0, "WinMutex::lock, WAIT_TIMEOUT" );
+    }
+
+    void unlock()
+    {
+      // ReleaseMutex returns a BOOL (nonzero on success), NOT a wait status:
+      // comparing it with WAIT_OBJECT_0 (== 0) inverts success and failure
+      BOOL res = ReleaseMutex( m_mutex );
+      Utils::Check( res != FALSE, "WinMutex::unlock, ReleaseMutex failed: {}.\n", GetLastError() );
+    }
   };
 
   class WinCriticalSection
@@ -67,37 +77,16 @@ namespace Utils
   public:
     WinCriticalSection() { InitializeCriticalSection( &m_critical ); }
     ~WinCriticalSection() { DeleteCriticalSection( &m_critical ); }
-    void
-    lock()
-    {
-      EnterCriticalSection( &m_critical );
-    }
-    void
-    unlock()
-    {
-      LeaveCriticalSection( &m_critical );
-    }
-    bool
-    try_lock()
-    {
-      return TryEnterCriticalSection( &m_critical ) ? true : false;
-    }
-    void
-    wait()
+    void lock() { EnterCriticalSection( &m_critical ); }
+    void unlock() { LeaveCriticalSection( &m_critical ); }
+    bool try_lock() { return TryEnterCriticalSection( &m_critical ) ? true : false; }
+    void wait()
     {
       lock();
       unlock();
     }
-    CRITICAL_SECTION const &
-    data() const
-    {
-      return m_critical;
-    }
-    CRITICAL_SECTION &
-    data()
-    {
-      return m_critical;
-    }
+    CRITICAL_SECTION const & data() const { return m_critical; }
+    CRITICAL_SECTION &       data() { return m_critical; }
   };
 
   class WinSemaphore
@@ -108,66 +97,41 @@ namespace Utils
     unsigned           m_waiting_green;
     unsigned           m_waiting_red;
 
-    // void notify_one() noexcept { ReleaseSemaphore( m_semaphore, 1, NULL ); }
-    void
-    notify_one() noexcept
-    {
-      WakeConditionVariable( &m_condition );
-    }
-    void
-    notify_all() noexcept
-    {
-      WakeAllConditionVariable( &m_condition );
-    }
-    void
-    wait_cond() noexcept
-    {
-      SleepConditionVariableCS( &m_condition, &m_critical.data(), INFINITE );
-    }
+    void notify_one() noexcept { WakeConditionVariable( &m_condition ); }
+    void notify_all() noexcept { WakeAllConditionVariable( &m_condition ); }
+    void wait_cond() noexcept { SleepConditionVariableCS( &m_condition, &m_critical.data(), INFINITE ); }
 
   public:
     WinSemaphore() : m_is_red( false ), m_waiting_green( 0 ), m_waiting_red( 0 )
-    {
-      InitializeConditionVariable( &m_condition );
-    }
+    { InitializeConditionVariable( &m_condition ); }
 
     ~WinSemaphore() {}
 
-    //!
-    //! unblock semaphore
-    //!
-    void
-    green() noexcept
+    // NOTE: the waiter counters are shared state and must be read inside the
+    // critical section.  Moreover a single condition variable is shared by the
+    // red and the green waiters, so notify_one may wake the wrong kind of
+    // waiter and lose the wakeup: always notify_all.
+    void green() noexcept
     {
+      bool wake;
       m_critical.lock();
       m_is_red = false;
+      wake     = ( m_waiting_green + m_waiting_red ) > 0;
       m_critical.unlock();
-      if ( m_waiting_green > 1 )
-        notify_all();
-      else if ( m_waiting_green > 0 )
-        notify_one();
+      if ( wake ) notify_all();
     }
 
-    //!
-    //! block semaphore
-    //!
-    void
-    red() noexcept
+    void red() noexcept
     {
+      bool wake;
       m_critical.lock();
       m_is_red = true;
+      wake     = ( m_waiting_green + m_waiting_red ) > 0;
       m_critical.unlock();
-      if ( m_waiting_red > 1 )
-        notify_all();
-      else if ( m_waiting_red > 0 )
-        notify_one();
+      if ( wake ) notify_all();
     }
 
-    //!
-    //! wait until m_count <= 0
-    //!
-    void
-    wait()
+    void wait()
     {
       m_critical.lock();
       ++m_waiting_green;
@@ -176,11 +140,7 @@ namespace Utils
       m_critical.unlock();
     }
 
-    //!
-    //! wait until m_count > 0
-    //!
-    void
-    wait_red()
+    void wait_red()
     {
       m_critical.lock();
       ++m_waiting_red;
@@ -196,51 +156,32 @@ namespace Utils
     WinCriticalSection m_critical;
     CONDITION_VARIABLE m_condition;
 
-    // void notify_one() noexcept { WakeConditionVariable( &m_condition ); }
-    void
-    notify_all() noexcept
-    {
-      WakeAllConditionVariable( &m_condition );
-    }
-    void
-    wait_cond() noexcept
-    {
-      SleepConditionVariableCS( &m_condition, &m_critical.data(), INFINITE );
-    }
+    void notify_all() noexcept { WakeAllConditionVariable( &m_condition ); }
+    void wait_cond() noexcept { SleepConditionVariableCS( &m_condition, &m_critical.data(), INFINITE ); }
 
   public:
     WinBarrier() : m_to_be_done( 0 ) {}
 
-    void
-    setup( int nthreads )
-    {
-      m_to_be_done = nthreads;
-    }
+    void setup( int nthreads ) { m_to_be_done = nthreads; }
 
-    void
-    count_down()
+    void count_down()
     {
       m_critical.lock();
-      if ( --m_to_be_done <= 0 ) notify_all();  // wake up all tread
+      if ( --m_to_be_done <= 0 ) notify_all();
       m_critical.unlock();
     }
 
-    void
-    wait()
+    void wait()
     {
       m_critical.lock();
       while ( m_to_be_done > 0 ) wait_cond();
       m_critical.unlock();
     }
 
-    void
-    count_down_and_wait()
+    void count_down_and_wait()
     {
       m_critical.lock();
-      if ( --m_to_be_done <= 0 )
-      {
-        notify_all();  // wake up all tread
-      }
+      if ( --m_to_be_done <= 0 ) { notify_all(); }
       else
       {
         while ( m_to_be_done > 0 ) wait_cond();
@@ -249,6 +190,15 @@ namespace Utils
     }
   };
 
+#else
+//! Semaphore type of the platform (here Utils::SimpleSemaphore).
+#define UTILS_SEMAPHORE Utils::SimpleSemaphore
+//! Mutex type of the platform (here `std::mutex`).
+#define UTILS_MUTEX std::mutex
+//! Spin-lock type of the platform (here Utils::SpinLock).
+#define UTILS_SPINLOCK Utils::SpinLock
+//! Barrier type of the platform (here Utils::Barrier).
+#define UTILS_BARRIER Utils::Barrier
 #endif
 
   /*\
@@ -259,6 +209,7 @@ namespace Utils
    |      |_|
   \*/
 
+  //! Simple spin lock based on an atomic flag; waiting threads yield the CPU.
   class SpinLock
   {
   private:
@@ -269,29 +220,26 @@ namespace Utils
     SpinLock( SpinLock const & ) = delete;
     ~SpinLock()                  = default;
 
-    void
-    wait()
+    //! Block (yielding) until the lock is released, without acquiring it.
+    void wait()
     {
       while ( m_lock.load( std::memory_order_acquire ) ) std::this_thread::yield();
     }
 
-    void
-    lock()
+    //! Acquire the lock, yielding the CPU while it is held by another thread.
+    void lock()
     {
       while ( m_lock.exchange( true, std::memory_order_acquire ) ) std::this_thread::yield();
     }
 
-    bool
-    try_lock()
-    {
-      return !m_lock.exchange( true, std::memory_order_acquire );
-    }
+    //! Try to acquire the lock without blocking.
+    /*!
+     * \return `true` if the lock has been acquired, `false` if it was already held.
+     */
+    bool try_lock() { return !m_lock.exchange( true, std::memory_order_acquire ); }
 
-    void
-    unlock()
-    {
-      m_lock.store( false, std::memory_order_release );
-    }
+    //! Release the lock.
+    void unlock() { m_lock.store( false, std::memory_order_release ); }
   };
 
   /*\
@@ -302,6 +250,7 @@ namespace Utils
    |      |_|                         |___|
   \*/
 
+  //! Reusable barrier that spins (yielding the CPU) until all threads have arrived.
   class SpinLock_barrier
   {
   private:
@@ -309,46 +258,61 @@ namespace Utils
     std::atomic<unsigned> m_generation;
     unsigned              m_count_reset_value;
 
+    //! Release the barrier.  Called by the LAST thread of the round only.
+    /*!
+     * `fetch_sub` returning 1 identifies a single thread, so no
+     * compare-and-exchange is needed (and a `compare_exchange_weak` tried
+     * once may fail spuriously, leaving the barrier stuck forever).
+     * The counter must be reset BEFORE publishing the new generation,
+     * otherwise a thread of the next round can decrement the stale zero
+     * and wrap it around.
+     */
+    void release()
+    {
+      unsigned const gen{ m_generation.load( std::memory_order_relaxed ) };
+      m_count.store( m_count_reset_value, std::memory_order_relaxed );
+      m_generation.store( gen + 1, std::memory_order_release );
+    }
+
   public:
     SpinLock_barrier( SpinLock_barrier const & )             = delete;
     SpinLock_barrier & operator=( SpinLock_barrier const & ) = delete;
 
     explicit SpinLock_barrier() : m_count( 0 ), m_generation( 0 ), m_count_reset_value( 0 ) {}
 
-    void
-    setup( unsigned count )
+    //! Set the number of threads that must call count_down() to release the barrier.
+    /*!
+     * \param count Number of threads taking part in each round.
+     */
+    void setup( unsigned count )
     {
-      m_count_reset_value = m_count = count;
+      m_count_reset_value = count;
+      m_count.store( count, std::memory_order_relaxed );
     }
 
-    void
-    count_down()
+    //! Signal that one thread has arrived; the last one releases the barrier. Does not wait.
+    void count_down()
     {
-      unsigned gen = m_generation.load();
-      if ( --m_count == 0 )
+      if ( m_count.fetch_sub( 1, std::memory_order_acq_rel ) == 1 ) release();
+    }
+
+    //! Wait (spinning) until the current round of the barrier is released.
+    void wait()
+    {
+      unsigned const gen{ m_generation.load( std::memory_order_acquire ) };
+      while ( m_generation.load( std::memory_order_acquire ) == gen ) std::this_thread::yield();
+    }
+
+    //! Signal arrival and wait until all the threads of the round have arrived.
+    void count_down_and_wait()
+    {
+      unsigned const gen{ m_generation.load( std::memory_order_acquire ) };
+      if ( m_count.fetch_sub( 1, std::memory_order_acq_rel ) == 1 )
       {
-        if ( m_generation.compare_exchange_weak( gen, gen + 1 ) ) m_count = m_count_reset_value;
+        release();
         return;
       }
-    }
-
-    void
-    wait()
-    {
-      unsigned gen = m_generation.load();
-      while ( ( gen == m_generation ) && ( m_count != 0 ) ) std::this_thread::yield();
-    }
-
-    void
-    count_down_and_wait()
-    {
-      unsigned gen = m_generation.load();
-      if ( --m_count == 0 )
-      {
-        if ( m_generation.compare_exchange_weak( gen, gen + 1 ) ) m_count = m_count_reset_value;
-        return;
-      }
-      while ( ( gen == m_generation ) && ( m_count != 0 ) ) std::this_thread::yield();
+      while ( m_generation.load( std::memory_order_acquire ) == gen ) std::this_thread::yield();
     }
   };
 
@@ -359,6 +323,7 @@ namespace Utils
    |  |___/\__,_|_| |_| |_\___|_|
   \*/
 
+  //! Barrier based on a mutex and a condition variable.
   class Barrier
   {
     int                     m_to_be_done;
@@ -368,34 +333,31 @@ namespace Utils
   public:
     Barrier() : m_to_be_done( 0 ) {}
 
-    void
-    setup( int nthreads )
-    {
-      m_to_be_done = nthreads;
-    }
+    //! Set the number of threads that must arrive before the barrier opens.
+    /*!
+     * \param nthreads Number of threads taking part in the barrier.
+     */
+    void setup( int nthreads ) { m_to_be_done = nthreads; }
 
-    void
-    count_down()
+    //! Signal that one thread has arrived; wake all waiters when the counter reaches zero. Does not wait.
+    void count_down()
     {
       std::unique_lock<std::mutex> lck( m_mtx );
-      if ( --m_to_be_done <= 0 ) m_cond.notify_all();  // wake up all tread
+      if ( --m_to_be_done <= 0 ) m_cond.notify_all();
     }
 
-    void
-    wait()
+    //! Block until the counter of the barrier has reached zero.
+    void wait()
     {
       std::unique_lock<std::mutex> lck( m_mtx );
       m_cond.wait( lck, [&]() -> bool { return m_to_be_done <= 0; } );
     }
 
-    void
-    count_down_and_wait()
+    //! Signal arrival and block until all the threads have arrived.
+    void count_down_and_wait()
     {
       std::unique_lock<std::mutex> lck( m_mtx );
-      if ( --m_to_be_done <= 0 )
-      {
-        m_cond.notify_all();  // wake up all tread
-      }
+      if ( --m_to_be_done <= 0 ) { m_cond.notify_all(); }
       else
       {
         m_cond.wait( lck, [&]() -> bool { return m_to_be_done <= 0; } );
@@ -411,6 +373,7 @@ namespace Utils
    |              |_|                            |_|
   \*/
 
+  //! Two-state (red/green) semaphore: threads wait until the semaphore has the color they need.
   class SimpleSemaphore
   {
   private:
@@ -424,11 +387,8 @@ namespace Utils
   public:
     SimpleSemaphore() noexcept : m_is_red( false ), m_waiting_green( 0 ), m_waiting_red( 0 ) {}
 
-    //!
-    //! unblock semaphore
-    //!
-    void
-    green() noexcept
+    //! Set the semaphore to green and wake the threads waiting for green.
+    void green() noexcept
     {
       std::unique_lock<std::mutex> lock( m_mutex );
       m_is_red = false;
@@ -438,11 +398,8 @@ namespace Utils
         m_cv_green.notify_one();
     }
 
-    //!
-    //! block semaphore
-    //!
-    void
-    red() noexcept
+    //! Set the semaphore to red and wake the threads waiting for red.
+    void red() noexcept
     {
       std::unique_lock<std::mutex> lock( m_mutex );
       m_is_red = true;
@@ -452,27 +409,21 @@ namespace Utils
         m_cv_red.notify_one();
     }
 
-    //!
-    //! wait until m_count <= 0
-    //!
-    void
-    wait() noexcept
+    //! Block while the semaphore is red; return when it is green.
+    void wait() noexcept
     {
       std::unique_lock<std::mutex> lock( m_mutex );
       ++m_waiting_green;
-      while ( m_is_red ) m_cv_green.wait( m_mutex );
+      while ( m_is_red ) m_cv_green.wait( lock );
       --m_waiting_green;
     }
 
-    //!
-    //! wait until m_count > 0
-    //!
-    void
-    wait_red() noexcept
+    //! Block while the semaphore is green; return when it is red.
+    void wait_red() noexcept
     {
       std::unique_lock<std::mutex> lock( m_mutex );
       ++m_waiting_red;
-      while ( !m_is_red ) m_cv_red.wait( m_mutex );
+      while ( !m_is_red ) m_cv_red.wait( lock );
       --m_waiting_red;
     }
   };
@@ -485,6 +436,11 @@ namespace Utils
    |     \_/\_/ \___/|_|  |_|\_\___|_|  |_____\___/ \___/| .__/
    |                                                     |_|
   \*/
+  //! Worker thread that executes, one at a time, jobs submitted by the owner.
+  /*!
+   * The thread is started by the constructor and joined by the destructor.
+   * A new job is accepted only when the previous one has completed.
+   */
   class WorkerLoop
   {
     bool                  m_active;
@@ -496,7 +452,20 @@ namespace Utils
     std::mutex              m_mutex;
     std::condition_variable m_cv;
 
-    void worker_loop();
+    void worker_loop()
+    {
+      for ( ;; )
+      {
+        std::unique_lock lk( m_mutex );
+        m_cv.wait( lk, [this] { return this->m_do_job || !this->m_active; } );
+        if ( !m_active ) break;
+        m_running = true;
+        m_job();
+        m_do_job  = false;
+        m_running = false;
+        m_cv.notify_one();
+      }
+    }
 
   public:
     WorkerLoop( WorkerLoop && )                  = delete;
@@ -504,38 +473,76 @@ namespace Utils
     WorkerLoop & operator=( WorkerLoop const & ) = delete;
     WorkerLoop & operator=( WorkerLoop && )      = delete;
 
-    WorkerLoop();
-    ~WorkerLoop();
+    WorkerLoop() : m_active( true ), m_running( false ), m_do_job( false ), m_job( []() -> void {} )
+    { m_running_thread = std::thread( &WorkerLoop::worker_loop, this ); }
 
-    void exec( std::function<void()> & fun );
-    void exec();
-    void wait();
+    ~WorkerLoop()
+    {
+      {
+        std::lock_guard lk( m_mutex );
+        m_active  = false;
+        m_running = true;
+        m_do_job  = true;
+      }
+      m_cv.notify_one();
+      if ( m_running_thread.joinable() ) m_running_thread.join();
+    }
 
-    template <typename Func, typename... Args>
-    void
-    run( Func && func, Args &&... args )
+    //! Submit a job to the worker thread (waits for the previous job to complete).
+    /*!
+     * \param fun Function executed by the worker thread; a copy is stored.
+     */
+    void exec( std::function<void()> & fun )
+    {
+      std::unique_lock lk( m_mutex );
+      m_cv.wait( lk, [this] { return !this->m_do_job; } );
+      m_cv.wait( lk, [this] { return !this->m_running; } );
+      m_job    = fun;
+      m_do_job = true;
+      m_cv.notify_one();
+    }
+
+    //! Run again the last submitted job (waits for the previous job to complete).
+    void exec()
+    {
+      std::unique_lock lk( m_mutex );
+      m_cv.wait( lk, [this] { return !this->m_do_job; } );
+      m_cv.wait( lk, [this] { return !this->m_running; } );
+      m_do_job = true;
+      m_cv.notify_one();
+    }
+
+    //! Block until the pending job has completed.
+    void wait()
+    {
+      std::unique_lock lk( m_mutex );
+      m_cv.wait( lk, [this] { return !this->m_do_job; } );
+      m_cv.notify_one();
+    }
+
+    //! Bind a callable to its arguments and submit it with exec().
+    /*!
+     * \tparam Func Type of the callable.
+     * \tparam Args Types of the arguments bound to the callable.
+     * \param func Callable to execute on the worker thread.
+     * \param args Arguments forwarded to the callable.
+     */
+    template <typename Func, typename... Args> void run( Func && func, Args &&... args )
     {
       std::function<void()> f = std::bind( func, std::forward<Args>( args )... );
       this->exec( f );
     }
 
-    std::thread::id
-    get_id() const
-    {
-      return m_running_thread.get_id();
-    }
-    std::thread const &
-    get_thread() const
-    {
-      return m_running_thread;
-    }
-    std::thread &
-    get_thread()
-    {
-      return m_running_thread;
-    }
+    //! Id of the worker thread.
+    //! \return The thread id.
+    std::thread::id     get_id() const { return m_running_thread.get_id(); }
+    //! Constant access to the worker thread object.
+    //! \return Constant reference to the thread.
+    std::thread const & get_thread() const { return m_running_thread; }
+    //! Access to the worker thread object.
+    //! \return Reference to the thread.
+    std::thread &       get_thread() { return m_running_thread; }
   };
-
 
   /*\
    |  __      __    _ _ __      __       _
@@ -544,37 +551,25 @@ namespace Utils
    |    \_/\_/\__,_|_|\__|\_/\_/\___/_| |_\_\___|_|
   \*/
 
+  //! Counter of active workers; wait() busy-waits until all of them have left.
   class WaitWorker
   {
   private:
-#ifdef UTILS_OS_WINDOWS
-    std::atomic<int> n_worker;
-#else
-    std::atomic<int> n_worker{ 0 };
-#endif
-  public:
-#ifdef UTILS_OS_WINDOWS
-    WaitWorker() { n_worker = 0; }
-#else
-    WaitWorker() = default;
-#endif
+    std::atomic<int> n_worker = 0;
 
-    void
-    wait()
+  public:
+    WaitWorker() = default;
+
+    //! Busy-wait until the number of workers inside is zero.
+    void wait()
     {
       while ( n_worker.load( std::memory_order_relaxed ) != 0 ) {}
     }
 
-    void
-    enter()
-    {
-      ++n_worker;
-    }
-    void
-    leave()
-    {
-      --n_worker;
-    }
+    //! Register one more active worker.
+    void enter() { ++n_worker; }
+    //! Unregister one active worker.
+    void leave() { --n_worker; }
   };
 
   /*\
@@ -585,105 +580,99 @@ namespace Utils
    |                       |__/
   \*/
 
-  template <typename DATA>
-  class BinarySearch
+  //! Associative map `std::thread::id` -> `DATA *`, safe for concurrent use.
+  /*!
+   * The entries are kept sorted by thread id so that a lookup is a binary
+   * search.  Only the POINTERS are stored in the vector, so a `DATA` object
+   * never moves and the pointer returned by `search` stays valid even when
+   * another thread later grows the table.
+   *
+   * Concurrency is handled by a `std::shared_mutex`: readers share the lock,
+   * the (rare) insertion takes it exclusively and repeats the search, since
+   * another thread may have inserted the very same id in the meanwhile.
+   */
+  template <typename DATA> class BinarySearch
   {
   private:
     using DATA_TYPE = std::pair<std::thread::id, DATA *>;
     mutable std::vector<DATA_TYPE> m_data;
-    mutable UTILS_SPINLOCK         m_spin_write;
-    mutable WaitWorker             m_worker_read;
+    mutable std::shared_mutex      m_mutex;
+
+    //! Index of the first entry whose id is not less than `id`.
+    /*!
+     * The caller must hold the lock.  The returned index is in
+     * `[0,m_data.size()]`, so it must be compared with `size()` BEFORE
+     * being used to access the vector.
+     */
+    size_t lower_bound( std::thread::id const & id ) const
+    {
+      size_t lo{ 0 };
+      size_t hi{ m_data.size() };
+      while ( lo < hi )
+      {
+        size_t const mid{ lo + ( ( hi - lo ) >> 1 ) };
+        if ( m_data[mid].first < id )
+          lo = mid + 1;
+        else
+          hi = mid;
+      }
+      return lo;
+    }
 
   public:
-    BinarySearch()
-    {
-      m_data.clear();
-      m_data.reserve( 64 );
-    }
+    BinarySearch( BinarySearch const & )             = delete;
+    BinarySearch & operator=( BinarySearch const & ) = delete;
+
+    BinarySearch() { m_data.reserve( 64 ); }
 
     ~BinarySearch()
     {
-      m_spin_write.wait();
+      std::unique_lock<std::shared_mutex> lock( m_mutex );
       for ( auto const & a : m_data ) delete a.second;
       m_data.clear();
-      m_spin_write.wait();
     }
 
-    void
-    clear()
+    //! Delete all the stored `DATA` objects and empty the table.
+    void clear()
     {
-      m_spin_write.wait();
+      std::unique_lock<std::shared_mutex> lock( m_mutex );
       for ( auto const & a : m_data ) delete a.second;
       m_data.clear();
       m_data.reserve( 64 );
-      m_spin_write.wait();
     }
 
-    DATA *
-    search( std::thread::id const & id, bool & ok ) const
+    //! Return the `DATA` associated with `id`, creating it when missing.
+    /*!
+     * \param id  thread id used as a key
+     * \param ok  set to true when the entry already existed, false when a
+     *            new one has just been created
+     * \return Pointer to the `DATA` object associated with `id`.
+     */
+    DATA * search( std::thread::id const & id, bool & ok ) const
     {
-      m_spin_write.wait();  // wait writing finished
-      m_worker_read.enter();
-      ok = true;
-
-      size_t U = m_data.size();
-
-      if ( U == 0 )
       {
-        m_worker_read.leave();
-        m_spin_write.lock();
-        m_worker_read.wait();  // wait all read finished
-        ok = false;
-        U  = m_data.size();  // MAI USATO
-        m_data.resize( 1 );
-        DATA_TYPE & dL = m_data[0];
-        dL.first       = id;
-        DATA * res = dL.second = new DATA();
-        m_spin_write.unlock();
-        return res;
+        std::shared_lock<std::shared_mutex> lock( m_mutex );
+        size_t const                        pos{ lower_bound( id ) };
+        if ( pos < m_data.size() && m_data[pos].first == id )
+        {
+          ok = true;
+          return m_data[pos].second;
+        }
       }
 
-      size_t L = 0;
-      while ( U - L > 1 )
+      // not found: take the lock exclusively and search again, the table may
+      // have changed between the two locks
+      std::unique_lock<std::shared_mutex> lock( m_mutex );
+      size_t const                        pos{ lower_bound( id ) };
+      if ( pos < m_data.size() && m_data[pos].first == id )
       {
-        size_t                  pos    = ( L + U ) >> 1;
-        std::thread::id const & id_pos = m_data[pos].first;
-        if ( id_pos < id )
-          L = pos;
-        else
-          U = pos;
+        ok = true;
+        return m_data[pos].second;
       }
-      DATA_TYPE & dL = m_data[L];
-      if ( dL.first == id )
-      {
-        m_worker_read.leave();
-        return dL.second;
-      }
-      DATA_TYPE & dU = m_data[U];
-      if ( dU.first == id )
-      {
-        m_worker_read.leave();
-        return dU.second;
-      }
-      m_worker_read.leave();
 
-      // not found must insert
-      m_spin_write.lock();
-      m_worker_read.wait();  // wait all read finished
       ok = false;
-      if ( dL.first < id ) ++L;
-      U = m_data.size();
-      m_data.resize( U + 1 );
-      while ( U > L )
-      {
-        --U;
-        m_data[U + 1].first  = m_data[U].first;
-        m_data[U + 1].second = m_data[U].second;
-      }
-      DATA_TYPE & dL1 = m_data[L];
-      dL1.first       = id;
-      DATA * res = dL1.second = new DATA();
-      m_spin_write.unlock();
+      DATA * res{ new DATA() };
+      m_data.emplace( m_data.begin() + static_cast<std::ptrdiff_t>( pos ), id, res );
       return res;
     }
   };
@@ -697,11 +686,11 @@ namespace Utils
    |           |_____|            |_|       |_____|
   \*/
 
-  /**
-   * Call some function at the end of the current block
+  //! RAII guard that calls a function when it goes out of scope (see at_scope_exit()).
+  /*!
+   * \tparam Destructor Type of the callable executed at destruction.
    */
-  template <class Destructor>
-  class at_scope_exit_impl
+  template <class Destructor> class at_scope_exit_impl
   {
     Destructor m_destructor;
     bool       m_active;
@@ -710,23 +699,38 @@ namespace Utils
     at_scope_exit_impl( at_scope_exit_impl const & )             = delete;
     at_scope_exit_impl & operator=( at_scope_exit_impl const & ) = delete;
 
+    //! Default constructor: creates an inactive guard that does nothing at destruction.
     at_scope_exit_impl() : m_active( false ) {}
 
+    //! Construct an active guard that will call `destructor` (moved) at destruction.
+    /*!
+     * \param destructor Callable executed when the guard is destroyed.
+     */
     explicit at_scope_exit_impl( Destructor && destructor )
       : m_destructor( std::forward<Destructor>( destructor ) ), m_active( true )
     {
     }
 
+    //! Construct an active guard that will call `destructor` (copied) at destruction.
+    /*!
+     * \param destructor Callable executed when the guard is destroyed.
+     */
     explicit at_scope_exit_impl( Destructor const & destructor ) : m_destructor( destructor ), m_active( true ) {}
 
+    //! Move constructor; the moved-from guard becomes inactive.
+    /*!
+     * \param x Guard to move from.
+     */
     at_scope_exit_impl( at_scope_exit_impl && x ) noexcept
       : m_destructor( std::move( x.m_destructor ) ), m_active( x.m_active )
-    {
-      x.m_active = false;
-    }
+    { x.m_active = false; }
 
-    at_scope_exit_impl &
-    operator=( at_scope_exit_impl && x )
+    //! Move assignment; the moved-from guard becomes inactive.
+    /*!
+     * \param x Guard to move from.
+     * \return Reference to this guard.
+     */
+    at_scope_exit_impl & operator=( at_scope_exit_impl && x )
     {
       m_destructor = std::move( x.m_destructor );
       m_active     = x.m_active;
@@ -740,134 +744,23 @@ namespace Utils
     }
   };
 
+  //! Create a guard that calls `fun` at the end of the enclosing scope.
   /*!
-   * Create a variable that when destructed at the end of the scope
-   * executes a destructor function.
-   *
-   * \tparam Destructor&& destructor
-   *         The destructor function, maybe a lambda function.
-   *
-   * Use like this:
-   *
-   * static int a = 0;
-   *
-   * { // Enter scope
-   *     ++a;
-   *     auto x1 = at_scope_exit([&](){ --a; }
-   *     // Do something, possibly throwing an exception
-   * } // x1 goes out of scope, 'delete a' is called.
+   * \tparam Function Type of the callable.
+   * \param fun Callable executed when the returned guard is destroyed.
+   * \return The guard; it must be kept alive until the end of the scope.
    */
-  template <class Function>
-  auto
-  at_scope_exit( Function && fun ) -> at_scope_exit_impl<Function>
-  {
-    return at_scope_exit_impl<Function>( std::forward<Function>( fun ) );
-  }
+  template <class Function> auto at_scope_exit( Function && fun ) -> at_scope_exit_impl<Function>
+  { return at_scope_exit_impl<Function>( std::forward<Function>( fun ) ); }
 
-  template <class Function>
-  auto
-  at_scope_exit( Function const & fun ) -> at_scope_exit_impl<Function const &>
-  {
-    return at_scope_exit_impl<Function const &>( fun );
-  }
-
-#if 0
-
+  //! Create a guard that calls `fun` at the end of the enclosing scope (the callable is kept by reference).
   /*!
-   * Create a class that wrap std::function<T> into a non copyable object
-   *
+   * \tparam Function Type of the callable.
+   * \param fun Callable executed when the returned guard is destroyed; it must outlive the guard.
+   * \return The guard; it must be kept alive until the end of the scope.
    */
-
-  // from https://coliru.stacked-crooked.com/a/933248d6a9f07094
-  template<typename T>
-  class unique_function : public std::function<T> {
-    template<typename Fn, typename En = void> struct wrapper;
-
-    // specialization for CopyConstructible Fn
-    template<typename Fn>
-    struct wrapper<Fn, std::enable_if_t< std::is_copy_constructible<Fn>::value >>
-    {
-      Fn fn;
-      template<typename... Args>
-      auto operator()(Args&&... args) { return fn(std::forward<Args>(args)...); }
-    };
-
-    // specialization for MoveConstructible-only Fn
-    template<typename Fn>
-    struct wrapper<Fn, std::enable_if_t< !std::is_copy_constructible<Fn>::value && std::is_move_constructible<Fn>::value >>
-    {
-      Fn fn;
-
-      wrapper(Fn&& fn) : fn(std::forward<Fn>(fn)) { }
-
-      wrapper(wrapper&&) = default;
-      wrapper& operator=(wrapper&&) = default;
-
-      // these two functions are instantiated by std::function
-      // and are never called
-      wrapper(const wrapper& rhs) : fn(const_cast<Fn&&>(rhs.fn)) { throw 0; } // hack to initialize fn for non-DefaultContructible types
-      
-      wrapper& operator=(wrapper&) { throw 0; return *this; }
-
-      template<typename... Args> auto operator()(Args&&... args) { return fn(std::forward<Args>(args)...); }
-    };
-
-    using base = std::function<T>;
-
-  public:
-    unique_function() noexcept = default;
-    unique_function(std::nullptr_t) noexcept : base(nullptr) { }
-
-    template<typename Fn>
-    unique_function(Fn&& f) : base(wrapper<Fn>{ std::forward<Fn>(f) }) { }
-
-    unique_function(unique_function&&) = default;
-    unique_function& operator=(unique_function&&) = default;
-
-    unique_function& operator=(std::nullptr_t) { base::operator=(nullptr); return *this; }
-
-    template<typename Fn>
-    unique_function& operator=(Fn&& f)
-    { base::operator=(wrapper<Fn>{ std::forward<Fn>(f) }); return *this; }
-
-    using base::operator();
-  };
-
-#endif
-
-  /*
-  using std::cout; using std::endl;
-
-  struct move_only {
-    move_only(std::size_t) { }
-
-    move_only(move_only&&) = default;
-    move_only& operator=(move_only&&) = default;
-
-    move_only(move_only const&) = delete;
-    move_only& operator=(move_only const&) = delete;
-
-    void operator()() { cout << "move_only" << endl; }
-  };
-
-  int main()
-  {
-    using fn = unique_function<void()>;
-
-    fn f0;
-    fn f1 { nullptr };
-    fn f2 { [](){ cout << "f2" << endl; } }; f2();
-    fn f3 { move_only(42) }; f3();
-    fn f4 { std::move(f2) }; f4();
-
-    f0 = std::move(f3); f0();
-    f0 = nullptr;
-    f2 = [](){ cout << "new f2" << endl; }; f2();
-    f3 = move_only(69); f3();
-
-    return 0;
-  }
-  */
+  template <class Function> auto at_scope_exit( Function const & fun ) -> at_scope_exit_impl<Function const &>
+  { return at_scope_exit_impl<Function const &>( fun ); }
 
   /*! @} */
 

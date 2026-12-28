@@ -1,0 +1,6 @@
+# MEX files and build tree (the help stubs bin/*MexWrapper.m are tracked)
+build/
+!lib/
+!bin/
+bin/*
+!bin/*.m

@@ -40,33 +40,39 @@
 #pragma clang diagnostic ignored "-Wglobal-constructors"
 #pragma clang diagnostic ignored "-Wextra-semi"
 #pragma clang diagnostic ignored "-Wunused-template"
+#pragma clang diagnostic ignored "-Wsign-conversion"
 #endif
 
 #ifdef _MSC_VER
 #pragma warning( disable : 4127 )
 #endif
 
-#ifndef EIGEN_DONT_PARALLELIZE
-#define EIGEN_DONT_PARALLELIZE
-#endif
-
-#ifndef EIGEN_NO_AUTOMATIC_RESIZING
-#define EIGEN_NO_AUTOMATIC_RESIZING
-#endif
-
 #include <type_traits>
+
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wpragmas"
+#pragma GCC diagnostic ignored "-Wduplicated-branches"
+#pragma GCC diagnostic ignored "-Winterference-size"
+#pragma GCC diagnostic ignored "-Wunused-parameter"
+#pragma GCC diagnostic ignored "-Wmaybe-uninitialized"
+#endif
 
 #include "Utils/3rd/Eigen/Core"
 #include "Utils/3rd/Eigen/Dense"
 #include "Utils/3rd/Eigen/QR"
 #include "Utils/3rd/Eigen/Sparse"
+#include "Utils/3rd/Eigen/Eigenvalues"
+
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC diagnostic pop
+#endif
 
 #ifndef DOXYGEN_SHOULD_SKIP_THIS
 
 namespace fmt
 {
-  template <typename TYPE, int ROW, int COL>
-  struct formatter<Eigen::Matrix<TYPE, ROW, COL>> : ostream_formatter
+  template <typename TYPE, int ROW, int COL> struct formatter<Eigen::Matrix<TYPE, ROW, COL>> : ostream_formatter
   {
   };
 
@@ -75,16 +81,38 @@ namespace fmt
   {
   };
 
-  template <typename MAT>
-  struct formatter<Eigen::Transpose<MAT>> : ostream_formatter
+  template <typename MAT> struct formatter<Eigen::Transpose<MAT>> : ostream_formatter
   {
   };
 
-  template <typename EXPR>
-  struct formatter<Eigen::WithFormat<EXPR>> : ostream_formatter
+  template <typename EXPR> struct formatter<Eigen::WithFormat<EXPR>> : ostream_formatter
   {
   };
 }  // namespace fmt
+
+namespace Utils
+{
+
+  template <typename MatrixType> bool isSymmetric( MatrixType const & A, typename MatrixType::Scalar tolerance = 1e-12 )
+  {
+    // Verifica che la matrice sia quadrata
+    if ( A.rows() != A.cols() ) return false;
+
+    // Calcola la differenza A - A^T
+    MatrixType diff = A - MatrixType( A.transpose() );
+
+    typename MatrixType::Scalar max_abs = 0;
+    for ( int k = 0; k < diff.outerSize(); ++k )
+    {
+      for ( typename MatrixType::InnerIterator it( diff, k ); it; ++it )
+      {
+        typename MatrixType::Scalar const v_abs = Eigen::numext::abs( it.value() );
+        if ( v_abs > max_abs ) max_abs = v_abs;
+      }
+    }
+    return max_abs <= tolerance;
+  }
+}  // namespace Utils
 
 #endif
 

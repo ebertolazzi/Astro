@@ -61,8 +61,7 @@ namespace Utils
   //! \tparam Real The data type used for the point coordinates, typically a
   //! floating-point type (e.g., float, double).
   //!
-  template <typename Real>
-  class Point2D : public Eigen::Matrix<Real, 2, 1>
+  template <typename Real> class Point2D : public Eigen::Matrix<Real, 2, 1>
   {
     using P2D = Eigen::Matrix<Real, 2, 1>;
 
@@ -73,6 +72,8 @@ namespace Utils
     Point2D() = default;
 
     //! Constructor from coordinates
+    //! \param x X coordinate.
+    //! \param y Y coordinate.
     Point2D( Real x, Real y )
     {
       this->coeffRef( 0 ) = x;
@@ -80,81 +81,56 @@ namespace Utils
     }
 
     //! Constructor from Eigen vector
+    //! \param v Eigen vector with the coordinates.
     explicit Point2D( P2D const & v ) : P2D( v ) {}
 
     //! Get x-coordinate
-    Real
-    x() const noexcept
-    {
-      return this->coeff( 0 );
-    }
+    //! \return The x coordinate.
+    Real x() const noexcept { return this->coeff( 0 ); }
 
     //! Get y-coordinate
-    Real
-    y() const noexcept
-    {
-      return this->coeff( 1 );
-    }
+    //! \return The y coordinate.
+    Real y() const noexcept { return this->coeff( 1 ); }
 
     //! Set x-coordinate
-    void
-    x( Real val ) noexcept
-    {
-      this->coeffRef( 0 ) = val;
-    }
+    //! \param val New x coordinate.
+    void x( Real val ) noexcept { this->coeffRef( 0 ) = val; }
 
     //! Set y-coordinate
-    void
-    y( Real val ) noexcept
-    {
-      this->coeffRef( 1 ) = val;
-    }
+    //! \param val New y coordinate.
+    void y( Real val ) noexcept { this->coeffRef( 1 ) = val; }
 
     //! Convert to const Eigen matrix
-    P2D const &
-    to_eigen() const noexcept
-    {
-      return *static_cast<P2D const *>( this );
-    }
+    //! \return Constant reference to the underlying `Eigen::Matrix<Real,2,1>`.
+    P2D const & to_eigen() const noexcept { return *static_cast<P2D const *>( this ); }
 
     //! Convert to Eigen matrix
-    P2D &
-    to_eigen() noexcept
-    {
-      return *static_cast<P2D *>( this );
-    }
+    //! \return Reference to the underlying `Eigen::Matrix<Real,2,1>`.
+    P2D & to_eigen() noexcept { return *static_cast<P2D *>( this ); }
 
     //! Distance to another point
-    Real
-    distance( Point2D<Real> const & other ) const noexcept
-    {
-      return ( *this - other ).norm();
-    }
+    //! \param other The other point.
+    //! \return Euclidean distance.
+    Real distance( Point2D<Real> const & other ) const noexcept { return ( *this - other ).norm(); }
 
     //! Squared distance to another point (faster, avoids sqrt)
-    Real
-    distance_squared( Point2D<Real> const & other ) const noexcept
-    {
-      return ( *this - other ).squaredNorm();
-    }
+    //! \param other The other point.
+    //! \return Squared Euclidean distance.
+    Real distance_squared( Point2D<Real> const & other ) const noexcept { return ( *this - other ).squaredNorm(); }
 
     //! Dot product with another point
-    Real
-    dot( Point2D<Real> const & other ) const noexcept
-    {
-      return this->x() * other.x() + this->y() * other.y();
-    }
+    //! \param other The other point.
+    //! \return Dot product.
+    Real dot( Point2D<Real> const & other ) const noexcept { return this->x() * other.x() + this->y() * other.y(); }
 
     //! Cross product with another point (returns scalar z-component)
-    Real
-    cross( Point2D<Real> const & other ) const noexcept
-    {
-      return this->x() * other.y() - this->y() * other.x();
-    }
+    //! \param other The other point.
+    //! \return `x*other.y - y*other.x`.
+    Real cross( Point2D<Real> const & other ) const noexcept { return this->x() * other.y() - this->y() * other.x(); }
 
     //! Normalize the point (treat as vector)
-    Point2D<Real>
-    normalized() const
+    //! \return Unit vector in the same direction, or the zero vector if the norm is less than `machine_eps<Real>()`.
+    Point2D<Real> normalized() const
     {
       Real len = this->norm();
       if ( len < machine_eps<Real>() ) { return Point2D<Real>( 0, 0 ); }
@@ -162,8 +138,9 @@ namespace Utils
     }
 
     //! Rotate point by angle (radians) around origin
-    Point2D<Real>
-    rotate( Real angle ) const noexcept
+    //! \param angle Rotation angle in radians (counter-clockwise).
+    //! \return Rotated point.
+    Point2D<Real> rotate( Real angle ) const noexcept
     {
       Real c = std::cos( angle );
       Real s = std::sin( angle );
@@ -171,38 +148,41 @@ namespace Utils
     }
 
     //! Rotate point by angle around a center point
-    Point2D<Real>
-    rotate( Real angle, Point2D<Real> const & center ) const noexcept
+    //! \param angle Rotation angle in radians (counter-clockwise).
+    //! \param center Center of rotation.
+    //! \return Rotated point.
+    Point2D<Real> rotate( Real angle, Point2D<Real> const & center ) const noexcept
     {
       Point2D<Real> translated = *this - center;
       return translated.rotate( angle ) + center;
     }
 
     //! Scale point relative to origin
-    Point2D<Real>
-    scale( Real sx, Real sy ) const noexcept
-    {
-      return Point2D<Real>( this->x() * sx, this->y() * sy );
-    }
+    //! \param sx Scale factor along x.
+    //! \param sy Scale factor along y.
+    //! \return Scaled point.
+    Point2D<Real> scale( Real sx, Real sy ) const noexcept { return Point2D<Real>( this->x() * sx, this->y() * sy ); }
 
     //! Scale point relative to a center point
-    Point2D<Real>
-    scale( Real sx, Real sy, Point2D<Real> const & center ) const noexcept
+    //! \param sx Scale factor along x.
+    //! \param sy Scale factor along y.
+    //! \param center Center of the scaling.
+    //! \return Scaled point.
+    Point2D<Real> scale( Real sx, Real sy, Point2D<Real> const & center ) const noexcept
     {
       Point2D<Real> translated = *this - center;
       return Point2D<Real>( translated.x() * sx, translated.y() * sy ) + center;
     }
 
     //! Check if point is approximately equal to another point
-    bool
-    isApprox( Point2D<Real> const & other, Real prec = machine_eps<Real>() ) const noexcept
-    {
-      return std::abs( this->x() - other.x() ) <= prec && std::abs( this->y() - other.y() ) <= prec;
-    }
+    //! \param other The other point.
+    //! \param prec Absolute tolerance on each coordinate.
+    //! \return `true` if both coordinates differ by at most `prec`.
+    bool isApprox( Point2D<Real> const & other, Real prec = machine_eps<Real>() ) const noexcept
+    { return std::abs( this->x() - other.x() ) <= prec && std::abs( this->y() - other.y() ) <= prec; }
 
     //! Stream output operator
-    friend std::ostream &
-    operator<<( std::ostream & os, Point2D<Real> const & p )
+    friend std::ostream & operator<<( std::ostream & os, Point2D<Real> const & p )
     {
       os << "(" << p.x() << ", " << p.y() << ")";
       return os;
@@ -226,8 +206,7 @@ namespace Utils
   //!
   //! \tparam Real The data type used for the coordinates of the box's corners.
   //!
-  template <typename Real>
-  class Box2D
+  template <typename Real> class Box2D
   {
     Point2D<Real> m_Pmin;  //!< Minimum corner (bottom-left).
     Point2D<Real> m_Pmax;  //!< Maximum corner (top-right).
@@ -237,53 +216,52 @@ namespace Utils
     Box2D() : m_Pmin( 0, 0 ), m_Pmax( 0, 0 ) {}
 
     //! Constructor from min and max points
+    //! \param pmin Minimum corner.
+    //! \param pmax Maximum corner.
     Box2D( Point2D<Real> const & pmin, Point2D<Real> const & pmax ) noexcept : m_Pmin( pmin ), m_Pmax( pmax ) {}
 
     //! Constructor from coordinates
+    //! \param xmin X coordinate of the minimum corner.
+    //! \param ymin Y coordinate of the minimum corner.
+    //! \param xmax X coordinate of the maximum corner.
+    //! \param ymax Y coordinate of the maximum corner.
     Box2D( Real xmin, Real ymin, Real xmax, Real ymax ) noexcept : m_Pmin( xmin, ymin ), m_Pmax( xmax, ymax ) {}
 
     //! Constructor from a single point
+    //! \param p The point (both corners are set to `p`).
     explicit Box2D( Point2D<Real> const & p ) noexcept : m_Pmin( p ), m_Pmax( p ) {}
 
     //! Get minimum corner
-    Point2D<Real> const &
-    Pmin() const noexcept
-    {
-      return m_Pmin;
-    }
+    //! \return The minimum corner.
+    Point2D<Real> const & Pmin() const noexcept { return m_Pmin; }
 
     //! Get maximum corner
-    Point2D<Real> const &
-    Pmax() const noexcept
-    {
-      return m_Pmax;
-    }
+    //! \return The maximum corner.
+    Point2D<Real> const & Pmax() const noexcept { return m_Pmax; }
 
     //! Set minimum corner
-    void
-    Pmin( Point2D<Real> const & p ) noexcept
-    {
-      m_Pmin = p;
-    }
+    //! \param p New minimum corner.
+    void Pmin( Point2D<Real> const & p ) noexcept { m_Pmin = p; }
 
     //! Set maximum corner
-    void
-    Pmax( Point2D<Real> const & p ) noexcept
-    {
-      m_Pmax = p;
-    }
+    //! \param p New maximum corner.
+    void Pmax( Point2D<Real> const & p ) noexcept { m_Pmax = p; }
 
     //! Set both corners
-    void
-    set( Point2D<Real> const & pmin, Point2D<Real> const & pmax ) noexcept
+    //! \param pmin New minimum corner.
+    //! \param pmax New maximum corner.
+    void set( Point2D<Real> const & pmin, Point2D<Real> const & pmax ) noexcept
     {
       m_Pmin = pmin;
       m_Pmax = pmax;
     }
 
     //! Set from coordinates
-    void
-    set( Real xmin, Real ymin, Real xmax, Real ymax ) noexcept
+    //! \param xmin X coordinate of the minimum corner.
+    //! \param ymin Y coordinate of the minimum corner.
+    //! \param xmax X coordinate of the maximum corner.
+    //! \param ymax Y coordinate of the maximum corner.
+    void set( Real xmin, Real ymin, Real xmax, Real ymax ) noexcept
     {
       m_Pmin.x( xmin );
       m_Pmin.y( ymin );
@@ -292,93 +270,69 @@ namespace Utils
     }
 
     //! Get width of box
-    Real
-    width() const noexcept
-    {
-      return m_Pmax.x() - m_Pmin.x();
-    }
+    //! \return `Pmax.x - Pmin.x`.
+    Real width() const noexcept { return m_Pmax.x() - m_Pmin.x(); }
 
     //! Get height of box
-    Real
-    height() const noexcept
-    {
-      return m_Pmax.y() - m_Pmin.y();
-    }
+    //! \return `Pmax.y - Pmin.y`.
+    Real height() const noexcept { return m_Pmax.y() - m_Pmin.y(); }
 
     //! Get area of box
-    Real
-    area() const noexcept
-    {
-      return width() * height();
-    }
+    //! \return Width times height.
+    Real area() const noexcept { return width() * height(); }
 
     //! Get perimeter of box
-    Real
-    perimeter() const noexcept
-    {
-      return 2 * ( width() + height() );
-    }
+    //! \return `2*(width+height)`.
+    Real perimeter() const noexcept { return 2 * ( width() + height() ); }
 
     //! Get center of box
-    Point2D<Real>
-    center() const noexcept
-    {
-      return Point2D<Real>( ( m_Pmin.x() + m_Pmax.x() ) * Real( 0.5 ), ( m_Pmin.y() + m_Pmax.y() ) * Real( 0.5 ) );
-    }
+    //! \return The midpoint of the two corners.
+    Point2D<Real> center() const noexcept
+    { return Point2D<Real>( ( m_Pmin.x() + m_Pmax.x() ) * Real( 0.5 ), ( m_Pmin.y() + m_Pmax.y() ) * Real( 0.5 ) ); }
 
     //! Get size as a point (width, height)
-    Point2D<Real>
-    size() const noexcept
-    {
-      return Point2D<Real>( width(), height() );
-    }
+    //! \return A point with coordinates (width, height).
+    Point2D<Real> size() const noexcept { return Point2D<Real>( width(), height() ); }
 
     //! Check if box is valid (max >= min)
-    bool
-    is_valid() const noexcept
-    {
-      return m_Pmax.x() >= m_Pmin.x() && m_Pmax.y() >= m_Pmin.y();
-    }
+    //! \return `true` if `Pmax >= Pmin` in both coordinates.
+    bool is_valid() const noexcept { return m_Pmax.x() >= m_Pmin.x() && m_Pmax.y() >= m_Pmin.y(); }
 
     //! Check if box is empty (zero area)
-    bool
-    is_empty() const noexcept
-    {
-      return width() <= machine_eps<Real>() || height() <= machine_eps<Real>();
-    }
+    //! \return `true` if width or height is not larger than `machine_eps<Real>()`.
+    bool is_empty() const noexcept { return width() <= machine_eps<Real>() || height() <= machine_eps<Real>(); }
 
     //! Check if point is inside box (inclusive boundaries)
-    bool
-    contains( Point2D<Real> const & P ) const noexcept
-    {
-      return P.x() >= m_Pmin.x() && P.x() <= m_Pmax.x() && P.y() >= m_Pmin.y() && P.y() <= m_Pmax.y();
-    }
+    //! \param P The point.
+    //! \return `true` if `P` is inside the box or on its boundary.
+    bool contains( Point2D<Real> const & P ) const noexcept
+    { return P.x() >= m_Pmin.x() && P.x() <= m_Pmax.x() && P.y() >= m_Pmin.y() && P.y() <= m_Pmax.y(); }
 
     //! Check if point is strictly inside box (exclusive boundaries)
-    bool
-    contains_strict( Point2D<Real> const & P ) const noexcept
-    {
-      return P.x() > m_Pmin.x() && P.x() < m_Pmax.x() && P.y() > m_Pmin.y() && P.y() < m_Pmax.y();
-    }
+    //! \param P The point.
+    //! \return `true` if `P` is strictly inside the box.
+    bool contains_strict( Point2D<Real> const & P ) const noexcept
+    { return P.x() > m_Pmin.x() && P.x() < m_Pmax.x() && P.y() > m_Pmin.y() && P.y() < m_Pmax.y(); }
 
     //! Check if another box is fully inside this box
-    bool
-    contains( Box2D<Real> const & other ) const noexcept
-    {
-      return contains( other.m_Pmin ) && contains( other.m_Pmax );
-    }
+    //! \param other The other box.
+    //! \return `true` if both corners of `other` are inside this box.
+    bool contains( Box2D<Real> const & other ) const noexcept
+    { return contains( other.m_Pmin ) && contains( other.m_Pmax ); }
 
     //! Check if boxes intersect
-    bool
-    intersects( Box2D<Real> const & other ) const noexcept
+    //! \param other The other box.
+    //! \return `true` if the boxes have at least a point in common (touching boxes intersect).
+    bool intersects( Box2D<Real> const & other ) const noexcept
     {
-      return !( m_Pmax.x() < other.m_Pmin.x() || m_Pmin.x() > other.m_Pmax.x() || m_Pmax.y() < other.m_Pmin.y() ||
-                m_Pmin.y() > other.m_Pmax.y() );
+      return !(
+        m_Pmax.x() < other.m_Pmin.x() || m_Pmin.x() > other.m_Pmax.x() || m_Pmax.y() < other.m_Pmin.y() ||
+        m_Pmin.y() > other.m_Pmax.y() );
     }
 
     //! Expand box to include point
-    void
-    expand( Point2D<Real> const & P ) noexcept
+    //! \param P Point to be included.
+    void expand( Point2D<Real> const & P ) noexcept
     {
       m_Pmin.x( std::min( m_Pmin.x(), P.x() ) );
       m_Pmin.y( std::min( m_Pmin.y(), P.y() ) );
@@ -387,8 +341,8 @@ namespace Utils
     }
 
     //! Expand box by a margin in all directions
-    void
-    expand( Real margin ) noexcept
+    //! \param margin Margin added on each side.
+    void expand( Real margin ) noexcept
     {
       m_Pmin.x( m_Pmin.x() - margin );
       m_Pmin.y( m_Pmin.y() - margin );
@@ -397,8 +351,9 @@ namespace Utils
     }
 
     //! Expand box by different margins in x and y
-    void
-    expand( Real margin_x, Real margin_y ) noexcept
+    //! \param margin_x Margin added on the left and right sides.
+    //! \param margin_y Margin added on the bottom and top sides.
+    void expand( Real margin_x, Real margin_y ) noexcept
     {
       m_Pmin.x( m_Pmin.x() - margin_x );
       m_Pmin.y( m_Pmin.y() - margin_y );
@@ -407,16 +362,17 @@ namespace Utils
     }
 
     //! Expand box to include another box
-    void
-    expand( Box2D<Real> const & other ) noexcept
+    //! \param other Box to be included.
+    void expand( Box2D<Real> const & other ) noexcept
     {
       expand( other.m_Pmin );
       expand( other.m_Pmax );
     }
 
     //! Compute intersection of two boxes
-    Box2D<Real>
-    intersection( Box2D<Real> const & other ) const
+    //! \param other The other box.
+    //! \return The common box; if the boxes are disjoint, an empty box with both corners at the origin.
+    Box2D<Real> intersection( Box2D<Real> const & other ) const
     {
       Box2D<Real> result;
       result.m_Pmin.x( std::max( m_Pmin.x(), other.m_Pmin.x() ) );
@@ -434,8 +390,8 @@ namespace Utils
     }
 
     //! Scale box by factor around its center
-    void
-    scale( Real factor ) noexcept
+    //! \param factor Scale factor of both width and height (nothing is done if not positive).
+    void scale( Real factor ) noexcept
     {
       if ( factor <= 0 ) return;
 
@@ -450,8 +406,9 @@ namespace Utils
     }
 
     //! Scale box by different factors in x and y around its center
-    void
-    scale( Real factor_x, Real factor_y ) noexcept
+    //! \param factor_x Scale factor of the width.
+    //! \param factor_y Scale factor of the height (nothing is done if one of the factors is not positive).
+    void scale( Real factor_x, Real factor_y ) noexcept
     {
       if ( factor_x <= 0 || factor_y <= 0 ) return;
 
@@ -466,16 +423,17 @@ namespace Utils
     }
 
     //! Translate box by a vector
-    void
-    translate( Point2D<Real> const & delta ) noexcept
+    //! \param delta Translation vector.
+    void translate( Point2D<Real> const & delta ) noexcept
     {
       m_Pmin = m_Pmin + delta;
       m_Pmax = m_Pmax + delta;
     }
 
     //! Translate box by coordinates
-    void
-    translate( Real dx, Real dy ) noexcept
+    //! \param dx Translation along x.
+    //! \param dy Translation along y.
+    void translate( Real dx, Real dy ) noexcept
     {
       m_Pmin.x( m_Pmin.x() + dx );
       m_Pmin.y( m_Pmin.y() + dy );
@@ -484,22 +442,19 @@ namespace Utils
     }
 
     //! Get corner points of the box
-    std::array<Point2D<Real>, 4>
-    corners() const noexcept
-    {
-      return { { m_Pmin, Point2D<Real>( m_Pmax.x(), m_Pmin.y() ), m_Pmax, Point2D<Real>( m_Pmin.x(), m_Pmax.y() ) } };
-    }
+    //! \return The corners in the order: Pmin, (xmax,ymin), Pmax, (xmin,ymax).
+    std::array<Point2D<Real>, 4> corners() const noexcept
+    { return { { m_Pmin, Point2D<Real>( m_Pmax.x(), m_Pmin.y() ), m_Pmax, Point2D<Real>( m_Pmin.x(), m_Pmax.y() ) } }; }
 
     //! Check if box is approximately equal to another box
-    bool
-    isApprox( Box2D<Real> const & other, Real prec = machine_eps<Real>() ) const noexcept
-    {
-      return m_Pmin.isApprox( other.m_Pmin, prec ) && m_Pmax.isApprox( other.m_Pmax, prec );
-    }
+    //! \param other The other box.
+    //! \param prec Absolute tolerance on each coordinate of the corners.
+    //! \return `true` if the corners are approximately equal.
+    bool isApprox( Box2D<Real> const & other, Real prec = machine_eps<Real>() ) const noexcept
+    { return m_Pmin.isApprox( other.m_Pmin, prec ) && m_Pmax.isApprox( other.m_Pmax, prec ); }
 
     //! Stream output operator
-    friend std::ostream &
-    operator<<( std::ostream & os, Box2D<Real> const & box )
+    friend std::ostream & operator<<( std::ostream & os, Box2D<Real> const & box )
     {
       os << "Box[min=" << box.Pmin() << ", max=" << box.Pmax() << ", size=" << box.size() << "]";
       return os;
@@ -527,8 +482,7 @@ namespace Utils
   //! \tparam Real The data type used for the coordinates of the segment's
   //! endpoints, typically a floating-point type (e.g., float, double).
   //!
-  template <typename Real>
-  class Segment2D
+  template <typename Real> class Segment2D
   {
     Point2D<Real> m_Pa;  //!< First endpoint of the segment.
     Point2D<Real> m_Pb;  //!< Second endpoint of the segment.
@@ -536,8 +490,7 @@ namespace Utils
     static constexpr Real DEFAULT_TOLERANCE = Real( 1e-10 );
 
     //! Helper: compute orthogonal normal vector (rotated 90° CCW)
-    Point2D<Real>
-    compute_normal() const noexcept
+    Point2D<Real> compute_normal() const noexcept
     {
       Point2D<Real> BA = m_Pb - m_Pa;
       Point2D<Real> N;
@@ -551,20 +504,29 @@ namespace Utils
     Segment2D() = default;
 
     //! Copy constructor
+    //! \param S Segment to copy.
     Segment2D( Segment2D<Real> const & S ) noexcept : m_Pa( S.m_Pa ), m_Pb( S.m_Pb ) {}
 
     //! Constructor from two points
+    //! \param A First endpoint.
+    //! \param B Second endpoint.
     Segment2D( Point2D<Real> const & A, Point2D<Real> const & B ) noexcept : m_Pa( A ), m_Pb( B ) {}
 
     //! Constructor from coordinates
+    //! \param ax X coordinate of the first endpoint.
+    //! \param ay Y coordinate of the first endpoint.
+    //! \param bx X coordinate of the second endpoint.
+    //! \param by Y coordinate of the second endpoint.
     Segment2D( Real ax, Real ay, Real bx, Real by ) noexcept : m_Pa( ax, ay ), m_Pb( bx, by ) {}
 
     //! Move constructor
+    //! \param S Segment to move from.
     Segment2D( Segment2D<Real> && S ) noexcept : m_Pa( std::move( S.m_Pa ) ), m_Pb( std::move( S.m_Pb ) ) {}
 
     //! Copy assignment
-    Segment2D &
-    operator=( Segment2D<Real> const & S ) noexcept
+    //! \param S Segment to copy.
+    //! \return Reference to this segment.
+    Segment2D & operator=( Segment2D<Real> const & S ) noexcept
     {
       if ( this != &S )
       {
@@ -575,8 +537,9 @@ namespace Utils
     }
 
     //! Move assignment
-    Segment2D &
-    operator=( Segment2D<Real> && S ) noexcept
+    //! \param S Segment to move from.
+    //! \return Reference to this segment.
+    Segment2D & operator=( Segment2D<Real> && S ) noexcept
     {
       if ( this != &S )
       {
@@ -587,16 +550,18 @@ namespace Utils
     }
 
     //! Setup endpoints using Point2D objects
-    void
-    setup( Point2D<Real> const & A, Point2D<Real> const & B ) noexcept
+    //! \param A First endpoint.
+    //! \param B Second endpoint.
+    void setup( Point2D<Real> const & A, Point2D<Real> const & B ) noexcept
     {
       m_Pa = A;
       m_Pb = B;
     }
 
     //! Setup endpoints using arrays
-    void
-    setup( Real const A[], Real const B[] ) noexcept
+    //! \param A Array with the two coordinates of the first endpoint.
+    //! \param B Array with the two coordinates of the second endpoint.
+    void setup( Real const A[], Real const B[] ) noexcept
     {
       m_Pa.x( A[0] );
       m_Pa.y( A[1] );
@@ -605,8 +570,11 @@ namespace Utils
     }
 
     //! Setup endpoints using coordinates
-    void
-    setup( Real ax, Real ay, Real bx, Real by ) noexcept
+    //! \param ax X coordinate of the first endpoint.
+    //! \param ay Y coordinate of the first endpoint.
+    //! \param bx X coordinate of the second endpoint.
+    //! \param by Y coordinate of the second endpoint.
+    void setup( Real ax, Real ay, Real bx, Real by ) noexcept
     {
       m_Pa.x( ax );
       m_Pa.y( ay );
@@ -615,36 +583,25 @@ namespace Utils
     }
 
     //! Check if segment is valid (not degenerate)
-    bool
-    is_valid( Real tol = DEFAULT_TOLERANCE ) const noexcept
-    {
-      return m_Pa.distance_squared( m_Pb ) > tol * tol;
-    }
+    //! \param tol Length tolerance.
+    //! \return `true` if the distance between the endpoints is greater than `tol`.
+    bool is_valid( Real tol = DEFAULT_TOLERANCE ) const noexcept { return m_Pa.distance_squared( m_Pb ) > tol * tol; }
 
     //! Get segment length
-    Real
-    length() const noexcept
-    {
-      return m_Pa.distance( m_Pb );
-    }
+    //! \return Distance between the endpoints.
+    Real length() const noexcept { return m_Pa.distance( m_Pb ); }
 
     //! Get squared segment length (faster)
-    Real
-    length_squared() const noexcept
-    {
-      return m_Pa.distance_squared( m_Pb );
-    }
+    //! \return Squared distance between the endpoints.
+    Real length_squared() const noexcept { return m_Pa.distance_squared( m_Pb ); }
 
     //! Get direction vector (not normalized)
-    Point2D<Real>
-    direction() const noexcept
-    {
-      return m_Pb - m_Pa;
-    }
+    //! \return The vector `Pb - Pa`.
+    Point2D<Real> direction() const noexcept { return m_Pb - m_Pa; }
 
     //! Get normalized direction vector
-    Point2D<Real>
-    direction_normalized() const
+    //! \return Unit vector in the direction `Pb - Pa`, or the zero vector if the length is less than `machine_eps<Real>()`.
+    Point2D<Real> direction_normalized() const
     {
       Point2D<Real> dir = direction();
       Real          len = dir.norm();
@@ -653,15 +610,12 @@ namespace Utils
     }
 
     //! Get normal vector (rotated 90° CCW, not normalized)
-    Point2D<Real>
-    normal() const noexcept
-    {
-      return compute_normal();
-    }
+    //! \return The vector `(-(Pb-Pa).y, (Pb-Pa).x)`.
+    Point2D<Real> normal() const noexcept { return compute_normal(); }
 
     //! Get normalized normal vector
-    Point2D<Real>
-    normal_normalized() const
+    //! \return Unit normal vector, or the zero vector if the length is less than `machine_eps<Real>()`.
+    Point2D<Real> normal_normalized() const
     {
       Point2D<Real> n   = compute_normal();
       Real          len = n.norm();
@@ -679,8 +633,7 @@ namespace Utils
     //! \return `true` if the projection lies within [0,1] (on the segment),
     //! `false` otherwise.
     //!
-    bool
-    projection( Point2D<Real> const & P, Real & s ) const noexcept
+    bool projection( Point2D<Real> const & P, Real & s ) const noexcept
     {
       Point2D<Real> const BA        = m_Pb - m_Pa;
       Real const          length_sq = BA.squaredNorm();
@@ -708,8 +661,7 @@ namespace Utils
     //!
     //! \return The projected point on the segment (clamped to [0,1]).
     //!
-    Point2D<Real>
-    projection( Point2D<Real> const & P, Real & s, Real & t ) const
+    Point2D<Real> projection( Point2D<Real> const & P, Real & s, Real & t ) const
     {
       Point2D<Real> const BA        = m_Pb - m_Pa;
       Real const          length_sq = BA.squaredNorm();
@@ -752,11 +704,7 @@ namespace Utils
     //!
     //! \return The point on the segment at parameter s.
     //!
-    Point2D<Real>
-    eval( Real s ) const noexcept
-    {
-      return m_Pa + s * ( m_Pb - m_Pa );
-    }
+    Point2D<Real> eval( Real s ) const noexcept { return m_Pa + s * ( m_Pb - m_Pa ); }
 
     //!
     //! \brief Evaluates a point offset from the segment.
@@ -766,8 +714,7 @@ namespace Utils
     //!
     //! \return The point at position s along the segment, offset by distance t.
     //!
-    Point2D<Real>
-    eval( Real s, Real t ) const
+    Point2D<Real> eval( Real s, Real t ) const
     {
       Point2D<Real> N   = compute_normal();
       Real          len = N.norm();
@@ -776,51 +723,37 @@ namespace Utils
     }
 
     //! Get first endpoint
-    Point2D<Real> const &
-    Pa() const noexcept
-    {
-      return m_Pa;
-    }
+    //! \return The first endpoint.
+    Point2D<Real> const & Pa() const noexcept { return m_Pa; }
 
     //! Get second endpoint
-    Point2D<Real> const &
-    Pb() const noexcept
-    {
-      return m_Pb;
-    }
+    //! \return The second endpoint.
+    Point2D<Real> const & Pb() const noexcept { return m_Pb; }
 
     //! Set first endpoint
-    void
-    Pa( Point2D<Real> const & p ) noexcept
-    {
-      m_Pa = p;
-    }
+    //! \param p New first endpoint.
+    void Pa( Point2D<Real> const & p ) noexcept { m_Pa = p; }
 
     //! Set second endpoint
-    void
-    Pb( Point2D<Real> const & p ) noexcept
-    {
-      m_Pb = p;
-    }
+    //! \param p New second endpoint.
+    void Pb( Point2D<Real> const & p ) noexcept { m_Pb = p; }
 
     //! Get midpoint of segment
-    Point2D<Real>
-    midpoint() const noexcept
-    {
-      return ( m_Pa + m_Pb ) * Real( 0.5 );
-    }
+    //! \return The midpoint `(Pa+Pb)/2`.
+    Point2D<Real> midpoint() const noexcept { return ( m_Pa + m_Pb ) * Real( 0.5 ); }
 
     //! Compute bounding box
-    void
-    bbox( Point2D<Real> & pmin, Point2D<Real> & pmax ) const noexcept
+    //! \param pmin Lower-left corner of the bounding box (output).
+    //! \param pmax Upper-right corner of the bounding box (output).
+    void bbox( Point2D<Real> & pmin, Point2D<Real> & pmax ) const noexcept
     {
       pmin.to_eigen() = m_Pa.cwiseMin( m_Pb );
       pmax.to_eigen() = m_Pa.cwiseMax( m_Pb );
     }
 
     //! Get bounding box as Box2D
-    Box2D<Real>
-    bounding_box() const noexcept
+    //! \return The axis-aligned bounding box.
+    Box2D<Real> bounding_box() const noexcept
     {
       Point2D<Real> pmin, pmax;
       bbox( pmin, pmax );
@@ -828,8 +761,9 @@ namespace Utils
     }
 
     //! Distance from point to segment
-    Real
-    distance( Point2D<Real> const & P ) const
+    //! \param P The point.
+    //! \return Absolute value of the signed distance `t` computed by projection(P,s,t).
+    Real distance( Point2D<Real> const & P ) const
     {
       Real s, t;
       projection( P, s, t );
@@ -837,8 +771,9 @@ namespace Utils
     }
 
     //! Squared distance from point to segment
-    Real
-    distance_squared( Point2D<Real> const & P ) const
+    //! \param P The point.
+    //! \return Squared distance between `P` and the point returned by projection(P,s,t).
+    Real distance_squared( Point2D<Real> const & P ) const
     {
       Real          s, t;
       Point2D<Real> proj = projection( P, s, t );
@@ -846,16 +781,19 @@ namespace Utils
     }
 
     //! Closest point on segment to given point
-    Point2D<Real>
-    closest_point( Point2D<Real> const & P ) const
+    //! \param P The point.
+    //! \return The point of the segment returned by projection(P,s,t).
+    Point2D<Real> closest_point( Point2D<Real> const & P ) const
     {
       Real s, t;
       return projection( P, s, t );
     }
 
     //! Check if point lies on segment (within tolerance)
-    bool
-    contains( Point2D<Real> const & P, Real tol = DEFAULT_TOLERANCE ) const
+    //! \param P The point.
+    //! \param tol Tolerance on the distance and on the parameter.
+    //! \return `true` if `P` lies on the segment within the tolerance.
+    bool contains( Point2D<Real> const & P, Real tol = DEFAULT_TOLERANCE ) const
     {
       Real s, t;
       projection( P, s, t );
@@ -872,8 +810,7 @@ namespace Utils
     //!
     //! \return `true` if segments intersect, `false` otherwise.
     //!
-    bool
-    intersect( Segment2D<Real> const & S, Real & s, Real & t, Real tol = DEFAULT_TOLERANCE ) const
+    bool intersect( Segment2D<Real> const & S, Real & s, Real & t, Real tol = DEFAULT_TOLERANCE ) const
     {
       s = t = 0;
 
@@ -926,8 +863,11 @@ namespace Utils
     }
 
     //! Get intersection point with another segment
-    bool
-    intersection_point( Segment2D<Real> const & S, Point2D<Real> & point, Real tol = DEFAULT_TOLERANCE ) const
+    //! \param S The other segment.
+    //! \param point Intersection point, `eval(s)` (output).
+    //! \param tol Tolerance for collinearity check.
+    //! \return `true` if the segments intersect.
+    bool intersection_point( Segment2D<Real> const & S, Point2D<Real> & point, Real tol = DEFAULT_TOLERANCE ) const
     {
       Real s, t;
       if ( intersect( S, s, t, tol ) )
@@ -939,16 +879,20 @@ namespace Utils
     }
 
     //! Check if segments intersect (simpler interface)
-    bool
-    intersects( Segment2D<Real> const & S, Real tol = DEFAULT_TOLERANCE ) const
+    //! \param S The other segment.
+    //! \param tol Tolerance for collinearity check.
+    //! \return `true` if the segments intersect.
+    bool intersects( Segment2D<Real> const & S, Real tol = DEFAULT_TOLERANCE ) const
     {
       Real s, t;
       return intersect( S, s, t, tol );
     }
 
     //! Check if segments are parallel
-    bool
-    is_parallel( Segment2D<Real> const & S, Real tol = DEFAULT_TOLERANCE ) const
+    //! \param S The other segment.
+    //! \param tol Tolerance on the sine of the angle between the segments.
+    //! \return `true` if the segments are parallel (degenerate segments are considered parallel).
+    bool is_parallel( Segment2D<Real> const & S, Real tol = DEFAULT_TOLERANCE ) const
     {
       Point2D<Real> D1    = direction();
       Point2D<Real> D2    = S.direction();
@@ -963,8 +907,10 @@ namespace Utils
     }
 
     //! Check if segments are perpendicular
-    bool
-    is_perpendicular( Segment2D<Real> const & S, Real tol = DEFAULT_TOLERANCE ) const
+    //! \param S The other segment.
+    //! \param tol Tolerance on the cosine of the angle between the segments.
+    //! \return `true` if the segments are perpendicular (degenerate segments are not).
+    bool is_perpendicular( Segment2D<Real> const & S, Real tol = DEFAULT_TOLERANCE ) const
     {
       Point2D<Real> D1   = direction();
       Point2D<Real> D2   = S.direction();
@@ -979,30 +925,23 @@ namespace Utils
     }
 
     //! Reverse the segment (swap endpoints)
-    void
-    reverse() noexcept
-    {
-      std::swap( m_Pa, m_Pb );
-    }
+    void reverse() noexcept { std::swap( m_Pa, m_Pb ); }
 
     //! Get reversed segment
-    Segment2D<Real>
-    reversed() const noexcept
-    {
-      return Segment2D<Real>( m_Pb, m_Pa );
-    }
+    //! \return A segment with the endpoints exchanged.
+    Segment2D<Real> reversed() const noexcept { return Segment2D<Real>( m_Pb, m_Pa ); }
 
     //! Split segment at parameter s, returning two segments
-    std::pair<Segment2D<Real>, Segment2D<Real>>
-    split( Real s ) const
+    //! \param s Parameter of the splitting point, as in eval(Real).
+    //! \return The segments `[Pa,eval(s)]` and `[eval(s),Pb]`.
+    std::pair<Segment2D<Real>, Segment2D<Real>> split( Real s ) const
     {
       Point2D<Real> P = eval( s );
       return std::make_pair( Segment2D<Real>( m_Pa, P ), Segment2D<Real>( P, m_Pb ) );
     }
 
     //! Stream output operator
-    friend std::ostream &
-    operator<<( std::ostream & os, Segment2D<Real> const & seg )
+    friend std::ostream & operator<<( std::ostream & os, Segment2D<Real> const & seg )
     {
       os << "Segment[" << seg.Pa() << " -> " << seg.Pb() << "]";
       return os;
@@ -1028,8 +967,7 @@ namespace Utils
   //! \tparam Real The data type used for the coordinates of the triangle's
   //! vertices.
   //!
-  template <typename Real>
-  class Triangle2D
+  template <typename Real> class Triangle2D
   {
     Point2D<Real> m_Pa;  //!< First vertex
     Point2D<Real> m_Pb;  //!< Second vertex
@@ -1040,20 +978,31 @@ namespace Utils
     Triangle2D() = default;
 
     //! Constructor from three points
+    //! \param A First vertex.
+    //! \param B Second vertex.
+    //! \param C Third vertex.
     Triangle2D( Point2D<Real> const & A, Point2D<Real> const & B, Point2D<Real> const & C ) noexcept
       : m_Pa( A ), m_Pb( B ), m_Pc( C )
     {
     }
 
     //! Constructor from coordinates
+    //! \param ax X coordinate of the first vertex.
+    //! \param ay Y coordinate of the first vertex.
+    //! \param bx X coordinate of the second vertex.
+    //! \param by Y coordinate of the second vertex.
+    //! \param cx X coordinate of the third vertex.
+    //! \param cy Y coordinate of the third vertex.
     Triangle2D( Real ax, Real ay, Real bx, Real by, Real cx, Real cy ) noexcept
       : m_Pa( ax, ay ), m_Pb( bx, by ), m_Pc( cx, cy )
     {
     }
 
     //! Setup triangle from three points
-    void
-    setup( Point2D<Real> const & A, Point2D<Real> const & B, Point2D<Real> const & C ) noexcept
+    //! \param A First vertex.
+    //! \param B Second vertex.
+    //! \param C Third vertex.
+    void setup( Point2D<Real> const & A, Point2D<Real> const & B, Point2D<Real> const & C ) noexcept
     {
       m_Pa = A;
       m_Pb = B;
@@ -1061,8 +1010,13 @@ namespace Utils
     }
 
     //! Setup triangle from coordinates
-    void
-    setup( Real ax, Real ay, Real bx, Real by, Real cx, Real cy ) noexcept
+    //! \param ax X coordinate of the first vertex.
+    //! \param ay Y coordinate of the first vertex.
+    //! \param bx X coordinate of the second vertex.
+    //! \param by Y coordinate of the second vertex.
+    //! \param cx X coordinate of the third vertex.
+    //! \param cy Y coordinate of the third vertex.
+    void setup( Real ax, Real ay, Real bx, Real by, Real cx, Real cy ) noexcept
     {
       m_Pa.x( ax );
       m_Pa.y( ay );
@@ -1073,65 +1027,45 @@ namespace Utils
     }
 
     //! Get first vertex
-    Point2D<Real> const &
-    Pa() const noexcept
-    {
-      return m_Pa;
-    }
+    //! \return The first vertex.
+    Point2D<Real> const & Pa() const noexcept { return m_Pa; }
 
     //! Get second vertex
-    Point2D<Real> const &
-    Pb() const noexcept
-    {
-      return m_Pb;
-    }
+    //! \return The second vertex.
+    Point2D<Real> const & Pb() const noexcept { return m_Pb; }
 
     //! Get third vertex
-    Point2D<Real> const &
-    Pc() const noexcept
-    {
-      return m_Pc;
-    }
+    //! \return The third vertex.
+    Point2D<Real> const & Pc() const noexcept { return m_Pc; }
 
     //! Set first vertex
-    void
-    Pa( Point2D<Real> const & p ) noexcept
-    {
-      m_Pa = p;
-    }
+    //! \param p New first vertex.
+    void Pa( Point2D<Real> const & p ) noexcept { m_Pa = p; }
 
     //! Set second vertex
-    void
-    Pb( Point2D<Real> const & p ) noexcept
-    {
-      m_Pb = p;
-    }
+    //! \param p New second vertex.
+    void Pb( Point2D<Real> const & p ) noexcept { m_Pb = p; }
 
     //! Set third vertex
-    void
-    Pc( Point2D<Real> const & p ) noexcept
-    {
-      m_Pc = p;
-    }
+    //! \param p New third vertex.
+    void Pc( Point2D<Real> const & p ) noexcept { m_Pc = p; }
 
     //! Compute signed area (positive if CCW, negative if CW)
-    Real
-    signed_area() const noexcept
+    //! \return Signed area.
+    Real signed_area() const noexcept
     {
       return ( ( m_Pb.x() - m_Pa.x() ) * ( m_Pc.y() - m_Pa.y() ) - ( m_Pc.x() - m_Pa.x() ) * ( m_Pb.y() - m_Pa.y() ) ) *
              Real( 0.5 );
     }
 
     //! Compute area (always positive)
-    Real
-    area() const noexcept
-    {
-      return std::abs( signed_area() );
-    }
+    //! \return Absolute value of the signed area.
+    Real area() const noexcept { return std::abs( signed_area() ); }
 
     //! Check orientation (1 for CCW, -1 for CW, 0 for degenerate)
-    int
-    orientation( Real tol = Real( 1e-10 ) ) const noexcept
+    //! \param tol Tolerance on the signed area.
+    //! \return 1, -1 or 0 according to the sign of the signed area (0 if its absolute value is not larger than `tol`).
+    int orientation( Real tol = Real( 1e-10 ) ) const noexcept
     {
       Real area = signed_area();
       if ( area > tol ) return 1;
@@ -1140,76 +1074,67 @@ namespace Utils
     }
 
     //! Make triangle CCW oriented
-    void
-    make_ccw() noexcept
+    void make_ccw() noexcept
     {
       if ( orientation() < 0 ) { std::swap( m_Pb, m_Pc ); }
     }
 
     //! Check if triangle is valid (non-degenerate)
-    bool
-    is_valid( Real tol = Real( 1e-10 ) ) const noexcept
-    {
-      return area() > tol;
-    }
+    //! \param tol Tolerance on the area.
+    //! \return `true` if the area is greater than `tol`.
+    bool is_valid( Real tol = Real( 1e-10 ) ) const noexcept { return area() > tol; }
 
     //! Compute centroid (center of mass)
-    Point2D<Real>
-    centroid() const noexcept
+    //! \return The mean of the three vertices.
+    Point2D<Real> centroid() const noexcept
     {
-      return Point2D<Real>( ( m_Pa.x() + m_Pb.x() + m_Pc.x() ) / Real( 3 ),
-                            ( m_Pa.y() + m_Pb.y() + m_Pc.y() ) / Real( 3 ) );
+      return Point2D<Real>(
+        ( m_Pa.x() + m_Pb.x() + m_Pc.x() ) / Real( 3 ),
+        ( m_Pa.y() + m_Pb.y() + m_Pc.y() ) / Real( 3 ) );
     }
 
     //! Compute perimeter
-    Real
-    perimeter() const noexcept
-    {
-      return m_Pa.distance( m_Pb ) + m_Pb.distance( m_Pc ) + m_Pc.distance( m_Pa );
-    }
+    //! \return Sum of the lengths of the three edges.
+    Real perimeter() const noexcept { return m_Pa.distance( m_Pb ) + m_Pb.distance( m_Pc ) + m_Pc.distance( m_Pa ); }
 
     //! Get edge as segment
-    Segment2D<Real>
-    edge( int i ) const
+    //! \param i Edge index (taken modulo 3): edge 0 is `[Pa,Pb]`, edge 1 is `[Pb,Pc]`, edge 2 is `[Pc,Pa]`.
+    //! \return The edge.
+    Segment2D<Real> edge( int i ) const
     {
       i = ( ( i % 3 ) + 3 ) % 3;  // Handle negative indices
       switch ( i )
       {
-        case 0:
-          return Segment2D<Real>( m_Pa, m_Pb );
-        case 1:
-          return Segment2D<Real>( m_Pb, m_Pc );
-        default:
-          return Segment2D<Real>( m_Pc, m_Pa );
+        case 0: return Segment2D<Real>( m_Pa, m_Pb );
+        case 1: return Segment2D<Real>( m_Pb, m_Pc );
+        default: return Segment2D<Real>( m_Pc, m_Pa );
       }
     }
 
     //! Get all edges
-    std::array<Segment2D<Real>, 3>
-    edges() const noexcept
-    {
-      return { { Segment2D<Real>( m_Pa, m_Pb ), Segment2D<Real>( m_Pb, m_Pc ), Segment2D<Real>( m_Pc, m_Pa ) } };
-    }
+    //! \return The edges `[Pa,Pb]`, `[Pb,Pc]` and `[Pc,Pa]`.
+    std::array<Segment2D<Real>, 3> edges() const noexcept
+    { return { { Segment2D<Real>( m_Pa, m_Pb ), Segment2D<Real>( m_Pb, m_Pc ), Segment2D<Real>( m_Pc, m_Pa ) } }; }
 
     //! Get vertex by index
-    Point2D<Real>
-    vertex( int i ) const
+    //! \param i Vertex index (taken modulo 3): 0 is `Pa`, 1 is `Pb`, 2 is `Pc`.
+    //! \return The vertex.
+    Point2D<Real> vertex( int i ) const
     {
       i = ( ( i % 3 ) + 3 ) % 3;  // Handle negative indices
       switch ( i )
       {
-        case 0:
-          return m_Pa;
-        case 1:
-          return m_Pb;
-        default:
-          return m_Pc;
+        case 0: return m_Pa;
+        case 1: return m_Pb;
+        default: return m_Pc;
       }
     }
 
     //! Check if point is inside triangle using barycentric coordinates
-    bool
-    contains( Point2D<Real> const & P, Real tol = Real( 1e-10 ) ) const
+    //! \param P The point.
+    //! \param tol Tolerance on the barycentric coordinates and on the area.
+    //! \return `true` if the barycentric coordinates of `P` are all not less than `-tol`; `false` also if the triangle is degenerate.
+    bool contains( Point2D<Real> const & P, Real tol = Real( 1e-10 ) ) const
     {
       Real const total_area = signed_area();
       if ( std::abs( total_area ) < tol ) return false;
@@ -1235,8 +1160,10 @@ namespace Utils
     }
 
     //! Check if point is strictly inside triangle (excluding edges)
-    bool
-    contains_strict( Point2D<Real> const & P, Real tol = Real( 1e-10 ) ) const
+    //! \param P The point.
+    //! \param tol Tolerance on the barycentric coordinates and on the area.
+    //! \return `true` if the barycentric coordinates of `P` are all greater than `tol`; `false` also if the triangle is degenerate.
+    bool contains_strict( Point2D<Real> const & P, Real tol = Real( 1e-10 ) ) const
     {
       Real const total_area = signed_area();
       if ( std::abs( total_area ) < tol ) return false;
@@ -1259,8 +1186,13 @@ namespace Utils
     }
 
     //! Get barycentric coordinates of point
-    bool
-    barycentric_coords( Point2D<Real> const & P, Real & u, Real & v, Real & w, Real tol = Real( 1e-10 ) ) const
+    //! \param P The point.
+    //! \param u Barycentric coordinate with respect to `Pa` (output).
+    //! \param v Barycentric coordinate with respect to `Pb` (output).
+    //! \param w Barycentric coordinate with respect to `Pc` (output).
+    //! \param tol Tolerance on the area.
+    //! \return `false` if the triangle is degenerate (area not larger than `tol`), `true` otherwise.
+    bool barycentric_coords( Point2D<Real> const & P, Real & u, Real & v, Real & w, Real tol = Real( 1e-10 ) ) const
     {
       Real const total_area = signed_area();
       if ( std::abs( total_area ) < tol ) return false;
@@ -1283,15 +1215,16 @@ namespace Utils
     }
 
     //! Compute point from barycentric coordinates
-    Point2D<Real>
-    from_barycentric( Real u, Real v, Real w ) const noexcept
-    {
-      return m_Pa * u + m_Pb * v + m_Pc * w;
-    }
+    //! \param u Weight of `Pa`.
+    //! \param v Weight of `Pb`.
+    //! \param w Weight of `Pc`.
+    //! \return The point `u*Pa + v*Pb + w*Pc`.
+    Point2D<Real> from_barycentric( Real u, Real v, Real w ) const noexcept { return m_Pa * u + m_Pb * v + m_Pc * w; }
 
     //! Compute bounding box
-    void
-    bbox( Point2D<Real> & pmin, Point2D<Real> & pmax ) const noexcept
+    //! \param pmin Lower-left corner of the bounding box (output).
+    //! \param pmax Upper-right corner of the bounding box (output).
+    void bbox( Point2D<Real> & pmin, Point2D<Real> & pmax ) const noexcept
     {
       pmin.x( std::min( { m_Pa.x(), m_Pb.x(), m_Pc.x() } ) );
       pmin.y( std::min( { m_Pa.y(), m_Pb.y(), m_Pc.y() } ) );
@@ -1300,8 +1233,8 @@ namespace Utils
     }
 
     //! Get bounding box as Box2D
-    Box2D<Real>
-    bounding_box() const noexcept
+    //! \return The axis-aligned bounding box.
+    Box2D<Real> bounding_box() const noexcept
     {
       Point2D<Real> pmin, pmax;
       bbox( pmin, pmax );
@@ -1309,8 +1242,8 @@ namespace Utils
     }
 
     //! Check if triangle is acute (all angles < 90°)
-    bool
-    is_acute() const
+    //! \return `true` if the triangle is acute.
+    bool is_acute() const
     {
       // Compute squared side lengths
       Real a2 = m_Pb.distance_squared( m_Pc );
@@ -1322,8 +1255,8 @@ namespace Utils
     }
 
     //! Check if triangle is obtuse (one angle > 90°)
-    bool
-    is_obtuse() const
+    //! \return `true` if the triangle is obtuse.
+    bool is_obtuse() const
     {
       // Compute squared side lengths
       Real a2 = m_Pb.distance_squared( m_Pc );
@@ -1335,8 +1268,9 @@ namespace Utils
     }
 
     //! Check if triangle is right-angled (one angle = 90°)
-    bool
-    is_right_angled( Real tol = Real( 1e-6 ) ) const
+    //! \param tol Tolerance on the Pythagorean relation of the squared side lengths.
+    //! \return `true` if the triangle is right-angled.
+    bool is_right_angled( Real tol = Real( 1e-6 ) ) const
     {
       // Compute squared side lengths
       Real a2 = m_Pb.distance_squared( m_Pc );
@@ -1348,8 +1282,9 @@ namespace Utils
     }
 
     //! Check if triangle is equilateral (all sides equal)
-    bool
-    is_equilateral( Real tol = Real( 1e-6 ) ) const
+    //! \param tol Tolerance on the difference of the side lengths.
+    //! \return `true` if the triangle is equilateral.
+    bool is_equilateral( Real tol = Real( 1e-6 ) ) const
     {
       Real a = m_Pb.distance( m_Pc );
       Real b = m_Pc.distance( m_Pa );
@@ -1359,8 +1294,9 @@ namespace Utils
     }
 
     //! Check if triangle is isosceles (at least two sides equal)
-    bool
-    is_isosceles( Real tol = Real( 1e-6 ) ) const
+    //! \param tol Tolerance on the difference of the side lengths.
+    //! \return `true` if the triangle is isosceles.
+    bool is_isosceles( Real tol = Real( 1e-6 ) ) const
     {
       Real a = m_Pb.distance( m_Pc );
       Real b = m_Pc.distance( m_Pa );
@@ -1370,8 +1306,10 @@ namespace Utils
     }
 
     //! Compute circumcircle center and radius
-    bool
-    circumcircle( Point2D<Real> & center, Real & radius ) const
+    //! \param center Center of the circumcircle (output).
+    //! \param radius Radius of the circumcircle (output).
+    //! \return `false` if the vertices are collinear, `true` otherwise.
+    bool circumcircle( Point2D<Real> & center, Real & radius ) const
     {
       Real const D = 2 * ( m_Pa.x() * ( m_Pb.y() - m_Pc.y() ) + m_Pb.x() * ( m_Pc.y() - m_Pa.y() ) +
                            m_Pc.x() * ( m_Pa.y() - m_Pb.y() ) );
@@ -1393,8 +1331,10 @@ namespace Utils
     }
 
     //! Compute incircle center and radius
-    bool
-    incircle( Point2D<Real> & center, Real & radius ) const
+    //! \param center Center of the incircle (output).
+    //! \param radius Radius of the incircle (output).
+    //! \return `false` if the triangle is degenerate (zero perimeter), `true` otherwise.
+    bool incircle( Point2D<Real> & center, Real & radius ) const
     {
       Real const a         = m_Pb.distance( m_Pc );
       Real const b         = m_Pc.distance( m_Pa );
@@ -1415,8 +1355,8 @@ namespace Utils
     }
 
     //! Translate triangle by a vector
-    void
-    translate( Point2D<Real> const & delta ) noexcept
+    //! \param delta Translation vector.
+    void translate( Point2D<Real> const & delta ) noexcept
     {
       m_Pa = m_Pa + delta;
       m_Pb = m_Pb + delta;
@@ -1424,8 +1364,9 @@ namespace Utils
     }
 
     //! Translate triangle by coordinates
-    void
-    translate( Real dx, Real dy ) noexcept
+    //! \param dx Translation along x.
+    //! \param dy Translation along y.
+    void translate( Real dx, Real dy ) noexcept
     {
       m_Pa.x( m_Pa.x() + dx );
       m_Pa.y( m_Pa.y() + dy );
@@ -1436,8 +1377,8 @@ namespace Utils
     }
 
     //! Rotate triangle by angle (radians) around origin
-    void
-    rotate( Real angle ) noexcept
+    //! \param angle Rotation angle in radians (counter-clockwise).
+    void rotate( Real angle ) noexcept
     {
       m_Pa = m_Pa.rotate( angle );
       m_Pb = m_Pb.rotate( angle );
@@ -1445,8 +1386,9 @@ namespace Utils
     }
 
     //! Rotate triangle by angle around a center point
-    void
-    rotate( Real angle, Point2D<Real> const & center ) noexcept
+    //! \param angle Rotation angle in radians (counter-clockwise).
+    //! \param center Center of rotation.
+    void rotate( Real angle, Point2D<Real> const & center ) noexcept
     {
       m_Pa = m_Pa.rotate( angle, center );
       m_Pb = m_Pb.rotate( angle, center );
@@ -1454,8 +1396,9 @@ namespace Utils
     }
 
     //! Scale triangle relative to origin
-    void
-    scale( Real sx, Real sy ) noexcept
+    //! \param sx Scale factor along x.
+    //! \param sy Scale factor along y.
+    void scale( Real sx, Real sy ) noexcept
     {
       m_Pa = m_Pa.scale( sx, sy );
       m_Pb = m_Pb.scale( sx, sy );
@@ -1463,8 +1406,10 @@ namespace Utils
     }
 
     //! Scale triangle relative to a center point
-    void
-    scale( Real sx, Real sy, Point2D<Real> const & center ) noexcept
+    //! \param sx Scale factor along x.
+    //! \param sy Scale factor along y.
+    //! \param center Center of the scaling.
+    void scale( Real sx, Real sy, Point2D<Real> const & center ) noexcept
     {
       m_Pa = m_Pa.scale( sx, sy, center );
       m_Pb = m_Pb.scale( sx, sy, center );
@@ -1472,8 +1417,7 @@ namespace Utils
     }
 
     //! Stream output operator
-    friend std::ostream &
-    operator<<( std::ostream & os, Triangle2D<Real> const & tri )
+    friend std::ostream & operator<<( std::ostream & os, Triangle2D<Real> const & tri )
     {
       os << "Triangle[" << tri.Pa() << ", " << tri.Pb() << ", " << tri.Pc() << "]";
       return os;
@@ -1500,8 +1444,7 @@ namespace Utils
   //! \tparam Real The data type used for the coordinates of the polygon's
   //! vertices.
   //!
-  template <typename Real>
-  class Polygon2D : public Eigen::Matrix<Real, 2, Eigen::Dynamic>
+  template <typename Real> class Polygon2D : public Eigen::Matrix<Real, 2, Eigen::Dynamic>
   {
     using BaseMatrix = Eigen::Matrix<Real, 2, Eigen::Dynamic>;
 
@@ -1512,9 +1455,11 @@ namespace Utils
     Polygon2D() : BaseMatrix() {}
 
     //! Constructor with number of vertices
+    //! \param num_vertices Number of vertices (the coordinates are left uninitialized).
     explicit Polygon2D( int num_vertices ) : BaseMatrix( 2, num_vertices ) {}
 
     //! Constructor from vector of points
+    //! \param points Vertices of the polygon.
     explicit Polygon2D( std::vector<Point2D<Real>> const & points )
     {
       resize( points.size() );
@@ -1522,6 +1467,7 @@ namespace Utils
     }
 
     //! Constructor from initializer list
+    //! \param points Vertices of the polygon.
     Polygon2D( std::initializer_list<Point2D<Real>> points )
     {
       resize( static_cast<int>( points.size() ) );
@@ -1530,44 +1476,33 @@ namespace Utils
     }
 
     //! Get number of vertices
-    int
-    num_vertices() const noexcept
-    {
-      return static_cast<int>( this->cols() );
-    }
+    //! \return Number of vertices.
+    int num_vertices() const noexcept { return static_cast<int>( this->cols() ); }
 
     //! Check if polygon is empty
-    bool
-    empty() const noexcept
-    {
-      return num_vertices() == 0;
-    }
+    //! \return `true` if the polygon has no vertices.
+    bool empty() const noexcept { return num_vertices() == 0; }
 
     //! Resize polygon to have n vertices
-    void
-    resize( int n )
-    {
-      BaseMatrix::resize( 2, n );
-    }
+    //! \param n New number of vertices (existing coordinates are not preserved).
+    void resize( int n ) { BaseMatrix::resize( 2, n ); }
 
     //! Clear polygon (remove all vertices)
-    void
-    clear()
-    {
-      BaseMatrix::resize( 2, 0 );
-    }
+    void clear() { BaseMatrix::resize( 2, 0 ); }
 
     //! Get vertex at index i (with bounds checking)
-    Point2D<Real>
-    vertex( int i ) const
+    //! \param i Vertex index; it is wrapped modulo the number of vertices (so negative indices are accepted; the polygon must not be empty).
+    //! \return The vertex.
+    Point2D<Real> vertex( int i ) const
     {
       i = ( ( i % num_vertices() ) + num_vertices() ) % num_vertices();  // Wrap index
       return Point2D<Real>( this->coeff( 0, i ), this->coeff( 1, i ) );
     }
 
     //! Set vertex at index i
-    void
-    set_vertex( int i, Point2D<Real> const & p )
+    //! \param i Vertex index; nothing is done if it is out of range.
+    //! \param p New position of the vertex.
+    void set_vertex( int i, Point2D<Real> const & p )
     {
       if ( i >= 0 && i < num_vertices() )
       {
@@ -1577,8 +1512,8 @@ namespace Utils
     }
 
     //! Add vertex to the end of polygon
-    void
-    add_vertex( Point2D<Real> const & p )
+    //! \param p Vertex to append.
+    void add_vertex( Point2D<Real> const & p )
     {
       int n = num_vertices();
       this->conservativeResize( 2, n + 1 );
@@ -1586,15 +1521,14 @@ namespace Utils
     }
 
     //! Add vertex by coordinates
-    void
-    add_vertex( Real x, Real y )
-    {
-      add_vertex( Point2D<Real>( x, y ) );
-    }
+    //! \param x X coordinate of the vertex.
+    //! \param y Y coordinate of the vertex.
+    void add_vertex( Real x, Real y ) { add_vertex( Point2D<Real>( x, y ) ); }
 
     //! Insert vertex at position i
-    void
-    insert_vertex( int i, Point2D<Real> const & p )
+    //! \param i Position of the new vertex, in `[0,num_vertices()]`; nothing is done if it is out of range.
+    //! \param p Vertex to insert.
+    void insert_vertex( int i, Point2D<Real> const & p )
     {
       if ( i < 0 || i > num_vertices() ) return;
 
@@ -1608,8 +1542,8 @@ namespace Utils
     }
 
     //! Remove vertex at position i
-    void
-    remove_vertex( int i )
+    //! \param i Index of the vertex to remove; nothing is done if it is out of range.
+    void remove_vertex( int i )
     {
       if ( i < 0 || i >= num_vertices() || num_vertices() <= 0 ) return;
 
@@ -1620,15 +1554,13 @@ namespace Utils
     }
 
     //! Get edge as segment
-    Segment2D<Real>
-    edge( int i ) const
-    {
-      return Segment2D<Real>( vertex( i ), vertex( i + 1 ) );
-    }
+    //! \param i Edge index: the edge goes from vertex `i` to vertex `i+1`, both wrapped modulo the number of vertices.
+    //! \return The edge.
+    Segment2D<Real> edge( int i ) const { return Segment2D<Real>( vertex( i ), vertex( i + 1 ) ); }
 
     //! Get all edges
-    std::vector<Segment2D<Real>>
-    edges() const
+    //! \return The edges, from vertex `i` to vertex `i+1` (the last one closes the polygon); empty if there are fewer than 2 vertices.
+    std::vector<Segment2D<Real>> edges() const
     {
       std::vector<Segment2D<Real>> result;
       int                          n = num_vertices();
@@ -1640,8 +1572,8 @@ namespace Utils
     }
 
     //! Compute centroid
-    Point2D<Real>
-    centroid() const
+    //! \return The mean of the vertices (not the area centroid); the origin if the polygon is empty.
+    Point2D<Real> centroid() const
     {
       int n = num_vertices();
       if ( n == 0 ) return Point2D<Real>( 0, 0 );
@@ -1657,8 +1589,8 @@ namespace Utils
     }
 
     //! Compute signed area (positive if CCW, negative if CW)
-    Real
-    signed_area() const noexcept
+    //! \return Signed area (shoelace formula); 0 if there are fewer than 3 vertices.
+    Real signed_area() const noexcept
     {
       int n = num_vertices();
       if ( n < 3 ) return 0;
@@ -1674,15 +1606,13 @@ namespace Utils
     }
 
     //! Compute area (always positive)
-    Real
-    area() const noexcept
-    {
-      return std::abs( signed_area() );
-    }
+    //! \return Absolute value of the signed area.
+    Real area() const noexcept { return std::abs( signed_area() ); }
 
     //! Check orientation (1 for CCW, -1 for CW, 0 for degenerate)
-    int
-    orientation( Real tol = Real( 1e-10 ) ) const noexcept
+    //! \param tol Tolerance on the signed area.
+    //! \return 1, -1 or 0 according to the sign of the signed area (0 if its absolute value is not larger than `tol`).
+    int orientation( Real tol = Real( 1e-10 ) ) const noexcept
     {
       Real area = signed_area();
       if ( area > tol ) return 1;
@@ -1691,22 +1621,19 @@ namespace Utils
     }
 
     //! Make polygon CCW oriented
-    void
-    make_ccw() noexcept
+    void make_ccw() noexcept
     {
       if ( orientation() < 0 ) { reverse(); }
     }
 
     //! Make polygon CW oriented
-    void
-    make_cw() noexcept
+    void make_cw() noexcept
     {
       if ( orientation() > 0 ) { reverse(); }
     }
 
     //! Reverse vertex order
-    void
-    reverse() noexcept
+    void reverse() noexcept
     {
       int n = num_vertices();
       for ( int i = 0; i < n / 2; ++i )
@@ -1718,8 +1645,8 @@ namespace Utils
     }
 
     //! Compute perimeter
-    Real
-    perimeter() const noexcept
+    //! \return Length of the closed polygonal line; 0 if there are fewer than 2 vertices.
+    Real perimeter() const noexcept
     {
       int n = num_vertices();
       if ( n < 2 ) return 0;
@@ -1730,8 +1657,9 @@ namespace Utils
     }
 
     //! Check if polygon is convex
-    bool
-    is_convex( Real tol = Real( 1e-10 ) ) const
+    //! \param tol Tolerance below which the cross product of consecutive edges is considered null.
+    //! \return `true` if all the non-null cross products of consecutive edges have the same sign; `false` if there are fewer than 3 vertices.
+    bool is_convex( Real tol = Real( 1e-10 ) ) const
     {
       int n = num_vertices();
       if ( n < 3 ) return false;
@@ -1757,8 +1685,8 @@ namespace Utils
     }
 
     //! Check if polygon is simple (non-self-intersecting)
-    bool
-    is_simple() const
+    //! \return `true` if no two non-adjacent edges intersect (also when there are fewer than 3 vertices).
+    bool is_simple() const
     {
       int n = num_vertices();
       if ( n < 3 ) return true;
@@ -1779,8 +1707,9 @@ namespace Utils
     }
 
     //! Check if point is inside polygon using winding number
-    bool
-    contains( Point2D<Real> const & P ) const
+    //! \param P The point.
+    //! \return `true` if the winding number of the polygon around `P` is not zero; `false` if there are fewer than 3 vertices.
+    bool contains( Point2D<Real> const & P ) const
     {
       int n = num_vertices();
       if ( n < 3 ) return false;
@@ -1814,8 +1743,10 @@ namespace Utils
     }
 
     //! Check if point is on polygon boundary
-    bool
-    on_boundary( Point2D<Real> const & P, Real tol = Real( 1e-6 ) ) const
+    //! \param P The point.
+    //! \param tol Tolerance used to test whether `P` belongs to an edge.
+    //! \return `true` if `P` lies on one of the edges.
+    bool on_boundary( Point2D<Real> const & P, Real tol = Real( 1e-6 ) ) const
     {
       int n = num_vertices();
       for ( int i = 0; i < n; ++i )
@@ -1827,8 +1758,9 @@ namespace Utils
     }
 
     //! Compute bounding box
-    void
-    bbox( Point2D<Real> & pmin, Point2D<Real> & pmax ) const
+    //! \param pmin Lower-left corner of the bounding box (output).
+    //! \param pmax Upper-right corner of the bounding box (output); both are the origin if the polygon is empty.
+    void bbox( Point2D<Real> & pmin, Point2D<Real> & pmax ) const
     {
       int n = num_vertices();
       if ( n == 0 )
@@ -1851,8 +1783,8 @@ namespace Utils
     }
 
     //! Get bounding box as Box2D
-    Box2D<Real>
-    bounding_box() const
+    //! \return The axis-aligned bounding box.
+    Box2D<Real> bounding_box() const
     {
       Point2D<Real> pmin, pmax;
       bbox( pmin, pmax );
@@ -1860,8 +1792,8 @@ namespace Utils
     }
 
     //! Translate polygon by a vector
-    void
-    translate( Point2D<Real> const & delta ) noexcept
+    //! \param delta Translation vector.
+    void translate( Point2D<Real> const & delta ) noexcept
     {
       for ( int i = 0; i < num_vertices(); ++i )
       {
@@ -1872,15 +1804,13 @@ namespace Utils
     }
 
     //! Translate polygon by coordinates
-    void
-    translate( Real dx, Real dy ) noexcept
-    {
-      translate( Point2D<Real>( dx, dy ) );
-    }
+    //! \param dx Translation along x.
+    //! \param dy Translation along y.
+    void translate( Real dx, Real dy ) noexcept { translate( Point2D<Real>( dx, dy ) ); }
 
     //! Rotate polygon by angle (radians) around origin
-    void
-    rotate( Real angle ) noexcept
+    //! \param angle Rotation angle in radians (counter-clockwise).
+    void rotate( Real angle ) noexcept
     {
       for ( int i = 0; i < num_vertices(); ++i )
       {
@@ -1891,8 +1821,9 @@ namespace Utils
     }
 
     //! Rotate polygon by angle around a center point
-    void
-    rotate( Real angle, Point2D<Real> const & center ) noexcept
+    //! \param angle Rotation angle in radians (counter-clockwise).
+    //! \param center Center of rotation.
+    void rotate( Real angle, Point2D<Real> const & center ) noexcept
     {
       for ( int i = 0; i < num_vertices(); ++i )
       {
@@ -1903,8 +1834,9 @@ namespace Utils
     }
 
     //! Scale polygon relative to origin
-    void
-    scale( Real sx, Real sy ) noexcept
+    //! \param sx Scale factor along x.
+    //! \param sy Scale factor along y.
+    void scale( Real sx, Real sy ) noexcept
     {
       for ( int i = 0; i < num_vertices(); ++i )
       {
@@ -1915,8 +1847,10 @@ namespace Utils
     }
 
     //! Scale polygon relative to a center point
-    void
-    scale( Real sx, Real sy, Point2D<Real> const & center ) noexcept
+    //! \param sx Scale factor along x.
+    //! \param sy Scale factor along y.
+    //! \param center Center of the scaling.
+    void scale( Real sx, Real sy, Point2D<Real> const & center ) noexcept
     {
       for ( int i = 0; i < num_vertices(); ++i )
       {
@@ -1927,8 +1861,8 @@ namespace Utils
     }
 
     //! Get polygon as vector of points
-    std::vector<Point2D<Real>>
-    to_vector() const
+    //! \return The vertices, in order.
+    std::vector<Point2D<Real>> to_vector() const
     {
       std::vector<Point2D<Real>> result;
       int                        n = num_vertices();
@@ -1938,8 +1872,8 @@ namespace Utils
     }
 
     //! Simplify polygon (remove collinear points)
-    void
-    simplify( Real tol = Real( 1e-6 ) )
+    //! \param tol Vertices where the triangle formed with the previous and next vertex has area less than `tol` are removed.
+    void simplify( Real tol = Real( 1e-6 ) )
     {
       int n = num_vertices();
       if ( n < 3 ) return;
@@ -1973,8 +1907,7 @@ namespace Utils
     }
 
     //! Stream output operator
-    friend std::ostream &
-    operator<<( std::ostream & os, Polygon2D<Real> const & poly )
+    friend std::ostream & operator<<( std::ostream & os, Polygon2D<Real> const & poly )
     {
       os << "Polygon[";
       int n = poly.num_vertices();

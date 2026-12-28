@@ -35,69 +35,141 @@
 #endif
 
 #include <iostream>
+#include <algorithm>
 #include <string>
 #include <string_view>
+#include <cstddef>
 #include <complex>
+#include <concepts>
 #include <map>
 #include <deque>
+#include <memory>
+#include <span>
+#include <utility>
+#include <variant>
 #include <vector>
 #include <sstream>
 #include <iomanip>
+#include <cmath>
+#include <limits>
+#include <exception>
+#include <initializer_list>
 #include <stdexcept>
+#include <type_traits>
+#include <format>
 
 #include "GenericContainerConfig.hh"
-
-#ifndef DOXYGEN_SHOULD_SKIP_THIS
-
-#ifndef GC_DO_ERROR
-  #define GC_DO_ERROR(MSG) {                          \
-    ostringstream ost;                                \
-    ost << "in GenericContainer: " << MSG << '\n';    \
-    GenericContainer::exception( ost.str().data() ); \
-  }
-#endif
-
-#ifndef GC_ASSERT
-  #define GC_ASSERT(COND,MSG) if ( !(COND) ) GC_DO_ERROR(MSG)
-#endif
-
-#ifndef GC_WARNING
-  #define GC_WARNING(COND,MSG)                                   \
-    if ( !(COND) ) {                                             \
-      cout << "On line: " << __LINE__                            \
-           << " file: " << __FILE__                              \
-           << " in GenericContainer\nWARNING: " << MSG << '\n';  \
-    }
-#endif
-
-#ifdef __GNUC__
-  #define GC_NO_RETURN __attribute__ ((noreturn))
-#else
-  #define GC_NO_RETURN
-#endif
-
-#endif
 
 //!
 //! Namespace for the Generic Container
 //!
-namespace GC_namespace {
+namespace GC_namespace
+{
+
+  //!
+  //! \brief Print formatted text on `std::cout` (`std::format` syntax).
+  //!
+  //! \param[in] fmt  Format string.
+  //! \param[in] args Values to format.
+  //!
+  template <typename... Args> inline void print( std::format_string<Args...> fmt, Args &&... args ) { std::cout << std::format( fmt, std::forward<Args>( args )... ); }
+
+  //!
+  //! \brief Print formatted text on `std::cerr` (`std::format` syntax).
+  //!
+  //! \param[in] fmt  Format string.
+  //! \param[in] args Values to format.
+  //!
+  template <typename... Args> inline void eprint( std::format_string<Args...> fmt, Args &&... args ) { std::cerr << std::format( fmt, std::forward<Args>( args )... ); }
+
+  //!
+  //! \brief Throw a `std::runtime_error` whose message is built with `std::format`.
+  //!
+  //! \param[in] fmt  Format string.
+  //! \param[in] args Values to format.
+  //!
+  template <typename... Args> [[noreturn]] inline void throw_runtime_error( std::format_string<Args...> fmt, Args &&... args )
+  { throw std::runtime_error( std::format( fmt, std::forward<Args>( args )... ) ); }
+
+  //!
+  //! \brief Throw a `std::runtime_error` with the given message.
+  //!
+  //! \param[in] last_error Message of the exception.
+  //!
+  [[noreturn]] inline void throw_runtime_error( std::string const & last_error ) { throw std::runtime_error( last_error ); }
+
+  //!
+  //! \brief Throw a `std::runtime_error` if `cond` is false.
+  //!
+  //! \param[in] cond       Condition that must hold.
+  //! \param[in] last_error Message of the exception, used when `cond` is false.
+  //!
+  template <typename... Args> inline void GC_assert( bool cond, char const last_error[] )
+  {
+    if ( !cond ) throw_runtime_error( std::string(last_error) );
+  }
+
+  //!
+  //! \brief Throw a `std::runtime_error` if `cond` is false.
+  //!
+  //! \param[in] cond       Condition that must hold.
+  //! \param[in] last_error Message of the exception, used when `cond` is false.
+  //!
+  template <typename... Args> inline void GC_assert( bool cond, std::string const & last_error )
+  {
+    if ( !cond ) throw_runtime_error( last_error );
+  }
+
+  //!
+  //! \brief Throw a `std::runtime_error` if `cond` is false (formatted message).
+  //!
+  //! \param[in] cond Condition that must hold.
+  //! \param[in] fmt  Format string of the message, used when `cond` is false.
+  //! \param[in] args Values to format.
+  //!
+  template <typename... Args> inline void GC_assert( bool cond, std::format_string<Args...> fmt, Args &&... args )
+  {
+    if ( !cond ) throw_runtime_error( fmt, std::forward<Args>( args )... );
+  }
+
+  //!
+  //! \brief Print a warning on `std::cout` if `cond` is false.
+  //!
+  //! \param[in] cond Condition that should hold.
+  //! \param[in] warn Text printed when `cond` is false.
+  //!
+  template <typename... Args> inline void GC_warning( bool cond, std::string const & warn )
+  {
+    if ( !cond ) std::cout << warn;
+  }
+
+  //!
+  //! \brief Print a formatted warning on `std::cout` if `cond` is false.
+  //!
+  //! \param[in] cond Condition that should hold.
+  //! \param[in] fmt  Format string of the warning, used when `cond` is false.
+  //! \param[in] args Values to format.
+  //!
+  template <typename... Args> inline void GC_warning( bool cond, std::format_string<Args...> fmt, Args &&... args )
+  {
+    if ( !cond ) print( fmt, std::forward<Args>( args )... );
+  }
 
   using std::cin;
-  using std::cout;
-  using std::endl;
-  using std::string;
-  using std::string_view;
   using std::complex;
-  using std::vector;
-  using std::map;
+  using std::cout;
   using std::deque;
+  using std::endl;
+  using std::exception;
   using std::istringstream;
+  using std::map;
   using std::ostringstream;
   using std::runtime_error;
-  using std::exception;
+  using std::string;
+  using std::string_view;
+  using std::vector;
 
-  extern unsigned stream_number_precision;
+  inline unsigned stream_number_precision{ 12 };  //!< digits used when printing floating point values
 
   //!
   //! \brief Alias for a character-based output stream.
@@ -117,360 +189,497 @@ namespace GC_namespace {
   //!
   using istream_type = std::basic_istream<char>;
 
-  #ifndef DOXYGEN_SHOULD_SKIP_THIS
-
-  #if defined(GENERIC_CONTAINER_ON_WINDOWS) && defined(GENERIC_CONTAINER_USE_WINDOWS_TYPES)
-  #else
-  using std::uint8_t;
   using std::int32_t;
   using std::int64_t;
   using std::uint32_t;
   using std::uint64_t;
-  #endif
+  using std::uint8_t;
 
   class GenericContainer;
 
-  typedef void* pointer_type;
+  using pointer_type = void *;  //!< opaque pointer (`void *`)
 
-  using string           = string;
-  using bool_type        = bool;
-  using int_type         = int32_t;
-  using long_type        = int64_t;
-  using uint_type        = uint32_t;
-  using ulong_type       = uint64_t;
-  using real_type        = double;
-  using complex_type     = complex<real_type>;
-  using string_type      = string;
-  using vec_pointer_type = vector<pointer_type>;
-  using vec_bool_type    = vector<bool_type>;
-  using vec_int_type     = vector<int_type>;
-  using vec_long_type    = vector<long_type>;
-  using vec_real_type    = vector<real_type>;
-  using vec_complex_type = vector<complex_type>;
-  using vec_string_type  = vector<string_type>;
-  using vector_type      = vector<GenericContainer>;
-  using map_type         = map<string_type,GenericContainer>;
-  using vec_uint_type    = vector<uint_type>;
-  using vec_ulong_type   = vector<ulong_type>;
+  using bool_type        = bool;  //!< boolean
+  using int_type         = int32_t;  //!< 32 bit signed integer
+  using long_type        = int64_t;  //!< 64 bit signed integer
+  using uint_type        = uint32_t;  //!< 32 bit unsigned integer
+  using ulong_type       = uint64_t;  //!< 64 bit unsigned integer
+  using real_type        = double;  //!< double precision real number
+  using complex_type     = complex<real_type>;  //!< complex number with `real_type` parts
+  using string_type      = string;  //!< character string
+  using vec_pointer_type = vector<pointer_type>;  //!< vector of pointers
+  using vec_bool_type    = vector<bool_type>;  //!< vector of booleans
+  using vec_int_type     = vector<int_type>;  //!< vector of `int_type`
+  using vec_long_type    = vector<long_type>;  //!< vector of `long_type`
+  using vec_real_type    = vector<real_type>;  //!< vector of `real_type`
+  using vec_complex_type = vector<complex_type>;  //!< vector of `complex_type`
+  using vec_string_type  = vector<string_type>;  //!< vector of strings
+  using vector_type      = vector<GenericContainer>;  //!< generic vector of containers
+  using map_type         = map<string_type, GenericContainer>;  //!< map from string keys to containers
+  using vec_uint_type    = vector<uint_type>;  //!< vector of `uint_type`
+  using vec_ulong_type   = vector<ulong_type>;  //!< vector of `ulong_type`
 
-  #endif
+  //!
+  //! Implementation details of the variant-based storage.
+  //!
+  namespace GC_details
+  {
+
+    //! \cond GC_INTERNAL
+
+    //!
+    //! \brief Deep-copying heap box used as variant alternative.
+    //!
+    //! Owns a `T` on the heap through `unique_ptr` and clones it on copy, so
+    //! the enclosing `std::variant` gets value semantics for heavy and
+    //! recursive types. `Box<T>` is a complete type even when `T` is not,
+    //! which is what allows `map<string, GenericContainer>` and
+    //! `vector<GenericContainer>` alternatives inside `GenericContainer`
+    //! itself. `operator*` propagates constness: a `Box` reached through a
+    //! const container only hands out `T const &`.
+    //!
+    //! The pointer is never null except in a moved-from `Box`, and
+    //! `GenericContainer` resets a moved-from variant to `monostate` before
+    //! anyone can observe it.
+    //!
+    template <typename T> class Box
+    {
+      std::unique_ptr<T> m_ptr;
+
+    public:
+      Box() : m_ptr( std::make_unique<T>() ) {}
+      template <typename... Args>
+      explicit Box( std::in_place_t, Args &&... args ) : m_ptr( std::make_unique<T>( std::forward<Args>( args )... ) )
+      {
+      }
+      Box( Box const & o ) : m_ptr( std::make_unique<T>( *o.m_ptr ) ) {}
+      Box( Box && ) noexcept = default;
+      Box & operator=( Box const & o )
+      {
+        *m_ptr = *o.m_ptr;
+        return *this;
+      }
+      Box & operator=( Box && ) noexcept = default;
+      ~Box() = default;
+
+      T &       operator*() noexcept { return *m_ptr; }
+      T const & operator*() const noexcept { return *m_ptr; }
+      T *       operator->() noexcept { return m_ptr.get(); }
+      T const * operator->() const noexcept { return m_ptr.get(); }
+
+      //! Deep equality through the box.
+      bool operator==( Box const & o ) const { return *m_ptr == *o.m_ptr; }
+    };
+
+    //! Overload set builder for `std::visit`.
+    template <typename... Ts> struct overloaded : Ts...
+    {
+      using Ts::operator()...;
+    };
+    template <typename... Ts> overloaded( Ts... ) -> overloaded<Ts...>;
+
+    template <typename T> struct is_box : std::false_type
+    {
+    };
+    template <typename T> struct is_box<Box<T>> : std::true_type
+    {
+    };
+    template <typename T> inline constexpr bool is_box_v = is_box<T>::value;
+
+    //! \endcond
+
+    //! True for the four integer types the container natively stores or converts (exact overloads).
+    template <typename T>
+    inline constexpr bool is_gc_exact_integer_v =
+      std::is_same_v<T, int_type> || std::is_same_v<T, uint_type> || std::is_same_v<T, long_type> ||
+      std::is_same_v<T, ulong_type>;
+
+    //!
+    //! Any other integer type (`long`, `long long`, `unsigned long`, `size_t`, `ptrdiff_t`, `short`, `char`, ...),
+    //! `bool` excluded. Which fixed-width alias coincides with `long` or `long long` depends on the platform,
+    //! so without this concept `gc = v.size()` is ambiguous on some of them.
+    //!
+    template <typename T>
+    concept gc_extra_integer = std::integral<T> && !std::is_same_v<T, bool> && !is_gc_exact_integer_v<T>;
+
+    //! \cond GC_INTERNAL
+
+    //! True when `x` is (numerically) zero, treating subnormals as zero.
+    [[nodiscard]] inline bool is_zero0( real_type const x )
+    {
+      int const c{ std::fpclassify( x ) };
+      return FP_ZERO == c || FP_SUBNORMAL == c;
+    }
+
+    //! True when `x` holds an integral value (NaN and infinities fail).
+    [[nodiscard]] inline bool is_integral_value( real_type const x )
+    {
+      return std::isfinite( x ) && x == std::trunc( x );
+    }
+
+    //!
+    //! True when the real `x` holds an integral value exactly representable
+    //! in the integer type `To`. The upper bound is computed as an exact
+    //! power of two and compared strictly, so boundary values like 2^31 for
+    //! int32 are correctly rejected; NaN and infinities fail the integral
+    //! test.
+    //!
+    template <std::integral To> [[nodiscard]] bool real_fits_integral( real_type const x )
+    {
+      constexpr real_type hi = static_cast<real_type>( To( 1 ) << ( std::numeric_limits<To>::digits - 1 ) ) * 2;
+      constexpr real_type lo = std::is_signed_v<To> ? -hi : real_type( 0 );
+      return is_integral_value( x ) && x >= lo && x < hi;
+    }
+
+    //! \endcond
+
+  }  // namespace GC_details
 
   // ---------------------------------------------------------------------------
   //!
-  //! \brief Generic matrix storage type.
+  //! \brief Dense dynamic matrix type backed by `std::vector`.
   //!
-  //! This template class defines a matrix type that extends vector<TYPE>
-  //! to store and manipulate a 2D matrix of elements of type `TYPE`.
-  //! The matrix is stored internally as a 1D vector in row-major order.
+  //! `mat_type<TYPE>` publicly derives from `std::vector<TYPE>` and stores
+  //! matrix elements in column-major order, matching the historical layout
+  //! used by GenericContainer serialization.
   //!
-  //! @tparam TYPE The type of elements stored in the matrix.
+  //! On top of the vector storage this type preserves the historical matrix
+  //! semantics:
+  //! - the sized constructor and `resize(nr,nc)` zero-fill;
+  //! - `num_rows()/num_cols()` std::size_t accessors;
+  //! - linear `operator[]` indexing in storage order;
+  //! - `get_row/get_column` copy-out helpers (they throw if the storage is smaller than `nr*nc`);
+  //! - moving from a matrix leaves it as an empty 0 x 0 matrix.
   //!
-  template <typename TYPE>
-  class mat_type : public vector<TYPE> {
-    unsigned m_num_rows{0};  //!< Number of rows in the matrix.
-    unsigned m_num_cols{0};  //!< Number of columns in the matrix.
-    typedef typename vector<TYPE>::size_type size_type;
+  //! Since the base class is a public `std::vector`, the storage can be resized behind the
+  //! matrix's back (`push_back`, ...); the checked accessors detect that and throw.
+  //!
+  //! @tparam TYPE The scalar type of the matrix elements.
+  //!
+  template <typename TYPE> class mat_type : public std::vector<TYPE>
+  {
+  public:
+    //! Underlying `std::vector` type.
+    using Base       = std::vector<TYPE>;
+    //! Type of the matrix elements.
+    using value_type = TYPE;
+
+  private:
+    //! `nr * nc`, throws instead of wrapping around on overflow.
+    static std::size_t checked_size( std::size_t const nr, std::size_t const nc )
+    {
+      GC_assert(
+        nr == 0 || nc <= std::numeric_limits<std::size_t>::max() / nr,
+        "mat_type: dimensions {} x {} overflow the number of elements",
+        nr, nc
+      );
+      return nr * nc;
+    }
+
+    //! Throws if the (publicly mutable) vector storage is smaller than `nr * nc`.
+    void check_storage( char const * const what ) const
+    {
+      GC_assert(
+        Base::size() >= m_num_rows * m_num_cols,
+        "mat_type::{}: storage size {} smaller than {} x {} elements",
+        what, Base::size(), m_num_rows, m_num_cols
+      );
+    }
+
   public:
 
-    //! Default constructor that creates an empty matrix.
-    mat_type() = default;
+    //! Empty 0 x 0 matrix.
+    mat_type() : Base(), m_num_rows( 0 ), m_num_cols( 0 ) {}
+
+    //! Copy constructor (copies storage and dimensions).
+    mat_type( mat_type const & ) = default;
+
+    //! Copy assignment (copies storage and dimensions).
+    //! \return `*this`.
+    mat_type & operator=( mat_type const & ) = default;
 
     //!
-    //! Constructs a matrix with given number of rows and columns.
+    //! \brief Move constructor; the source is left as an empty 0 x 0 matrix.
     //!
-    //! \param nr Number of rows.
-    //! \param nc Number of columns.
+    //! \param[in,out] other Matrix to move from (reset to 0 x 0).
     //!
-    //! ### Example
-    //! \code
-    //! mat_type<int> matrix(3, 4);  // Creates a 3x4 matrix
-    //! \endcode
-    //!
-    mat_type( unsigned nr, unsigned nc )
-    : m_num_rows(nr)
-    , m_num_cols(nc)
-    { vector<TYPE>::resize(size_type(nr*nc)); }    
+    mat_type( mat_type && other ) noexcept
+      : Base( std::move( static_cast<Base &>( other ) ) )
+      , m_num_rows( other.m_num_rows )
+      , m_num_cols( other.m_num_cols )
+    {
+      other.Base::clear();
+      other.m_num_rows = 0;
+      other.m_num_cols = 0;
+    }
 
     //!
-    //! Resizes the matrix to the specified dimensions.
+    //! \brief Move assignment; the source is left as an empty 0 x 0 matrix.
     //!
-    //! \param nr New number of rows.
-    //! \param nc New number of columns.
+    //! \param[in,out] other Matrix to move from (reset to 0 x 0).
+    //! \return `*this`.
     //!
-    //! ### Example
-    //! \code
-    //! mat_type<int> matrix(2, 3);
-    //! matrix.resize(4, 5);  // Resizes the matrix to 4x5
-    //! \endcode
+    mat_type & operator=( mat_type && other ) noexcept
+    {
+      if ( this != &other )
+      {
+        Base::operator=( std::move( static_cast<Base &>( other ) ) );
+        m_num_rows = other.m_num_rows;
+        m_num_cols = other.m_num_cols;
+        other.Base::clear();
+        other.m_num_rows = 0;
+        other.m_num_cols = 0;
+      }
+      return *this;
+    }
+
     //!
-    void
-    resize( unsigned const nr, unsigned const nc ) {
+    //! \brief `nr` x `nc` matrix with all elements zero-initialized.
+    //!
+    //! \param[in] nr Number of rows.
+    //! \param[in] nc Number of columns.
+    //!
+    mat_type( std::size_t const nr, std::size_t const nc )
+      : Base( checked_size( nr, nc ) ), m_num_rows( nr ), m_num_cols( nc )
+    {
+      std::fill( Base::begin(), Base::end(), TYPE{} );
+    }
+
+    //!
+    //! \brief Resize to `nr` x `nc`, zero-filling all elements (destructive, as before).
+    //!
+    //! \param[in] nr Number of rows.
+    //! \param[in] nc Number of columns.
+    //!
+    void resize( std::size_t const nr, std::size_t const nc )
+    {
+      Base::assign( checked_size( nr, nc ), TYPE{} );  // may throw: dimensions untouched then
       m_num_rows = nr;
       m_num_cols = nc;
-      vector<TYPE>::resize(size_type(nr*nc));
     }
 
-    template <typename T1, typename T2>
-    void
-    resize( T1 const nr, T2 const nc ) {
-      static_assert(std::is_integral_v<T1>, "resize() accepts only integral types!");
-      static_assert(std::is_integral_v<T1>, "resize() accepts only integral types!");
-      resize( static_cast<unsigned>(nr), static_cast<unsigned>(nc) );
-    }
-
-    //!
-    //! Copy the specified column of the matrix to a vector.
-    //!
-    //! \param nc The index of the column to be copied (0-based).
-    //! \param C The vector that will be filled with the column elements.
-    //!
-    //! ### Example
-    //! \code
-    //! mat_type<int> matrix(3, 3);
-    //! vector<int> column;
-    //! matrix.get_column(1, column);  // Copies the second column into `column`
-    //! \endcode
-    //!
-    void get_column( unsigned nc, vector<TYPE> & C ) const;
-
-    template <typename T>
-    void
-    get_column( T const nc, vector<TYPE> & C ) const {
-      static_assert(std::is_integral_v<T>, "get_column() accepts only integral types as first argument!");
-      get_column( static_cast<unsigned>(nc), C );
+    //! Reset to an empty 0 x 0 matrix.
+    void clear()
+    {
+      m_num_rows = 0;
+      m_num_cols = 0;
+      Base::clear();
     }
 
     //!
-    //! \deprecated
+    //! \brief True when the matrix holds no elements.
     //!
-    void
-    getColumn( unsigned nc, vector<TYPE> & C ) const
-    { this->get_column( nc, C ); }
+    //! \return `true` if the matrix is empty.
+    //!
+    [[nodiscard]] bool empty() const noexcept { return Base::empty(); }
 
     //!
-    //! Copy the specified row of the matrix to a vector.
+    //! \brief Resize to `nr` x `nc` (any integral types), zero-filling all elements.
     //!
-    //! \param nr The index of the row to be copied (0-based).
-    //! \param R The vector that will be filled with the row elements.
+    //! \param[in] nr Number of rows.
+    //! \param[in] nc Number of columns.
     //!
-    //! ### Example
-    //! \code
-    //! mat_type<int> matrix(3, 3);
-    //! vector<int> row;
-    //! matrix.get_row(0, row);  // Copies the first row into `row`
-    //! \endcode
-    //!
-    void get_row( unsigned nr, vector<TYPE> & R ) const;
-
-    template <typename T>
-    void
-    get_row( T const nr, vector<TYPE> & R ) const {
-      static_assert(std::is_integral_v<T>, "get_row() accepts only integral types as first argument!");
-      get_row( static_cast<unsigned>(nr), R );
+    template <std::integral T1, std::integral T2> void resize( T1 const nr, T2 const nc )
+    {
+      resize( static_cast<std::size_t>( nr ), static_cast<std::size_t>( nc ) );
     }
 
     //!
-    //! \deprecated
-    //!
-    void
-    getRow( unsigned nr, vector<TYPE> & R ) const
-    { this->get_row( nr, R ); }
-
-    //!
-    //! Copies the specified column of the matrix to the given memory.
-    //!
-    //! \param nc The index of the column to be copied (0-based).
-    //! \param C Pointer to memory where the column elements will be stored.
-    //!
-    //! ### Example
-    //! \code
-    //! mat_type<int> matrix(3, 3);
-    //! int column[3];
-    //! matrix.get_column(1, column);  // Copies the second column into `column`
-    //! \endcode
-    //!
-    void get_column( unsigned nc, TYPE * C ) const;
-
-    template <typename T>
-    void
-    get_column( T const nc, TYPE * C ) const {
-      static_assert(std::is_integral_v<T>, "get_column() accepts only integral types as first argument!");
-      get_column( static_cast<unsigned>(nc), C );
-    }
-
-    //!
-    //! \deprecated
-    //!
-    void
-    getColumn( unsigned nc, TYPE * C ) const
-    { get_column( nc, C ); }
-
-    //!
-    //! Copies the specified row of the matrix to the given memory.
-    //!
-    //! \param nr The index of the row to be copied (0-based).
-    //! \param R Pointer to memory where the row elements will be stored.
-    //!
-    //! ### Example
-    //! \code
-    //! mat_type<int> matrix(3, 3);
-    //! int row[3];
-    //! matrix.get_row(0, row);  // Copies the first row into `row`
-    //! \endcode
-    //!
-    void get_row( unsigned nr, TYPE * R ) const;
-
-    template <typename T>
-    void
-    get_row( T const nr, TYPE * R ) const {
-      static_assert(std::is_integral_v<T>, "get_row() accepts only integral types as first argument!");
-      get_row( static_cast<unsigned>(nr), R );
-    }
-
-    //!
-    //! \deprecated
-    //!
-    void
-    getRow( unsigned nr, TYPE * R ) const
-    { this->get_row( nr, R ); }
-
-    //!
-    //! Returns the number of rows in the matrix.
+    //! \brief Number of rows.
     //!
     //! \return The number of rows.
     //!
-    //! ### Example
-    //! \code
-    //! mat_type<int> matrix(3, 3);
-    //! unsigned rows = matrix.num_rows();  // Returns 3
-    //! \endcode
+    [[nodiscard]] std::size_t num_rows() const { return m_num_rows; }
     //!
-    [[nodiscard]] unsigned num_rows() const { return m_num_rows; }
-
-    //!
-    //! \deprecated
-    //!
-    [[nodiscard]] unsigned numRows() const { return m_num_rows; }
-
-    //!
-    //! Returns the number of columns in the matrix.
+    //! \brief Number of columns.
     //!
     //! \return The number of columns.
     //!
-    //! ### Example
-    //! \code
-    //! mat_type<int> matrix(3, 3);
-    //! unsigned cols = matrix.num_cols();  // Returns 3
-    //! \endcode
-    //!
-    [[nodiscard]] unsigned num_cols() const { return m_num_cols; }
+    [[nodiscard]] std::size_t num_cols() const { return m_num_cols; }
 
     //!
-    //! \deprecated
+    //! \brief Bounds-checked element access (throws on out-of-range indices).
     //!
-    [[nodiscard]] unsigned numCols() const { return m_num_cols; }
-
+    //! \param[in] i Row index (0-based).
+    //! \param[in] j Column index (0-based).
+    //! \return Reference to the element `(i,j)`.
     //!
-    //! Provides constant access to the element at position (i, j).
-    //!
-    //! \param i Row index (0-based).
-    //! \param j Column index (0-based).
-    //! \return A constant reference to the element at (i, j).
-    //!
-    //! ### Example
-    //! \code
-    //! mat_type<int> matrix(3, 3);
-    //! const int &value = matrix(1, 1);  // Accesses element at (1,1)
-    //! \endcode
-    //!
-    TYPE const & operator () ( unsigned i, unsigned j ) const;
-
-    //!
-    //! Provides mutable access to the element at position (i, j).
-    //!
-    //! \param i Row index (0-based).
-    //! \param j Column index (0-based).
-    //! \return A reference to the element at (i, j).
-    //!
-    //! ### Example
-    //! \code
-    //! mat_type<int> matrix(3, 3);
-    //! matrix(1, 1) = 42;  // Sets the element at (1,1) to 42
-    //! \endcode
-    //!
-    TYPE & operator () ( unsigned i, unsigned j );
-
-    //!
-    //! Prints matrix information (dimensions and content) to the given output stream.
-    //!
-    //! \param stream The output stream where matrix information will be printed.
-    //!
-    //! ### Example
-    //! \code
-    //! mat_type<int> matrix(3, 3);
-    //! matrix.info(cout);  // Prints matrix info to standard output
-    //! \endcode
-    //!
-    void info( ostream_type & stream ) const;
-
-    //!
-    //! Returns a string containing matrix information (dimensions and content).
-    //!
-    //! \return A string with matrix information.
-    //!
-    //! ### Example
-    //! \code
-    //! mat_type<int> matrix(3, 3);
-    //! string info = matrix.info();  // Returns matrix info as string
-    //! \endcode
-    //!
-    string_type
-    info() const {
-      ostringstream ostr;
-      this->info(ostr);
-      return ostr.str();
+    TYPE const & operator()( std::size_t const i, std::size_t const j ) const
+    {
+      GC_assert(
+        i < num_rows() && j < num_cols() && i + j * m_num_rows < Base::size(),
+        "mat_type::operator() ({},{}) out of range [0,{}) x [0,{}) (storage size {})",
+        i, j, num_rows(), num_cols(), Base::size()
+      );
+      return Base::operator[]( i + j * m_num_rows );
     }
 
     //!
-    //! Returns a pointer to the underlying data block of the matrix.
+    //! \brief Bounds-checked element access (throws on out-of-range indices).
     //!
-    //! \return A pointer to the first element of the matrix data array.
+    //! \param[in] i Row index (0-based).
+    //! \param[in] j Column index (0-based).
+    //! \return Reference to the element `(i,j)`.
     //!
-    //! ### Example
-    //! \code
-    //! mat_type<int> matrix(3, 3);
-    //! int *dataPtr = matrix.data();  // Pointer to matrix data
-    //! \endcode
-    //!
-    TYPE * data() { return &vector<TYPE>::front(); }
+    TYPE & operator()( std::size_t const i, std::size_t const j )
+    {
+      GC_assert(
+        i < num_rows() && j < num_cols() && i + j * m_num_rows < Base::size(),
+        "mat_type::operator() ({},{}) out of range [0,{}) x [0,{}) (storage size {})",
+        i, j, num_rows(), num_cols(), Base::size()
+      );
+      return Base::operator[]( i + j * m_num_rows );
+    }
 
     //!
-    //! Returns a constant pointer to the underlying data block of the matrix.
+    //! \brief Copy column `nc` into vector `C` (resized to `num_rows()`).
     //!
-    //! \return A constant pointer to the first element of the matrix data array.
+    //! \param[in]  nc Column index (0-based).
+    //! \param[out] C  Vector receiving the column.
     //!
-    //! ### Example
-    //! \code
-    //! mat_type<int> matrix(3, 3);
-    //! const int *dataPtr = matrix.data();  // Constant pointer to matrix data
-    //! \endcode
+    void get_column( std::size_t const nc, vector<TYPE> & C ) const
+    {
+      GC_assert(
+        nc < num_cols(), 
+        "mat_type::get_column({},C) column index out of range max = {}",
+        nc, num_cols() - 1
+      );
+      check_storage( "get_column" );
+      C.resize( num_rows() );
+      for ( std::size_t i{ 0 }; i < num_rows(); ++i ) C[i] = Base::operator[]( i + nc * m_num_rows );
+    }
+
     //!
-    TYPE const * data() const { return &vector<TYPE>::front(); }
+    //! \brief Copy column `nc` into vector `C` (any integral index type).
+    //!
+    //! \param[in]  nc Column index (0-based).
+    //! \param[out] C  Vector receiving the column.
+    //!
+    template <std::integral T> void get_column( T const nc, vector<TYPE> & C ) const
+    {
+      get_column( static_cast<std::size_t>( nc ), C );
+    }
+
+
+    //!
+    //! \brief Copy row `nr` into vector `R` (resized to `num_cols()`).
+    //!
+    //! \param[in]  nr Row index (0-based).
+    //! \param[out] R  Vector receiving the row.
+    //!
+    void get_row( std::size_t const nr, vector<TYPE> & R ) const
+    {
+      GC_assert(
+        nr < num_rows(),
+        "mat_type::get_row({},R) row index out of range max = {}",
+        nr, num_rows() - 1
+      );
+      check_storage( "get_row" );
+      R.resize( num_cols() );
+      for ( std::size_t j{ 0 }; j < num_cols(); ++j ) R[j] = Base::operator[]( nr + j * m_num_rows );
+    }
+
+    //!
+    //! \brief Copy row `nr` into vector `R` (any integral index type).
+    //!
+    //! \param[in]  nr Row index (0-based).
+    //! \param[out] R  Vector receiving the row.
+    //!
+    template <std::integral T> void get_row( T const nr, vector<TYPE> & R ) const
+    {
+      get_row( static_cast<std::size_t>( nr ), R );
+    }
+
+
+    //!
+    //! \brief Copy column `nc` into buffer `C` (must hold `num_rows()` elements).
+    //!
+    //! \param[in]  nc Column index (0-based).
+    //! \param[out] C  Buffer receiving the column.
+    //!
+    void get_column( std::size_t const nc, TYPE * C ) const
+    {
+      GC_assert(
+        nc < num_cols(), 
+        "mat_type::get_column({},C) column index out of range max = {}",
+        nc, num_cols() - 1
+      );
+      check_storage( "get_column" );
+      for ( std::size_t i{ 0 }; i < num_rows(); ++i ) C[i] = Base::operator[]( i + nc * m_num_rows );
+    }
+
+
+    //!
+    //! \brief Copy row `nr` into buffer `R` (must hold `num_cols()` elements).
+    //!
+    //! \param[in]  nr Row index (0-based).
+    //! \param[out] R  Buffer receiving the row.
+    //!
+    void get_row( std::size_t const nr, TYPE * R ) const
+    {
+      GC_assert(
+        nr < num_rows(),
+        "mat_type::get_row({},R) row index out of range max = {}",
+        nr, num_rows() - 1
+      );
+      check_storage( "get_row" );
+      for ( std::size_t j{ 0 }; j < num_cols(); ++j ) R[j] = Base::operator[]( nr + j * m_num_rows );
+    }
+
+
+    //!
+    //! \brief Print a short description of the matrix to `stream`.
+    //!
+    //! \param[out] stream Output stream.
+    //!
+    void info( ostream_type & stream ) const
+    {
+      char const * kind{ "floating point number" };
+      if constexpr ( std::is_same_v<TYPE, std::complex<double>> ) kind = "complex number";
+      else if constexpr ( std::is_integral_v<TYPE> ) kind = "integer";
+      stream << "Matrix of " << kind << " of size " << num_rows() << " x " << num_cols() << '\n';
+    }
+
+    //!
+    //! \brief Return a short description of the matrix as a string.
+    //!
+    //! \return The description (same text as `info(ostream_type&)`).
+    //!
+    [[nodiscard]] string_type info() const
+    {
+      ostringstream sstr;
+      this->info( sstr );
+      return sstr.str();
+    }
+
+    //!
+    //! \brief Deep element-wise equality (dimensions and values).
+    //!
+    //! \param[in] other Matrix to compare with.
+    //! \return `true` if dimensions and all elements are equal.
+    //!
+    [[nodiscard]] bool operator==( mat_type const & other ) const
+    {
+      return m_num_rows == other.m_num_rows && m_num_cols == other.m_num_cols &&
+             static_cast<Base const &>( *this ) == static_cast<Base const &>( other );
+    }
+
+  private:
+    std::size_t m_num_rows;
+    std::size_t m_num_cols;
   };
 
-  // ---------------------------------------------------------------------------
-  #ifndef GENERIC_CONTAINER_ON_WINDOWS
-  extern template class mat_type<int_type>;
-  extern template class mat_type<long_type>;
-  extern template class mat_type<real_type>;
-  extern template class mat_type<complex_type>;
-  #endif
+  using mat_int_type     = mat_type<int_type>;      //!< matrix of `int_type`
+  using mat_long_type    = mat_type<long_type>;     //!< matrix of `long_type`
+  using mat_real_type    = mat_type<real_type>;     //!< matrix of `real_type`
+  using mat_complex_type = mat_type<complex_type>;  //!< matrix of `complex_type`
 
-  using mat_int_type     = mat_type<int_type>;
-  using mat_long_type    = mat_type<long_type>;
-  using mat_real_type    = mat_type<real_type>;
-  using mat_complex_type = mat_type<complex_type>;
-
+  //!
+  //! \brief Convert a complex number to a string.
+  //!
+  //! \param[in] v Number to convert.
+  //! \return Text `re+imi` / `re-imi` (precision `stream_number_precision`; no imaginary part if it is zero).
+  //!
   string to_string( complex_type const & v );
 
   //!
@@ -484,8 +693,7 @@ namespace GC_namespace {
   //! \param v The `vector` object to print.
   //! \return The modified output stream after writing the vector elements.
   //!
-  template <typename TYPE>
-  ostream_type & operator << ( ostream_type & s, vector<TYPE> const & v );
+  template <typename TYPE> ostream_type & operator<<( ostream_type & s, vector<TYPE> const & v );
 
   //!
   //! \brief Overload of the `operator<<` for printing a matrix of elements of a generic type.
@@ -498,8 +706,91 @@ namespace GC_namespace {
   //! \param  mat  The `mat_type` object to print, representing the matrix.
   //! \return The modified output stream after writing the matrix elements.
   //!
-  template <typename TYPE>
-  ostream_type & operator << ( ostream_type & s, mat_type<TYPE> const & mat );
+  template <typename TYPE> ostream_type & operator<<( ostream_type & s, mat_type<TYPE> const & mat );
+
+  // Specializations and explicit instantiations defined in GenericContainer.cc;
+  // they must be declared here so that every translation unit sees them.
+  //!
+  //! \brief Print a vector of booleans on a stream.
+  //!
+  //! \param[in,out] s Output stream.
+  //! \param[in]     v Object to print.
+  //! \return The stream `s`.
+  //!
+  template <> ostream_type & operator<<( ostream_type & s, vec_bool_type const & v );
+
+  //!
+  //! \brief Print a vector of complex numbers on a stream.
+  //!
+  //! \param[in,out] s Output stream.
+  //! \param[in]     v Object to print.
+  //! \return The stream `s`.
+  //!
+  template <> ostream_type & operator<<( ostream_type & s, vec_complex_type const & v );
+
+  //!
+  //! \brief Print a matrix of complex numbers on a stream.
+  //!
+  //! \param[in,out] s Output stream.
+  //! \param[in]     m Object to print.
+  //! \return The stream `s`.
+  //!
+  template <> ostream_type & operator<<( ostream_type & s, mat_complex_type const & m );
+
+  //!
+  //! \brief Print a vector of `int_type` on a stream.
+  //!
+  //! \param[in,out] s Output stream.
+  //! \param[in]     v Object to print.
+  //! \return The stream `s`.
+  //!
+  extern template ostream_type & operator<<( ostream_type & s, vec_int_type const & v );
+
+  //!
+  //! \brief Print a vector of `long_type` on a stream.
+  //!
+  //! \param[in,out] s Output stream.
+  //! \param[in]     v Object to print.
+  //! \return The stream `s`.
+  //!
+  extern template ostream_type & operator<<( ostream_type & s, vec_long_type const & v );
+
+  //!
+  //! \brief Print a vector of `real_type` on a stream.
+  //!
+  //! \param[in,out] s Output stream.
+  //! \param[in]     v Object to print.
+  //! \return The stream `s`.
+  //!
+  extern template ostream_type & operator<<( ostream_type & s, vec_real_type const & v );
+
+  //!
+  //! \brief Print a matrix of `int_type` on a stream.
+  //!
+  //! \param[in,out] s Output stream.
+  //! \param[in]     m Object to print.
+  //! \return The stream `s`.
+  //!
+  extern template ostream_type & operator<<( ostream_type & s, mat_type<int_type> const & m );
+
+  //!
+  //! \brief Print a matrix of `long_type` on a stream.
+  //!
+  //! \param[in,out] s Output stream.
+  //! \param[in]     m Object to print.
+  //! \return The stream `s`.
+  //!
+  extern template ostream_type & operator<<( ostream_type & s, mat_type<long_type> const & m );
+
+  //!
+  //! \brief Print a matrix of `real_type` on a stream.
+  //!
+  //! \param[in,out] s Output stream.
+  //! \param[in]     m Object to print.
+  //! \return The stream `s`.
+  //!
+  extern template ostream_type & operator<<( ostream_type & s, mat_type<real_type> const & m );
+
 
   // ---------------------------------------------------------------------------
 
@@ -514,35 +805,38 @@ namespace GC_namespace {
   //! TypeAllowed type = TypeAllowed::INTEGER;  // Defines an integer type for GenericContainer
   //! \endcode
   //!
-  using TypeAllowed = enum class GC_type : int_type {
-    NOTYPE,      //!< No type assigned
-    POINTER,     //!< Pointer type
-    BOOL,        //!< Boolean type
-    INTEGER,     //!< Integer type
-    LONG,        //!< Long integer type
-    REAL,        //!< Real number (floating-point) type
-    COMPLEX,     //!< Complex number type
-    STRING,      //!< String type
+  enum class GC_type : int_type {
+    NOTYPE,   //!< No type assigned
+    POINTER,  //!< Pointer type
+    BOOL,     //!< Boolean type
+    INTEGER,  //!< Integer type
+    LONG,     //!< Long integer type
+    REAL,     //!< Real number (floating-point) type
+    COMPLEX,  //!< Complex number type
+    STRING,   //!< String type
 
     // Vector types
-    VEC_POINTER, //!< Vector of pointers
-    VEC_BOOL,    //!< Vector of booleans
-    VEC_INTEGER, //!< Vector of integers
-    VEC_LONG,    //!< Vector of long integers
-    VEC_REAL,    //!< Vector of real numbers
-    VEC_COMPLEX, //!< Vector of complex numbers
-    VEC_STRING,  //!< Vector of strings
+    VEC_POINTER,  //!< Vector of pointers
+    VEC_BOOL,     //!< Vector of booleans
+    VEC_INTEGER,  //!< Vector of integers
+    VEC_LONG,     //!< Vector of long integers
+    VEC_REAL,     //!< Vector of real numbers
+    VEC_COMPLEX,  //!< Vector of complex numbers
+    VEC_STRING,   //!< Vector of strings
 
     // Matrix types
-    MAT_INTEGER, //!< Matrix of integers
-    MAT_LONG,    //!< Matrix of long integers
-    MAT_REAL,    //!< Matrix of real numbers
-    MAT_COMPLEX, //!< Matrix of complex numbers
+    MAT_INTEGER,  //!< Matrix of integers
+    MAT_LONG,     //!< Matrix of long integers
+    MAT_REAL,     //!< Matrix of real numbers
+    MAT_COMPLEX,  //!< Matrix of complex numbers
 
     // Complex types
-    VECTOR,      //!< Vector container
-    MAP          //!< Map (key-value container)
+    VECTOR,  //!< Vector container
+    MAP      //!< Map (key-value container)
   };
+
+  //! Historical name of the `GC_type` enumeration.
+  using TypeAllowed = GC_type;
 
   //!
   //! \brief Converts the `GC_type` enum value to a string representation.
@@ -560,7 +854,34 @@ namespace GC_namespace {
   //! cout << "Type: " << typeStr << endl;  // Output: Type: INTEGER
   //! \endcode
   //!
-  string_view to_string(GC_type s);
+  constexpr string_view to_string( GC_type const s ) noexcept
+  {
+    switch ( s )
+    {
+      case GC_type::NOTYPE: return "NOTYPE";
+      case GC_type::POINTER: return "pointer";
+      case GC_type::BOOL: return "bool_type";
+      case GC_type::INTEGER: return "int_type";
+      case GC_type::LONG: return "long_type";
+      case GC_type::REAL: return "real_type";
+      case GC_type::COMPLEX: return "complex_type";
+      case GC_type::STRING: return "string_type";
+      case GC_type::VEC_POINTER: return "vec_pointer_type";
+      case GC_type::VEC_BOOL: return "vec_bool_type";
+      case GC_type::VEC_INTEGER: return "vec_int_type";
+      case GC_type::VEC_LONG: return "vec_long_type";
+      case GC_type::VEC_REAL: return "vec_real_type";
+      case GC_type::VEC_COMPLEX: return "vec_complex_type";
+      case GC_type::VEC_STRING: return "vec_string_type";
+      case GC_type::MAT_INTEGER: return "mat_int_type";
+      case GC_type::MAT_LONG: return "mat_long_type";
+      case GC_type::MAT_REAL: return "mat_real_type";
+      case GC_type::MAT_COMPLEX: return "mat_complex_type";
+      case GC_type::VECTOR: return "vector_type";
+      case GC_type::MAP: return "map_type";
+    }
+    return "";
+  }
 
   //!
   //! \brief The `GenericContainer` class provides a flexible container for storing heterogeneous data types.
@@ -611,70 +932,235 @@ namespace GC_namespace {
   //! vec_gc[0].set_real(3.14);  // Set first element as a floating-point number
   //! \endcode
   //!
-  class GenericContainer {
+  class GenericContainer
+  {
   public:
     // Import type aliases from namespace `GC_namespace`
-    using pointer_type     = GC_namespace::pointer_type;       //!< Alias for pointer type
-    using bool_type        = GC_namespace::bool_type;          //!< Alias for boolean type
-    using int_type         = GC_namespace::int_type;           //!< Alias for integer type
-    using uint_type        = GC_namespace::uint_type;          //!< Alias for unsigned integer type
-    using long_type        = GC_namespace::long_type;          //!< Alias for long integer type
-    using ulong_type       = GC_namespace::ulong_type;         //!< Alias for unsigned long integer type
-    using real_type        = GC_namespace::real_type;          //!< Alias for real (floating point) type
-    using complex_type     = GC_namespace::complex_type;       //!< Alias for complex number type
-    using string_type      = GC_namespace::string_type;        //!< Alias for string type
-    using vec_pointer_type = GC_namespace::vec_pointer_type;   //!< Alias for vector of pointers type
-    using vec_bool_type    = GC_namespace::vec_bool_type;      //!< Alias for vector of booleans type
-    using vec_int_type     = GC_namespace::vec_int_type;       //!< Alias for vector of integers type
-    using vec_uint_type    = GC_namespace::vec_uint_type;      //!< Alias for vector of unsigned integers type
-    using vec_long_type    = GC_namespace::vec_long_type;      //!< Alias for vector of long integers type
-    using vec_ulong_type   = GC_namespace::vec_ulong_type;     //!< Alias for vector of unsigned long integers type
-    using vec_real_type    = GC_namespace::vec_real_type;      //!< Alias for vector of real numbers type
-    using vec_complex_type = GC_namespace::vec_complex_type;   //!< Alias for vector of complex numbers type
-    using vec_string_type  = GC_namespace::vec_string_type;    //!< Alias for vector of strings type
-    using vector_type      = GC_namespace::vector_type;        //!< Alias for vector of `GenericContainer` type
-    using map_type         = GC_namespace::map_type;           //!< Alias for map of `GenericContainer` type
-    using mat_int_type     = GC_namespace::mat_int_type;       //!< Alias for matrix of integers type
-    using mat_long_type    = GC_namespace::mat_long_type;      //!< Alias for matrix of long integers type
-    using mat_real_type    = GC_namespace::mat_real_type;      //!< Alias for matrix of real numbers type
-    using mat_complex_type = GC_namespace::mat_complex_type;   //!< Alias for matrix of complex numbers type
+    //! Alias for pointer type.
+    using pointer_type     = GC_namespace::pointer_type;
+    //! Alias for boolean type.
+    using bool_type        = GC_namespace::bool_type;
+    //! Alias for integer type.
+    using int_type         = GC_namespace::int_type;
+    //! Alias for std::size_t integer type.
+    using uint_type        = GC_namespace::uint_type;
+    //! Alias for long integer type.
+    using long_type        = GC_namespace::long_type;
+    //! Alias for std::size_t long integer type.
+    using ulong_type       = GC_namespace::ulong_type;
+    //! Alias for real (floating point) type.
+    using real_type        = GC_namespace::real_type;
+    //! Alias for complex number type.
+    using complex_type     = GC_namespace::complex_type;
+    //! Alias for string type.
+    using string_type      = GC_namespace::string_type;
+    //! Alias for vector of pointers type.
+    using vec_pointer_type = GC_namespace::vec_pointer_type;
+    //! Alias for vector of booleans type.
+    using vec_bool_type    = GC_namespace::vec_bool_type;
+    //! Alias for vector of integers type.
+    using vec_int_type     = GC_namespace::vec_int_type;
+    //! Alias for vector of std::size_t integers type.
+    using vec_uint_type    = GC_namespace::vec_uint_type;
+    //! Alias for vector of long integers type.
+    using vec_long_type    = GC_namespace::vec_long_type;
+    //! Alias for vector of std::size_t long integers type.
+    using vec_ulong_type   = GC_namespace::vec_ulong_type;
+    //! Alias for vector of real numbers type.
+    using vec_real_type    = GC_namespace::vec_real_type;
+    //! Alias for vector of complex numbers type.
+    using vec_complex_type = GC_namespace::vec_complex_type;
+    //! Alias for vector of strings type.
+    using vec_string_type  = GC_namespace::vec_string_type;
+    //! Alias for vector of `GenericContainer` type.
+    using vector_type      = GC_namespace::vector_type;
+    //! Alias for map of `GenericContainer` type.
+    using map_type         = GC_namespace::map_type;
+    //! Alias for matrix of integers type.
+    using mat_int_type     = GC_namespace::mat_int_type;
+    //! Alias for matrix of long integers type.
+    using mat_long_type    = GC_namespace::mat_long_type;
+    //! Alias for matrix of real numbers type.
+    using mat_real_type    = GC_namespace::mat_real_type;
+    //! Alias for matrix of complex numbers type.
+    using mat_complex_type = GC_namespace::mat_complex_type;
 
   private:
+    template <typename T> using Box = GC_details::Box<T>;
+
+    //! Deep copy of `gc` into `*this`; `gc` must not alias `*this` (see `from_gc`).
+    void from_gc_impl( GenericContainer const & gc );
+    void merge_impl( GenericContainer const & gc );
+    //! Like `merge_impl` but steals the values of `gc` (a private, non-overlapping copy).
+    void merge_move_impl( GenericContainer & gc );
+
+    //! True when `p` is `*this` or lives inside the value owned by `*this`.
+    [[nodiscard]] bool contains_node( GenericContainer const * p ) const;
+
+    //! `i`-th stored pointer of a `VEC_POINTER` (or of a `VECTOR` holding a pointer); bounds-checked.
+    [[nodiscard]] pointer_type pointer_at( std::size_t i ) const;
 
     //!
-    //! \brief Union for internal data storage.
+    //! \brief Variant for internal data storage.
     //!
-    //! This union holds the actual data for the container in its various possible forms.
-    //! Depending on the current data type stored in the container, different members of the union will be used.
+    //! The alternatives are ordered so that `m_data.index()` equals the
+    //! numeric value of the corresponding `GC_type` tag; the static_asserts
+    //! below lock the correspondence. Heavy and recursive types are boxed,
+    //! which keeps `sizeof(GenericContainer)` at two words (same footprint
+    //! and allocation profile as the historical tagged union) and makes the
+    //! recursive `vector_type`/`map_type` alternatives legal.
     //!
-    using DataStorage = union {
-      pointer_type     p;    ///< Pointer data
-      bool_type        b;    ///< Boolean data
-      int_type         i;    ///< Integer data
-      long_type        l;    ///< Long integer data
-      real_type        r;    ///< Floating point (real) data
-      complex_type     * c;  ///< Pointer to complex number data
-      string_type      * s;  ///< Pointer to string data
+    using Data = std::variant<
+      std::monostate,          // NOTYPE
+      pointer_type,            // POINTER
+      bool_type,               // BOOL
+      int_type,                // INTEGER
+      long_type,               // LONG
+      real_type,               // REAL
+      Box<complex_type>,       // COMPLEX
+      Box<string_type>,        // STRING
+      Box<vec_pointer_type>,   // VEC_POINTER
+      Box<vec_bool_type>,      // VEC_BOOL
+      Box<vec_int_type>,       // VEC_INTEGER
+      Box<vec_long_type>,      // VEC_LONG
+      Box<vec_real_type>,      // VEC_REAL
+      Box<vec_complex_type>,   // VEC_COMPLEX
+      Box<vec_string_type>,    // VEC_STRING
+      Box<mat_int_type>,       // MAT_INTEGER
+      Box<mat_long_type>,      // MAT_LONG
+      Box<mat_real_type>,      // MAT_REAL
+      Box<mat_complex_type>,   // MAT_COMPLEX
+      Box<vector_type>,        // VECTOR
+      Box<map_type>            // MAP
+    >;
 
-      vec_pointer_type * v_p;   ///< Pointer to vector of pointers
-      vec_bool_type    * v_b;   ///< Pointer to vector of booleans
-      vec_int_type     * v_i;   ///< Pointer to vector of integers
-      vec_long_type    * v_l;   ///< Pointer to vector of long integers
-      vec_real_type    * v_r;   ///< Pointer to vector of real numbers
-      vec_complex_type * v_c;   ///< Pointer to vector of complex numbers
-      vec_string_type  * v_s;   ///< Pointer to vector of strings
+    Data m_data{};  //!< The stored value; the active alternative is the type tag.
 
-      mat_int_type     * m_i;   ///< Pointer to matrix of integers
-      mat_long_type    * m_l;   ///< Pointer to matrix of long integers
-      mat_real_type    * m_r;   ///< Pointer to matrix of real numbers
-      mat_complex_type * m_c;   ///< Pointer to matrix of complex numbers
+    template <GC_type TP>
+    using alt_t = std::variant_alternative_t<static_cast<std::size_t>( TP ), Data>;
 
-      vector_type      * v;     ///< Pointer to vector of `GenericContainer`
-      map_type         * m;     ///< Pointer to map of `GenericContainer`
-    };
+    static_assert( std::variant_size_v<Data> == 21 );
+    static_assert( std::is_same_v<alt_t<GC_type::NOTYPE>, std::monostate> );
+    static_assert( std::is_same_v<alt_t<GC_type::POINTER>, pointer_type> );
+    static_assert( std::is_same_v<alt_t<GC_type::BOOL>, bool_type> );
+    static_assert( std::is_same_v<alt_t<GC_type::INTEGER>, int_type> );
+    static_assert( std::is_same_v<alt_t<GC_type::LONG>, long_type> );
+    static_assert( std::is_same_v<alt_t<GC_type::REAL>, real_type> );
+    static_assert( std::is_same_v<alt_t<GC_type::COMPLEX>, Box<complex_type>> );
+    static_assert( std::is_same_v<alt_t<GC_type::STRING>, Box<string_type>> );
+    static_assert( std::is_same_v<alt_t<GC_type::VEC_POINTER>, Box<vec_pointer_type>> );
+    static_assert( std::is_same_v<alt_t<GC_type::VEC_BOOL>, Box<vec_bool_type>> );
+    static_assert( std::is_same_v<alt_t<GC_type::VEC_INTEGER>, Box<vec_int_type>> );
+    static_assert( std::is_same_v<alt_t<GC_type::VEC_LONG>, Box<vec_long_type>> );
+    static_assert( std::is_same_v<alt_t<GC_type::VEC_REAL>, Box<vec_real_type>> );
+    static_assert( std::is_same_v<alt_t<GC_type::VEC_COMPLEX>, Box<vec_complex_type>> );
+    static_assert( std::is_same_v<alt_t<GC_type::VEC_STRING>, Box<vec_string_type>> );
+    static_assert( std::is_same_v<alt_t<GC_type::MAT_INTEGER>, Box<mat_int_type>> );
+    static_assert( std::is_same_v<alt_t<GC_type::MAT_LONG>, Box<mat_long_type>> );
+    static_assert( std::is_same_v<alt_t<GC_type::MAT_REAL>, Box<mat_real_type>> );
+    static_assert( std::is_same_v<alt_t<GC_type::MAT_COMPLEX>, Box<mat_complex_type>> );
+    static_assert( std::is_same_v<alt_t<GC_type::VECTOR>, Box<vector_type>> );
+    static_assert( std::is_same_v<alt_t<GC_type::MAP>, Box<map_type>> );
+    // moves never throw, so the variant can never become valueless: every
+    // alternative change goes through a nothrow move-assign of a fully
+    // constructed value (see reset_to).
+    static_assert( std::is_nothrow_move_constructible_v<Data> );
 
-    DataStorage m_data;                       //!< The actual data stored in the container.
-    TypeAllowed m_data_type{GC_type::NOTYPE}; //!< The type of data currently stored.
+    //!
+    //! \brief Replace the stored value with a freshly constructed `T`.
+    //!
+    //! The new value is fully constructed *before* the variant is touched, so
+    //! on an exception (e.g. bad_alloc) the container keeps its previous
+    //! value and type -- strong exception safety, and the variant can never
+    //! be observed valueless.
+    //!
+    template <typename T, typename... Args> T & reset_to( Args &&... args )
+    {
+      Box<T> b( std::in_place, std::forward<Args>( args )... );
+      return *std::get<Box<T>>( m_data = std::move( b ) );
+    }
+
+    //!
+    //! \brief Move the active boxed value out, leaving the container NOTYPE.
+    //!
+    //! Replaces the historical promotion pattern "save the raw pointer, set
+    //! the tag to NOTYPE so clear() skips it, delete manually at the end":
+    //! the returned Box owns the old value and frees it on scope exit.
+    //!
+    template <typename T> Box<T> take_box()
+    {
+      Box<T> out{ std::move( std::get<Box<T>>( m_data ) ) };
+      m_data.emplace<std::monostate>();
+      return out;
+    }
+
+    //!
+    //! \brief Install a new `New` value and hand back the old `Old` box (strong guarantee).
+    //!
+    //! Used by the `promote_to_*` family: the new value is constructed from
+    //! `args` *before* the container is touched, so a throwing allocation
+    //! leaves the old value in place; the install itself and the extraction of
+    //! the old box are `noexcept`.
+    //!
+    //! \tparam Old  Currently stored boxed type (must be the active alternative).
+    //! \tparam New  Type of the value to install.
+    //! \param[in] args Constructor arguments of the new value.
+    //! \return The box that owned the previous value.
+    //!
+    template <typename Old, typename New, typename... Args> Box<Old> swap_box( Args &&... args )
+    {
+      Box<New> nb( std::in_place, std::forward<Args>( args )... );
+      Box<Old> out{ std::move( std::get<Box<Old>>( m_data ) ) };
+      m_data = std::move( nb );
+      return out;
+    }
+
+    // Legacy-shaped accessors: named after the historical union members so
+    // the implementation files read the same as before the variant rewrite.
+    pointer_type &       _p() { return std::get<pointer_type>( m_data ); }
+    pointer_type const & _p() const { return std::get<pointer_type>( m_data ); }
+    bool_type &          _b() { return std::get<bool_type>( m_data ); }
+    bool_type const &    _b() const { return std::get<bool_type>( m_data ); }
+    int_type &           _i() { return std::get<int_type>( m_data ); }
+    int_type const &     _i() const { return std::get<int_type>( m_data ); }
+    long_type &          _l() { return std::get<long_type>( m_data ); }
+    long_type const &    _l() const { return std::get<long_type>( m_data ); }
+    real_type &          _r() { return std::get<real_type>( m_data ); }
+    real_type const &    _r() const { return std::get<real_type>( m_data ); }
+
+    complex_type &       _c() { return *std::get<Box<complex_type>>( m_data ); }
+    complex_type const & _c() const { return *std::get<Box<complex_type>>( m_data ); }
+    string_type &        _s() { return *std::get<Box<string_type>>( m_data ); }
+    string_type const &  _s() const { return *std::get<Box<string_type>>( m_data ); }
+
+    vec_pointer_type &       _v_p() { return *std::get<Box<vec_pointer_type>>( m_data ); }
+    vec_pointer_type const & _v_p() const { return *std::get<Box<vec_pointer_type>>( m_data ); }
+    vec_bool_type &          _v_b() { return *std::get<Box<vec_bool_type>>( m_data ); }
+    vec_bool_type const &    _v_b() const { return *std::get<Box<vec_bool_type>>( m_data ); }
+    vec_int_type &           _v_i() { return *std::get<Box<vec_int_type>>( m_data ); }
+    vec_int_type const &     _v_i() const { return *std::get<Box<vec_int_type>>( m_data ); }
+    vec_long_type &          _v_l() { return *std::get<Box<vec_long_type>>( m_data ); }
+    vec_long_type const &    _v_l() const { return *std::get<Box<vec_long_type>>( m_data ); }
+    vec_real_type &          _v_r() { return *std::get<Box<vec_real_type>>( m_data ); }
+    vec_real_type const &    _v_r() const { return *std::get<Box<vec_real_type>>( m_data ); }
+    vec_complex_type &       _v_c() { return *std::get<Box<vec_complex_type>>( m_data ); }
+    vec_complex_type const & _v_c() const { return *std::get<Box<vec_complex_type>>( m_data ); }
+    vec_string_type &        _v_s() { return *std::get<Box<vec_string_type>>( m_data ); }
+    vec_string_type const &  _v_s() const { return *std::get<Box<vec_string_type>>( m_data ); }
+
+    mat_int_type &           _m_i() { return *std::get<Box<mat_int_type>>( m_data ); }
+    mat_int_type const &     _m_i() const { return *std::get<Box<mat_int_type>>( m_data ); }
+    mat_long_type &          _m_l() { return *std::get<Box<mat_long_type>>( m_data ); }
+    mat_long_type const &    _m_l() const { return *std::get<Box<mat_long_type>>( m_data ); }
+    mat_real_type &          _m_r() { return *std::get<Box<mat_real_type>>( m_data ); }
+    mat_real_type const &    _m_r() const { return *std::get<Box<mat_real_type>>( m_data ); }
+    mat_complex_type &       _m_c() { return *std::get<Box<mat_complex_type>>( m_data ); }
+    mat_complex_type const & _m_c() const { return *std::get<Box<mat_complex_type>>( m_data ); }
+
+    vector_type &       _v() { return *std::get<Box<vector_type>>( m_data ); }
+    vector_type const & _v() const { return *std::get<Box<vector_type>>( m_data ); }
+    map_type &          _m() { return *std::get<Box<map_type>>( m_data ); }
+    map_type const &    _m() const { return *std::get<Box<map_type>>( m_data ); }
 
     //! \brief Allocates memory for a string.
     void allocate_string();
@@ -683,69 +1169,60 @@ namespace GC_namespace {
     void allocate_complex();
 
     //! \brief Allocates memory for a vector of pointers of size `sz`.
-    void allocate_vec_pointer(unsigned sz);
+    void allocate_vec_pointer( std::size_t sz );
 
     //! \brief Allocates memory for a vector of booleans of size `sz`.
-    void allocate_vec_bool(unsigned sz);
+    void allocate_vec_bool( std::size_t sz );
 
     //! \brief Allocates memory for a vector of integers of size `sz`.
-    void allocate_vec_int(unsigned sz);
+    void allocate_vec_int( std::size_t sz );
 
     //! \brief Allocates memory for a vector of long integers of size `sz`.
-    void allocate_vec_long(unsigned sz);
+    void allocate_vec_long( std::size_t sz );
 
     //! \brief Allocates memory for a vector of real numbers of size `sz`.
-    void allocate_vec_real(unsigned sz);
+    void allocate_vec_real( std::size_t sz );
 
     //! \brief Allocates memory for a vector of complex numbers of size `sz`.
-    void allocate_vec_complex(unsigned sz);
+    void allocate_vec_complex( std::size_t sz );
 
     //! \brief Allocates memory for a matrix of integers of size `nr` x `nc`.
-    void allocate_mat_int(unsigned nr, unsigned nc);
+    void allocate_mat_int( std::size_t nr, std::size_t nc );
 
     //! \brief Allocates memory for a matrix of long integers of size `nr` x `nc`.
-    void allocate_mat_long(unsigned nr, unsigned nc);
+    void allocate_mat_long( std::size_t nr, std::size_t nc );
 
     //! \brief Allocates memory for a matrix of real numbers of size `nr` x `nc`.
-    void allocate_mat_real(unsigned nr, unsigned nc);
+    void allocate_mat_real( std::size_t nr, std::size_t nc );
 
     //! \brief Allocates memory for a matrix of complex numbers of size `nr` x `nc`.
-    void allocate_mat_complex(unsigned nr, unsigned nc);
+    void allocate_mat_complex( std::size_t nr, std::size_t nc );
 
     //! \brief Allocates memory for a vector of strings of size `sz`.
-    void allocate_vec_string(unsigned sz);
+    void allocate_vec_string( std::size_t sz );
 
     //! \brief Allocates memory for a vector of `GenericContainer` of size `sz`.
-    void allocate_vector(unsigned sz);
+    void allocate_vector( std::size_t sz );
 
     //! \brief Allocates memory for a map of `GenericContainer`.
     void allocate_map();
 
     //! \brief Checks the type of data stored, throws error if type mismatch.
-    void ck( string_view, TypeAllowed) const;
+    void ck( string_view, TypeAllowed ) const;
 
     //! \brief Checks the type of data stored, returns an error code for type mismatch.
-    [[nodiscard]] int ck(TypeAllowed) const;
+    [[nodiscard]] int ck( TypeAllowed ) const;
 
     //! \brief Checks or sets the type of data stored.
-    void ck_or_set(string_view, TypeAllowed);
+    void ck_or_set( string_view, TypeAllowed );
 
     //! \brief Returns true if the data type is a simple type (e.g., primitive).
-    #ifdef GENERIC_CONTAINER_ON_WINDOWS
-    bool simple_data() const;
-    #else
-    [[nodiscard]] bool simple_data() const { return m_data_type <= GC_type::STRING; }
-    #endif
+    [[nodiscard]] bool simple_data() const noexcept { return get_type() <= GC_type::STRING; }
 
     //! \brief Returns true if the data type is a simple vector type.
-    #ifdef GENERIC_CONTAINER_ON_WINDOWS
-    bool simple_vec_data() const;
-    #else
-    [[nodiscard]] bool simple_vec_data() const { return m_data_type < GC_type::VEC_STRING; }
-    #endif
+    [[nodiscard]] bool simple_vec_data() const noexcept { return get_type() < GC_type::VEC_STRING; }
 
   public:
-
     //!
     //! \brief Constructs a `GenericContainer` with an initial empty state.
     //!
@@ -758,7 +1235,7 @@ namespace GC_namespace {
     //! // gc is now an empty container with no type assigned
     //! \endcode
     //!
-    GenericContainer() : m_data_type(GC_type::NOTYPE) {}
+    GenericContainer() = default;
 
     //!
     //! \brief Destroys the `GenericContainer` and releases any allocated resources.
@@ -776,7 +1253,113 @@ namespace GC_namespace {
     //! // When gc goes out of scope, the destructor is called automatically, freeing resources
     //! \endcode
     //!
-    ~GenericContainer() { clear(); }
+    ~GenericContainer() = default;
+
+    // =======================================================================
+    // MOVE SEMANTICS - IMPLEMENTAZIONE OTTIMIZZATA
+    // =======================================================================
+
+    //! \brief Move constructor
+    /*!
+     * Transfers ownership of the internal data from another GenericContainer.
+     *
+     * The source object is left in a valid but empty state
+     * (`GC_type::NOTYPE` and default-constructed storage).
+     *
+     * \param other The object to move from.
+     *
+     * \note Uses `std::exchange` to both transfer and reset the source
+     *       in a single, exception-safe operation.
+     */
+    GenericContainer( GenericContainer && other ) noexcept : m_data( std::move( other.m_data ) )
+    {
+      // a moved-from Box holds a null pointer; reset the source to NOTYPE so
+      // the hollow state can never be observed
+      other.m_data.emplace<std::monostate>();
+    }
+
+    //! \brief Move assignment operator
+    /*!
+     * Replaces the contents of this object with those of another
+     * GenericContainer using move semantics.
+     *
+     * Implements the copy-and-swap idiom to provide strong exception safety
+     * and handle self-assignment correctly. When `*this` is a descendant of
+     * `other` (`gc["a"] = std::move(gc)`) the value is copied instead of moved
+     * (a move would create an ownership cycle), so `other` keeps a valid
+     * value and, only in this pathological case, the call allocates (and
+     * walks `other` once to detect the case: moving into a map/vector slot
+     * with `emplace( key, std::move( child ) )` or `push_back` avoids that
+     * walk because the fresh slot cannot belong to `other`).
+     *
+     * \warning The function is `noexcept`: if the deep copy of the descendant
+     *          case throws `std::bad_alloc`, `std::terminate` is called.
+     *
+     * \param other The object to move from.
+     * \return Reference to this object.
+     */
+    GenericContainer & operator=( GenericContainer && other ) noexcept
+    {
+      if ( this != &other )
+      {
+        if ( other.contains_node( this ) )
+        {
+          // *this lives inside `other` (gc["a"] = std::move(gc)): moving the
+          // tree of `other` into *this would make it own itself (a cycle that
+          // is never freed). Copy instead, as the copy assignment does;
+          // `other` is left valid, holding the copy in place of *this.
+          GenericContainer tmp( other );
+          swap( tmp );
+          return *this;
+        }
+        // `other` may live inside the value owned by *this (gc = std::move(gc["a"])):
+        // take the source value out first, leave `other` empty, and only then
+        // replace (and destroy) the old value of *this.
+        Data tmp{ std::move( other.m_data ) };
+        other.m_data.emplace<std::monostate>();
+        m_data = std::move( tmp );
+      }
+      return *this;
+    }
+
+    //! \brief Efficient swap operation
+    /*!
+     * Exchanges the contents of this container with another one.
+     *
+     * This function is noexcept and enables efficient implementations
+     * of move assignment and generic algorithms.
+     *
+     * \param other The container to swap with.
+     *
+     * \note Self-swap is a no-op. Swapping a container with one of its own
+     *       descendants (`gc.swap(gc["a"])`) has no meaningful result (the
+     *       container would end up owning itself) and is not supported.
+     */
+    void swap( GenericContainer & other ) noexcept
+    {
+      if ( this == &other ) return;
+      // Do not call std::variant::swap here. It performs a visitation nested
+      // inside another visitation, so the compiler instantiates an N x N
+      // table of lambdas (N = 21 alternatives, each a heavy template type).
+      // GCC 16.2 on MinGW runs cc1plus out of stack on that and dies with an
+      // "internal compiler error: Segmentation fault". Three moves give the
+      // same result and only need the single-visitation tables that move
+      // assignment instantiates anyway.
+      Data tmp{ std::move( m_data ) };
+      m_data = std::move( other.m_data );
+      other.m_data = std::move( tmp );
+    }
+
+    //!
+    //! \brief Deep structural equality.
+    //!
+    //! Two containers are equal when they hold the same type and equal
+    //! values, recursing through vectors and maps. POINTER/VEC_POINTER
+    //! compare the pointer values themselves.
+    //! \param[in] other Container to compare with.
+    //! \return `true` if the two containers are structurally equal.
+    //!
+    [[nodiscard]] bool operator==( GenericContainer const & other ) const { return m_data == other.m_data; }
 
     //!
     //! \brief Clears the content of the `GenericContainer`, resetting it to an empty state.
@@ -814,7 +1397,7 @@ namespace GC_namespace {
     //! gc.erase("key1");  // Remove the entry with key "key1"
     //! \endcode
     //!
-    void erase( string_view name ) const;
+    void erase( string_view name );
 
     //!
     //! \brief Checks whether the `GenericContainer` is empty.
@@ -834,14 +1417,16 @@ namespace GC_namespace {
     //! gc.clear();            // Clear the container
     //! assert(gc.empty());    // Now it's empty
     //! \endcode
+    //! \return `true` if the container holds no data (type `NOTYPE`).
     //!
-    bool empty() const { return this->m_data_type == GC_type::NOTYPE; }
+    [[nodiscard]] bool empty() const noexcept { return std::holds_alternative<std::monostate>( m_data ); }
 
     //!
     //! \name Methods for Initializing Simple Data Types
     //!
-    //! This group of methods allows setting simple data types (e.g., pointer, boolean, integer, etc.) within a `GenericContainer`.
-    //! Each method initializes the container to the specified type, sets the value, and returns a reference to the stored data.
+    //! This group of methods allows setting simple data types (e.g., pointer, boolean, integer, etc.) within a
+    //! `GenericContainer`. Each method initializes the container to the specified type, sets the value, and returns a
+    //! reference to the stored data.
     //! @{
 
     //!
@@ -863,18 +1448,22 @@ namespace GC_namespace {
     pointer_type & set_pointer( pointer_type value );
 
     //!
-    //! \brief Free the pointer and reset the container to an empty state.
+    //! \brief Forget the stored pointer and reset the container to an empty state.
     //!
-    //! This method deallocates any memory or resources associated with the current pointer,
-    //! resets the container's type to `NOTYPE`, and returns a reference to the `GenericContainer` instance itself.
+    //! The container does not own the pointed-to memory: this method does **not**
+    //! deallocate it, it only drops the pointer and sets the type to `NOTYPE`.
+    //! Release the memory yourself before or after the call.
+    //! It throws if the container holds something other than a pointer or nothing.
     //!
-    //! \return A reference to the `GenericContainer` after the pointer has been freed.
+    //! \return A reference to the `GenericContainer`, now empty.
     //!
     //! ### Example:
     //! \code
     //! GenericContainer gc;
-    //! gc.set_pointer(malloc(100));  // Allocate memory and store the pointer
-    //! gc.free_pointer();            // Free the allocated memory and reset container
+    //! void * p = malloc(100);
+    //! gc.set_pointer(p);   // store the pointer
+    //! gc.free_pointer();   // forget it: the container is empty again
+    //! free(p);             // the memory is still yours to release
     //! \endcode
     //!
     GenericContainer & free_pointer();
@@ -904,10 +1493,9 @@ namespace GC_namespace {
     //! \brief Extracts the keys of the map stored in the `GenericContainer` as a comma-separated string.
     //!
     //! If the container holds a map (`MAP` type), this method returns the map's keys as a single string,
-    //! where each key is separated by a comma. If the container is not a map, an exception is thrown.
+    //! where each key is separated by a comma. If the container is not a map, the result is empty.
     //!
     //! \return A string containing the keys of the map, separated by ", ".
-    //! \throws runtime_error if the container does not hold a map.
     //!
     //! ### Example:
     //! \code
@@ -918,7 +1506,7 @@ namespace GC_namespace {
     //! string keys = gc.get_keys();  // "key1, key2"
     //! \endcode
     //!
-    string get_keys() const;
+    [[nodiscard]] string get_keys() const;
 
     //!
     //! \brief Set the data type to `bool_type` and assign a boolean value.
@@ -1044,9 +1632,6 @@ namespace GC_namespace {
     ///@}
 
 
-
-
-
     //!
     //! \name Methods for Initializing Vector and Matrix Data
     //!
@@ -1069,13 +1654,17 @@ namespace GC_namespace {
     //! gc.set_vec_pointer(10);  // Allocates a vector of 10 pointers
     //! \endcode
     //!
-    vec_pointer_type & set_vec_pointer( unsigned sz = 0 );
+    vec_pointer_type & set_vec_pointer( std::size_t sz = 0 );
 
-    template <typename T>
-    vec_pointer_type &
-    set_vec_pointer( T sz ) {
-      static_assert(std::is_integral_v<T>, "set_vec_pointers() accepts only integral types!");
-      return set_vec_pointer(static_cast<unsigned>(sz));
+    //!
+    //! \brief Overload of `set_vec_pointer()` accepting any integral size type (converted to `std::size_t`).
+    //!
+    //! \param[in] sz Size of the vector to allocate.
+    //! \return A reference to the internally allocated vector.
+    //!
+    template <std::integral T> vec_pointer_type & set_vec_pointer( T sz )
+    {
+      return set_vec_pointer( static_cast<std::size_t>( sz ) );
     }
 
     //! \brief Set the data to `vec_pointer_type` by copying from another vector.
@@ -1108,13 +1697,17 @@ namespace GC_namespace {
     //! gc.set_vec_bool(5);  // Allocates a vector of 5 booleans
     //! \endcode
     //!
-    vec_bool_type & set_vec_bool( unsigned sz = 0 );
+    vec_bool_type & set_vec_bool( std::size_t sz = 0 );
 
-    template <typename T>
-    vec_bool_type &
-    set_vec_bool( T sz ) {
-      static_assert(std::is_integral_v<T>, "set_vec_bool() accepts only integral types!");
-      return set_vec_bool(static_cast<unsigned>(sz));
+    //!
+    //! \brief Overload of `set_vec_bool()` accepting any integral size type (converted to `std::size_t`).
+    //!
+    //! \param[in] sz Size of the vector to allocate.
+    //! \return A reference to the internally allocated vector.
+    //!
+    template <std::integral T> vec_bool_type & set_vec_bool( T sz )
+    {
+      return set_vec_bool( static_cast<std::size_t>( sz ) );
     }
 
     //! \brief Set the data to `vec_bool_type` by copying from another vector.
@@ -1147,13 +1740,17 @@ namespace GC_namespace {
     //! gc.set_vec_int(10);  // Allocates a vector of 10 integers
     //! \endcode
     //!
-    vec_int_type & set_vec_int( unsigned sz = 0 );
+    vec_int_type & set_vec_int( std::size_t sz = 0 );
 
-    template <typename T>
-    vec_int_type &
-    set_vec_int( T sz ) {
-      static_assert(std::is_integral_v<T>, "set_vec_ints() accepts only integral types!");
-      return set_vec_int(static_cast<unsigned>(sz));
+    //!
+    //! \brief Overload of `set_vec_int()` accepting any integral size type (converted to `std::size_t`).
+    //!
+    //! \param[in] sz Size of the vector to allocate.
+    //! \return A reference to the internally allocated vector.
+    //!
+    template <std::integral T> vec_int_type & set_vec_int( T sz )
+    {
+      return set_vec_int( static_cast<std::size_t>( sz ) );
     }
 
     //! \brief Set the data to `vec_int_type` by copying from another vector.
@@ -1186,13 +1783,17 @@ namespace GC_namespace {
     //! gc.set_vec_long(10);  // Allocates a vector of 10 long integers
     //! \endcode
     //!
-    vec_long_type & set_vec_long( unsigned sz = 0 );
+    vec_long_type & set_vec_long( std::size_t sz = 0 );
 
-    template <typename T>
-    vec_long_type &
-    set_vec_long( T sz ) {
-      static_assert(std::is_integral_v<T>, "set_vec_long() accepts only integral types!");
-      return set_vec_long(static_cast<unsigned>(sz));
+    //!
+    //! \brief Overload of `set_vec_long()` accepting any integral size type (converted to `std::size_t`).
+    //!
+    //! \param[in] sz Size of the vector to allocate.
+    //! \return A reference to the internally allocated vector.
+    //!
+    template <std::integral T> vec_long_type & set_vec_long( T sz )
+    {
+      return set_vec_long( static_cast<std::size_t>( sz ) );
     }
 
     //! \brief Set the data to `vec_long_type` by copying from another vector.
@@ -1225,13 +1826,17 @@ namespace GC_namespace {
     //! gc.set_vec_real(5);  // Allocates a vector of 5 real numbers
     //! \endcode
     //!
-    vec_real_type & set_vec_real( unsigned sz = 0 );
+    vec_real_type & set_vec_real( std::size_t sz = 0 );
 
-    template <typename T>
-    vec_real_type &
-    set_vec_real( T sz ) {
-      static_assert(std::is_integral_v<T>, "set_vec_real() accepts only integral types!");
-      return set_vec_real(static_cast<unsigned>(sz));
+    //!
+    //! \brief Overload of `set_vec_real()` accepting any integral size type (converted to `std::size_t`).
+    //!
+    //! \param[in] sz Size of the vector to allocate.
+    //! \return A reference to the internally allocated vector.
+    //!
+    template <std::integral T> vec_real_type & set_vec_real( T sz )
+    {
+      return set_vec_real( static_cast<std::size_t>( sz ) );
     }
 
     //! \brief Set the data to `vec_real_type` by copying from another vector.
@@ -1264,13 +1869,17 @@ namespace GC_namespace {
     //! gc.set_vec_complex(10);  // Allocates a vector of 10 complex numbers
     //! \endcode
     //!
-    vec_complex_type & set_vec_complex( unsigned sz = 0 );
+    vec_complex_type & set_vec_complex( std::size_t sz = 0 );
 
-    template <typename T>
-    vec_complex_type &
-    set_vec_complex( T sz ) {
-      static_assert(std::is_integral_v<T>, "set_vec_complex() accepts only integral types!");
-      return set_vec_complex(static_cast<unsigned>(sz));
+    //!
+    //! \brief Overload of `set_vec_complex()` accepting any integral size type (converted to `std::size_t`).
+    //!
+    //! \param[in] sz Size of the vector to allocate.
+    //! \return A reference to the internally allocated vector.
+    //!
+    template <std::integral T> vec_complex_type & set_vec_complex( T sz )
+    {
+      return set_vec_complex( static_cast<std::size_t>( sz ) );
     }
 
     //! \brief Set the data to `vec_complex_type` by copying from another vector.
@@ -1303,13 +1912,17 @@ namespace GC_namespace {
     //! gc.set_vec_string(5);  // Allocates a vector of 5 strings
     //! \endcode
     //!
-    vec_string_type & set_vec_string( unsigned sz = 0 );
+    vec_string_type & set_vec_string( std::size_t sz = 0 );
 
-    template <typename T>
-    vec_string_type &
-    set_vec_string( T sz ) {
-      static_assert(std::is_integral_v<T>, "set_vec_string() accepts only integral types!");
-      return set_vec_string(static_cast<unsigned>(sz));
+    //!
+    //! \brief Overload of `set_vec_string()` accepting any integral size type (converted to `std::size_t`).
+    //!
+    //! \param[in] sz Size of the vector to allocate.
+    //! \return A reference to the internally allocated vector.
+    //!
+    template <std::integral T> vec_string_type & set_vec_string( T sz )
+    {
+      return set_vec_string( static_cast<std::size_t>( sz ) );
     }
 
     //! \brief Set the data to `vec_string_type` by copying from another vector.
@@ -1343,7 +1956,7 @@ namespace GC_namespace {
     //! gc.set_mat_int(3, 4);  // Allocates a 3x4 matrix of integers
     //! \endcode
     //!
-    mat_int_type & set_mat_int( unsigned nr = 0, unsigned nc = 0 );
+    mat_int_type & set_mat_int( std::size_t nr = 0, std::size_t nc = 0 );
 
     //! \brief Set the data to `mat_int_type` by copying from another matrix.
     //!
@@ -1376,7 +1989,7 @@ namespace GC_namespace {
     //! gc.set_mat_long(3, 4);  // Allocates a 3x4 matrix of long integers
     //! \endcode
     //!
-    mat_long_type & set_mat_long( unsigned nr = 0, unsigned nc = 0 );
+    mat_long_type & set_mat_long( std::size_t nr = 0, std::size_t nc = 0 );
 
     //! \brief Set the data to `mat_long_type` by copying from another matrix.
     //!
@@ -1409,7 +2022,7 @@ namespace GC_namespace {
     //! gc.set_mat_real(3, 4);  // Allocates a 3x4 matrix of real numbers
     //! \endcode
     //!
-    mat_real_type & set_mat_real( unsigned nr = 0, unsigned nc = 0 );
+    mat_real_type & set_mat_real( std::size_t nr = 0, std::size_t nc = 0 );
 
     //! \brief Set the data to `mat_real_type` by copying from another matrix.
     //!
@@ -1442,7 +2055,7 @@ namespace GC_namespace {
     //! gc.set_mat_complex(3, 4);  // Allocates a 3x4 matrix of complex numbers
     //! \endcode
     //!
-    mat_complex_type & set_mat_complex( unsigned nr = 0, unsigned nc = 0 );
+    mat_complex_type & set_mat_complex( std::size_t nr = 0, std::size_t nc = 0 );
 
     //! \brief Set the data to `mat_complex_type` by copying from another matrix.
     //!
@@ -1466,7 +2079,7 @@ namespace GC_namespace {
     //!
     //! \param[in] b value The boolean value to push.
     //!
-    void push_bool( bool b ) const;
+    void push_bool( bool b );  // was const: it mutates and the variant now enforces that
 
     //! \brief Push an integer value into the vector or matrix.
     //!
@@ -1498,7 +2111,7 @@ namespace GC_namespace {
     //!
     //! \param[in] c value The complex number to push.
     //!
-    void push_complex( complex_type & c );
+    void push_complex( complex_type const & c );
 
     //! \brief Push a complex number into the vector or matrix using real and imaginary parts.
     //!
@@ -1520,10 +2133,6 @@ namespace GC_namespace {
     ///@}
 
 
-
-
-
-
     //!
     //! \name Initialize generic data.
     //!
@@ -1541,7 +2150,7 @@ namespace GC_namespace {
     //! GenericContainer container;
     //! auto & vec = container.set_vector(5); // Initializes a vector of size 5
     //! \endcode
-    vector_type & set_vector( unsigned sz = 0 );
+    vector_type & set_vector( std::size_t sz = 0 );
 
     //! \brief Initializes a generic map.
     //!
@@ -1556,10 +2165,6 @@ namespace GC_namespace {
     map_type & set_map();
 
     ///@}
-
-
-
-
 
 
     //!
@@ -1598,7 +2203,7 @@ namespace GC_namespace {
     //!
     //! \return The type of the internally stored data as an integer.
     //!
-    TypeAllowed get_type() const { return m_data_type; }
+    [[nodiscard]] TypeAllowed get_type() const noexcept { return static_cast<TypeAllowed>( m_data.index() ); }
 
     //!
     //! \brief Return a string representing the type of data stored.
@@ -1609,7 +2214,7 @@ namespace GC_namespace {
     //!
     //! \return A pointer to a string representation of the data type.
     //!
-    string_view get_type_name() const { return to_string(get_type()); }
+    [[nodiscard]] string_view get_type_name() const noexcept { return to_string( get_type() ); }
 
     //!
     //! \brief Print information about the kind of data stored to a stream.
@@ -1630,10 +2235,10 @@ namespace GC_namespace {
     //!
     //! \return A string representation of the data information.
     //!
-    string_type
-    info() const {
+    string_type info() const
+    {
       ostringstream sstr;
-      this->info(sstr);
+      this->info( sstr );
       return sstr.str();
     }
 
@@ -1646,35 +2251,42 @@ namespace GC_namespace {
     //!
     //! \return The number of elements in the first level of the container.
     //!
-    unsigned get_num_elements() const;
+    [[nodiscard]] std::size_t get_num_elements() const;
 
     //!
     //! \brief Return the number of rows in the internally stored matrix.
     //!
     //! \return The number of rows in the matrix.
     //!
-    unsigned num_rows() const;
-    //!
-    //! \deprecated
-    //!
-    unsigned get_numRows() const { return this->num_rows(); }
-
+    [[nodiscard]] std::size_t num_rows() const;
     //!
     //! \brief Return the number of columns in the internally stored matrix.
     //!
     //! \return The number of columns in the matrix.
     //!
-    unsigned num_cols() const;
+    [[nodiscard]] std::size_t num_cols() const;
+    
+    //! \brief Checks whether the stored value represents a numeric type.
     //!
-    //! \deprecated
+    //!  Determines if the current container holds a value that can be considered
+    //!  numeric.
     //!
-    unsigned get_numCols() const { return this->num_cols(); }
+    //!  The following types are treated as numeric:
+    //!  - `GC_type::BOOL`
+    //!  - `GC_type::INTEGER`
+    //!  - `GC_type::LONG`
+    //!  - `GC_type::REAL`
+    //!
+    //!  \return `true` if the stored data type is numeric, `false` otherwise.
+    //!
+    [[nodiscard]] bool is_number() const;
 
     //!
-    //! \brief Get a stored numeric value if the data is boolean, integer, or real type.
+    //! \brief Get a stored numeric value if the data is boolean, integer, long or real type.
     //!
     //! \param[in] where Optional parameter to provide context for error messages.
-    //! \return The numeric value, or `0` if the data is of an unsupported type.
+    //! \return The numeric value converted to `real_type`.
+    //! \throws std::runtime_error if the stored data is not numeric.
     //!
     real_type get_number( string_view const where = "" ) const;
 
@@ -1709,19 +2321,28 @@ namespace GC_namespace {
     //! \brief Return the stored data as a double pointer.
     //!
     //! \param[in] where Optional parameter to provide context for error messages.
+    //! \return A double pointer to the stored data (read-only on a const container).
+    //!
+    void * const * get_ppvoid( string_view const where = "" ) const;
+
+    //!
+    //! \brief Return the address of the stored pointer (mutable version).
+    //!
+    //! \param[in] where Optional parameter to provide context for error messages.
     //! \return A double pointer to the stored data.
     //!
-    void ** get_ppvoid( string_view const where = "" ) const;
+    void ** get_ppvoid( string_view const where = "" );
 
     //!
     //! Return the stored data as a pointer to const integer
+    //! \return A pointer to the integer data (`int_type`, `vec_int_type` or `mat_int_type`); throws `std::runtime_error` for any other stored type.
     //!
     int_type const * get_int_pointer() const;
 
     //!
-    //! \brief Return the stored data as a pointer to const integer.
+    //! \brief Return the stored data as a pointer to integer.
     //!
-    //! \return A pointer to const integer data.
+    //! \return A pointer to integer data.
     //!
     int_type * get_int_pointer();
 
@@ -1776,40 +2397,75 @@ namespace GC_namespace {
     //! \param[out] v The reference to store the copied value.
     //! \param[in] where Optional parameter to provide context for error messages.
     //!
-    template <typename T>
-    void
-    get_value( T & v, string_view const where = "" ) const;
+    template <typename T> void get_value( T & v, string_view const where = "" ) const;
 
     //!
-    //! \brief Get the stored value as a pointer.
+    //! \brief Get the pointee of the stored pointer as a reference.
     //!
-    //! This function retrieves the stored pointer value.
+    //! `get_pointer<T>()` with a non-pointer object type `T` returns `*static_cast<T*>( stored pointer )`.
+    //! When `T` is a pointer type use the overload below, which returns the stored pointer itself.
     //!
-    #ifdef GENERIC_CONTAINER_ON_WINDOWS
+    //! \code
+    //! int x = 5;
+    //! gc.set_pointer( &x );
+    //! gc.get_pointer<int>() = 6;  // x == 6
+    //! \endcode
+    //!
+    //! \return Reference to the pointee; throws `std::runtime_error` if the container does not hold a pointer.
+    //!
     template <typename T>
-    T& get_pointer()
-    { ck("get_pointer",GC_type::POINTER); return *reinterpret_cast<T*>(get_ppvoid()); }
+      requires( std::is_object_v<T> && !std::is_pointer_v<T> )
+    T & get_pointer()
+    {
+      ck( "get_pointer", GC_type::POINTER );
+      return *static_cast<T *>( _p() );
+    }
 
     //!
-    //! Get the stored value as a pointer
+    //! \brief Get the pointee of the stored pointer as a const reference (const container).
+    //!
+    //! Const counterpart of the non-const overload for a non-pointer object type `T`.
+    //!
+    //! \return Const reference to the pointee; throws `std::runtime_error` if the container does not hold a pointer.
     //!
     template <typename T>
+      requires( std::is_object_v<T> && !std::is_pointer_v<T> )
+    T const & get_pointer() const
+    {
+      ck( "get_pointer", GC_type::POINTER );
+      return *static_cast<T const *>( _p() );
+    }
+
+    //!
+    //! \brief Get the stored pointer, cast to the pointer type `T` (non-const container).
+    //!
+    //! \code
+    //! MeshStd * mesh = gc.get_pointer<MeshStd *>();
+    //! void *    raw  = gc.get_pointer<void *>();
+    //! \endcode
+    //!
+    //! \return The stored pointer; throws `std::runtime_error` if the container does not hold a pointer.
+    //!
+    template <typename T>
+      requires std::is_pointer_v<T>
+    T get_pointer()
+    {
+      ck( "get_pointer", GC_type::POINTER );
+      return reinterpret_cast<T>( _p() );
+    }
+
+    //!
+    //! \brief Get the stored pointer, cast to the pointer type `T` (const container).
+    //!
+    //! \return The stored pointer; throws `std::runtime_error` if the container does not hold a pointer.
+    //!
+    template <typename T>
+      requires std::is_pointer_v<T>
     T get_pointer() const
-    { ck("get_pointer",GC_type::POINTER); return reinterpret_cast<T>(get_pvoid()); }
-    #else
-    template <typename T>
-    T& get_pointer()
-    { ck("get_pointer", GC_type::POINTER); return *static_cast<T*>(m_data.p); }
-
-    //!
-    //! \brief Get the stored value as a pointer (const version).
-    //!
-    //! This function retrieves the stored pointer value as a const.
-    //!
-    template <typename T>
-    T get_pointer() const
-    { ck("get_pointer",GC_type::POINTER); return reinterpret_cast<T>(m_data.p); }
-    #endif
+    {
+      ck( "get_pointer", GC_type::POINTER );
+      return reinterpret_cast<T>( _p() );
+    }
 
     //!
     //! \brief Get the stored value in the map as boolean.
@@ -1821,6 +2477,18 @@ namespace GC_namespace {
     //! \return The boolean value stored in the container.
     //!
     bool_type get_map_bool( string_view const key, string_view const where = "" ) const;
+
+    //!
+    //! \brief Overload of `get_map_bool` taking `nullptr` as `where`.
+    //!
+    //! The literals `0` and `nullptr` would otherwise convert to `string_view( nullptr )`
+    //! (undefined behaviour); a null `where` is treated as the empty string.
+    //!
+    //! \param[in] key See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    bool_type get_map_bool( string_view const key, std::nullptr_t ) const { return get_map_bool( key, string_view{} ); }
 
     //!
     //! Get the stored value in the map as boolean.
@@ -1842,6 +2510,18 @@ namespace GC_namespace {
     bool_type get_map_bool( vec_string_type const & keys, string_view const where = "" ) const;
 
     //!
+    //! \brief Overload of `get_map_bool` taking `nullptr` as `where`.
+    //!
+    //! The literals `0` and `nullptr` would otherwise convert to `string_view( nullptr )`
+    //! (undefined behaviour); a null `where` is treated as the empty string.
+    //!
+    //! \param[in] keys See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    bool_type get_map_bool( vec_string_type const & keys, std::nullptr_t ) const { return get_map_bool( keys, string_view{} ); }
+
+    //!
     //! \brief Get the stored value in the map as an integer.
     //!
     //! This function retrieves an integer value from the map using the specified key.
@@ -1851,6 +2531,18 @@ namespace GC_namespace {
     //! \return The integer value stored in the container.
     //!
     int_type get_map_int( string_view const key, string_view const where = "" ) const;
+
+    //!
+    //! \brief Overload of `get_map_int` taking `nullptr` as `where`.
+    //!
+    //! The literals `0` and `nullptr` would otherwise convert to `string_view( nullptr )`
+    //! (undefined behaviour); a null `where` is treated as the empty string.
+    //!
+    //! \param[in] key See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    int_type get_map_int( string_view const key, std::nullptr_t ) const { return get_map_int( key, string_view{} ); }
 
     //!
     //! Get the stored value in the map as an integer.
@@ -1873,6 +2565,18 @@ namespace GC_namespace {
     int_type get_map_int( vec_string_type const & keys, string_view const where = "" ) const;
 
     //!
+    //! \brief Overload of `get_map_int` taking `nullptr` as `where`.
+    //!
+    //! The literals `0` and `nullptr` would otherwise convert to `string_view( nullptr )`
+    //! (undefined behaviour); a null `where` is treated as the empty string.
+    //!
+    //! \param[in] keys See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    int_type get_map_int( vec_string_type const & keys, std::nullptr_t ) const { return get_map_int( keys, string_view{} ); }
+
+    //!
     //! \brief Get the stored value in the map as a real number.
     //!
     //! This function retrieves a real number from the map using the specified key.
@@ -1882,6 +2586,18 @@ namespace GC_namespace {
     //! \return The real number stored in the container.
     //!
     real_type get_map_number( string_view const key, string_view const where = "" ) const;
+
+    //!
+    //! \brief Overload of `get_map_number` taking `nullptr` as `where`.
+    //!
+    //! The literals `0` and `nullptr` would otherwise convert to `string_view( nullptr )`
+    //! (undefined behaviour); a null `where` is treated as the empty string.
+    //!
+    //! \param[in] key See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    real_type get_map_number( string_view const key, std::nullptr_t ) const { return get_map_number( key, string_view{} ); }
 
     //!
     //! Get the stored value in the map as a real number.
@@ -1904,6 +2620,18 @@ namespace GC_namespace {
     real_type get_map_number( vec_string_type const & keys, string_view const where = "" ) const;
 
     //!
+    //! \brief Overload of `get_map_number` taking `nullptr` as `where`.
+    //!
+    //! The literals `0` and `nullptr` would otherwise convert to `string_view( nullptr )`
+    //! (undefined behaviour); a null `where` is treated as the empty string.
+    //!
+    //! \param[in] keys See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    real_type get_map_number( vec_string_type const & keys, std::nullptr_t ) const { return get_map_number( keys, string_view{} ); }
+
+    //!
     //! \brief Get the stored value in the map as a string.
     //!
     //! This function retrieves a string from the map using the specified key.
@@ -1913,6 +2641,18 @@ namespace GC_namespace {
     //! \return A reference to the string stored in the container.
     //!
     string const & get_map_string( string_view const key, string_view const where = "" ) const;
+
+    //!
+    //! \brief Overload of `get_map_string` taking `nullptr` as `where`.
+    //!
+    //! The literals `0` and `nullptr` would otherwise convert to `string_view( nullptr )`
+    //! (undefined behaviour); a null `where` is treated as the empty string.
+    //!
+    //! \param[in] key See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    string const & get_map_string( string_view const key, std::nullptr_t ) const { return get_map_string( key, string_view{} ); }
 
     //!
     //! Get the stored value in the map as a string.
@@ -1935,6 +2675,18 @@ namespace GC_namespace {
     string const & get_map_string( vec_string_type const & keys, string_view const where = "" ) const;
 
     //!
+    //! \brief Overload of `get_map_string` taking `nullptr` as `where`.
+    //!
+    //! The literals `0` and `nullptr` would otherwise convert to `string_view( nullptr )`
+    //! (undefined behaviour); a null `where` is treated as the empty string.
+    //!
+    //! \param[in] keys See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    string const & get_map_string( vec_string_type const & keys, std::nullptr_t ) const { return get_map_string( keys, string_view{} ); }
+
+    //!
     //! \brief Get the stored value in the map as a vector of real numbers.
     //!
     //! This function retrieves a vector of real numbers from the map using the specified key.
@@ -1944,6 +2696,18 @@ namespace GC_namespace {
     //! \return A reference to the vector of real numbers stored in the container.
     //!
     vec_real_type const & get_map_vec_real( string_view const key, string_view const where = "" ) const;
+
+    //!
+    //! \brief Overload of `get_map_vec_real` taking `nullptr` as `where`.
+    //!
+    //! The literals `0` and `nullptr` would otherwise convert to `string_view( nullptr )`
+    //! (undefined behaviour); a null `where` is treated as the empty string.
+    //!
+    //! \param[in] key See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    vec_real_type const & get_map_vec_real( string_view const key, std::nullptr_t ) const { return get_map_vec_real( key, string_view{} ); }
 
     //!
     //! Get the stored value in the map as a  vector of real numbers.
@@ -1966,6 +2730,18 @@ namespace GC_namespace {
     vec_real_type const & get_map_vec_real( vec_string_type const & keys, string_view const where = "" ) const;
 
     //!
+    //! \brief Overload of `get_map_vec_real` taking `nullptr` as `where`.
+    //!
+    //! The literals `0` and `nullptr` would otherwise convert to `string_view( nullptr )`
+    //! (undefined behaviour); a null `where` is treated as the empty string.
+    //!
+    //! \param[in] keys See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    vec_real_type const & get_map_vec_real( vec_string_type const & keys, std::nullptr_t ) const { return get_map_vec_real( keys, string_view{} ); }
+
+    //!
     //! \brief Get the stored value in the map as a vector of complex numbers.
     //!
     //! This function retrieves a vector of complex numbers from the map using the specified key.
@@ -1975,6 +2751,18 @@ namespace GC_namespace {
     //! \return A reference to the vector of complex numbers stored in the container.
     //!
     vec_complex_type const & get_map_vec_complex( string_view const key, string_view const where = "" ) const;
+
+    //!
+    //! \brief Overload of `get_map_vec_complex` taking `nullptr` as `where`.
+    //!
+    //! The literals `0` and `nullptr` would otherwise convert to `string_view( nullptr )`
+    //! (undefined behaviour); a null `where` is treated as the empty string.
+    //!
+    //! \param[in] key See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    vec_complex_type const & get_map_vec_complex( string_view const key, std::nullptr_t ) const { return get_map_vec_complex( key, string_view{} ); }
 
     //!
     //! Get the stored value in the map as a  vector of complex numbers.
@@ -1997,6 +2785,18 @@ namespace GC_namespace {
     vec_complex_type const & get_map_vec_complex( vec_string_type const & keys, string_view const where = "" ) const;
 
     //!
+    //! \brief Overload of `get_map_vec_complex` taking `nullptr` as `where`.
+    //!
+    //! The literals `0` and `nullptr` would otherwise convert to `string_view( nullptr )`
+    //! (undefined behaviour); a null `where` is treated as the empty string.
+    //!
+    //! \param[in] keys See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    vec_complex_type const & get_map_vec_complex( vec_string_type const & keys, std::nullptr_t ) const { return get_map_vec_complex( keys, string_view{} ); }
+
+    //!
     //! \brief Get the stored value in the map as a vector of strings.
     //!
     //! This function retrieves a vector of strings from the map using the specified key.
@@ -2006,6 +2806,18 @@ namespace GC_namespace {
     //! \return A reference to the vector of strings stored in the container.
     //!
     vec_string_type const & get_map_vec_string( string_view const key, string_view const where = "" ) const;
+
+    //!
+    //! \brief Overload of `get_map_vec_string` taking `nullptr` as `where`.
+    //!
+    //! The literals `0` and `nullptr` would otherwise convert to `string_view( nullptr )`
+    //! (undefined behaviour); a null `where` is treated as the empty string.
+    //!
+    //! \param[in] key See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    vec_string_type const & get_map_vec_string( string_view const key, std::nullptr_t ) const { return get_map_vec_string( key, string_view{} ); }
 
     //!
     //! Get the stored value in the map as a  vector of strings.
@@ -2026,6 +2838,18 @@ namespace GC_namespace {
     //! \return A reference to the vector of strings stored in the container for the first found key.
     //!
     vec_string_type const & get_map_vec_string( vec_string_type const & keys, string_view const where = "" ) const;
+
+    //!
+    //! \brief Overload of `get_map_vec_string` taking `nullptr` as `where`.
+    //!
+    //! The literals `0` and `nullptr` would otherwise convert to `string_view( nullptr )`
+    //! (undefined behaviour); a null `where` is treated as the empty string.
+    //!
+    //! \param[in] keys See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    vec_string_type const & get_map_vec_string( vec_string_type const & keys, std::nullptr_t ) const { return get_map_vec_string( keys, string_view{} ); }
 
     //!
     //! \brief Get the stored value as a boolean.
@@ -2098,12 +2922,12 @@ namespace GC_namespace {
     int_type get_as_int( string_view const where = "" ) const;
 
     //!
-    //! \brief Get the stored value as an unsigned integer.
+    //! \brief Get the stored value as an std::size_t integer.
     //!
-    //! This function retrieves the data stored in the container as an unsigned integer.
+    //! This function retrieves the data stored in the container as an std::size_t integer.
     //!
     //! \param[in] where Optional context for error messages, indicating the position of the call.
-    //! \return The data stored in the container as an unsigned integer.
+    //! \return The data stored in the container as an std::size_t integer.
     //!
     uint_type get_as_uint( string_view const where = "" ) const;
 
@@ -2118,12 +2942,12 @@ namespace GC_namespace {
     long_type get_as_long( string_view const where = "" ) const;
 
     //!
-    //! \brief Get the stored value as an unsigned long integer.
+    //! \brief Get the stored value as an std::size_t long integer.
     //!
-    //! This function retrieves the data stored in the container as an unsigned long integer.
+    //! This function retrieves the data stored in the container as an std::size_t long integer.
     //!
     //! \param[in] where Optional context for error messages, indicating the position of the call.
-    //! \return The data stored in the container as an unsigned long integer.
+    //! \return The data stored in the container as an std::size_t long integer.
     //!
     ulong_type get_as_ulong( string_view const where = "" ) const;
 
@@ -2188,12 +3012,6 @@ namespace GC_namespace {
     string_type const & get_string( string_view const where = "" ) const;
 
     ///@}
-
-
-
-
-
-
 
 
     //!
@@ -2298,7 +3116,7 @@ namespace GC_namespace {
     //! // Use int_data...
     //! \endcode
     //!
-    vec_int_type & get_vec_int( string_view = "" );
+    vec_int_type & get_vec_int( string_view where = "" );
 
     //!
     //! Get the stored value as a const vector of integers
@@ -2312,7 +3130,7 @@ namespace GC_namespace {
     //! // Use int_data...
     //! \endcode
     //!
-    vec_int_type const & get_vec_int( string_view = "" ) const;
+    vec_int_type const & get_vec_int( string_view where = "" ) const;
 
     //!
     //! Get the stored value as a vector of long integers
@@ -2326,7 +3144,7 @@ namespace GC_namespace {
     //! // Use long_data...
     //! \endcode
     //!
-    vec_long_type & get_vec_long( string_view = "" );
+    vec_long_type & get_vec_long( string_view where = "" );
 
     //!
     //! Get the stored value as a const vector of long integers
@@ -2340,7 +3158,7 @@ namespace GC_namespace {
     //! // Use long_data...
     //! \endcode
     //!
-    vec_long_type const & get_vec_long( string_view = "" ) const;
+    vec_long_type const & get_vec_long( string_view where = "" ) const;
 
     //!
     //! Get the stored value as a vector of `real_type`
@@ -2354,7 +3172,7 @@ namespace GC_namespace {
     //! // Use real_data...
     //! \endcode
     //!
-    vec_real_type & get_vec_real( string_view = "" );
+    vec_real_type & get_vec_real( string_view where = "" );
 
     //!
     //! Get the stored value as a const vector of `real_type`
@@ -2368,7 +3186,7 @@ namespace GC_namespace {
     //! // Use real_data...
     //! \endcode
     //!
-    vec_real_type const & get_vec_real( string_view = "" ) const;
+    vec_real_type const & get_vec_real( string_view where = "" ) const;
 
     //!
     //! Get the stored value as a vector of `complex_type`
@@ -2382,7 +3200,7 @@ namespace GC_namespace {
     //! // Use complex_data...
     //! \endcode
     //!
-    vec_complex_type & get_vec_complex( string_view = "" );
+    vec_complex_type & get_vec_complex( string_view where = "" );
 
     //!
     //! Get the stored value as a const vector of `complex_type`
@@ -2396,7 +3214,7 @@ namespace GC_namespace {
     //! // Use complex_data...
     //! \endcode
     //!
-    vec_complex_type const & get_vec_complex( string_view = "" ) const;
+    vec_complex_type const & get_vec_complex( string_view where = "" ) const;
 
     //!
     //! Get the stored value as a matrix of integers
@@ -2410,7 +3228,7 @@ namespace GC_namespace {
     //! // Use int_matrix...
     //! \endcode
     //!
-    mat_int_type & get_mat_int( string_view = "" );
+    mat_int_type & get_mat_int( string_view where = "" );
 
     //!
     //! Get the stored value as a const matrix of integers
@@ -2424,7 +3242,7 @@ namespace GC_namespace {
     //! // Use int_matrix...
     //! \endcode
     //!
-    mat_int_type const & get_mat_int( string_view = "" ) const;
+    mat_int_type const & get_mat_int( string_view where = "" ) const;
 
     //!
     //! Get the stored value as a matrix of long integers
@@ -2438,7 +3256,7 @@ namespace GC_namespace {
     //! // Use long_matrix...
     //! \endcode
     //!
-    mat_long_type & get_mat_long( string_view = "" );
+    mat_long_type & get_mat_long( string_view where = "" );
 
     //!
     //! Get the stored value as a const matrix of long integers
@@ -2452,7 +3270,7 @@ namespace GC_namespace {
     //! // Use long_matrix...
     //! \endcode
     //!
-    mat_long_type const & get_mat_long( string_view = "" ) const;
+    mat_long_type const & get_mat_long( string_view where = "" ) const;
 
     //!
     //! Get the stored value as a matrix of `real_type`
@@ -2466,7 +3284,7 @@ namespace GC_namespace {
     //! // Use real_matrix...
     //! \endcode
     //!
-    mat_real_type & get_mat_real( string_view = "" );
+    mat_real_type & get_mat_real( string_view where = "" );
 
     //!
     //! Get the stored value as a const matrix of `real_type`
@@ -2480,7 +3298,7 @@ namespace GC_namespace {
     //! // Use real_matrix...
     //! \endcode
     //!
-    mat_real_type const & get_mat_real( string_view = "" ) const;
+    mat_real_type const & get_mat_real( string_view where = "" ) const;
 
     //!
     //! Get the stored value as a matrix of `complex_type`
@@ -2494,7 +3312,7 @@ namespace GC_namespace {
     //! // Use complex_matrix...
     //! \endcode
     //!
-    mat_complex_type & get_mat_complex( string_view = "" );
+    mat_complex_type & get_mat_complex( string_view where = "" );
 
     //!
     //! Get the stored value as a const matrix of `complex_type`
@@ -2508,7 +3326,7 @@ namespace GC_namespace {
     //! // Use complex_matrix...
     //! \endcode
     //!
-    mat_complex_type const & get_mat_complex( string_view = "" ) const;
+    mat_complex_type const & get_mat_complex( string_view where = "" ) const;
 
     //!
     //! Get the stored value as a vector of strings
@@ -2522,7 +3340,7 @@ namespace GC_namespace {
     //! // Use string_data...
     //! \endcode
     //!
-    vec_string_type & get_vec_string( string_view = "" );
+    vec_string_type & get_vec_string( string_view where = "" );
 
     //!
     //! Get the stored value as a const vector of strings
@@ -2536,14 +3354,9 @@ namespace GC_namespace {
     //! // Use string_data...
     //! \endcode
     //!
-    vec_string_type const & get_vec_string( string_view = "" ) const;
+    vec_string_type const & get_vec_string( string_view where = "" ) const;
 
     ///@}
-
-
-
-
-
 
 
     //!
@@ -2564,10 +3377,10 @@ namespace GC_namespace {
     //! // Use int_vector...
     //! \endcode
     //!
-    void copyto_vec_int( vec_int_type & v, string_view = "" ) const;
+    void copyto_vec_int( vec_int_type & v, string_view where = "" ) const;
 
     //!
-    //! Copy internal data to a vector of unsigned integers
+    //! Copy internal data to a vector of std::size_t integers
     //!
     //! \param[out] v     Vector to store the data
     //! \param[in]  where Position added to the error message
@@ -2579,7 +3392,7 @@ namespace GC_namespace {
     //! // Use uint_vector...
     //! \endcode
     //!
-    void copyto_vec_uint( vec_uint_type & v, string_view = "" ) const;
+    void copyto_vec_uint( vec_uint_type & v, string_view where = "" ) const;
 
     //!
     //! Copy internal data to a vector of long integers
@@ -2594,10 +3407,10 @@ namespace GC_namespace {
     //! // Use long_vector...
     //! \endcode
     //!
-    void copyto_vec_long( vec_long_type & v, string_view = "" ) const;
+    void copyto_vec_long( vec_long_type & v, string_view where = "" ) const;
 
     //!
-    //! Copy internal data to a vector of unsigned long integers
+    //! Copy internal data to a vector of std::size_t long integers
     //!
     //! \param[out] v     Vector to store the data
     //! \param[in]  where Position added to the error message
@@ -2609,7 +3422,7 @@ namespace GC_namespace {
     //! // Use ulong_vector...
     //! \endcode
     //!
-    void copyto_vec_ulong( vec_ulong_type & v, string_view = "" ) const;
+    void copyto_vec_ulong( vec_ulong_type & v, string_view where = "" ) const;
 
     //!
     //! Copy internal data to a vector of `real_type`
@@ -2624,7 +3437,7 @@ namespace GC_namespace {
     //! // Use real_vector...
     //! \endcode
     //!
-    void copyto_vec_real( vec_real_type & v, string_view = "" ) const;
+    void copyto_vec_real( vec_real_type & v, string_view where = "" ) const;
 
     //!
     //! Copy internal data to a vector of `complex_type`
@@ -2639,7 +3452,7 @@ namespace GC_namespace {
     //! // Use complex_vector...
     //! \endcode
     //!
-    void copyto_vec_complex( vec_complex_type & v, string_view = "" ) const;
+    void copyto_vec_complex( vec_complex_type & v, string_view where = "" ) const;
 
     //!
     //! Copy internal data to a vector of strings
@@ -2654,11 +3467,9 @@ namespace GC_namespace {
     //! // Use string_vector...
     //! \endcode
     //!
-    void copyto_vec_string( vec_string_type & v, string_view = "" ) const;
+    void copyto_vec_string( vec_string_type & v, string_view where = "" ) const;
 
     ///@}
-
-
 
 
     //!
@@ -2679,7 +3490,7 @@ namespace GC_namespace {
     //! // Use int_matrix...
     //! \endcode
     //!
-    void copyto_mat_int( mat_int_type & m, string_view = "" ) const;
+    void copyto_mat_int( mat_int_type & m, string_view where = "" ) const;
 
     //!
     //! Copy internal data to a matrix of long integers
@@ -2694,7 +3505,7 @@ namespace GC_namespace {
     //! // Use long_mat...
     //! \endcode
     //!
-    void copyto_mat_long( mat_long_type & m, string_view = "" ) const;
+    void copyto_mat_long( mat_long_type & m, string_view where = "" ) const;
 
     //!
     //! Copy internal data to a matrix of `real_type`
@@ -2709,7 +3520,7 @@ namespace GC_namespace {
     //! // Use real_mat...
     //! \endcode
     //!
-    void copyto_mat_real( mat_real_type & m, string_view = "" ) const;
+    void copyto_mat_real( mat_real_type & m, string_view where = "" ) const;
 
     //!
     //! Copy internal data to a matrix of `complex_type`
@@ -2724,13 +3535,9 @@ namespace GC_namespace {
     //! // Use complex_mat...
     //! \endcode
     //!
-    void copyto_mat_complex( mat_complex_type & m, string_view = "" ) const;
+    void copyto_mat_complex( mat_complex_type & m, string_view where = "" ) const;
 
     ///@}
-
-
-
-
 
 
     //!
@@ -2748,12 +3555,24 @@ namespace GC_namespace {
     //! \return The value as `real_type`
     //!
     //! \code
-    //! unsigned index = 2;
+    //! std::size_t index = 2;
     //! real_type value = container.get_number_at(index, "In function example_call");
     //! // Use value...
     //! \endcode
     //!
-    real_type get_number_at( unsigned i, string_view = "" ) const;
+    real_type get_number_at( std::size_t i, string_view where = "" ) const;
+
+    //!
+    //! \brief Overload of `get_number_at` taking `nullptr` as `where`.
+    //!
+    //! The literals `0` and `nullptr` would otherwise convert to `string_view( nullptr )`
+    //! (undefined behaviour); a null `where` is treated as the empty string.
+    //!
+    //! \param[in] i See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    real_type get_number_at( std::size_t i, std::nullptr_t ) const { return get_number_at( i, string_view{} ); }
 
     //!
     //! If the `i`-th element of the vector is convertible to
@@ -2764,12 +3583,24 @@ namespace GC_namespace {
     //! \return The value as `complex_type`
     //!
     //! \code
-    //! unsigned index = 2;
+    //! std::size_t index = 2;
     //! complex_type value = container.get_complex_number_at(index, "In function example_call");
     //! // Use value...
     //! \endcode
     //!
-    complex_type get_complex_number_at( unsigned i, string_view = "" ) const;
+    complex_type get_complex_number_at( std::size_t i, string_view where = "" ) const;
+
+    //!
+    //! \brief Overload of `get_complex_number_at` taking `nullptr` as `where`.
+    //!
+    //! The literals `0` and `nullptr` would otherwise convert to `string_view( nullptr )`
+    //! (undefined behaviour); a null `where` is treated as the empty string.
+    //!
+    //! \param[in] i See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    complex_type get_complex_number_at( std::size_t i, std::nullptr_t ) const { return get_complex_number_at( i, string_view{} ); }
 
     //!
     //! If the `i`-th element of the vector is convertible to
@@ -2781,46 +3612,84 @@ namespace GC_namespace {
     //! \param[in]  where Position added to the error message
     //!
     //! \code
-    //! unsigned index = 2;
+    //! std::size_t index = 2;
     //! real_type realPart, imagPart;
     //! container.get_complex_number_at(index, realPart, imagPart, "In function example_call");
     //! // Use realPart and imagPart...
     //! \endcode
     //!
-    void get_complex_number_at( unsigned i, real_type & re, real_type & im, string_view = "" ) const;
+    void get_complex_number_at( std::size_t i, real_type & re, real_type & im, string_view where = "" ) const;
 
     //!
-    //! Get the `i`-th pointer of the vector of pointers.
+    //! \brief Overload of `get_complex_number_at` taking `nullptr` as `where`.
     //!
+    //! The literals `0` and `nullptr` would otherwise convert to `string_view( nullptr )`
+    //! (undefined behaviour); a null `where` is treated as the empty string.
+    //!
+    //! \param[in] i See the main overload.
+    //! \param[out] re See the main overload.
+    //! \param[out] im See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //!
+    void get_complex_number_at( std::size_t i, real_type & re, real_type & im, std::nullptr_t ) const { get_complex_number_at( i, re, im, string_view{} ); }
+
+    //!
+    //! Get the pointee of the `i`-th pointer of a vector of pointers
+    //! (`VEC_POINTER`, or a `VECTOR` whose `i`-th element is a pointer) as a reference.
+    //! The index is bounds-checked and the container is never modified.
+    //!
+    //! \tparam T non-pointer object type of the pointee
     //! \param[in]  i  The position of the element in the vector
-    //! \return Reference to the pointer
+    //! \return Reference to the pointee
     //!
     //! \code
-    //! unsigned index = 1;
-    //! auto& pointer = container.get_pointer_at<MyType>(index);
-    //! // Use pointer...
+    //! std::size_t index = 1;
+    //! MyType & obj = container.get_pointer_at<MyType>(index);
+    //! // Use obj...
     //! \endcode
     //!
     template <typename T>
-    T& get_pointer_at( unsigned i )
-    { return (*this)[i].get_pointer<T>(); }
+      requires( std::is_object_v<T> && !std::is_pointer_v<T> )
+    T & get_pointer_at( std::size_t const i )
+    {
+      return *static_cast<T *>( pointer_at( i ) );
+    }
 
     //!
-    //! Get the `i`-th pointer of the vector of pointers.
+    //! Get the pointee of the `i`-th pointer of a vector of pointers as a const reference (const container).
+    //! The index is bounds-checked and the container is never modified.
     //!
+    //! \tparam T non-pointer object type of the pointee
+    //! \param[in]  i  The position of the element in the vector
+    //! \return Const reference to the pointee
+    //!
+    template <typename T>
+      requires( std::is_object_v<T> && !std::is_pointer_v<T> )
+    T const & get_pointer_at( std::size_t const i ) const
+    {
+      return *static_cast<T const *>( pointer_at( i ) );
+    }
+
+    //!
+    //! Get the `i`-th stored pointer of a vector of pointers, cast to the pointer type `T`.
+    //! The index is bounds-checked and the container is never modified.
+    //!
+    //! \tparam T pointer type
     //! \param[in]  i  The position of the element in the vector
     //! \return The stored pointer
     //!
     //! \code
-    //! unsigned index = 1;
-    //! MyType pointer = container.get_pointer_at<MyType>(index);
+    //! std::size_t index = 1;
+    //! MyType * pointer = container.get_pointer_at<MyType *>(index);
     //! // Use pointer...
     //! \endcode
     //!
     template <typename T>
-    T get_pointer_at( unsigned i ) const
-    { return (*this)[i].get_pointer<T>(); }
-    //!< Return `i`-th generic pointer (if fails issue an error).
+      requires std::is_pointer_v<T>
+    T get_pointer_at( std::size_t const i ) const
+    {
+      return reinterpret_cast<T>( pointer_at( i ) );
+    }
 
     //!
     //! Get the `i`-th boolean of the stored data.
@@ -2829,18 +3698,22 @@ namespace GC_namespace {
     //! \return The stored value
     //!
     //! \code
-    //! unsigned index = 3;
+    //! std::size_t index = 3;
     //! bool_type value = container.get_bool_at(index);
     //! // Use value...
     //! \endcode
     //!
-    bool_type get_bool_at( unsigned i );
+    bool_type get_bool_at( std::size_t i );
 
-    template <typename T>
-    bool_type
-    get_bool_at( T i ) {
-      static_assert(std::is_integral_v<T>, "get_bool_at() accepts only integral types!");
-      return get_bool_at(static_cast<unsigned>(i));
+    //!
+    //! \brief Overload of `get_bool_at()` accepting any integral index type (converted to `std::size_t`).
+    //!
+    //! \param[in] i Position of the element in the vector.
+    //! \return Same as the `std::size_t` overload.
+    //!
+    template <std::integral T> bool_type get_bool_at( T i )
+    {
+      return get_bool_at( static_cast<std::size_t>( i ) );
     }
 
     //!
@@ -2851,12 +3724,24 @@ namespace GC_namespace {
     //! \return The stored value
     //!
     //! \code
-    //! unsigned index = 3;
+    //! std::size_t index = 3;
     //! bool_type value = container.get_bool_at(index, "In function example_call");
     //! // Use value...
     //! \endcode
     //!
-    bool_type get_bool_at( unsigned i, string_view const where ) const;
+    bool_type get_bool_at( std::size_t i, string_view const where ) const;
+
+    //!
+    //! \brief Overload of `get_bool_at` taking `nullptr` as `where`.
+    //!
+    //! The literals `0` and `nullptr` would otherwise convert to `string_view( nullptr )`
+    //! (undefined behaviour); a null `where` is treated as the empty string.
+    //!
+    //! \param[in] i See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    bool_type get_bool_at( std::size_t i, std::nullptr_t ) const { return get_bool_at( i, string_view{} ); }
 
     //!
     //! Get the `i`-th integer of the stored data.
@@ -2865,18 +3750,22 @@ namespace GC_namespace {
     //! \return The stored value
     //!
     //! \code
-    //! unsigned index = 4;
+    //! std::size_t index = 4;
     //! int_type &value = container.get_int_at(index);
     //! // Use value...
     //! \endcode
     //!
-    int_type & get_int_at( unsigned i );
+    int_type & get_int_at( std::size_t i );
 
-    template <typename T>
-    int_type &
-    get_int_at( T i ) {
-      static_assert(std::is_integral_v<T>, "get_int_at() accepts only integral types!");
-      return get_int_at(static_cast<unsigned>(i));
+    //!
+    //! \brief Overload of `get_int_at()` accepting any integral index type (converted to `std::size_t`).
+    //!
+    //! \param[in] i Position of the element in the vector.
+    //! \return Same as the `std::size_t` overload.
+    //!
+    template <std::integral T> int_type & get_int_at( T i )
+    {
+      return get_int_at( static_cast<std::size_t>( i ) );
     }
 
     //!
@@ -2887,12 +3776,26 @@ namespace GC_namespace {
     //! \return The stored value
     //!
     //! \code
-    //! unsigned index = 4;
+    //! std::size_t index = 4;
     //! int_type const &value = container.get_int_at(index, "In function example_call");
     //! // Use value...
     //! \endcode
     //!
-    int_type const & get_int_at( unsigned i, string_view const where ) const;
+    int_type const & get_int_at( std::size_t i, string_view const where ) const;
+
+    //!
+    //! \brief Overload of `get_int_at` taking `nullptr` as `where`.
+    //!
+    //! The literals `0` and `nullptr` would otherwise convert to `string_view( nullptr )`
+    //! (undefined behaviour); a null `where` is treated as the empty string.
+    //!
+    //! \tparam W Deduced; only `std::nullptr_t` is accepted (so that `(i, 0)` still selects the 2-D accessor).
+    //! \param[in] i See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    template <typename W> requires std::same_as<W, std::nullptr_t>
+    int_type const & get_int_at( std::size_t i, W ) const { return get_int_at( i, string_view{} ); }
 
     //!
     //! Get the `i`-th long integer of the stored data.
@@ -2901,18 +3804,22 @@ namespace GC_namespace {
     //! \return The stored value
     //!
     //! \code
-    //! unsigned index = 5;
+    //! std::size_t index = 5;
     //! long_type &value = container.get_long_at(index);
     //! // Use value...
     //! \endcode
     //!
-    long_type & get_long_at( unsigned i );
+    long_type & get_long_at( std::size_t i );
 
-    template <typename T>
-    long_type &
-    get_long_at( T i ) {
-      static_assert(std::is_integral_v<T>, "get_long_at() accepts only integral types!");
-      return get_long_at(static_cast<unsigned>(i));
+    //!
+    //! \brief Overload of `get_long_at()` accepting any integral index type (converted to `std::size_t`).
+    //!
+    //! \param[in] i Position of the element in the vector.
+    //! \return Same as the `std::size_t` overload.
+    //!
+    template <std::integral T> long_type & get_long_at( T i )
+    {
+      return get_long_at( static_cast<std::size_t>( i ) );
     }
 
     //!
@@ -2923,12 +3830,26 @@ namespace GC_namespace {
     //! \return The stored value
     //!
     //! \code
-    //! unsigned index = 5;
+    //! std::size_t index = 5;
     //! long_type const &value = container.get_long_at(index, "In function example_call");
     //! // Use value...
     //! \endcode
     //!
-    long_type const & get_long_at( unsigned i, string_view const where ) const;
+    long_type const & get_long_at( std::size_t i, string_view const where ) const;
+
+    //!
+    //! \brief Overload of `get_long_at` taking `nullptr` as `where`.
+    //!
+    //! The literals `0` and `nullptr` would otherwise convert to `string_view( nullptr )`
+    //! (undefined behaviour); a null `where` is treated as the empty string.
+    //!
+    //! \tparam W Deduced; only `std::nullptr_t` is accepted (so that `(i, 0)` still selects the 2-D accessor).
+    //! \param[in] i See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    template <typename W> requires std::same_as<W, std::nullptr_t>
+    long_type const & get_long_at( std::size_t i, W ) const { return get_long_at( i, string_view{} ); }
 
     //!
     //! Get the `i`-th `real_type` of the stored data.
@@ -2937,17 +3858,22 @@ namespace GC_namespace {
     //! \return The stored value
     //!
     //! \code
-    //! unsigned index = 6;
+    //! std::size_t index = 6;
     //! real_type &value = container.get_real_at(index);
     //! // Use value...
     //! \endcode
     //!
-    real_type & get_real_at( unsigned i );
+    real_type & get_real_at( std::size_t i );
 
-    template <typename T>
-    real_type & get_real_at( T i ) {
-      static_assert(std::is_integral_v<T>, "get_real_at() accepts only integral types!");
-      return get_real_at(static_cast<unsigned>(i));
+    //!
+    //! \brief Overload of `get_real_at()` accepting any integral index type (converted to `std::size_t`).
+    //!
+    //! \param[in] i Position of the element in the vector.
+    //! \return Same as the `std::size_t` overload.
+    //!
+    template <std::integral T> real_type & get_real_at( T i )
+    {
+      return get_real_at( static_cast<std::size_t>( i ) );
     }
 
     //!
@@ -2958,12 +3884,26 @@ namespace GC_namespace {
     //! \return The stored value
     //!
     //! \code
-    //! unsigned index = 6;
+    //! std::size_t index = 6;
     //! real_type const &value = container.get_real_at(index, "In function example_call");
     //! // Use value...
     //! \endcode
     //!
-    real_type const & get_real_at( unsigned i, string_view const where ) const;
+    real_type const & get_real_at( std::size_t i, string_view const where ) const;
+
+    //!
+    //! \brief Overload of `get_real_at` taking `nullptr` as `where`.
+    //!
+    //! The literals `0` and `nullptr` would otherwise convert to `string_view( nullptr )`
+    //! (undefined behaviour); a null `where` is treated as the empty string.
+    //!
+    //! \tparam W Deduced; only `std::nullptr_t` is accepted (so that `(i, 0)` still selects the 2-D accessor).
+    //! \param[in] i See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    template <typename W> requires std::same_as<W, std::nullptr_t>
+    real_type const & get_real_at( std::size_t i, W ) const { return get_real_at( i, string_view{} ); }
 
     //!
     //! Get the `i`-th `complex_type` of the stored data.
@@ -2972,17 +3912,22 @@ namespace GC_namespace {
     //! \return The stored value
     //!
     //! \code
-    //! unsigned index = 7;
+    //! std::size_t index = 7;
     //! complex_type &value = container.get_complex_at(index);
     //! // Use value...
     //! \endcode
     //!
-    complex_type & get_complex_at( unsigned i );
+    complex_type & get_complex_at( std::size_t i );
 
-    template <typename T>
-    complex_type & get_complex_at( T i ) {
-      static_assert(std::is_integral_v<T>, "get_complex_at() accepts only integral types!");
-      return get_complex_at(static_cast<unsigned>(i));
+    //!
+    //! \brief Overload of `get_complex_at()` accepting any integral index type (converted to `std::size_t`).
+    //!
+    //! \param[in] i Position of the element in the vector.
+    //! \return Same as the `std::size_t` overload.
+    //!
+    template <std::integral T> complex_type & get_complex_at( T i )
+    {
+      return get_complex_at( static_cast<std::size_t>( i ) );
     }
 
     //!
@@ -2993,12 +3938,26 @@ namespace GC_namespace {
     //! \return The stored value
     //!
     //! \code
-    //! unsigned index = 7;
+    //! std::size_t index = 7;
     //! complex_type const &value = container.get_complex_at(index, "In function example_call");
     //! // Use value...
     //! \endcode
     //!
-    complex_type const & get_complex_at( unsigned i, string_view const where ) const;
+    complex_type const & get_complex_at( std::size_t i, string_view const where ) const;
+
+    //!
+    //! \brief Overload of `get_complex_at` taking `nullptr` as `where`.
+    //!
+    //! The literals `0` and `nullptr` would otherwise convert to `string_view( nullptr )`
+    //! (undefined behaviour); a null `where` is treated as the empty string.
+    //!
+    //! \tparam W Deduced; only `std::nullptr_t` is accepted (so that `(i, 0)` still selects the 2-D accessor).
+    //! \param[in] i See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    template <typename W> requires std::same_as<W, std::nullptr_t>
+    complex_type const & get_complex_at( std::size_t i, W ) const { return get_complex_at( i, string_view{} ); }
 
     //!
     //! Get the `i`-th integer of the stored data in a matrix.
@@ -3008,28 +3967,28 @@ namespace GC_namespace {
     //! \return The stored value
     //!
     //! \code
-    //! unsigned row = 0, col = 1;
+    //! std::size_t row = 0, col = 1;
     //! int_type &value = container.get_int_at(row, col);
     //! // Use value...
     //! \endcode
     //!
-    int_type & get_int_at( unsigned i, unsigned j );
+    int_type & get_int_at( std::size_t i, std::size_t j );
 
     //!
     //! Get the `i`-th const integer of the stored data in a matrix.
     //!
     //! \param[in]  i     Row position of the element in the matrix
     //! \param[in]  j     Column position of the element in the matrix
-    //! \param[in]  where Position added to the error message
+    //! \param[in]  where Position added to the error message (optional)
     //! \return The stored value
     //!
     //! \code
-    //! unsigned row = 0, col = 1;
+    //! std::size_t row = 0, col = 1;
     //! int_type const &value = container.get_int_at(row, col, "In function example_call");
     //! // Use value...
     //! \endcode
     //!
-    int_type const & get_int_at( unsigned i, unsigned j, string_view const where ) const;
+    int_type const & get_int_at( std::size_t i, std::size_t j, string_view const where = "" ) const;
 
     //!
     //! Get the `i`-th long integer of the stored data in a matrix.
@@ -3039,28 +3998,28 @@ namespace GC_namespace {
     //! \return The stored value
     //!
     //! \code
-    //! unsigned row = 0, col = 2;
+    //! std::size_t row = 0, col = 2;
     //! long_type &value = container.get_long_at(row, col);
     //! // Use value...
     //! \endcode
     //!
-    long_type & get_long_at( unsigned i, unsigned j );
+    long_type & get_long_at( std::size_t i, std::size_t j );
 
     //!
     //! Get the `i`-th const long integer of the stored data in a matrix.
     //!
     //! \param[in]  i     Row position of the element in the matrix
     //! \param[in]  j     Column position of the element in the matrix
-    //! \param[in]  where Position added to the error message
+    //! \param[in]  where Position added to the error message (optional)
     //! \return The stored value
     //!
     //! \code
-    //! unsigned row = 0, col = 2;
+    //! std::size_t row = 0, col = 2;
     //! long_type const &value = container.get_long_at(row, col, "In function example_call");
     //! // Use value...
     //! \endcode
     //!
-    long_type const & get_long_at( unsigned i, unsigned j, string_view const where ) const;
+    long_type const & get_long_at( std::size_t i, std::size_t j, string_view const where = "" ) const;
 
     //!
     //! Get the `i`-th `real_type` of the stored data in a matrix.
@@ -3070,28 +4029,28 @@ namespace GC_namespace {
     //! \return The stored value
     //!
     //! \code
-    //! unsigned row = 1, col = 1;
+    //! std::size_t row = 1, col = 1;
     //! real_type &value = container.get_real_at(row, col);
     //! // Use value...
     //! \endcode
     //!
-    real_type & get_real_at( unsigned i, unsigned j );
+    real_type & get_real_at( std::size_t i, std::size_t j );
 
     //!
     //! Get the `i`-th const `real_type` of the stored data in a matrix.
     //!
     //! \param[in]  i     Row position of the element in the matrix
     //! \param[in]  j     Column position of the element in the matrix
-    //! \param[in]  where Position added to the error message
+    //! \param[in]  where Position added to the error message (optional)
     //! \return The stored value
     //!
     //! \code
-    //! unsigned row = 1, col = 1;
+    //! std::size_t row = 1, col = 1;
     //! real_type const &value = container.get_real_at(row, col, "In function example_call");
     //! // Use value...
     //! \endcode
     //!
-    real_type const & get_real_at( unsigned i, unsigned j, string_view const where ) const;
+    real_type const & get_real_at( std::size_t i, std::size_t j, string_view const where = "" ) const;
 
     //!
     //! Get the `i`-th `complex_type` of the stored data in a matrix.
@@ -3101,28 +4060,28 @@ namespace GC_namespace {
     //! \return The stored value
     //!
     //! \code
-    //! unsigned row = 1, col = 2;
+    //! std::size_t row = 1, col = 2;
     //! complex_type &value = container.get_complex_at(row, col);
     //! // Use value...
     //! \endcode
     //!
-    complex_type & get_complex_at( unsigned i, unsigned j );
+    complex_type & get_complex_at( std::size_t i, std::size_t j );
 
     //!
     //! Get the `i`-th const `complex_type` of the stored data in a matrix.
     //!
     //! \param[in]  i     Row position of the element in the matrix
     //! \param[in]  j     Column position of the element in the matrix
-    //! \param[in]  where Position added to the error message
+    //! \param[in]  where Position added to the error message (optional)
     //! \return The stored value
     //!
     //! \code
-    //! unsigned row = 1, col = 2;
+    //! std::size_t row = 1, col = 2;
     //! complex_type const &value = container.get_complex_at(row, col, "In function example_call");
     //! // Use value...
     //! \endcode
     //!
-    complex_type const & get_complex_at( unsigned i, unsigned j, string_view const where ) const;
+    complex_type const & get_complex_at( std::size_t i, std::size_t j, string_view const where = "" ) const;
 
     //!
     //! Get the `i`-th string of the stored data.
@@ -3131,18 +4090,22 @@ namespace GC_namespace {
     //! \return The stored value
     //!
     //! \code
-    //! unsigned index = 0;
+    //! std::size_t index = 0;
     //! string_type &value = container.get_string_at(index);
     //! // Use value...
     //! \endcode
     //!
-    string_type & get_string_at( unsigned i );
+    string_type & get_string_at( std::size_t i );
 
-    template <typename T>
-    string_type &
-    get_string_at( T i ) {
-      static_assert(std::is_integral_v<T>, "get_string_at() accepts only integral types!");
-      return get_string_at(static_cast<unsigned>(i));
+    //!
+    //! \brief Overload of `get_string_at()` accepting any integral index type (converted to `std::size_t`).
+    //!
+    //! \param[in] i Position of the element in the vector.
+    //! \return Same as the `std::size_t` overload.
+    //!
+    template <std::integral T> string_type & get_string_at( T i )
+    {
+      return get_string_at( static_cast<std::size_t>( i ) );
     }
 
     //!
@@ -3153,12 +4116,24 @@ namespace GC_namespace {
     //! \return The stored value
     //!
     //! \code
-    //! unsigned index = 0;
+    //! std::size_t index = 0;
     //! string_view value = container.get_string_at(index, "In function example_call");
     //! // Use value...
     //! \endcode
     //!
-    string_type const & get_string_at( unsigned i, string_view const where ) const;
+    string_type const & get_string_at( std::size_t i, string_view const where ) const;
+
+    //!
+    //! \brief Overload of `get_string_at` taking `nullptr` as `where`.
+    //!
+    //! The literals `0` and `nullptr` would otherwise convert to `string_view( nullptr )`
+    //! (undefined behaviour); a null `where` is treated as the empty string.
+    //!
+    //! \param[in] i See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    string_type const & get_string_at( std::size_t i, std::nullptr_t ) const { return get_string_at( i, string_view{} ); }
 
     //!
     //! Get the `i`-th const `GenericContainer` of the stored data.
@@ -3167,17 +4142,22 @@ namespace GC_namespace {
     //! \return The stored value
     //!
     //! \code
-    //! unsigned index = 0;
+    //! std::size_t index = 0;
     //! GenericContainer &value = container.get_gc_at(index);
     //! // Use value...
     //! \endcode
     //!
-    GenericContainer & get_gc_at( unsigned i );
+    GenericContainer & get_gc_at( std::size_t i );
 
-    template <typename T>
-    GenericContainer & get_gc_at( T i ) {
-      static_assert(std::is_integral_v<T>, "get_gc_at() accepts only integral types!");
-      return get_gc_at(static_cast<unsigned>(i));
+    //!
+    //! \brief Overload of `get_gc_at()` accepting any integral index type (converted to `std::size_t`).
+    //!
+    //! \param[in] i Position of the element in the vector.
+    //! \return Same as the `std::size_t` overload.
+    //!
+    template <std::integral T> GenericContainer & get_gc_at( T i )
+    {
+      return get_gc_at( static_cast<std::size_t>( i ) );
     }
 
     //!
@@ -3188,20 +4168,26 @@ namespace GC_namespace {
     //! \return The stored value
     //!
     //! \code
-    //! unsigned index = 0;
+    //! std::size_t index = 0;
     //! GenericContainer const &value = container.get_gc_at(index, "In function example_call");
     //! // Use value...
     //! \endcode
     //!
-    GenericContainer const & get_gc_at( unsigned i, string_view const where ) const;
+    GenericContainer const & get_gc_at( std::size_t i, string_view const where ) const;
+
+    //!
+    //! \brief Overload of `get_gc_at` taking `nullptr` as `where`.
+    //!
+    //! The literals `0` and `nullptr` would otherwise convert to `string_view( nullptr )`
+    //! (undefined behaviour); a null `where` is treated as the empty string.
+    //!
+    //! \param[in] i See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    GenericContainer const & get_gc_at( std::size_t i, std::nullptr_t ) const { return get_gc_at( i, string_view{} ); }
 
     ///@}
-
-
-
-
-
-
 
 
     //!
@@ -3227,7 +4213,7 @@ namespace GC_namespace {
     //! }
     //! \endcode
     //!
-    map_type & get_map( string_view = "" );
+    map_type & get_map( string_view where = "" );
 
     //!
     //! Get the stored data as a const map of `GenericContainer`.
@@ -3247,10 +4233,9 @@ namespace GC_namespace {
     //! }
     //! \endcode
     //!
-    map_type const & get_map( string_view = "" ) const;
+    map_type const & get_map( string_view where = "" ) const;
 
     ///@}
-
 
 
     //!
@@ -3270,7 +4255,7 @@ namespace GC_namespace {
     //! // Use containerItem...
     //! \endcode
     //!
-    GenericContainer & operator [] ( unsigned i );
+    GenericContainer & operator[]( std::size_t i );
 
     //!
     //! Get the `i`-th const `GenericContainer` of the stored data.
@@ -3284,7 +4269,7 @@ namespace GC_namespace {
     //! // Use constContainerItem...
     //! \endcode
     //!
-    GenericContainer const & operator [] ( unsigned i ) const;
+    GenericContainer const & operator[]( std::size_t i ) const;
 
     //!
     //! Get the `i`-th `GenericContainer` of the stored data using a string key.
@@ -3298,7 +4283,7 @@ namespace GC_namespace {
     //! // Use mapItem...
     //! \endcode
     //!
-    GenericContainer & operator [] ( string_view s );
+    GenericContainer & operator[]( string_view s );
 
     //!
     //! Get the `i`-th const `GenericContainer` of the stored data using a string key.
@@ -3312,7 +4297,7 @@ namespace GC_namespace {
     //! // Use constMapItem...
     //! \endcode
     //!
-    GenericContainer const & operator [] ( string_view s ) const;
+    GenericContainer const & operator[]( string_view s ) const;
 
     //!
     //! Get the `i`-th `GenericContainer` of the stored data with error message.
@@ -3331,7 +4316,17 @@ namespace GC_namespace {
     //! }
     //! \endcode
     //!
-    GenericContainer & operator () ( unsigned i, string_view = "" );
+    GenericContainer & operator()( std::size_t i, string_view where = "" );
+
+    //!
+    //! Overload that makes `container(i, 0)` and `container(i, nullptr)` safe: the literal `0` would
+    //! otherwise convert to `string_view( nullptr )` (undefined behaviour). It behaves as `container(i)`.
+    //!
+    //! \param[in] i Position of the element in the vector.
+    //! (The second, unnamed argument only selects this overload.)
+    //! \return The `i`-th element.
+    //!
+    GenericContainer & operator()( std::size_t i, std::nullptr_t ) { return ( *this )( i, string_view{} ); }
 
     //!
     //! Get the `i`-th const `GenericContainer` of the stored data with error message.
@@ -3350,7 +4345,15 @@ namespace GC_namespace {
     //! }
     //! \endcode
     //!
-    GenericContainer const & operator () ( unsigned i, string_view = "" ) const;
+    GenericContainer const & operator()( std::size_t i, string_view where = "" ) const;
+
+    //! Const version of the `std::nullptr_t` overload above.
+    //!
+    //! \param[in] i Position of the element in the vector.
+    //! (The second, unnamed argument only selects this overload.)
+    //! \return The `i`-th element.
+    //!
+    GenericContainer const & operator()( std::size_t i, std::nullptr_t ) const { return ( *this )( i, string_view{} ); }
 
     //!
     //! Get a `GenericContainer` in the stored data using a string key with error message.
@@ -3365,7 +4368,18 @@ namespace GC_namespace {
     //! // Use item...
     //! \endcode
     //!
-    GenericContainer & operator () ( string_view s, string_view = "" );
+    GenericContainer & operator()( string_view s, string_view where = "" );
+
+    //!
+    //! \brief Overload of `operator()` taking `nullptr` (or the literal `0`) as `where`.
+    //!
+    //! Avoids the conversion to `string_view( nullptr )` (undefined behaviour); behaves as `container(key)`.
+    //!
+    //! \param[in] s See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    GenericContainer & operator()( string_view s, std::nullptr_t ) { return ( *this )( s, string_view{} ); }
 
     //!
     //! Get a const `GenericContainer` in the stored data using a string key with error message.
@@ -3380,7 +4394,18 @@ namespace GC_namespace {
     //! // Use constItem...
     //! \endcode
     //!
-    GenericContainer const & operator () ( string_view s, string_view = "" ) const;
+    GenericContainer const & operator()( string_view s, string_view where = "" ) const;
+
+    //!
+    //! \brief Overload of `operator()` taking `nullptr` (or the literal `0`) as `where`.
+    //!
+    //! Avoids the conversion to `string_view( nullptr )` (undefined behaviour); behaves as `container(key)`.
+    //!
+    //! \param[in] s See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    GenericContainer const & operator()( string_view s, std::nullptr_t ) const { return ( *this )( s, string_view{} ); }
 
     //!
     //! Get a `GenericContainer` in the stored data by searching for a matching key from a vector of keys.
@@ -3396,7 +4421,18 @@ namespace GC_namespace {
     //! // Use matchedItem...
     //! \endcode
     //!
-    GenericContainer & operator () ( vec_string_type const & vs, string_view = "" );
+    GenericContainer & operator()( vec_string_type const & vs, string_view where = "" );
+
+    //!
+    //! \brief Overload of `operator()` taking `nullptr` (or the literal `0`) as `where`.
+    //!
+    //! Avoids the conversion to `string_view( nullptr )` (undefined behaviour); behaves as `container(key)`.
+    //!
+    //! \param[in] vs See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    GenericContainer & operator()( vec_string_type const & vs, std::nullptr_t ) { return ( *this )( vs, string_view{} ); }
 
     //!
     //! Get a const `GenericContainer` in the stored data by searching for a matching key from a vector of keys.
@@ -3412,16 +4448,20 @@ namespace GC_namespace {
     //! // Use constMatchedItem...
     //! \endcode
     //!
-    GenericContainer const & operator () ( vec_string_type const & vs, string_view = "" ) const;
+    GenericContainer const & operator()( vec_string_type const & vs, string_view where = "" ) const;
+
+    //!
+    //! \brief Overload of `operator()` taking `nullptr` (or the literal `0`) as `where`.
+    //!
+    //! Avoids the conversion to `string_view( nullptr )` (undefined behaviour); behaves as `container(key)`.
+    //!
+    //! \param[in] vs See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //! \return Same as the main overload.
+    //!
+    GenericContainer const & operator()( vec_string_type const & vs, std::nullptr_t ) const { return ( *this )( vs, string_view{} ); }
 
     ///@}
-
-
-
-
-
-
-
 
 
     //!
@@ -3440,7 +4480,7 @@ namespace GC_namespace {
     //! container.set(true); // Store true in the container
     //! \endcode
     //!
-    void set( bool const & a ) { this->set_bool(a); }
+    void set( bool const & a ) { this->set_bool( a ); }
 
     //!
     //! Assign an integer to the generic container.
@@ -3448,12 +4488,12 @@ namespace GC_namespace {
     //! \param[in] a Integer to be stored
     //!
     //! \code
-    //! // Example usage of setting an unsigned integer
+    //! // Example usage of setting an std::size_t integer
     //! GenericContainer container;
-    //! container.set(42u); // Store 42 as an unsigned integer in the container
+    //! container.set(42u); // Store 42 as an std::size_t integer in the container
     //! \endcode
     //!
-    void set( uint_type const & a ) { this->set_int(int_type(a)); }
+    void set( uint_type const & a ) { *this = a; }  // same range check as operator=
 
     //!
     //! Assign an integer to the generic container.
@@ -3466,20 +4506,20 @@ namespace GC_namespace {
     //! container.set(-7); // Store -7 in the container
     //! \endcode
     //!
-    void set( int_type const & a ) { this->set_int(a); }
+    void set( int_type const & a ) { this->set_int( a ); }
 
     //!
-    //! Assign an unsigned integer to the generic container.
+    //! Assign an std::size_t integer to the generic container.
     //!
     //! \param[in] a Unsigned integer to be stored
     //!
     //! \code
-    //! // Example usage of setting an unsigned long integer
+    //! // Example usage of setting an std::size_t long integer
     //! GenericContainer container;
-    //! container.set(100000ul); // Store 100000 as an unsigned long integer in the container
+    //! container.set(100000ul); // Store 100000 as an std::size_t long integer in the container
     //! \endcode
     //!
-    void set( ulong_type const & a ) { this->set_long(long_type(a)); }
+    void set( ulong_type const & a ) { *this = a; }  // same range check as operator=
 
     //!
     //! Assign a long integer to the generic container.
@@ -3492,7 +4532,14 @@ namespace GC_namespace {
     //! container.set(123456789L); // Store 123456789 as a long integer in the container
     //! \endcode
     //!
-    void set( long_type const & a ) { this->set_long(a); }
+    void set( long_type const & a ) { this->set_long( a ); }
+
+    //!
+    //! Assign any other integer type (`size_t`, `long`, `long long`, `short`, ...); see `operator=`.
+    //!
+    //! \param[in] a Integer to be stored (range checked)
+    //!
+    template <GC_details::gc_extra_integer T> void set( T const & a ) { *this = a; }
 
     //!
     //! Assign a float to the generic container.
@@ -3505,7 +4552,7 @@ namespace GC_namespace {
     //! container.set(3.14f); // Store 3.14 as a float in the container
     //! \endcode
     //!
-    void set( float const & a ) { this->set_real(real_type(a)); }
+    void set( float const & a ) { this->set_real( real_type( a ) ); }
 
     //!
     //! Assign a double to the generic container.
@@ -3518,7 +4565,7 @@ namespace GC_namespace {
     //! container.set(2.7182818284); // Store 2.7182818284 as a double in the container
     //! \endcode
     //!
-    void set( double const & a ) { this->set_real(real_type(a)); }
+    void set( double const & a ) { this->set_real( real_type( a ) ); }
 
     //!
     //! Assign a complex float to the generic container.
@@ -3532,8 +4579,7 @@ namespace GC_namespace {
     //! container.set(complexFloat); // Store complex number (1.0, 2.0) in the container
     //! \endcode
     //!
-    void set( complex<float> const & a )
-    { this->set_complex(real_type(a.real()),real_type(a.imag())); }
+    void set( complex<float> const & a ) { this->set_complex( real_type( a.real() ), real_type( a.imag() ) ); }
 
     //!
     //! Assign a complex double to the generic container.
@@ -3547,8 +4593,7 @@ namespace GC_namespace {
     //! container.set(complexDouble); // Store complex number (3.0, 4.0) in the container
     //! \endcode
     //!
-    void set( complex<double> const & a )
-    { this->set_complex(real_type(a.real()),real_type(a.imag())); }
+    void set( complex<double> const & a ) { this->set_complex( real_type( a.real() ), real_type( a.imag() ) ); }
 
     //!
     //! Assign a string to the generic container.
@@ -3561,7 +4606,7 @@ namespace GC_namespace {
     //! container.set("Hello, World!"); // Store "Hello, World!" in the container
     //! \endcode
     //!
-    void set( char const * a ) { this->set_string(a); }
+    void set( char const * a ) { this->set_string( a != nullptr ? string_view( a ) : string_view() ); }  // nullptr -> ""
 
     //!
     //! Assign a string to the generic container.
@@ -3574,7 +4619,7 @@ namespace GC_namespace {
     //! container.set(string("Hello, C++!")); // Store "Hello, C++!" in the container
     //! \endcode
     //!
-    void set( string_view a ) { this->set_string(a); }
+    void set( string_view a ) { this->set_string( a ); }
 
     //!
     //! Assign a pointer to the generic container.
@@ -3588,12 +4633,9 @@ namespace GC_namespace {
     //! container.set(&value); // Store the address of value in the container
     //! \endcode
     //!
-    void set( pointer_type a ) { this->set_pointer(a); }
+    void set( pointer_type a ) { this->set_pointer( a ); }
 
     ///@}
-
-
-
 
 
     //!
@@ -3609,190 +4651,324 @@ namespace GC_namespace {
     //! Assign a boolean to the generic container.
     //!
     //! \param[in] a boolean to be stored
+    //! \return Reference to `*this`.
     //!
-    GenericContainer & operator = ( bool const & a )
-    { this->set_bool(a); return * this; }
+    GenericContainer & operator=( bool const & a )
+    {
+      this->set_bool( a );
+      return *this;
+    }
+
+    //!
+    //! Assign an unsigned integer to the generic container.
+    //!
+    //! The value is stored as `int_type` when it fits, as `long_type`
+    //! otherwise (it is never wrapped to a negative number).
+    //!
+    //! \param[in] a unsigned integer to be stored
+    //! \return Reference to `*this`.
+    //!
+    GenericContainer & operator=( uint_type const & a )
+    {
+      if ( std::in_range<int_type>( a ) )
+        this->set_int( static_cast<int_type>( a ) );
+      else
+        this->set_long( static_cast<long_type>( a ) );
+      return *this;
+    }
 
     //!
     //! Assign an integer to the generic container.
     //!
     //! \param[in] a integer to be stored
+    //! \return Reference to `*this`.
     //!
-    GenericContainer & operator = ( uint_type const & a )
-    { this->set_int(int_type(a)); return * this; }
+    GenericContainer & operator=( int_type const & a )
+    {
+      this->set_int( a );
+      return *this;
+    }
 
     //!
-    //! Assign an integer to the generic container.
+    //! Assign an std::size_t long to the generic container.
     //!
-    //! \param[in] a integer to be stored
+    //! The value is stored as `long_type`; values above the `long_type`
+    //! range raise an error instead of wrapping to a negative number.
     //!
-    GenericContainer & operator = ( int_type const & a )
-    { this->set_int(a); return * this; }
-
+    //! \param[in] a std::size_t long to be stored
+    //! \return Reference to `*this`.
     //!
-    //! Assign an unsigned long to the generic container.
-    //!
-    //! \param[in] a unsigned long to be stored
-    //!
-    GenericContainer & operator = ( ulong_type const & a )
-    { this->set_long(long_type(a)); return * this; }
+    GenericContainer & operator=( ulong_type const & a )
+    {
+      GC_assert(
+        std::in_range<long_type>( a ),
+        "GenericContainer::operator=( ulong_type ): value {} does not fit into long_type", a
+      );
+      this->set_long( static_cast<long_type>( a ) );
+      return *this;
+    }
 
     //!
     //! Assign a long integer to the generic container.
     //!
     //! \param[in] a long integer to be stored
+    //! \return Reference to `*this`.
     //!
-    GenericContainer & operator = ( long_type const & a )
-    { this->set_long(a); return * this; }
+    GenericContainer & operator=( long_type const & a )
+    {
+      this->set_long( a );
+      return *this;
+    }
+
+    //!
+    //! Assign any other integer type (`long`, `long long`, `unsigned long`, `size_t`,
+    //! `ptrdiff_t`, `short`, `char`, ...) to the generic container.
+    //!
+    //! This constrained template removes the overload ambiguities that arise on platforms
+    //! where `int32_t`/`int64_t`/`uint32_t`/`uint64_t` are not the types the compiler picks
+    //! for `long`, `long long` or `size_t`. It is never used for `bool` or for the exact
+    //! `int_type`, `uint_type`, `long_type`, `ulong_type` overloads, which keep priority.
+    //!
+    //! Signed values narrower than or as wide as `int_type` are stored as `int_type`, wider
+    //! ones as `long_type`; unsigned values follow the rules of the corresponding exact
+    //! overload (`uint_type`: `int_type` when it fits, else `long_type`; 64 bits: `long_type`
+    //! or an error when above the `long_type` range).
+    //!
+    //! \tparam T integer type, deduced from the assigned value
+    //! \param[in] a integer to be stored
+    //! \return Reference to `*this`.
+    //!
+    template <GC_details::gc_extra_integer T> GenericContainer & operator=( T const & a )
+    {
+      static_assert( sizeof( T ) <= sizeof( long_type ), "GenericContainer: integers wider than 64 bits are not supported" );
+      if constexpr ( std::is_signed_v<T> )
+      {
+        if constexpr ( sizeof( T ) <= sizeof( int_type ) )
+          this->set_int( static_cast<int_type>( a ) );
+        else
+        {
+          GC_assert(
+            std::in_range<long_type>( a ),
+            "GenericContainer::operator=( integer ): value {} does not fit into long_type", a
+          );
+          this->set_long( static_cast<long_type>( a ) );
+        }
+      }
+      else
+      {
+        if constexpr ( sizeof( T ) < sizeof( int_type ) )
+          this->set_int( static_cast<int_type>( a ) );
+        else if constexpr ( sizeof( T ) == sizeof( uint_type ) )
+          this->operator=( static_cast<uint_type>( a ) );
+        else
+        {
+          GC_assert(
+            std::in_range<long_type>( a ),
+            "GenericContainer::operator=( integer ): value {} does not fit into long_type", a
+          );
+          this->set_long( static_cast<long_type>( a ) );
+        }
+      }
+      return *this;
+    }
 
     //!
     //! Assign a float to the generic container.
     //!
     //! \param[in] a float to be stored
+    //! \return Reference to `*this`.
     //!
-    GenericContainer & operator = ( float const & a )
-    { this->set_real(real_type(a)); return * this; }
+    GenericContainer & operator=( float const & a )
+    {
+      this->set_real( real_type( a ) );
+      return *this;
+    }
 
     //!
     //! Assign a double to the generic container.
     //!
     //! \param[in] a double to be stored
+    //! \return Reference to `*this`.
     //!
-    GenericContainer & operator = ( double const & a )
-    { this->set_real(real_type(a)); return * this; }
+    GenericContainer & operator=( double const & a )
+    {
+      this->set_real( real_type( a ) );
+      return *this;
+    }
 
     //!
     //! Assign a complex of float to the generic container.
     //!
     //! \param[in] a complex of float to be stored
+    //! \return Reference to `*this`.
     //!
-    GenericContainer & operator = ( complex<float> const & a )
-    { this->set_complex(real_type(a.real()),real_type(a.imag())); return * this; }
+    GenericContainer & operator=( complex<float> const & a )
+    {
+      this->set_complex( real_type( a.real() ), real_type( a.imag() ) );
+      return *this;
+    }
 
     //!
     //! Assign a complex of double to the generic container.
     //!
     //! \param[in] a complex of double to be stored
+    //! \return Reference to `*this`.
     //!
-    GenericContainer & operator = ( complex<double> const & a )
-    { this->set_complex(real_type(a.real()),real_type(a.imag())); return * this; }
+    GenericContainer & operator=( complex<double> const & a )
+    {
+      this->set_complex( real_type( a.real() ), real_type( a.imag() ) );
+      return *this;
+    }
 
     //!
     //! Assign a vector of bool to the generic container.
     //!
     //! \param[in] a vector of bool to be stored
+    //! \return Reference to `*this`.
     //!
-    GenericContainer & operator = ( vec_bool_type const & a );
+    GenericContainer & operator=( vec_bool_type const & a );
 
     //!
     //! Assign a vector of integer to the generic container.
     //!
     //! \param[in] a vector of integer to be stored
+    //! \return Reference to `*this`.
     //!
-    GenericContainer & operator = ( vec_int_type const & a );
+    GenericContainer & operator=( vec_int_type const & a );
 
     //!
     //! Assign a vector of long integer to the generic container.
     //!
     //! \param[in] a vector of long integer to be stored
+    //! \return Reference to `*this`.
     //!
-    GenericContainer & operator = ( vec_long_type const & a );
+    GenericContainer & operator=( vec_long_type const & a );
 
     //!
     //! Assign a vector of `real_type` to the generic container.
     //!
     //! \param[in] a vector of `real_type` to be stored
+    //! \return Reference to `*this`.
     //!
-    GenericContainer & operator = ( vec_real_type const & a );
+    GenericContainer & operator=( vec_real_type const & a );
 
     //!
     //! Assign a vector of `complex_type` to the generic container.
     //!
     //! \param[in] a vector of `complex_type` to be stored
+    //! \return Reference to `*this`.
     //!
-    GenericContainer & operator = ( vec_complex_type const & a );
+    GenericContainer & operator=( vec_complex_type const & a );
 
     //!
     //! Assign a vector of string to the generic container.
     //!
     //! \param[in] a vector of string to be stored
+    //! \return Reference to `*this`.
     //!
-    GenericContainer & operator = ( vec_string_type const & a );
+    GenericContainer & operator=( vec_string_type const & a );
 
     //!
     //! Assign a matrix of integer to the generic container.
     //!
     //! \param[in] a matrix of integer to be stored
+    //! \return Reference to `*this`.
     //!
-    GenericContainer & operator = ( mat_int_type const & a );
+    GenericContainer & operator=( mat_int_type const & a );
 
     //!
     //! Assign a matrix of long integer to the generic container.
     //!
     //! \param[in] a matrix of long integer to be stored
+    //! \return Reference to `*this`.
     //!
-    GenericContainer & operator = ( mat_long_type const & a );
+    GenericContainer & operator=( mat_long_type const & a );
 
     //!
     //! Assign a matrix of `real_type` to the generic container.
     //!
     //! \param[in] a matrix of `real_type` to be stored
+    //! \return Reference to `*this`.
     //!
-    GenericContainer & operator = ( mat_real_type const & a );
+    GenericContainer & operator=( mat_real_type const & a );
 
     //!
     //! Assign a matrix of `complex_type` to the generic container.
     //!
     //! \param[in] a matrix of `complex_type` to be stored
+    //! \return Reference to `*this`.
     //!
-    GenericContainer & operator = ( mat_complex_type const & a );
+    GenericContainer & operator=( mat_complex_type const & a );
 
     //!
     //! Assign a string to the generic container.
     //!
     //! \param[in] a string to be stored
+    //! \return Reference to `*this`.
     //!
-    GenericContainer & operator = ( const char * a )
-    { this->set_string(a); return * this; }
+    GenericContainer & operator=( const char * a )
+    {
+      this->set_string( a != nullptr ? string_view( a ) : string_view() );  // nullptr -> empty string
+      return *this;
+    }
 
     //!
     //! Assign a string to the generic container.
     //!
     //! \param[in] a string to be stored
+    //! \return Reference to `*this`.
     //!
-    GenericContainer & operator = ( string const & a )
-    { this->set_string(a); return * this; }
+    GenericContainer & operator=( string const & a )
+    {
+      this->set_string( a );
+      return *this;
+    }
 
     //!
     //! Assign a string to the generic container.
     //!
     //! \param[in] a string to be stored
+    //! \return Reference to `*this`.
     //!
-    GenericContainer & operator = ( string_view a )
-    { this->set_string(a); return * this; }
+    GenericContainer & operator=( string_view a )
+    {
+      this->set_string( a );
+      return *this;
+    }
 
     //!
     //! Assign a pointer to the generic container.
     //!
     //! \param[in] a pointer to be stored
+    //! \return Reference to `*this`.
     //!
-    GenericContainer & operator = ( pointer_type a )
-    { this->set_pointer(a); return * this; }
+    GenericContainer & operator=( pointer_type a )
+    {
+      this->set_pointer( a );
+      return *this;
+    }
 
     //!
     //! Assign a `GenericContainer` to the generic container (deep copy).
     //!
     //! \param[in] a `GenericContainer` to be stored
+    //! \return Reference to `*this`.
     //!
-    GenericContainer const & operator = ( GenericContainer const & a )
-    { this->clear(); this->from_gc( a ); return * this; }
+    GenericContainer & operator=( GenericContainer const & a )
+    {
+      // copy-and-swap: safe for self-assignment and for aliasing sources
+      // living inside this container (e.g. gc = gc["key"])
+      GenericContainer tmp( a );
+      swap( tmp );
+      return *this;
+    }
 
     //!
     //! Load a `GenericContainer` to the generic container (deep copy).
     //!
     //! \param[in] a `GenericContainer` to be stored
     //!
-    void load( GenericContainer const & a ) { this->from_gc(a); }
+    void load( GenericContainer const & a ) { this->from_gc( a ); }
     ///@}
 
     //!
@@ -3801,74 +4977,106 @@ namespace GC_namespace {
     ///@{
     //!
     //! If data contains a boolean it is promoted to an integer.
+    //! \return Reference to `*this`, now holding the promoted value (unchanged if already of the target type).
+    //! \throw std::runtime_error If the stored type cannot be promoted.
     //!
     GenericContainer const & promote_to_int();
 
     //!
-    //! If data contains a boolean it is promoted to an integer.
+    //! If data contains a boolean or an integer it is promoted to a long integer.
+    //! \return Reference to `*this`, now holding the promoted value (unchanged if already of the target type).
+    //! \throw std::runtime_error If the stored type cannot be promoted.
     //!
     GenericContainer const & promote_to_long();
 
     //!
     //! If data contains a boolean or an integer it is promoted to a real.
+    //! \return Reference to `*this`, now holding the promoted value (unchanged if already of the target type).
+    //! \throw std::runtime_error If the stored type cannot be promoted.
     //!
     GenericContainer const & promote_to_real();
 
     //!
     //! If data contains a boolean or an integer or floating point
-    //! it is promoted to a complex floating point.
+    //! it is promoted to a complex floating point; a vector of booleans, integers, longs or reals
+    //! is promoted to a vector of complex. Complex scalars and vectors of complex are left unchanged.
+    //! \return Reference to `*this`, now holding the promoted value (unchanged if already of the target type).
+    //! \throw std::runtime_error If the stored type cannot be promoted.
     //!
     GenericContainer const & promote_to_complex();
 
     //!
     //! If data contains vector of booleans it is promoted to a vector of integer.
+    //! \return Reference to `*this`, now holding the promoted value (unchanged if already of the target type).
+    //! \throw std::runtime_error If the stored type cannot be promoted.
     //!
     GenericContainer const & promote_to_vec_int();
 
     //!
     //! If data contains vector of booleans it is promoted to a vector of integer.
+    //! \return Reference to `*this`, now holding the promoted value (unchanged if already of the target type).
+    //! \throw std::runtime_error If the stored type cannot be promoted.
     //!
     GenericContainer const & promote_to_vec_long();
 
     //!
     //! If data contains vector of booleans or integer
     //! it is promoted to a vector of real.
+    //! \return Reference to `*this`, now holding the promoted value (unchanged if already of the target type).
+    //! \throw std::runtime_error If the stored type cannot be promoted.
     //!
     GenericContainer const & promote_to_vec_real();
 
     //!
     //! If data contains vector of booleans or integer
     //! or real it is promoted to a vector of complex.
+    //! \return Reference to `*this`, now holding the promoted value (unchanged if already of the target type).
+    //! \throw std::runtime_error If the stored type cannot be promoted.
     //!
     GenericContainer const & promote_to_vec_complex();
 
     //!
-    //! If data contains vector of booleans, integer or
-    //! real it is promoted to a matrix of integer.
+    //! Promote to a matrix of integers. Accepted: empty container (1x1 zero matrix),
+    //! boolean or integer scalar (1x1), vector of booleans or integers (n x 1),
+    //! integer matrix (unchanged). Any other type throws and leaves the container untouched.
+    //! \return Reference to `*this`, now holding the promoted value (unchanged if already of the target type).
+    //! \throw std::runtime_error If the stored type cannot be promoted.
     //!
     GenericContainer const & promote_to_mat_int();
 
     //!
-    //! If data contains vector of booleans, integer or
-    //! real it is promoted to a matrix of long integer.
+    //! Promote to a matrix of long integers. Accepted: empty container (1x1 zero matrix),
+    //! boolean, integer or long scalar (1x1), vector of booleans, integers or longs (n x 1),
+    //! integer or long matrix. Any other type throws and leaves the container untouched.
+    //! \return Reference to `*this`, now holding the promoted value (unchanged if already of the target type).
+    //! \throw std::runtime_error If the stored type cannot be promoted.
     //!
     GenericContainer const & promote_to_mat_long();
 
     //!
-    //! If data contains vector of booleans, integer or
-    //! real it is promoted to a matrix of real.
+    //! Promote to a matrix of reals. Accepted: empty container (1x1 zero matrix),
+    //! boolean, integer, long or real scalar (1x1), vector of booleans, integers, longs or reals
+    //! (n x 1), integer, long or real matrix. Any other type throws and leaves the container untouched.
+    //! \return Reference to `*this`, now holding the promoted value (unchanged if already of the target type).
+    //! \throw std::runtime_error If the stored type cannot be promoted.
     //!
     GenericContainer const & promote_to_mat_real();
 
     //!
-    //! If data contains vector of booleans, integer or
-    //! real or complex or matrix of real it is promoted to a matrix of complex.
+    //! Promote to a matrix of complex numbers. Accepted: empty container (1x1 zero matrix),
+    //! boolean, integer, long, real or complex scalar (1x1), vector of booleans, integers, longs,
+    //! reals or complex numbers (n x 1), integer, long, real or complex matrix.
+    //! Any other type throws and leaves the container untouched.
+    //! \return Reference to `*this`, now holding the promoted value (unchanged if already of the target type).
+    //! \throw std::runtime_error If the stored type cannot be promoted.
     //!
     GenericContainer const & promote_to_mat_complex();
 
     //!
     //! If data contains vector of someting it is promoted
     //! to a vector of `GenericContainer`.
+    //! \return Reference to `*this`, now holding the promoted value (unchanged if already of the target type).
+    //! \throw std::runtime_error If the stored type cannot be promoted.
     //!
     GenericContainer const & promote_to_vector();
 
@@ -3883,99 +5091,92 @@ namespace GC_namespace {
     //! Construct a generic container storing a boolean
     //! \param[in] a initializer data
     //!
-    GenericContainer( bool const & a )
-    : m_data_type(GC_type::NOTYPE) { this->operator=(a); }
+    explicit GenericContainer( bool const & a ) { this->operator=( a ); }
 
     //!
     //! Construct a generic container storing an integer
     //! \param[in] a initializer data
     //!
-    GenericContainer( uint_type const & a )
-    : m_data_type(GC_type::NOTYPE) { *this = a; }
+    explicit GenericContainer( uint_type const & a ) { *this = a; }
 
     //!
     //! Construct a generic container storing an integer
     //! \param[in] a initializer data
     //!
-    GenericContainer( int_type const & a )
-    : m_data_type(GC_type::NOTYPE) { this->operator=(a); }
+    explicit GenericContainer( int_type const & a ) { this->operator=( a ); }
 
     //!
     //! Construct a generic container storing an integer
     //! \param[in] a initializer data
     //!
-    GenericContainer( ulong_type const & a )
-    : m_data_type(GC_type::NOTYPE) { *this = a; }
+    explicit GenericContainer( ulong_type const & a ) { *this = a; }
 
     //!
     //! Construct a generic container storing an integer
     //! \param[in] a initializer data
     //!
-    GenericContainer( long_type const & a )
-    : m_data_type(GC_type::NOTYPE) { this->operator=(a); }
+    explicit GenericContainer( long_type const & a ) { this->operator=( a ); }
+
+    //!
+    //! Construct a generic container storing any other integer type (`size_t`, `long`, `long long`, ...);
+    //! see `operator=` for the range checks.
+    //! \param[in] a initializer data
+    //!
+    template <GC_details::gc_extra_integer T> explicit GenericContainer( T const & a ) { *this = a; }
 
     //!
     //! Construct a generic container storing a floating point number
     //! \param[in] a initializer data
     //!
-    GenericContainer( float const & a )
-    : m_data_type(GC_type::NOTYPE) { this->operator=(a); }
+    explicit GenericContainer( float const & a ) { this->operator=( a ); }
 
     //!
     //! Construct a generic container storing a floating point number
     //! \param[in] a initializer data
     //!
-    GenericContainer( double const & a )
-    : m_data_type(GC_type::NOTYPE) { this->operator=(a); }
+    explicit GenericContainer( double const & a ) { this->operator=( a ); }
 
     //!
     //! Construct a generic container storing a complex floating point number
     //! \param[in] a initializer data
     //!
-    GenericContainer( complex<float> const & a )
-    : m_data_type(GC_type::NOTYPE) { this->operator=(a); }
+    explicit GenericContainer( complex<float> const & a ) { this->operator=( a ); }
 
     //!
     //! Construct a generic container storing a complex floating point number
     //! \param[in] a initializer data
     //!
-    GenericContainer( complex<double> const & a )
-    : m_data_type(GC_type::NOTYPE) { this->operator=(a); }
+    explicit GenericContainer( complex<double> const & a ) { this->operator=( a ); }
 
     //!
     //! Construct a generic container storing a string or pointer
     //! \param[in] a initializer data
     //!
-    GenericContainer( char const * a )
-    : m_data_type(GC_type::NOTYPE) { this->operator=(a); }
+    explicit GenericContainer( char const * a ) { this->operator=( a ); }
 
     //!
     //! Construct a generic container storing a string or pointer
     //! \param[in] a initializer data
     //!
-    GenericContainer( string const & a )
-    : m_data_type(GC_type::NOTYPE) { this->operator=(a); }
+    explicit GenericContainer( string const & a ) { this->operator=( a ); }
 
     //!
     //! Construct a generic container storing a string or pointer
     //! \param[in] a initializer data
     //!
-    GenericContainer( string_view a )
-    : m_data_type(GC_type::NOTYPE) { this->operator=(a); }
+    explicit GenericContainer( string_view a ) { this->operator=( a ); }
 
     //!
     //! Construct a generic container storing a pointer
     //! \param[in] a initializer data
     //!
-    GenericContainer( pointer_type a )
-    : m_data_type(GC_type::NOTYPE) { this->set_pointer(a); }
+    explicit GenericContainer( pointer_type a ) { this->set_pointer( a ); }
 
     //!
     //! Construct a generic container copying container `gc`
     //! \param[in] gc initializer data
     //!
-    GenericContainer( GenericContainer const & gc )
-    : m_data_type(GC_type::NOTYPE) { this->from_gc(gc); }
+    GenericContainer( GenericContainer const & gc ) = default;  // deep copy via Box
 
     ///@}
 
@@ -3985,23 +5186,27 @@ namespace GC_namespace {
     ///@{
 
     //!
-    //! Check if string `s` is a key of the stored map (if fails issue an error).
+    //! Check if string `s` is a key of the stored map.
     //! \param[in] s key to be checked
+    //! \return `true` if the container is a map holding the key `s`; `false`
+    //!         otherwise, also when the container is not a map.
     //!
-    bool exists( string_view s ) const;
+    [[nodiscard]] bool exists( string_view s ) const;
 
     //!
     //! Check if any string in `vs` is a key of the stored
     //! map (if fails issue an error).
     //! \param[in] vs vector of string with the keys to be checked
+    //! \return `true` if the container is a map holding at least one of the keys; `false` otherwise (no error is raised).
     //!
-    bool exists( vec_string_type const & vs ) const;
+    [[nodiscard]] bool exists( vec_string_type const & vs ) const;
 
     //!
     //! The data stored musty be a `map`.
     //! Search the
     //! \param[in] `vs` vector of string with the keys to be searched
     //! \param[in]  where error message if fails
+    //! \return The first key of `vs` found in the map; throws `std::runtime_error` if the container is not a map or none of the keys exists.
     //!
     string must_exists( vec_string_type const & vs, string_view const where ) const;
 
@@ -4009,6 +5214,7 @@ namespace GC_namespace {
     //! Check if string `field` is a key of the stored map and extract value if exists
     //! \param[in] field key to be checked
     //! \param[in] value value to be extracted
+    //! \return `true` if the container is a map, the key exists and its value can be converted to the type of `value` (which is then set); `false` otherwise, leaving `value` unchanged.
     //!
     bool get_if_exists( string_view field, bool & value ) const;
 
@@ -4017,6 +5223,7 @@ namespace GC_namespace {
     //! stored map and extract value if exists
     //! \param[in] fields keys to be checked
     //! \param[in] value  value to be extracted
+    //! \return `true` if the container is a map, the key exists and its value can be converted to the type of `value` (which is then set); `false` otherwise, leaving `value` unchanged.
     //!
     bool get_if_exists( vec_string_type const & fields, bool & value ) const;
 
@@ -4024,6 +5231,7 @@ namespace GC_namespace {
     //! Check if string `field` is a key of the stored map and extract value if exists
     //! \param[in] field key to be checked
     //! \param[in] value value to be extracted
+    //! \return `true` if the container is a map, the key exists and its value can be converted to the type of `value` (which is then set); `false` otherwise, leaving `value` unchanged.
     //!
     bool get_if_exists( string_view field, int_type & value ) const;
 
@@ -4031,6 +5239,7 @@ namespace GC_namespace {
     //! Check if string `field` is a key of the stored map and extract value if exists
     //! \param[in] field key to be checked
     //! \param[in] value value to be extracted
+    //! \return `true` if the container is a map, the key exists and its value can be converted to the type of `value` (which is then set); `false` otherwise, leaving `value` unchanged.
     //!
     bool get_if_exists( string_view field, uint_type & value ) const;
 
@@ -4038,6 +5247,7 @@ namespace GC_namespace {
     //! Check if string `field` is a key of the stored map and extract value if exists
     //! \param[in] field key to be checked
     //! \param[in] value value to be extracted
+    //! \return `true` if the container is a map, the key exists and its value can be converted to the type of `value` (which is then set); `false` otherwise, leaving `value` unchanged.
     //!
     bool get_if_exists( string_view field, long_type & value ) const;
 
@@ -4045,13 +5255,53 @@ namespace GC_namespace {
     //! Check if string `field` is a key of the stored map and extract value if exists
     //! \param[in] field key to be checked
     //! \param[in] value value to be extracted
+    //! \return `true` if the container is a map, the key exists and its value can be converted to the type of `value` (which is then set); `false` otherwise, leaving `value` unchanged.
     //!
     bool get_if_exists( string_view field, ulong_type & value ) const;
+
+    //!
+    //! Check if string `field` is a key of the stored map and extract a
+    //! pointer-difference integer value if it exists.
+    //!
+    //! This overload is intended for index-like signed integral types represented
+    //! by `std::ptrdiff_t`. It also covers external libraries, such as Eigen, whose
+    //! index type may be defined as `std::ptrdiff_t`, without requiring those
+    //! libraries to be included in this header.
+    //!
+    //! The overload is enabled only when `std::ptrdiff_t` is not already identical
+    //! to one of the integer types natively handled by the container. This avoids
+    //! duplicate overload definitions on platforms where these aliases coincide.
+    //!
+    //! \tparam T type deduced from the output value; enabled only for
+    //!         `std::ptrdiff_t`
+    //! \param[in]  field key to be checked
+    //! \param[out] value value to be extracted as a pointer-difference integer
+    //! \return true if the key exists and the value has been extracted
+    //!
+    template <
+      typename T,
+      typename std::enable_if_t<
+        std::is_same_v<T, std::ptrdiff_t> &&
+        !std::is_same_v<std::ptrdiff_t, int_type> &&
+        !std::is_same_v<std::ptrdiff_t, long_type> &&
+        !std::is_same_v<std::ptrdiff_t, uint_type> &&
+        !std::is_same_v<std::ptrdiff_t, ulong_type>,
+        int
+      > = 0
+    >
+    bool get_if_exists( string_view field, T & value ) const
+    {
+      long_type tmp;
+      bool const ok = this->get_if_exists( field, tmp );
+      if ( ok ) value = static_cast<T>( tmp );
+      return ok;
+    }
 
     //!
     //! Check if string `field` is a key of the stored map and extract value if exists
     //! \param[in] field key to be checked
     //! \param[in] value value to be extracted
+    //! \return `true` if the container is a map, the key exists and its value can be converted to the type of `value` (which is then set); `false` otherwise, leaving `value` unchanged.
     //!
     bool get_if_exists( string_view field, real_type & value ) const;
 
@@ -4059,6 +5309,7 @@ namespace GC_namespace {
     //! Check if string `field` is a key of the stored map and extract value if exists
     //! \param[in] field key to be checked
     //! \param[in] value value to be extracted
+    //! \return `true` if the container is a map, the key exists and its value can be converted to the type of `value` (which is then set); `false` otherwise, leaving `value` unchanged.
     //!
     bool get_if_exists( string_view field, complex_type & value ) const;
 
@@ -4066,6 +5317,7 @@ namespace GC_namespace {
     //! Check if string `field` is a key of the stored map and extract value if exists
     //! \param[in] field key to be checked
     //! \param[in] value value to be extracted
+    //! \return `true` if the container is a map, the key exists and its value can be converted to the type of `value` (which is then set); `false` otherwise, leaving `value` unchanged.
     //!
     bool get_if_exists( string_view field, string_type & value ) const;
 
@@ -4074,11 +5326,12 @@ namespace GC_namespace {
     //! stored map and extract value if exists
     //! \param[in] fields keys to be checked
     //! \param[in] value  value to be extracted
+    //! \return `true` if the container is a map, the key exists and its value can be converted to the type of `value` (which is then set); `false` otherwise, leaving `value` unchanged.
     //!
-    template <typename T>
-    bool
-    get_if_exists( vec_string_type const & fields, T & value ) const {
-      for ( string_view field : fields ) {
+    template <typename T> bool get_if_exists( vec_string_type const & fields, T & value ) const
+    {
+      for ( string_view field : fields )
+      {
         if ( get_if_exists( field, value ) ) return true;
       }
       return false;
@@ -4088,11 +5341,11 @@ namespace GC_namespace {
     //! Check if string `field` is a key of the stored map and extract value if exists
     //! \param[in] field key to be checked
     //! \param[in] value value to be extracted
+    //! \return `true` if the container is a map, the key exists and its value can be converted to the type of `value` (which is then set); `false` otherwise, leaving `value` unchanged.
     //!
-    template <typename T>
-    bool
-    get_if_exists( char const field[], T & value ) const {
-      string_type field_str(field);
+    template <typename T> bool get_if_exists( char const field[], T & value ) const
+    {
+      string_type field_str( field );
       return get_if_exists( field_str, value );
     }
 
@@ -4130,12 +5383,7 @@ namespace GC_namespace {
     //! >> name: string
     //! \endverbatim
     //!
-    void
-    print_content_types(
-      ostream_type & stream,
-      string_view    prefix = "",
-      string_view    indent = "    "
-    ) const;
+    void print_content_types( ostream_type & stream, string_view prefix = "", string_view indent = "    " ) const;
 
     //!
     //! \brief Compares the contents of this `GenericContainer` with another.
@@ -4163,8 +5411,7 @@ namespace GC_namespace {
     //! }
     //! \endcode
     //!
-    string
-    compare_content( GenericContainer const & gc, string_view from = "" ) const;
+    string compare_content( GenericContainer const & gc, string_view from = "" ) const;
 
     //!
     //! \brief Dumps the full contents of the `GenericContainer` in a human-readable format.
@@ -4192,12 +5439,7 @@ namespace GC_namespace {
     //! >> name: "Alice"
     //! \endverbatim
     //!
-    void
-    dump(
-      ostream_type & stream,
-      string_view    prefix = "",
-      string_view    indent = "    "
-    ) const;
+    void dump( ostream_type & stream, string_view prefix = "", string_view indent = "    " ) const;
 
     //!
     //! \brief Prints the contents of the `GenericContainer` in a human-readable format.
@@ -4225,12 +5467,8 @@ namespace GC_namespace {
     //! >> name: "Alice"
     //! \endverbatim
     //!
-    void
-    print(
-      ostream_type & stream,
-      string_view    prefix = "",
-      string_view    indent = "    "
-    ) const {
+    void print( ostream_type & stream, string_view prefix = "", string_view indent = "    " ) const
+    {
       this->dump( stream, prefix, indent );
     }
 
@@ -4262,14 +5500,11 @@ namespace GC_namespace {
     //! >> name: "Alice"
     //! \endverbatim
     //!
-    string_type
-    print(
-      string_view prefix = "",
-      string_view indent = "    "
-    ) const {
+    string_type print( string_view prefix = "", string_view indent = "    " ) const
+    {
       ostringstream ostr;
-      ostr.precision(stream_number_precision);
-      this->print(ostr,prefix,indent);
+      ostr.precision( stream_number_precision );
+      this->print( ostr, prefix, indent );
       return ostr.str();
     }
 
@@ -4331,6 +5566,17 @@ namespace GC_namespace {
     void merge( GenericContainer const & gc, string_view const where );
 
     //!
+    //! \brief Overload of `merge` taking `nullptr` as `where`.
+    //!
+    //! The literals `0` and `nullptr` would otherwise convert to `string_view( nullptr )`
+    //! (undefined behaviour); a null `where` is treated as the empty string.
+    //!
+    //! \param[in] gc See the main overload.
+    //! The second argument (`where`) must be `nullptr`; it is ignored.
+    //!
+    void merge( GenericContainer const & gc, std::nullptr_t ) { merge( gc, string_view{} ); }
+
+    //!
     //! \brief Loads the contents of the `GenericContainer` from a file.
     //!
     //! The file can be in YAML, JSON, or TOML format. This function reads the file,
@@ -4371,7 +5617,7 @@ namespace GC_namespace {
     //! \endcode
     //!
     void to_yaml( ostream_type & stream, string_view prefix = "" ) const;
-    
+
     //!
     //! \brief Returns a string containing the contents of the `GenericContainer` in YAML format.
     //!
@@ -4390,9 +5636,12 @@ namespace GC_namespace {
     //! std::cout << yaml_str;
     //! \endcode
     //!
-    string
-    to_yaml( string_view prefix = "" ) const
-    { ostringstream ss; this->to_yaml( ss, prefix ); return ss.str(); }
+    string to_yaml( string_view prefix = "" ) const
+    {
+      ostringstream ss;
+      this->to_yaml( ss, prefix );
+      return ss.str();
+    }
 
     //!
     //! \brief Loads the contents of the `GenericContainer` from a YAML-formatted stream.
@@ -4434,26 +5683,27 @@ namespace GC_namespace {
     //! }
     //! \endcode
     //!
-    bool from_yaml( string const & data ) { istringstream ss(data); return this->from_yaml( ss ); }
+    bool from_yaml( string const & data )
+    {
+      istringstream ss( data );
+      return this->from_yaml( ss );
+    }
 
     //!
-    //! \brief Creates a GenericContainer object from a JSON string.
+    //! \brief Creates a GenericContainer object from a YAML string.
     //!
-    //! This static function allows you to obtain a GenericContainer object
-    //! populated with the data contained in the provided JSON string.
+    //! \param yaml The string containing the YAML document.
+    //! \return A GenericContainer populated with the YAML data; it is empty if
+    //!         the text cannot be parsed (the error is reported on `std::cerr`).
     //!
-    //! \param json The string containing the JSON representation of the object.
-    //! \return GenericContainer The GenericContainer object populated with the JSON data.
-    //!
-    //! \note Being static, it can be called without an instance of GenericContainer.
     //! \code
-    //! GenericContainer gc = GenericContainer::from_json(json_string);
+    //! GenericContainer gc = GenericContainer::gc_from_yaml( yaml_string );
     //! \endcode
     //!
-    static
-    GenericContainer gc_from_yaml( string const & yaml ) {
+    static GenericContainer gc_from_yaml( string const & yaml )
+    {
       GenericContainer gc;
-      gc.from_yaml(yaml);
+      gc.from_yaml( yaml );
       return gc;
     }
 
@@ -4478,32 +5728,58 @@ namespace GC_namespace {
     //!
     void to_json( ostream_type & stream, string_view prefix = "" ) const;
 
-    string
-    to_json( string_view prefix = "" ) const
-    { ostringstream ss; this->to_json( ss, prefix ); return ss.str();}
+    //!
+    //! \brief Returns the contents of the `GenericContainer` as a JSON string.
+    //!
+    //! \param[in] prefix Optional string prepended to each output line.
+    //! \return The JSON text.
+    //!
+    //! \code
+    //! std::string json_str = gc.to_json();
+    //! \endcode
+    //!
+    string to_json( string_view prefix = "" ) const
+    {
+      ostringstream ss;
+      this->to_json( ss, prefix );
+      return ss.str();
+    }
 
     //!
-    //! \brief Returns a string containing the contents of the `GenericContainer` in JSON format.
+    //! \brief Loads the contents of the `GenericContainer` from a JSON stream.
     //!
-    //! This is a convenience overload that captures the JSON output into a `string`
-    //! instead of writing to a stream.
+    //! The previous content is replaced. Homogeneous numeric arrays become typed
+    //! vectors (or matrices when the rows have equal length).
     //!
-    //! \param[in] prefix Optional string to prepend to each field (useful for nesting or labeling).
-    //! \return A string containing the JSON representation of the container.
+    //! \param[in] stream Input stream containing a JSON document.
+    //! \return `true` on success; `false` if the text cannot be parsed (the
+    //!         error is reported on `std::cerr`).
     //!
-    //! ### Example:
     //! \code
-    //! GenericContainer gc;
-    //! gc["id"].set_int(42);
-    //! gc["name"].set_string("Alice");
-    //! std::string json_str = gc.to_json(">> ");
-    //! std::cout << json_str;
+    //! std::ifstream file( "config.json" );
+    //! if ( gc.from_json( file ) ) { ... }
     //! \endcode
     //!
     bool from_json( istream_type & stream );
+
+    //!
+    //! \deprecated Same as `from_json(istream_type&)`, kept for compatibility.
+    //! \param[in] stream Input stream containing a JSON document.
+    //! \return `true` on success.
+    //!
     bool from_json2( istream_type & stream );
 
-    bool from_json( string const & data ) { istringstream ss(data); return this->from_json( ss ); }
+    //!
+    //! \brief Loads the contents of the `GenericContainer` from a JSON string.
+    //!
+    //! \param[in] data The JSON text.
+    //! \return `true` on success; `false` if the text cannot be parsed.
+    //!
+    bool from_json( string const & data )
+    {
+      istringstream ss( data );
+      return this->from_json( ss );
+    }
 
     //!
     //! \brief Creates a GenericContainer object from a JSON string.
@@ -4512,18 +5788,17 @@ namespace GC_namespace {
     //! populated with the data contained in the provided JSON string.
     //!
     //! \param json The string containing the JSON representation of the object.
-    //! \return GenericContainer A GenericContainer object populated with the JSON data.
+    //! \return A GenericContainer populated with the JSON data; it is empty if
+    //!         the text cannot be parsed.
     //!
-    //! \note This is a static function, so it can be called without an instance
-    //! of GenericContainer.
     //! \code
-    //! GenericContainer gc = GenericContainer::from_json(json_string);
+    //! GenericContainer gc = GenericContainer::gc_from_json( json_string );
     //! \endcode
     //!
-    static
-    GenericContainer gc_from_json( string const & json ) {
+    static GenericContainer gc_from_json( string const & json )
+    {
       GenericContainer gc;
-      gc.from_json(json);
+      gc.from_json( json );
       return gc;
     }
 
@@ -4547,34 +5822,22 @@ namespace GC_namespace {
     //!
     bool to_toml( ostream_type & stream ) const;
 
-    string
-    to_toml() const
-    { ostringstream ss; this->to_toml( ss ); return ss.str();}
+    //!
+    //! \brief Returns the contents of the `GenericContainer` as a TOML string.
+    //!
+    //! TOML needs a table at the top level: the container must hold a map.
+    //!
+    //! \return The TOML text (empty if the container cannot be written as TOML).
+    //!
+    string to_toml() const
+    {
+      ostringstream ss;
+      this->to_toml( ss );
+      return ss.str();
+    }
 
     //!
-    //! \brief Returns a string containing the contents of the `GenericContainer` in TOML format.
-    //!
-    //! This is a convenience overload that captures the TOML output into a `string`
-    //! instead of writing to a stream.
-    //!
-    //! \return A string containing the TOML representation of the container.
-    //!
-    //! ### Example:
-    //! \code
-    //! GenericContainer gc;
-    //! gc["id"].set_int(42);
-    //! gc["name"].set_string("Alice");
-    //! std::string toml_str = gc.to_toml();
-    //! std::cout << toml_str;
-    //! \endcode
-    //!
-    bool from_toml( istream_type & stream );
-    
-    //!
-    //! \brief Loads the contents of the `GenericContainer` from a TOML-formatted stream.
-    //!
-    //! This function parses TOML data from the provided input stream and populates
-    //! the container with the corresponding structure and values.
+    //! \brief Loads the contents of the `GenericContainer` from a TOML stream.
     //!
     //! \param[in] stream  Input stream containing TOML data.
     //! \return `true` if the data was successfully parsed and loaded; `false` otherwise.
@@ -4588,7 +5851,19 @@ namespace GC_namespace {
     //! }
     //! \endcode
     //!
-    bool from_toml( string const & data ) { istringstream ss(data); return this->from_toml( ss ); }
+    bool from_toml( istream_type & stream );
+
+    //!
+    //! \brief Loads the contents of the `GenericContainer` from a TOML string.
+    //!
+    //! \param[in] data  The TOML text.
+    //! \return `true` if the data was successfully parsed and loaded; `false` otherwise.
+    //!
+    bool from_toml( string const & data )
+    {
+      istringstream ss( data );
+      return this->from_toml( ss );
+    }
 
     //!
     //! \brief Creates a GenericContainer object from a TOML string.
@@ -4601,13 +5876,13 @@ namespace GC_namespace {
     //!
     //! \note Being static, it can be called without an instance of GenericContainer.
     //! \code
-    //! GenericContainer gc = GenericContainer::from_toml(toml_string);
+    //! GenericContainer gc = GenericContainer::gc_from_toml(toml_string);
     //! \endcode
     //!
-    static
-    GenericContainer gc_from_toml( string const & toml ) {
+    static GenericContainer gc_from_toml( string const & toml )
+    {
       GenericContainer gc;
-      gc.from_toml(toml);
+      gc.from_toml( toml );
       return gc;
     }
 
@@ -4635,19 +5910,14 @@ namespace GC_namespace {
     //!
     //!             all the vector must have the same size.
     //!
+    //! Numbers are written in the shortest round-trip form (`std::to_chars`), so reading them
+    //! back gives exactly the same values.
+    //!
     //! \param stream     stream to write the output
     //! \param delimiter  desired delimiter (optional). Default is tab.
+    //! \return Reference to `*this`.
     //!
-    GenericContainer const &
-    write_formatted_data( ostream_type & stream, char const delimiter = '\t' ) const;
-
-    //!
-    //! \deprecated use `write_formatted_data`
-    //!
-    GenericContainer const &
-    writeFormattedData( ostream_type & stream, char const delimiter = '\t' ) const {
-      return this->write_formatted_data( stream, delimiter );
-    }
+    GenericContainer const & write_formatted_data( ostream_type & stream, char const delimiter = '\t' ) const;
 
     //!
     //! Read regular formatted data from `stream` to `GenericContainer`.
@@ -4661,29 +5931,20 @@ namespace GC_namespace {
     //! - "data"     a `vector_type` which contains the vectors which are the
     //!              columns of the data red of type `vec_real_type`.
     //!
+    //! Parsing rules: numbers are parsed locale-independently (`std::from_chars`); an invalid number
+    //! throws an error reporting the line number, and duplicate column headers throw as well.
+    //!
     //! \param stream       stream to write the output
-    //! \param commentChars lines beginning with one of this chars are treated as comments.
-    //!                     Default are `#` and `%`
+    //! \param commentChars comment characters. A comment starts at a comment character that is the first
+    //!                     non-blank character of the line or is preceded by a space or a tab; comment lines
+    //!                     and blank lines are skipped and trailing comments are stripped. Default are `#` and `%`
     //! \param delimiters   characters used as delimiter for headers
+    //! \return Reference to `*this`, now holding the data read.
     //!
-    GenericContainer &
-    read_formatted_data(
+    GenericContainer & read_formatted_data(
       istream_type & stream,
-      char const commentChars[] = "#%",
-      char const delimiters[]   = " \t"
-    );
-
-    //!
-    //! \deprecated use `read_formatted_data`
-    //!
-    GenericContainer &
-    readFormattedData(
-      istream_type & stream,
-      char const commentChars[] = "#%",
-      char const delimiters[]   = " \t"
-    ) {
-      return read_formatted_data( stream, commentChars, delimiters );
-    }
+      char const     commentChars[] = "#%",
+      char const     delimiters[]   = " \t" );
 
     //!
     //! Read regular formatted data from file `fname` to `GenericContainer`.
@@ -4696,29 +5957,20 @@ namespace GC_namespace {
     //! - "data"     a `vector_type` which contains the vectors which are the
     //!              columns of the data red of type `vec_real_type`.
     //!
+    //! Parsing rules: numbers are parsed locale-independently (`std::from_chars`); an invalid number
+    //! throws an error reporting the line number, and duplicate column headers throw as well.
+    //!
     //! \param fname        file name to be read
-    //! \param commentChars lines beginning with one of this chars are treated as comments.
-    //!                     Default are `#` and `%`
+    //! \param commentChars comment characters. A comment starts at a comment character that is the first
+    //!                     non-blank character of the line or is preceded by a space or a tab; comment lines
+    //!                     and blank lines are skipped and trailing comments are stripped. Default are `#` and `%`
     //! \param delimiters   characters used as delimiter for headers
+    //! \return Reference to `*this`, now holding the data read.
     //!
-    GenericContainer &
-    read_formatted_data(
+    GenericContainer & read_formatted_data(
       char const fname[],
       char const commentChars[] = "#%",
-      char const delimiters[]   = " \t"
-    );
-
-    //!
-    //! \deprecated use `read_formatted_data`
-    //!
-    GenericContainer &
-    readFormattedData(
-      char const fname[],
-      char const commentChars[] = "#%",
-      char const delimiters[]   = " \t"
-    ) {
-      return read_formatted_data( fname, commentChars, delimiters );
-    }
+      char const delimiters[]   = " \t" );
 
     //!
     //! Read regular formatted data from `stream` to `GenericContainer`.
@@ -4732,32 +5984,23 @@ namespace GC_namespace {
     //! - "data"     a `map_type` which contains the vectors which are the
     //!              columns of the data red of type `vec_real_type`.
     //!
+    //! Parsing rules: numbers are parsed locale-independently (`std::from_chars`); an invalid number
+    //! throws an error reporting the line number, and duplicate column headers throw as well.
+    //!
     //! \param stream       stream to write the output
-    //! \param commentChars lines beginning with one of this chars are treated as comments.
-    //!                     Default are `#` and `%`
+    //! \param commentChars comment characters. A comment starts at a comment character that is the first
+    //!                     non-blank character of the line or is preceded by a space or a tab; comment lines
+    //!                     and blank lines are skipped and trailing comments are stripped. Default are `#` and `%`
     //! \param delimiters   characters used as delimiter for headers
-    //! \param ptr_pars     pointer to a `GenericContainer` which store poarameter parsed in the comment part of the file
+    //! \param ptr_pars     pointer to a `GenericContainer` which store poarameter parsed in the comment part of the
+    //! file
+    //! \return Reference to `*this`, now holding the data read.
     //!
-    GenericContainer &
-    read_formatted_data2(
-      istream_type   & stream,
+    GenericContainer & read_formatted_data2(
+      istream_type &   stream,
       char const       commentChars[] = "#%",
       char const       delimiters[]   = " \t",
-      GenericContainer ptr_pars[]     = nullptr
-    );
-
-    //!
-    //! \deprecated use `read_formatted_data2`
-    //!
-    GenericContainer &
-    readFormattedData2(
-      istream_type   & stream,
-      char const       commentChars[] = "#%",
-      char const       delimiters[]   = " \t",
-      GenericContainer ptr_pars[]     = nullptr
-    ) {
-      return read_formatted_data2( stream, commentChars, delimiters, ptr_pars );
-    }
+      GenericContainer ptr_pars[]     = nullptr );
 
     //!
     //! Read regular formatted data from file `fname` to `GenericContainer`.
@@ -4770,32 +6013,24 @@ namespace GC_namespace {
     //! - "data"     a `map_type` which contains the vectors which are the
     //!              columns of the data red of type `vec_real_type`.
     //!
+    //! Parsing rules: numbers are parsed locale-independently (`std::from_chars`); an invalid number
+    //! throws an error reporting the line number, and duplicate column headers throw as well.
+    //!
     //! \param fname        file name to be read
-    //! \param commentChars lines beginning with one of this chars are treated as comments.
-    //!                     Default are `#` and `%`
+    //! \param commentChars comment characters. A comment starts at a comment character that is the first
+    //!                     non-blank character of the line or is preceded by a space or a tab; comment lines
+    //!                     and blank lines are skipped and trailing comments are stripped. Default are `#` and `%`
     //! \param delimiters   characters used as delimiter for headers
-    //! \param ptr_pars     pointer to a `GenericContainer` which store the parameter parsed in the comment part of the file
+    //! \param ptr_pars     pointer to a `GenericContainer` which store the parameter parsed in the comment part of the
+    //! file
+    //! \return Reference to `*this`, now holding the data read.
     //!
-    GenericContainer &
-    read_formatted_data2(
+    GenericContainer & read_formatted_data2(
       char const       fname[],
       char const       commentChars[] = "#%",
       char const       delimiters[]   = " \t",
-      GenericContainer ptr_pars[]     = nullptr
-    );
+      GenericContainer ptr_pars[]     = nullptr );
 
-    //!
-    //! \deprecated use `read_formatted_data2`
-    //!
-    GenericContainer &
-    readFormattedData2(
-      char const       fname[],
-      char const       commentChars[] = "#%",
-      char const       delimiters[]   = " \t",
-      GenericContainer ptr_pars[]     = nullptr
-    ) {
-      return read_formatted_data2( fname, commentChars, delimiters, ptr_pars );
-    }
     ///@}
 
     //!
@@ -4806,8 +6041,9 @@ namespace GC_namespace {
     //!
     //! Returns the size, in bytes, required to store the serialized version of the GenericContainer.
     //! This size represents the memory footprint of the container when serialized.
+    //! \return The number of bytes; throws `std::runtime_error` if it exceeds the `int32_t` limit of the format.
     //!
-    int32_t mem_size() const;
+    [[nodiscard]] int32_t mem_size() const;
 
     //!
     //! \brief Serializes the contents of the `GenericContainer` into a raw memory buffer.
@@ -4853,6 +6089,36 @@ namespace GC_namespace {
     int32_t serialize( vector<uint8_t> & buffer ) const;
 
     //!
+    //! \brief Serialize the container into a caller-provided span.
+    //!
+    //! \param[out] buffer destination bytes
+    //! \return the number of bytes written
+    //!
+    int32_t serialize( std::span<uint8_t> const buffer ) const
+    {
+      GC_assert(
+        buffer.size() <= static_cast<std::size_t>( std::numeric_limits<int32_t>::max() ),
+        "GenericContainer::serialize(span): buffer of {} bytes exceeds the 2^31-1 byte limit of the format", buffer.size()
+      );
+      return this->serialize( static_cast<int32_t>( buffer.size() ), buffer.data() );
+    }
+
+    //!
+    //! \brief Rebuild the container from serialized bytes.
+    //!
+    //! \param[in] buffer source bytes
+    //! \return the number of bytes consumed
+    //!
+    int32_t de_serialize( std::span<uint8_t const> const buffer )
+    {
+      GC_assert(
+        buffer.size() <= static_cast<std::size_t>( std::numeric_limits<int32_t>::max() ),
+        "GenericContainer::de_serialize(span): buffer of {} bytes exceeds the 2^31-1 byte limit of the format", buffer.size()
+      );
+      return this->de_serialize( static_cast<int32_t>( buffer.size() ), buffer.data() );
+    }
+
+    //!
     //! \brief Serializes the contents of the `GenericContainer` and returns a byte vector.
     //!
     //! This convenience overload creates a `std::vector<uint8_t>`, resizes it to the exact
@@ -4868,10 +6134,10 @@ namespace GC_namespace {
     //! // 'data' now holds the serialized form of 'gc'
     //! \endcode
     //!
-    std::vector<uint8_t>
-    serialize() const {
-      std::vector<uint8_t> buffer( static_cast<std::size_t>(mem_size()) ); // allocate required space
-      serialize(static_cast<int32_t>(buffer.size()), buffer.data());
+    [[nodiscard]] std::vector<uint8_t> serialize() const
+    {
+      std::vector<uint8_t> buffer( static_cast<std::size_t>( mem_size() ) );  // allocate required space
+      serialize( static_cast<int32_t>( buffer.size() ), buffer.data() );
       return buffer;
     }
 
@@ -4924,71 +6190,172 @@ namespace GC_namespace {
     //!
     //! \param[in]  where position added to the error message
     //!
-    static
-    void
-    exception( string_view const where ) GC_NO_RETURN;
-
+    // static void exception( string_view const where ) GC_NO_RETURN;
   };
+
+  // ---------------------------------------------------------------------------
+  // GenericContainer::get_value<T>: explicit specializations (GenericContainer.cc)
+  // and the generic definition for the remaining integer types.
+  // ---------------------------------------------------------------------------
+
+  //!
+  //! \brief Explicit specialization of `get_value` for `uint_type`.
+  //!
+  //! \param[out] v Receives the converted value.
+  //! \param[in]  where Position added to the error message.
+  //!
+  //! Throws `std::runtime_error` if the stored value cannot be converted to the requested type.
+  //!
+  template <> void GenericContainer::get_value( uint_type & v, string_view where ) const;
+  //!
+  //! \brief Explicit specialization of `get_value` for `int_type`.
+  //!
+  //! \param[out] v Receives the converted value.
+  //! \param[in]  where Position added to the error message.
+  //!
+  //! Throws `std::runtime_error` if the stored value cannot be converted to the requested type.
+  //!
+  template <> void GenericContainer::get_value( int_type & v, string_view where ) const;
+  //!
+  //! \brief Explicit specialization of `get_value` for `ulong_type`.
+  //!
+  //! \param[out] v Receives the converted value.
+  //! \param[in]  where Position added to the error message.
+  //!
+  //! Throws `std::runtime_error` if the stored value cannot be converted to the requested type.
+  //!
+  template <> void GenericContainer::get_value( ulong_type & v, string_view where ) const;
+  //!
+  //! \brief Explicit specialization of `get_value` for `long_type`.
+  //!
+  //! \param[out] v Receives the converted value.
+  //! \param[in]  where Position added to the error message.
+  //!
+  //! Throws `std::runtime_error` if the stored value cannot be converted to the requested type.
+  //!
+  template <> void GenericContainer::get_value( long_type & v, string_view where ) const;
+  //!
+  //! \brief Explicit specialization of `get_value` for `float`.
+  //!
+  //! \param[out] v Receives the converted value.
+  //! \param[in]  where Position added to the error message.
+  //!
+  //! Throws `std::runtime_error` if the stored value cannot be converted to the requested type.
+  //!
+  template <> void GenericContainer::get_value( float & v, string_view where ) const;
+  //!
+  //! \brief Explicit specialization of `get_value` for `double`.
+  //!
+  //! \param[out] v Receives the converted value.
+  //! \param[in]  where Position added to the error message.
+  //!
+  //! Throws `std::runtime_error` if the stored value cannot be converted to the requested type.
+  //!
+  template <> void GenericContainer::get_value( double & v, string_view where ) const;
+
+  //!
+  //! Generic `get_value` for the standard integer types that are not one of the exact
+  //! specializations above (`long`, `long long`, `unsigned long`, `size_t`, `short`, ...):
+  //! the value is read as `long_type` (signed `T`) or `ulong_type` (unsigned `T`) and
+  //! range checked. Any other `T` is rejected at compile time.
+  //!
+  template <typename T> void GenericContainer::get_value( T & v, string_view const where ) const
+  {
+    static_assert(
+      std::integral<T> && !std::is_same_v<T, bool> && !std::is_same_v<T, char> && !std::is_same_v<T, wchar_t> &&
+        !std::is_same_v<T, char8_t> && !std::is_same_v<T, char16_t> && !std::is_same_v<T, char32_t>,
+      "GenericContainer::get_value<T>: T must be a standard integer type (not bool or a character type), float or double"
+    );
+    if constexpr ( std::is_signed_v<T> )
+    {
+      long_type tmp{ 0 };
+      this->get_value( tmp, where );
+      GC_assert( std::in_range<T>( tmp ), "{} in get_value(...) value {} does not fit into the requested integer type", where, tmp );
+      v = static_cast<T>( tmp );
+    }
+    else
+    {
+      ulong_type tmp{ 0 };
+      this->get_value( tmp, where );
+      GC_assert( std::in_range<T>( tmp ), "{} in get_value(...) value {} does not fit into the requested integer type", where, tmp );
+      v = static_cast<T>( tmp );
+    }
+  }
 
   // -------------------------------------------------------
   // support functions
   //!
   //! Write data as a table
   //!
+  //! Numbers are written in the shortest round-trip form (`std::to_chars`). Every column of
+  //! `data` must be a vector (scalar columns are rejected with an error).
+  //!
+  //! Headers must read back with `read_formatted_data`: an empty header, or one that
+  //! contains the delimiter, whitespace or `#`, or starts with `%`, is rejected with
+  //! `std::runtime_error` before anything is written.
+  //!
   //! \param[in] headers   vector of string with the header of the table
   //! \param[in] data      vector of `GenericContainer` with the columns of the table
   //! \param[in] stream    output stream
   //! \param[in] delimiter delimiter character between columns
   //!
-  void
-  write_table(
+  void write_table(
     vec_string_type const & headers,
-    vector_type     const & data,
-    ostream_type          & stream,
-    char delimiter = '\t'
-  );
+    vector_type const &     data,
+    ostream_type &          stream,
+    char                    delimiter = '\t' );
 
   //!
   //! \deprecated use `write_table`
   //!
-  inline
-  void
-  writeTable(
+  //! \param[in] headers   vector of string with the header of the table
+  //! \param[in] data      vector of `GenericContainer` with the columns of the table
+  //! \param[in] stream    output stream
+  //! \param[in] delimiter delimiter character between columns
+  //!
+  inline void writeTable(
     vec_string_type const & headers,
-    vector_type     const & data,
-    ostream_type          & stream,
-    char delimiter = '\t'
-  ) {
+    vector_type const &     data,
+    ostream_type &          stream,
+    char                    delimiter = '\t' )
+  {
     write_table( headers, data, stream, delimiter );
   }
 
   //!
   //! Write data as a table
+  //!
+  //! Numbers are written in the shortest round-trip form (`std::to_chars`).
+  //!
+  //! Headers must read back with `read_formatted_data`: an empty header, or one that
+  //! contains the delimiter, whitespace or `#`, or starts with `%`, is rejected with
+  //! `std::runtime_error` before anything is written.
   //!
   //! \param[in] headers   vector of string with the header of the table
   //! \param[in] data      matrix of `real_type` with the columns of the table
   //! \param[in] stream    output stream
   //! \param[in] delimiter delimiter character between columns
   //!
-  void
-  write_table(
+  void write_table(
     vec_string_type const & headers,
-    mat_real_type   const & data,
-    ostream_type          & stream,
-    char delimiter = '\t'
-  );
+    mat_real_type const &   data,
+    ostream_type &          stream,
+    char                    delimiter = '\t' );
 
   //!
   //! \deprecated use `write_table`
   //!
-  inline
-  void
-  writeTable(
+  //! \param[in] headers   vector of string with the header of the table
+  //! \param[in] data      matrix of `real_type` with the columns of the table
+  //! \param[in] stream    output stream
+  //! \param[in] delimiter delimiter character between columns
+  //!
+  inline void writeTable(
     vec_string_type const & headers,
-    mat_real_type   const & data,
-    ostream_type          & stream,
-    char delimiter = '\t'
-  ) {
+    mat_real_type const &   data,
+    ostream_type &          stream,
+    char                    delimiter = '\t' )
+  {
     write_table( headers, data, stream, delimiter );
   }
 
@@ -4999,23 +6366,17 @@ namespace GC_namespace {
   //! \param[in] data      matrix of `real_type` with the columns of the table
   //! \param[in] stream    output stream
   //!
-  void
-  write_table_formatted(
-    vec_string_type const & headers,
-    vector_type     const & data,
-    ostream_type          & stream
-  );
+  void write_table_formatted( vec_string_type const & headers, vector_type const & data, ostream_type & stream );
 
   //!
   //! \deprecated use `write_table_formatted`
   //!
-  inline
-  void
-  writeTableFormatted(
-    vec_string_type const & headers,
-    vector_type     const & data,
-    ostream_type          & stream
-  ) {
+  //! \param[in] headers vector of string with the header of the table
+  //! \param[in] data    vector of `GenericContainer` with the columns of the table
+  //! \param[in] stream  output stream
+  //!
+  inline void writeTableFormatted( vec_string_type const & headers, vector_type const & data, ostream_type & stream )
+  {
     write_table_formatted( headers, data, stream );
   }
 
@@ -5026,49 +6387,45 @@ namespace GC_namespace {
   //! \param[in] data      matrix of `real_type` with the columns of the table
   //! \param[in] stream    output stream
   //!
-  void
-  write_table_formatted(
-    vec_string_type const & headers,
-    mat_real_type   const & data,
-    ostream_type          & stream
-  );
+  void write_table_formatted( vec_string_type const & headers, mat_real_type const & data, ostream_type & stream );
 
   //!
   //! \deprecated use `write_table_formatted`
   //!
-  inline
-  void
-  writeTableFormatted(
-    vec_string_type const & headers,
-    mat_real_type   const & data,
-    ostream_type          & stream
-  ) {
+  //! \param[in] headers vector of string with the header of the table
+  //! \param[in] data    matrix of `real_type` with the columns of the table
+  //! \param[in] stream  output stream
+  //!
+  inline void writeTableFormatted( vec_string_type const & headers, mat_real_type const & data, ostream_type & stream )
+  {
     write_table_formatted( headers, data, stream );
   }
 
   //!
-  //! Utrility to write sctring escaping non printable
+  //! Utility to write a string escaping the non printable characters.
+  //!
+  //! The string is written between double quotes; `"`, `\\` and the usual control
+  //! characters are written as escape sequences, the other control characters as `\xNN`.
+  //!
+  //! \param[out] stream Output stream.
+  //! \param[in]  s      String to write.
   //!
   void string_escape( ostream_type & stream, string const & s );
 
-}
+}  // namespace GC_namespace
 
-#ifndef DOXYGEN_SHOULD_SKIP_THIS
+//! do not define alias GC if use X11
+#ifndef XlibSpecificationRelease
+namespace GC = GC_namespace;
+#endif
 
-  // do not define alias GC if use X11
-  #ifndef XlibSpecificationRelease
-  namespace GC = GC_namespace;
-  #endif
-
-  // for backward compatibility
-  namespace GenericContainerNamespace = GC_namespace;
+//! for backward compatibility
+namespace GenericContainerNamespace = GC_namespace;
 
 #endif
 
 #ifdef __clang__
 #pragma clang diagnostic pop
-#endif
-
 #endif
 
 //

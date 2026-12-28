@@ -30,12 +30,26 @@
 
 #include <fstream>
 
-namespace GC_namespace {
+namespace GC_namespace
+{
 
   using std::ifstream;
 
   //!
   //! \addtogroup TOML
+  //!
+  //! \par Round trip notes
+  //! - TOML has a single integer type: integers that fit in 32 bits are read as `INTEGER`, the
+  //!   others as `LONG`. A `LONG` / `VEC_LONG` / `MAT_LONG` whose values all fit in 32 bits
+  //!   therefore comes back as `INTEGER` / `VEC_INTEGER` / `MAT_INTEGER` (same numeric values).
+  //! - A table with the single key `$complex` (`[ re, im ]`), `$vec_complex`
+  //!   (`{ $data_real, $data_imag }`) or `$mat_integer`, `$mat_long`, `$mat_real`, `$mat_complex`
+  //!   (`{ $nrows, $ncols, $data... }`) is decoded as the tagged value, because that is how those
+  //!   values are written. This holds at any level and also for the document root (a document
+  //!   made of the single key `$complex` is read as a complex number): a GC map that happens to have
+  //!   exactly such a key reads back as the tagged value; a malformed tag is read as an ordinary
+  //!   map. (`$real` is a JSON-only tag, TOML has native `nan` / `inf`.) TOML has no null: a
+  //!   `NOTYPE` map value is omitted.
   //!
   //! @{
 
@@ -49,14 +63,11 @@ namespace GC_namespace {
   //! \param[out] gc        The `GenericContainer` to be populated.
   //! \return     true      if the conversion was successful, false otherwise.
   //!
-  inline
-  bool
-  file_TOML_to_GC(
-    string_view        file_name,
-    GenericContainer & gc
-  ) {
-    ifstream stream(file_name.data());
+  inline bool file_TOML_to_GC( string_view file_name, GenericContainer & gc )
+  {
+    ifstream stream{ std::string( file_name ) };
     gc.clear();
+    if ( !stream ) return false;  // cannot open the file (an empty stream is not a valid document here)
     return gc.from_toml( stream );
   }
 
@@ -70,12 +81,8 @@ namespace GC_namespace {
   //! \param[out] gc     The `GenericContainer` to be populated.
   //! \return     true   if the conversion was successful, false otherwise.
   //!
-  inline
-  bool
-  TOML_to_GC(
-    istream_type     & stream,
-    GenericContainer & gc
-  ) {
+  inline bool TOML_to_GC( istream_type & stream, GenericContainer & gc )
+  {
     gc.clear();
     return gc.from_toml( stream );
   }
@@ -90,33 +97,27 @@ namespace GC_namespace {
   //! \param[out] gc   The `GenericContainer` to be populated.
   //! \return     true if the conversion was successful, false otherwise.
   //!
-  inline
-  bool
-  TOML_to_GC(
-    string const     & DATA,
-    GenericContainer & gc
-  ) {
-    istringstream stream(DATA);
+  inline bool TOML_to_GC( string const & DATA, GenericContainer & gc )
+  {
+    istringstream stream( DATA );
     gc.clear();
-    return gc.from_toml(stream);
+    return gc.from_toml( stream );
   }
 
   //!
-  //! Convert a vector of TOML strings to a `GenericContainer`.
+  //! Convert a `GenericContainer` to a TOML string.
   //!
-  //! This function parses each string in the given vector as TOML
-  //! and populates the specified `GenericContainer` with the resulting
-  //! data.
+  //! \param[in]  gc  The `GenericContainer` to convert.
+  //! \param[out] res String that receives the TOML text (empty on failure).
+  //! \return `true` on success, `false` if the container has no TOML representation
+  //!         (see `GenericContainer::to_toml`); `res` is then empty.
   //!
-  //! \param[in]  gc   The `GenericContainer` to convert.
-  //! \param[out] DATA String to store the TOML encoded GenericContainer.
-  //!
-  inline
-  void
-  GC_to_TOML( GenericContainer const & gc, std::string & res ) {
+  inline bool GC_to_TOML( GenericContainer const & gc, std::string & res )
+  {
     ostringstream stream;
-    gc.to_toml( stream );
-    res = stream.str();
+    bool const    ok{ gc.to_toml( stream ) };
+    res = ok ? stream.str() : std::string();
+    return ok;
   }
 
   //!
@@ -127,19 +128,17 @@ namespace GC_namespace {
   //!
   //! \param[in]  gc     The `GenericContainer` to convert.
   //! \param[out] stream Output stream to write the TOML data.
+  //! \return `true` on success, `false` if the container has no TOML representation
+  //!         (nothing is written to `stream` in that case).
   //!
-  inline
-  void
-  GC_to_TOML(
-    GenericContainer const & gc,
-    ostream_type           & stream
-  ) {
-    gc.to_toml( stream );
+  inline bool GC_to_TOML( GenericContainer const & gc, ostream_type & stream )
+  {
+    return gc.to_toml( stream );
   }
 
   //!
   //! @}
   //!
-}
+}  // namespace GC_namespace
 
 #endif
