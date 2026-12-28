@@ -114,6 +114,10 @@ namespace AstroLib {
   }
 #endif
 
+  /// \cond ASTRO_GENERATED_DERIVATIVES
+  // The definitions below are generated code: they are documented once by the
+  // member groups of the declarations in include/Astro.hh.
+
   real_type
   astro_x_position__xo_D_1( real_type xo__p, real_type xo__f, real_type xo__g, real_type xo__h, real_type xo__k, real_type xo__L, real_type xo__retrograde ) {
     real_type t1   = xo__h * xo__h;
@@ -5527,6 +5531,8 @@ namespace AstroLib {
     }
     return result__;
   }
+
+  /// \endcond
 
 }
 

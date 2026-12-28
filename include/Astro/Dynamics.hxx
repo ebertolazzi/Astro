@@ -31,7 +31,9 @@
 
 namespace AstroLib {
 
+  //! Fixed size column vector of 4 reals (e.g. quaternion components, scalar first).
   using dvec4_t = Eigen::Matrix<real_type,4,1>;
+  //! Fixed size 3x3 matrix of reals (rotation matrices).
   using dmat3_t = Eigen::Matrix<real_type,3,3>;
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -62,14 +64,15 @@ namespace AstroLib {
   //!       Mechanics and Dynamical Astronomy 97, 2007.
   //!
   struct Quaternionic {
-    real_type p;
-    real_type f;
-    real_type g;
-    real_type q0;
-    real_type q1;
-    real_type q2;
-    real_type q3;
-    real_type theta;
+    real_type p;     //!< semi-latus rectum \f$ p \f$ (length)
+    real_type f;     //!< \f$ f=e_{x_I} \f$, component of the eccentricity vector along \f$ \hat{x}_I \f$ of the ideal frame
+    real_type g;     //!< \f$ g=e_{y_I} \f$, component of the eccentricity vector along \f$ \hat{y}_I \f$ of the ideal frame
+    real_type q0;    //!< scalar part \f$ q_0 \f$ of the unit quaternion
+    real_type q1;    //!< vector part, first component \f$ q_1 \f$
+    real_type q2;    //!< vector part, second component \f$ q_2 \f$
+    real_type q3;    //!< vector part, third component \f$ q_3 \f$
+    real_type theta; //!< true longitude \f$ \theta \f$ in the ideal frame, measured from \f$ \hat{x}_I \f$ (rad)
+    //! Print the elements on `stream`.
     void
     info( std::ostream & stream ) const {
       fmt::print( stream,
@@ -102,6 +105,7 @@ namespace AstroLib {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  //! Alias of the struct Quaternionic (C-style typedef).
   typedef struct Quaternionic Quaternionic;
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

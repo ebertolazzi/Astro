@@ -54,6 +54,11 @@ WARN_IF_INCOMPLETE_DOC = NO
 WARN_NO_PARAMDOC       = NO
 WARN_IF_UNDOC_ENUM_VAL = YES
 
+# The 271 generated derivative functions astro_*__xo_D_* (include/Astro.hh) are
+# documented once per family with a member group (@{ ... @}): reuse the group
+# documentation for the members of the group that have none.
+DISTRIBUTE_GROUP_DOC  = YES
+
 # LaTeX/PDF output is never consumed (Sphinx is the published site); skip it
 # to save real time on every doc build.
 GENERATE_LATEX         = NO

@@ -420,15 +420,7 @@ namespace AstroLib {
 
   // ---------------------------------------------------------------------------
 
-  //!
-  //!  Given two plates/asteroids find the best possible theoretical DV.
-  //!
-  //!  \param[IN]  a_from        starting planet/asteroid
-  //!  \param[IN]  a_to          arrival planet/asteroid
-  //!  \param[IN]  day_tolerance tolerance for pattern search
-  //!  \param[IN]  console       pointer to console for printing
-  //!  \return  the minimal DV
-  //!
+  // Documented in include/Astro.hh (Doxygen).
   void
   global_minimum_DeltaV(
     Astro const        & a_from,
@@ -654,15 +646,7 @@ namespace AstroLib {
 
   }
 
-  //!
-  //!  Given two plates/asteroids find the best possible theoretical DV.
-  //!
-  //!  \param[IN]  a_from        starting planet/asteroid
-  //!  \param[IN]  a_to          arrival planet/asteroid
-  //!  \param[IN]  day_tolerance tolerance for pattern search
-  //!  \param[IN]  console       pointer to console for printing
-  //!  \return  the minimal DV
-  //!
+  // Documented in include/Astro.hh (Doxygen).
   void
   global_minimum_DeltaV2(
     Astro const        & a_from,
@@ -890,21 +874,7 @@ namespace AstroLib {
 
   // ---------------------------------------------------------------------------
 
-  //!
-  //!  Given two plates/asteroids find the best trips in term of DV
-  //!  in a specific time range
-  //!
-  //!  \param[IN]  who -1  minimize initial DV1 +1 minimize final DV2 0 minimize DV1+DV2
-  //!  \param[IN]  t_begin initial time
-  //!  \param[IN]  t_end   final time
-  //!  \param[IN]  delta_t initial granularity of the search
-  //!  \param[IN]  a_from  starting planet/asteroid
-  //!  \param[IN]  a_to    arrival planet/asteroid
-  //!  \param[OUT] trips   list of the minimal DV trips
-  //!  \param[IN]  max_accepted_DV
-  //!  \param[IN]  day_tolerance
-  //!  \param[IN]  max_subiter
-  //!
+  // Documented in include/Astro.hh (Doxygen).
   void
   minimum_DeltaV(
     integer                       who,

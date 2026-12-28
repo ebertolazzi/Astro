@@ -33,7 +33,14 @@
 - **Lambert problem**: multi-revolution solver (Izzo, with Lancaster–Blanchard–Gooding
   as robust fallback) and minimum/maximum distance along the arc;
 - **minimum ΔV**: optimal two-impulse rendezvous between two states and
-  scans over departure/arrival windows.
+  scans over departure/arrival windows;
+- **perturbed dynamics** (`Dynamics.hxx`): quaternionic orbital elements
+  (nonsingular for any inclination) and Gauss variational equations in
+  Cartesian, Keplerian, modified equinoctial and quaternionic elements, for a
+  perturbing acceleration given in the RTN frame;
+- **environment** (`Environment.hxx`): J2 and exponential-atmosphere drag
+  accelerations, Julian dates, analytic direction of the Sun, Earth magnetic
+  dipole field, planetary constants (Sun, Earth, Moon) in `Units.hxx`.
 
 Lengths are in **AU**, times in **days**, angles in **radians**
 (`Units.hxx` has the conversions and `muSun_UA3DAY2`).
@@ -134,9 +141,9 @@ sets, Lambert/minimum ΔV and Jacobian checks.
 
 | Path            | Content                                              |
 |-----------------|------------------------------------------------------|
-| `include/`      | public headers `Astro.hh`, `Astro/*.hxx`             |
+| `include/`      | public headers `Astro.hh`, `Astro/*.hxx` (`Units`, `Kepler`, `Dynamics`, `Environment`, `Rocket`) |
 | `src/`          | implementation                                       |
-| `src_tests/`    | C++ tests (Kepler, Lambert, ΔV, derivatives)         |
+| `src_tests/`    | C++ tests (`test_kepler`, `test_conversions`, `test_dynamics`, `test_environment`, `test_astro`, `test_lambert`, `test_generated_derivatives`, ΔV) |
 | `toolbox/`      | MATLAB class, MEX sources and tests                  |
 | `doc/`          | LaTeX notes on the algorithms                        |
 | `doc_generate/` | Doxygen + Sphinx sources of the documentation        |

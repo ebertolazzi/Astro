@@ -39,22 +39,34 @@ namespace AstroLib {
   //   \____\___/|_| |_|\_/ \___|_|  |___/_|\___/|_| |_|
   */
 
-  constexpr real_type const one_UA_to_km{1.49597870691E8}; // KM
-  constexpr real_type const one_DAY_to_second{86400.0}; // sec
+  //!
+  //! \name Unit conversion factors
+  //! The library is unit agnostic; the heliocentric unit system used by the
+  //! examples and tests has length in astronomical units (UA, as written in
+  //! the identifiers), time in days (DAY) and masses in kg.
+  //! @{
 
-  constexpr real_type const one_km_to_UA{1/one_UA_to_km};
-  constexpr real_type const one_m_to_UA{one_km_to_UA/1000};
-  constexpr real_type const one_second_to_DAY{1/one_DAY_to_second};
+  constexpr real_type const one_UA_to_km{1.49597870691E8}; //!< One astronomical unit in km [km/UA]
+  constexpr real_type const one_DAY_to_second{86400.0};    //!< One day in seconds [s/day]
 
+  constexpr real_type const one_km_to_UA{1/one_UA_to_km};  //!< One km in UA [UA/km]
+  constexpr real_type const one_m_to_UA{one_km_to_UA/1000};//!< One m in UA [UA/m]
+  constexpr real_type const one_second_to_DAY{1/one_DAY_to_second}; //!< One second in days [day/s]
+
+  //! Conversion of a force per unit mass (or acceleration) from \f$ \mathrm{m/s}^2 \f$ to \f$ \mathrm{UA/day}^2 \f$,
+  //! i.e. of a force from \f$ \mathrm{kg\,m/s}^2 \f$ (Newton) to \f$ \mathrm{kg\,UA/day}^2 \f$.
   constexpr real_type const oneNewton_to_kg_UA_DAY2{one_m_to_UA/(one_second_to_DAY*one_second_to_DAY)}; // Kg * m/s^2 => Kg * UA / day^2
 
-  constexpr real_type const gravity_kg_m_s2{9.80665};
+  constexpr real_type const gravity_kg_m_s2{9.80665}; //!< Standard gravity \f$ g_0 \f$ [m/s^2]
+  //! Standard gravity \f$ g_0 \f$ in \f$ \mathrm{UA/day}^2 \f$ (\f$ g_0 \f$ times oneNewton_to_kg_UA_DAY2).
   constexpr real_type const gravity_kg_UA_DAY2{gravity_kg_m_s2*oneNewton_to_kg_UA_DAY2};
 
   // costanti gravitazionali
 
-  constexpr real_type const muSun_km3s2{1.32712440018E11}; // Km^3/s^2
-  constexpr real_type const muSun_UA3DAY2{muSun_km3s2*(one_km_to_UA*one_km_to_UA*one_km_to_UA)/(one_second_to_DAY*one_second_to_DAY)}; // Km^3/s^2
+  constexpr real_type const muSun_km3s2{1.32712440018E11}; //!< Gravitational parameter of the Sun [km^3/s^2]
+  //! Gravitational parameter of the Sun [UA^3/day^2]
+  constexpr real_type const muSun_UA3DAY2{muSun_km3s2*(one_km_to_UA*one_km_to_UA*one_km_to_UA)/(one_second_to_DAY*one_second_to_DAY)};
+  //! @}
 
   //!
   //! Conversion factor of a gravitational parameter from
@@ -106,6 +118,9 @@ namespace AstroLib {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  //! Convert a length from UA to km.
+  //! \param[in] pos length [UA]
+  //! \return length [km]
   inline
   real_type
   UA_to_km( real_type pos )
@@ -113,6 +128,9 @@ namespace AstroLib {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  //! Convert a velocity from UA/day to km/s.
+  //! \param[in] vel velocity [UA/day]
+  //! \return velocity [km/s]
   inline
   real_type
   UA_by_DAY_to_km_by_s( real_type vel )
@@ -120,6 +138,9 @@ namespace AstroLib {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  //! Convert an acceleration from UA/day^2 to km/s^2.
+  //! \param[in] vel acceleration [UA/day^2] (parameter name `vel` kept from the source)
+  //! \return acceleration [km/s^2]
   inline
   real_type
   UA_by_DAY2_to_km_by_s2( real_type vel )
@@ -127,6 +148,9 @@ namespace AstroLib {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  //! Convert a jerk (time derivative of the acceleration) from UA/day^3 to km/s^3.
+  //! \param[in] vel jerk [UA/day^3] (parameter name `vel` kept from the source)
+  //! \return jerk [km/s^3]
   inline
   real_type
   UA_by_DAY3_to_km_by_s3( real_type vel )

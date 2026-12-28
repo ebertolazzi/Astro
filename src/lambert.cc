@@ -106,6 +106,7 @@ namespace AstroLib {
 
   static real_type eps = std::numeric_limits<real_type>::epsilon();
 
+  //! Sign of `val`: `-1`, `0` or `+1`.
   template <typename T>
   integer
   sign( T val ) {
