@@ -216,6 +216,51 @@ end
 CLOBBER.include []
 
 # ----------------------------------------------------------------------------
+# MATLAB toolbox (toolbox/CMakeLists.txt). The configure step regenerates the
+# vendored sources in toolbox/src, the build puts the MEX files in toolbox/bin.
+# MATLAB is found by CMake; MATLAB_ROOT (or Matlab_ROOT_DIR) overrides it,
+# e.g. MATLAB_ROOT=/Applications/MATLAB_R2026b.app rake toolbox
+# ----------------------------------------------------------------------------
+TOOLBOX_DIR       = File.join(project_root, 'toolbox')
+TOOLBOX_BUILD_DIR = File.join(TOOLBOX_DIR, 'build')
+
+def matlab_root
+  root = ENV['MATLAB_ROOT'] || ENV['Matlab_ROOT_DIR']
+  return root if root && !root.empty?
+  return nil unless OS == :mac
+  Dir.glob('/Applications/MATLAB_R*.app').max
+end
+
+def matlab_exe
+  root = matlab_root
+  return File.join(root, 'bin', 'matlab') if root
+  'matlab'
+end
+
+desc 'Build the MATLAB toolbox (MEX files in toolbox/bin)'
+task :toolbox do
+  args = ['-G', cmake_generator, '-S', TOOLBOX_DIR, '-B', TOOLBOX_BUILD_DIR,
+          "-DCMAKE_BUILD_TYPE=#{build_type}"]
+  args << "-DMatlab_ROOT_DIR=#{matlab_root}" if matlab_root
+  puts 'Configuring the MATLAB toolbox...'.green
+  sh 'cmake', *args
+  puts 'Compiling the MATLAB toolbox...'.green
+  sh 'cmake', '--build', TOOLBOX_BUILD_DIR, '--config', build_type, '--parallel', pins_jobs.to_s
+end
+
+desc 'Build the MATLAB toolbox and run its test suite'
+task toolbox_test: :toolbox do
+  cmd = "cd('#{TOOLBOX_DIR}'); astro_setup; r = run_all_tests; disp(table(r)); exit(any([r.Failed]))"
+  sh matlab_exe, '-batch', cmd
+end
+
+desc 'Remove the MATLAB toolbox build directory'
+task :toolbox_clean do
+  FileUtils.rm_rf TOOLBOX_BUILD_DIR
+end
+
+
+# ----------------------------------------------------------------------------
 # Documentation (doc_generate/: Doxygen -> doxysphinx -> Sphinx, see
 # doc_generate/README-DOC.md). The tools come from the conda environment
 # `doxygen-doc` (doc_generate/doxygen-doc-env.yml); DOC_CONDA_ENV overrides its
