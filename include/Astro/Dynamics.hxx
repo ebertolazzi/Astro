@@ -81,6 +81,23 @@ namespace AstroLib {
         p, f, g, q0, q1, q2, q3, theta
       );
     }
+
+    //!
+    //! Check that the quaternionic elements are valid: all finite,
+    //! \f$ p>0 \f$, \f$ f^2+g^2<1 \f$ (elliptic orbits) and unit
+    //! quaternion, \f$ |\|\mathbf{q}\|-1|\le \mathrm{tol} \f$.
+    //! \param[in] tol Tolerance on the unit norm of the quaternion.
+    //! \note Ported from Astro-main/OrbitalElements.hh.
+    //!
+    bool
+    sanity_check( real_type tol = 1e-8 ) const {
+      using std::isfinite;
+      if ( !isfinite(p) || p <= 0 ) return false;
+      if ( !isfinite(f) || !isfinite(g) || f*f+g*g >= 1 ) return false;
+      if ( !isfinite(theta) ) return false;
+      real_type const n{ std::sqrt(q0*q0+q1*q1+q2*q2+q3*q3) };
+      return isfinite(n) && std::abs(n-1) <= tol;
+    }
   };
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

@@ -48,6 +48,25 @@ namespace AstroLib {
   //  |_|_| |_|\_/ \__,_|_|  |_|\__,_|_| |_|\__|___/
   */
 
+  bool
+  Equinoctial::is_singular( real_type tol_i ) const {
+    real_type const I{ equinoctial_to_invariant_I( *this ) };
+    return retrograde ? abs(I) < tol_i : abs(I - m_pi) < tol_i;
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  dvec3_t
+  eccentricity_vector(
+    dvec3_t const & P,
+    dvec3_t const & V,
+    real_type       muS
+  ) {
+    return V.cross(P.cross(V))/muS - P.normalized();
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   real_type
   equinoctial_to_invariant_A( Equinoctial const & EQ ) {
     return EQ.p/(1-EQ.f*EQ.f-EQ.g*EQ.g);

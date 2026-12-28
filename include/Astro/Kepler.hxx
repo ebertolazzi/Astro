@@ -47,6 +47,32 @@ namespace AstroLib {
         p, f, g, h, k, (retrograde?"RETROGRADE":"NORMAL")\
       );
     }
+
+    //!
+    //! Check that the equinoctial elements are valid: all finite, \f$ p>0 \f$
+    //! and \f$ f^2+g^2<1 \f$ (elliptic orbits).
+    //! \note Sanity checks ported from Astro-main/OrbitalElements.hh.
+    //!
+    bool
+    sanity_check() const {
+      return std::isfinite(p) && p > 0 &&
+             std::isfinite(f) && std::isfinite(g) && f*f+g*g < 1 &&
+             std::isfinite(h) && std::isfinite(k);
+    }
+
+    //!
+    //! The representation is singular for the inclination for which
+    //! \f$ h,k \f$ diverge: \f$ i=\pi \f$ for the prograde representation
+    //! (`retrograde == false`), \f$ i=0 \f$ for the retrograde one.
+    //! \param[in] tol_i Tolerance on the distance (rad) of \f$ i \f$ (see
+    //!                  equinoctial_to_invariant_I) from the singular value.
+    //! \return True if the elements are within `tol_i` of the singularity.
+    //! \note Generalizes Astro-main Equinoctial::is_singular (prograde only).
+    //!
+    bool is_singular( real_type tol_i = 1e-8 ) const;
+
+    //! Negation of is_singular().
+    bool is_nonsingular( real_type tol_i = 1e-8 ) const { return !is_singular(tol_i); }
   };
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -76,6 +102,39 @@ namespace AstroLib {
         omega, radiants_to_degrees(omega)
       );
     }
+
+    //!
+    //! Check that the Keplerian elements are valid: all finite and, for
+    //! elliptic orbits (default), \f$ a>0 \f$ and \f$ 0\le e<1 \f$.  With
+    //! `allow_hyperbolic` also the hyperbolic orbits \f$ a<0 \f$,
+    //! \f$ e>1 \f$ (the convention of this library) are valid.  Singular
+    //! orbits (circular, equatorial) are valid.
+    //! \note Ported from Astro-main/OrbitalElements.hh (elliptic case).
+    //!
+    bool
+    sanity_check( bool allow_hyperbolic = false ) const {
+      if ( !std::isfinite(a) || !std::isfinite(e) ) return false;
+      bool ok{ a > 0 && e >= 0 && e < 1 };
+      if ( !ok && allow_hyperbolic ) ok = a < 0 && e > 1;
+      return ok && std::isfinite(i) && std::isfinite(Omega) && std::isfinite(omega);
+    }
+
+    //!
+    //! Singular orbit: equatorial (\f$ |\sin i|<\varepsilon_i \f$), circular
+    //! (\f$ e<\varepsilon_e \f$) or parabolic (\f$ |e-1|<\varepsilon_e \f$);
+    //! in these cases \f$ \Omega \f$, \f$ \omega \f$ (or the Keplerian
+    //! Gauss equations) are not defined.
+    //!
+    bool
+    is_singular( real_type tol_i = 1e-8, real_type tol_e = 1e-8 ) const {
+      return std::abs(std::sin(i)) < tol_i || std::abs(e) < tol_e || std::abs(e-1) < tol_e;
+    }
+
+    //! Negation of is_singular().
+    bool
+    is_nonsingular( real_type tol_i = 1e-8, real_type tol_e = 1e-8 ) const {
+      return !is_singular( tol_i, tol_e );
+    }
   };
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -91,6 +150,20 @@ namespace AstroLib {
   //  | | | | \ V / (_| | |  | | (_| | | | | |_\__ \
   //  |_|_| |_|\_/ \__,_|_|  |_|\__,_|_| |_|\__|___/
   */
+
+  //!
+  //! Eccentricity vector \f$ \mathbf{e}=\mathbf{v}\times(\mathbf{r}\times\mathbf{v})/\mu-\mathbf{r}/r \f$
+  //! (dimensionless, pointing to the periapsis) of a Cartesian state.
+  //! It is \f$ \mathbf{A}/\mu \f$ with \f$ \mathbf{A} \f$ the vector of
+  //! equinoctial_to_invariant_Avec.
+  //! \note Ported from Astro-main/Conversions.hh.
+  //!
+  dvec3_t
+  eccentricity_vector(
+    dvec3_t const & P,
+    dvec3_t const & V,
+    real_type       muS
+  );
 
   real_type equinoctial_to_invariant_A( Equinoctial const & EQ );
   real_type equinoctial_to_invariant_E( Equinoctial const & EQ );

@@ -647,6 +647,7 @@ if(BUILD_TESTING AND PROJECT_IS_TOP_LEVEL)
     test3-DeltaV
     test_kepler
     test_dynamics
+    test_environment
     test_astro
     test_lambert
     test_generated_derivatives

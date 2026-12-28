@@ -141,6 +141,7 @@ namespace AstroLib {
 #include "Astro/Units.hxx"
 #include "Astro/Kepler.hxx"
 #include "Astro/Dynamics.hxx"
+#include "Astro/Environment.hxx"
 #include "Astro/Rocket.hxx"
 
 #include <string>
