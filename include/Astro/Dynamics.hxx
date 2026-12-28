@@ -87,7 +87,7 @@ namespace AstroLib {
     //! \f$ p>0 \f$, \f$ f^2+g^2<1 \f$ (elliptic orbits) and unit
     //! quaternion, \f$ |\|\mathbf{q}\|-1|\le \mathrm{tol} \f$.
     //! \param[in] tol Tolerance on the unit norm of the quaternion.
-    //! \note Ported from Astro-main/OrbitalElements.hh.
+    //! \note Ported from Astro-main/OrbitalElements.hh (Davide Stocco and Enrico Bertolazzi, BSD 2-Clause).
     //!
     bool
     sanity_check( real_type tol = 1e-8 ) const {

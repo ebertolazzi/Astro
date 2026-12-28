@@ -9,7 +9,8 @@
  |   - SunAnalytic: unit norm, equinox/solstice directions, derivative      |
  |   - Earth dipole field: formula, scaling, divergence                     |
  |   - sanity_check / is_singular, eccentricity_vector                      |
- |  Ported from the Astro project tests (BSD 2-Clause, Stocco-Bertolazzi).  |
+ |  Ported from the tests of Astro (https://github.com/StoccoDavide/Astro), |
+ |  Copyright (c) 2025 Davide Stocco and Enrico Bertolazzi, BSD 2-Clause.   |
 \*--------------------------------------------------------------------------*/
 
 #include "astro_test_utils.hh"

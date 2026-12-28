@@ -17,18 +17,22 @@
  |                                                                          |
  |  Orbital environment: J2 and drag perturbations, Julian dates, Sun       |
  |  ephemeris, Earth magnetic dipole, J2000 elements of Earth and Moon.     |
- |  Ported (non-templated, no automatic differentiation) from the Astro     |
- |  project, Copyright (c) 2025, Davide Stocco and Enrico Bertolazzi,       |
- |  distributed under the BSD 2-Clause License.                             |
+ |  Ported (non-templated, no automatic differentiation) from Astro         |
+ |  (https://github.com/StoccoDavide/Astro), Copyright (c) 2025             |
+ |  Davide Stocco and Enrico Bertolazzi, BSD 2-Clause License.              |
+ |  Original code and tests by Davide Stocco.                               |
  |                                                                          |
 \*--------------------------------------------------------------------------*/
 
-// quaternionic elements, equazioni di Gauss ed equazioni del moto perturbato
+// ambiente orbitale: perturbazioni J2 e drag, date giuliane, Sole, campo magnetico terrestre
 
 #pragma once
 
 #ifndef ASTRO_LOCAL_ENVIRONMENT_dot_HH
 #define ASTRO_LOCAL_ENVIRONMENT_dot_HH
+
+//! \file Environment.hxx
+//! \author Davide Stocco, Enrico Bertolazzi (original Astro code, BSD 2-Clause)
 
 namespace AstroLib {
 

@@ -51,7 +51,7 @@ namespace AstroLib {
     //!
     //! Check that the equinoctial elements are valid: all finite, \f$ p>0 \f$
     //! and \f$ f^2+g^2<1 \f$ (elliptic orbits).
-    //! \note Sanity checks ported from Astro-main/OrbitalElements.hh.
+    //! \note Sanity checks ported from Astro-main/OrbitalElements.hh (Davide Stocco and Enrico Bertolazzi, BSD 2-Clause).
     //!
     bool
     sanity_check() const {
@@ -109,7 +109,7 @@ namespace AstroLib {
     //! `allow_hyperbolic` also the hyperbolic orbits \f$ a<0 \f$,
     //! \f$ e>1 \f$ (the convention of this library) are valid.  Singular
     //! orbits (circular, equatorial) are valid.
-    //! \note Ported from Astro-main/OrbitalElements.hh (elliptic case).
+    //! \note Ported from Astro-main/OrbitalElements.hh (Davide Stocco and Enrico Bertolazzi, BSD 2-Clause), elliptic case.
     //!
     bool
     sanity_check( bool allow_hyperbolic = false ) const {
@@ -156,7 +156,7 @@ namespace AstroLib {
   //! (dimensionless, pointing to the periapsis) of a Cartesian state.
   //! It is \f$ \mathbf{A}/\mu \f$ with \f$ \mathbf{A} \f$ the vector of
   //! equinoctial_to_invariant_Avec.
-  //! \note Ported from Astro-main/Conversions.hh.
+  //! \note Ported from Astro-main/Conversions.hh (Davide Stocco and Enrico Bertolazzi, BSD 2-Clause).
   //!
   dvec3_t
   eccentricity_vector(

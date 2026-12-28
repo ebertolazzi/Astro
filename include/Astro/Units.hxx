@@ -71,9 +71,10 @@ namespace AstroLib {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   // physical constants of Sun, Earth and Moon
   //
-  // Ported from Astro-main/include/Astro/Planets.hh (Astro project,
-  // Copyright (c) 2025, Davide Stocco and Enrico Bertolazzi, BSD 2-Clause
-  // License).  The conversions use the UA of this file (one_UA_to_km).
+  // Ported from Astro-main/include/Astro/Planets.hh of Astro
+  // (https://github.com/StoccoDavide/Astro), Copyright (c) 2025 Davide Stocco
+  // and Enrico Bertolazzi, BSD 2-Clause License.  The conversions use the UA
+  // of this file (one_UA_to_km).
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   constexpr real_type const massSun_kg{1.9885E30};                                   //!< Mass of the Sun [kg]

@@ -20,9 +20,10 @@
 //
 // Orbital environment: J2 and drag perturbations, Julian dates, Sun
 // ephemeris, Earth magnetic dipole, J2000 elements of Earth and Moon.
-// Ported (non-templated, no automatic differentiation) from the Astro
-// project, Copyright (c) 2025, Davide Stocco and Enrico Bertolazzi,
-// distributed under the BSD 2-Clause License.
+// Ported (non-templated, no automatic differentiation) from Astro
+// (https://github.com/StoccoDavide/Astro), Copyright (c) 2025
+// Davide Stocco and Enrico Bertolazzi, BSD 2-Clause License.
+// Original code by Davide Stocco.
 //
 
 #include "Astro.hh"
