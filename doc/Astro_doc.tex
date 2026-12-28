@@ -1,248 +1,1124 @@
-\documentclass[12pt]{article}
+% Astro: orbital mechanics library and MATLAB toolbox -- user manual.
+% Build: latexmk -pdf Astro_doc.tex   (pdflatex, two runs are enough)
+\documentclass[11pt,a4paper]{article}
 
+\usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-%\usepackage{colortbl}
-\usepackage[italian]{babel}
-\usepackage{graphics,graphicx}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,bm}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{graphicx}
 \graphicspath{{figs/}}
-%\usepackage{algorithmic}
-\usepackage[usenames,dvipsnames]{color}
-\usepackage{pxfonts} % use pxfont
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{siunitx}
+\usepackage{caption}
+\usepackage{fancyhdr}
 \usepackage{listings}
-\usepackage{fancyvrb}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,urlcolor=NavyBlue,citecolor=NavyBlue,%
+  pdftitle={Astro: orbital mechanics library and MATLAB toolbox},%
+  pdfauthor={Enrico Bertolazzi, Francesco Biral}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
 
-\title{\textbf{ASTRO} lib and Matlab Wrapper}
-\author{Enrico Bertolazzi and Francesco Biral} %  Marco Galvani, Fabrizio Zendri
-\date{1 August 2021}			
+\emergencystretch=2em
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55ex plus 0.2ex}
+\setlist{nosep,leftmargin=1.6em}
+\captionsetup{font=small,labelfont=bf}
+\sisetup{group-digits=false}
+\DeclareSIUnit\AU{AU}
+\DeclareSIUnit\Day{day}
 
-%%
-\newcommand\codeHighlight[1]{\textcolor{Blue}{\textbf{#1}}}
-\newcommand\method[1]{\textcolor{Orange}{#1}}
-\newcommand\class[1]{\textcolor{NavyBlue}{\textbf{#1}}}
-\newcommand{\HRule}{\rule{\linewidth}{0.1mm}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Astro} manual}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
 
-%%
+% ---------------------------------------------------------------- macros
+\newcommand{\Astro}{\textsc{Astro}}
+\newcommand{\cls}[1]{\texttt{\textcolor{NavyBlue}{\bfseries #1}}}      % class name
+\urlstyle{tt}
+\newcommand{\mth}[1]{\textcolor{BrickRed}{\nolinkurl{#1}}}   % method / function name (breakable)
+\newcommand{\cd}[1]{\nolinkurl{#1}}                          % inline code
+\newcommand{\fld}[1]{\nolinkurl{#1}}                         % struct field
+\newcommand{\AUu}{\si{\AU}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\atan}{atan2}
+\newcommand{\hatv}[1]{\hat{\bm{#1}}}
+
+% method entries: signature(s) in typewriter, description below
+\newcommand{\apihead}[1]{\par\needspace{4\baselineskip}\vspace{0.9ex}\noindent
+  {\raggedright\footnotesize\hangindent=2.2em\hangafter=1 \nolinkurl{#1}\par}\nopagebreak}
+\newcommand{\apibody}[1]{{\leftskip=1.6em\noindent #1\par}}
+\newcommand{\api}[2]{\apihead{#1}\apibody{#2}}
+\newcommand{\apii}[3]{\apihead{#1}\nopagebreak\apihead{#2}\apibody{#3}}
+\newcommand{\apiii}[4]{\apihead{#1}\nopagebreak\apihead{#2}\nopagebreak\apihead{#3}\apibody{#4}}
+
+% tables of methods
+\newcolumntype{N}{>{\footnotesize\ttfamily\raggedright\arraybackslash}p{0.42\linewidth}}
+\newcolumntype{D}{>{\raggedright\arraybackslash}p{0.51\linewidth}}
+\newcommand{\tn}[1]{\nolinkurl{#1}}
+
+\lstdefinestyle{matlab}{language=Matlab,
+  basicstyle=\ttfamily\footnotesize,keywordstyle=\color{NavyBlue}\bfseries,
+  commentstyle=\color{OliveGreen}\itshape,stringstyle=\color{BrickRed},
+  frame=single,framerule=0.3pt,rulecolor=\color{gray!60},backgroundcolor=\color{gray!5},
+  breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,
+  xleftmargin=0.4em,xrightmargin=0.4em,aboveskip=1.2ex,belowskip=0.8ex}
+\lstdefinestyle{shell}{basicstyle=\ttfamily\footnotesize,frame=single,framerule=0.3pt,
+  rulecolor=\color{gray!60},backgroundcolor=\color{gray!5},breaklines=true,columns=fullflexible,
+  keepspaces=true,xleftmargin=0.4em,xrightmargin=0.4em,aboveskip=1.2ex,belowskip=0.8ex}
+\lstdefinestyle{out}{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,
+  frame=leftline,rulecolor=\color{gray!60},xleftmargin=0.8em,aboveskip=0.6ex,belowskip=1ex}
+\lstset{style=matlab}
+
+\title{\textbf{Astro}: orbital mechanics library\\ and MATLAB toolbox%
+  \thanks{The quaternionic elements, the Gauss equations of motion and the environment
+  models ($J_2$ and drag, Julian dates, Sun direction, magnetic dipole, J2000 elements) are
+  ported from the Astro library of Davide Stocco; see \cref{sec:ack}.}}
+\author{Enrico Bertolazzi \and Francesco Biral}
+\date{\today}
+
+% ======================================================================
 \begin{document}
-\maketitle						
+\maketitle
+\begin{abstract}
+\noindent \Astro{} is a C++ library for the analysis of Keplerian orbits and of perturbed orbital motion:
+classical, modified equinoctial and quaternionic orbital elements, anomalies, Cartesian states,
+local reference frames, analytic gradients and Jacobians, Gauss variational equations,
+$J_2$ and drag perturbations, Lambert's problem and minimum $\Delta V$ transfers between orbits.
+This manual documents the \textbf{MATLAB toolbox} that maps the whole library onto MATLAB classes:
+installation, conventions, every public class and method (signature, arguments, units),
+worked examples and the test suite.
+\end{abstract}
 
+\tableofcontents
 
-\section{\textbf{ASTRO} library}
+% ======================================================================
+\section{Introduction}\label{sec:intro}
 
-\begin{figure}[h!]
-	\includegraphics[width=1.0\textwidth]{coordinates}
+The library \Astro{} (namespace \cd{AstroLib}, headers \cd{include/Astro.hh} and
+\cd{include/Astro/*.hxx}) is unit agnostic; the examples and the tests use the heliocentric
+system \AUu, day and kilogram (identifiers contain \cd{UA}, the Italian ``unit\`a astronomica'').
+The MATLAB toolbox in \cd{toolbox/} exposes the whole public interface through MEX files
+and MATLAB classes.  Compared with the first MATLAB wrapper of the library (a single entry point
+whose first argument was a string naming the C++ method), every C++ function is now an ordinary
+MATLAB method with its own help text, input checking and documented shapes:
+\cd{help Astro.mean_anomaly}, \cd{doc AstroTransfer} and so on.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{0.27\linewidth}p{0.22\linewidth}p{0.43\linewidth}@{}}
+\toprule
+MATLAB item & C++ source & content\\
+\midrule
+\cls{Astro} (handle class) & \cd{Astro.hh}, class \cd{Astro} & one orbit: elements, anomalies, state, frames, gradients\\
+\cls{AstroKepler} & \cd{Astro/Kepler.hxx} & anomalies, element conversions, RTN frames, Gauss matrix\\
+\cls{AstroDynamics} & \cd{Astro/Dynamics.hxx} & quaternions, quaternionic elements, equations of motion\\
+\cls{AstroRocket} & \cd{Astro/Rocket.hxx} & thrust equations of motion for \cd{ode45}\\
+\cls{AstroTransfer} & \cd{Astro.hh} & Lambert, minimum $\Delta V$, orbit similarity\\
+\cls{AstroEnvironment} & \cd{Astro/Environment.hxx} & $J_2$ and drag, Julian dates, dipole, J2000 elements\\
+\cls{AstroSunAnalytic} (handle) & \cd{Astro/Environment.hxx} & direction of the Sun\\
+\cls{AstroUnits} & \cd{Astro/Units.hxx} & constants and unit conversions\\
+\cd{load_asteroids}, \cd{load_asteroids2} & --- & readers of asteroid lists (GTOC formats)\\
+\bottomrule
+\end{tabular}
+\caption{Map of the C++ library onto the MATLAB classes.}\label{tab:map}
+\end{table}
+
+\paragraph{Not mapped.}
+The automatic-differentiation templates of the C++ library (the \cd{DualN} overloads and the
+generated \cd{*_gradient} forms) are replaced by the analytic gradients and Jacobians and
+the finite-difference Jacobians of \cls{Astro}; \texttt{Astro::setup(GenericContainer\&)} is replaced
+by the struct form of \cref{sec:astro-setup}; console and stream arguments are not exposed.
+
+\paragraph{Credits.}
+The quaternionic elements, the Gauss equations in all their forms, the sanity checks and the
+environment models were ported from the Astro library of Davide Stocco (BSD 2-Clause); see \cref{sec:ack}.
+
+% ======================================================================
+\section{Installation and build}\label{sec:install}
+
+\paragraph{Requirements.}
+MATLAB R2018b or newer (the MATLAB Unit Testing Framework is needed to run the tests), CMake
+$\ge 3.28$, a C++20 compiler (Xcode command line tools, GCC or MSVC).  \cd{rake} is needed
+only for the \cd{rake} tasks below.  No third-party library has to be installed: the
+sources of the library and of \cd{UtilsLite} (which brings Eigen, fmt and autodiff),
+\cd{GenericContainer} and \cd{quarticRootsFlocke} are vendored in \cd{toolbox/src}.
+
+\paragraph{Building with rake.}
+From the repository root:
+\begin{lstlisting}[style=shell]
+rake toolbox          # configure + build; the MEX files are written in toolbox/bin
+rake toolbox_test     # build, then run the MATLAB test suite (80 tests)
+rake toolbox_clean    # remove toolbox/build
+\end{lstlisting}
+CMake finds MATLAB by itself; on macOS the newest \cd{/Applications/MATLAB_R*.app} is used.
+The variable \cd{MATLAB_ROOT} (or \cd{Matlab_ROOT_DIR}) selects a specific installation, e.g.
+\cd{MATLAB_ROOT=/Applications/MATLAB_R2026b.app rake toolbox}.
+
+\paragraph{Building with CMake or from MATLAB.}
+\begin{lstlisting}[style=shell]
+cd toolbox
+cmake -S . -B build -DMatlab_ROOT_DIR=/Applications/MATLAB_R2026b.app
+cmake --build build
+\end{lstlisting}
+or, from MATLAB, \mth{astro_build} (which runs the same two commands; the argument
+\cd{'clean'} removes the build directory first and \cd{'sources'} regenerates \cd{toolbox/src},
+see below).  The C++ sources are compiled once into a static library that is linked by the seven
+MEX files \cd{AstroMexWrapper}, \cd{AstroKeplerMexWrapper}, \cd{AstroDynamicsMexWrapper},
+\cd{AstroRocketMexWrapper}, \cd{AstroEnvironmentMexWrapper}, \cd{AstroUnitsMexWrapper} and
+\cd{AstroTransferMexWrapper}; the files \cd{bin/*MexWrapper.m} are help stubs.  The MEX
+files are internal: the user only calls the classes.
+
+\paragraph{Vendored sources.}
+\cd{toolbox/src} is a self-contained copy of the C++ sources so that the toolbox can be
+packaged alone.  It is regenerated by CMake from the sibling checkouts of \Astro, \cd{UtilsLite},
+\cd{GenericContainer} and \cd{quarticRootsFlocke} (at configure time when they are found,
+or with \cd{cmake --build build --target astro_toolbox_sources}); do not edit it.
+\cd{-DASTRO_TOOLBOX_REFRESH_SOURCES=OFF} disables the refresh and
+\cd{-DASTRO_UTILSLITE_LOCAL_DIR}, \cd{-DASTRO_GC_LOCAL_DIR},
+\cd{-DASTRO_QUARTIC_ROOTS_LOCAL_DIR} point to other checkouts.
+
+\paragraph{Setting the path.}
+\begin{lstlisting}
+cd toolbox;  astro_setup        % adds lib, bin, examples (with mArrow3) and tests to the path
+\end{lstlisting}
+\mth{astro_setup} must be called in every MATLAB session (or its \cd{addpath} calls put in
+\cd{startup.m}); \mth{astro_build} calls it at the end.  If the MEX files are not built,
+the first use of a class fails with an undefined-function error: run \mth{astro_build} or
+\cd{rake toolbox} first.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{0.30\linewidth}p{0.62\linewidth}@{}}
+\toprule
+folder & content\\
+\midrule
+\cd{lib/} & MATLAB classes and the readers \cd{load_asteroids*}\\
+\cd{bin/} & MEX files built by CMake (not tracked) and the help stubs \cd{*MexWrapper.m}\\
+\cd{src_mex/} & C++ sources of the MEX files (\cd{mex_*MexWrapper.cc}, helpers in \cd{AstroMex.hh})\\
+\cd{src/} & vendored C++ sources (regenerated by CMake)\\
+\cd{cmake/} & CMake scripts\\
+\cd{tests/} & \cd{matlab.unittest} test classes\\
+\cd{examples/} & demo scripts and the asteroid data files\\
+\cd{astro_setup.m}, \cd{astro_build.m}, \cd{run_all_tests.m} & path, build and test entry points\\
+\bottomrule
+\end{tabular}
+\caption{Layout of \cd{toolbox/}.}
+\end{table}
+
+% ======================================================================
+\section{Units and conventions}\label{sec:conv}
+
+\subsection{Units, angles, shapes}\label{sec:units}
+The library does not impose units: lengths, times and gravitational parameters must be
+consistent.  The heliocentric system of the toolbox uses the astronomical unit
+($1\,\AUu = \SI{149597870.691}{\kilo\metre}$), the day ($\SI{86400}{\second}$) and the
+kilogram; with it $\mu_\odot = \SI{1.32712440018e11}{\kilo\metre\cubed\per\second\squared}
+= \num{2.959122082856e-4}\,\AUu^3/\text{day}^2$ (\cd{AstroUnits.muSun_UA3DAY2}).  Epochs are days (the
+examples use modified Julian dates, $\mathrm{MJD}=\mathrm{JD}-2400000.5$).  Around the Earth the
+examples use \si{\kilo\metre} and \si{\second} with \cd{AstroUnits.muEarth_km3s2}.  All angles are in
+\textbf{radians}; the conversions are \mth{degrees_to_radiants} and \mth{radiants_to_degrees} of
+\cls{AstroUnits} (note the spelling of the API).
+
+All functions are vectorised: scalar arguments are repeated, array arguments are evaluated item
+by item.  Vectors are $3\times N$ matrices (one column per item), $3\times 3$ matrices are
+$3\times 3\times N$ for $N>1$, gradients are $6\times N$ and Jacobians $3\times 6$.  The C++
+structs \cd{Equinoctial}, \cd{Keplerian}, \cd{Quaternionic} and \cd{Environment}
+are MATLAB structs with the same field names, whose fields may be scalars or row vectors (a scalar
+field is repeated).  Invalid arguments (for instance a Kepler equation outside its domain, or a
+singular orbit given to \mth{keplerian_eom}) raise MATLAB errors.
+
+\subsection{Classical (Keplerian) elements and anomalies}
+A conic of semi-major axis $a$ and eccentricity $e$ around an attractor of gravitational
+parameter $\mu$ is elliptic if $a>0$, $0\le e<1$, hyperbolic if $a<0$, $e>1$ (the library convention).  With
+the inclination $i$, the longitude of the ascending node $\Omega$ and the argument of
+the periapsis $\omega$ (\cref{fig:coord}) the elements are $(a,e,i,\Omega,\omega)$; the semi-latus
+rectum is $p=a(1-e^2)$, the mean motion $n=\sqrt{\mu/|a|^3}$ (the \cd{Mdot} of the help texts) and the
+period $2\pi/n$.  The position on the orbit is given by the true anomaly $\theta$, by the mean anomaly
+$M=M_0+n(t-t_0)$ or by the true longitude $L$ (\cref{sec:equinoctial}).  The eccentric
+anomaly $E$ (elliptic) and the hyperbolic anomaly $H$ solve Kepler's equations
+\begin{equation}\label{eq:kepler}
+  E-e\sin E=M,\qquad e\sinh H-H=M,
+\end{equation}
+and
+\begin{gather}
+  \theta=2\atan\!\Big(\sqrt{1+e}\,\sin\tfrac E2,\ \sqrt{1-e}\,\cos\tfrac E2\Big),\qquad
+  \theta=2\arctan\!\Big(\sqrt{\tfrac{e+1}{e-1}}\tanh\tfrac H2\Big),\notag\\
+  r=\frac{p}{1+e\cos\theta}.\notag
+\end{gather}
+The specific energy is $-\mu/(2a)$, the periapsis and apoapsis distances $a(1-e)$ and $a(1+e)$.
+The perifocal-to-inertial rotation is $R_z(\Omega)R_x(i)R_z(\omega)$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.78\textwidth]{coordinates}
+\caption{Classical orbital elements: inclination $i$, longitude of the ascending node $\Omega$,
+argument of the periapsis $\omega$ and true anomaly $\nu\equiv\theta$.}\label{fig:coord}
 \end{figure}
 
+\subsection{Modified equinoctial elements and the retrograde convention}\label{sec:equinoctial}
+The modified equinoctial elements $(p,f,g,h,k,L)$ of Walker, Ireland and Owens~\cite{walker1985} are free
+of the singularities of the classical elements for circular and (almost) equatorial orbits.  With
+$I=+1$ for the prograde and $I=-1$ for the retrograde representation,
+\begin{equation}\label{eq:eq-def}
+\begin{gathered}
+  p=a(1-e^2),\quad f=e\cos(\omega+I\Omega),\quad g=e\sin(\omega+I\Omega),\\
+  (h,k)=\tan^{I}\!\big(\tfrac i2\big)\,(\cos\Omega,\sin\Omega),\quad
+  L=\omega+I\Omega+\theta,
+\end{gathered}
+\end{equation}
+that is $h=\tan(i/2)\cos\Omega$ for $I=+1$ and $h=\cot(i/2)\cos\Omega$ for $I=-1$ (similarly for $k$).
+$L$ is the \emph{true longitude}.  The five elements $(p,f,g,h,k)$ are stored in the struct
+\cd{EQ} with the additional logical field \fld{retrograde} ($I=-1$ if true); $L$ is always passed separately.
+The prograde representation is singular for $i=\pi$, the retrograde one for $i=0$; the flag
+selects the representation and must travel with the elements.  It is set by
+\mth{from_Keplerian_to_Equinoctial} (retrograde iff $|i|>\pi/2$, $i$ reduced to $(-\pi,\pi]$) and by
+\mth{point_and_velocity_to_Equinoctial_and_Keplerian} (retrograde iff the $z$ component of the angular momentum is
+negative).  The inverse map is
+\begin{equation}
+\begin{gathered}
+  e=\sqrt{f^2+g^2},\quad a=\frac{p}{1-e^2},\quad
+  \Omega=\atan(k,h),\quad \omega=\atan(g,f)-I\,\Omega,\\
+  i=\begin{cases}2\arctan\sqrt{h^2+k^2}& I=+1,\\ \pi-2\arctan\sqrt{h^2+k^2}& I=-1.\end{cases}
+\end{gathered}
+\end{equation}
+With $w=1+f\cos L+g\sin L$, $s^2=1+h^2+k^2$ and the unit vectors of the equinoctial frame (components in
+the inertial frame)
+\begin{equation}\label{eq:eqframe}
+  \hatv f=\frac1{s^2}\begin{pmatrix}1+h^2-k^2\\ 2hk\\ -2Ik\end{pmatrix},\quad
+  \hatv g=\frac1{s^2}\begin{pmatrix}2Ihk\\ I(1-h^2+k^2)\\ 2h\end{pmatrix},\quad
+  \hatv w=\frac1{s^2}\begin{pmatrix}2k\\ -2h\\ I(1-h^2-k^2)\end{pmatrix}
+\end{equation}
+($\hatv w$ is the direction of the angular momentum, $\hatv f\times\hatv g=\hatv w$), the state is
+\begin{equation}\label{eq:eqstate}
+  \bm r=\frac pw\big(\cos L\,\hatv f+\sin L\,\hatv g\big),\qquad
+  \bm v=\sqrt{\frac\mu p}\Big(-(g+\sin L)\,\hatv f+(f+\cos L)\,\hatv g\Big),
+\end{equation}
+so that $r=p/w$ and $|\bm v|=\sqrt{\mu(1+f^2+g^2+2f\cos L+2g\sin L)/p}$.  The mean longitude is
+$\lambda=M+\varpi$ with $\varpi=\atan(g,f)=\omega+I\Omega$.
 
-An astronomical unit (abbreviated as \textbf{AU}, \textbf{au}) is a unit of length equal to about 149,597,871 kilometres (92,955,807 miles) or approximately the mean EarthSun distance.
+\subsection{Quaternionic elements and gauge freedom}\label{sec:quat}
+The quaternionic elements $(p,f,g,q_0,q_1,q_2,q_3,\theta)$ (Deprit~\cite{deprit1976}, Pelaez
+et al.~\cite{pelaez2007}) describe the orbit plane by a unit quaternion
+$\bm q=[q_0,q_1,q_2,q_3]$ (scalar part first) and the motion in the plane by the planar equinoctial
+elements.  The quaternion defines an \emph{ideal frame} $\{\hatv x_I,\hatv y_I,\hatv h\}$ whose third axis is the
+direction of the angular momentum and whose components are mapped to the inertial ones by the rotation
+matrix $\bm R(\bm q)$ (columns = axes of the ideal frame in the inertial frame; \mth{quaternion_to_rotation}).
+In the ideal frame $f=e_{x_I}$, $g=e_{y_I}$ are the components of the eccentricity vector and $\theta$
+is the true longitude measured from $\hatv x_I$:
+\begin{equation}
+  \bm r=\frac pw\,\bm R\,[\cos\theta,\sin\theta,0]^T,\qquad
+  \bm v=\sqrt{\tfrac\mu p}\,\bm R\,[-(\sin\theta+g),\cos\theta+f,0]^T,\qquad w=1+f\cos\theta+g\sin\theta .
+\end{equation}
+The representation has a \textbf{gauge freedom}: a rotation of the ideal frame about $\hatv h$ changes
+$(f,g,\theta,\bm q)$ but not the orbit; the frame used by \mth{point_and_velocity_to_quaternionic} is the one obtained by the
+shortest rotation of the inertial $z$-axis onto $\hatv w$, \mth{equinoctial_to_quaternionic} uses the
+equinoctial frame ($\bm q=[1,h,k,0]/s$ if prograde, $[h,1,0,k]/s$ if retrograde, $\theta=L$) and the equations
+of motion (\cref{sec:dynamics}) propagate a \emph{twist-free} ideal frame, rotating about the instantaneous radial
+direction only.  The elements are non-singular for any inclination (retrograde and equatorial orbits
+included) and for $e<1$.  Going back, the twist $\psi=\atan(\hatv x_I\cdot\hatv g,\hatv x_I\cdot\hatv f)$ between
+the ideal frame and the equinoctial frame is removed:
+\begin{equation}
+  f_{EQ}=f\cos\psi-g\sin\psi,\quad g_{EQ}=f\sin\psi+g\cos\psi,\quad L=\theta+\psi
+\end{equation}
+(\mth{quaternionic_to_equinoctial}).  The norm $\norm{\bm q}=1$ is an invariant of the motion; $\bm q$ and $-\bm q$
+are the same rotation.
 
-Il wrapper Matlab della libreria {\tt \textbf{\textbf{ASTRO}}} prevede un'unica chiamata in cui il primo argomento e' una stringa che specifica il metodo della libreria C++ da usare:
-\\
-\\
-\\
-I metodi resi disponibili dalla libreria \textbf{\textbf{ASTRO}} sono i seguenti: 
-\\
-\\
-{\tt \class{ASTRO}(\method{'load'}, 'filename.txt')}\\
-Carica il file dati degli asteroidi definiti con i parametri orbitali dal file {\tt 'filename.txt'}. Il file da caricare non è più la versione ``new'', ma quella originale.
-\\
-\HRule
-\\
-{\tt astName = \class{ASTRO}(\method{'getname'}, astNum)}\\
-\\Restituisce il nome {\tt astName} dell'asteroide {\tt astNum}.
-\\
-\HRule
-\\
-{\tt year = \class{ASTRO}(\method{'period'}, astNum)}\\
-\\Restituisce la durata dell'anno in giorni {\tt year} per l'asteroide {\tt astNum}.
-\\
-\HRule
-\\
-{\tt L = \class{ASTRO}(\method{'angle'}, astNum,t)}\\
-\\Restituisce l'angolo {\tt L} in coordinate equinoziali dell'asteroide {\tt astNum} al tempo {\tt t} espresso in giorni. In questo caso, {\tt t} è un singolo istante e non un vettore di tempi.
-\\
-\HRule
-\\
-{\tt [e, a, i, Omega, omega] = \class{ASTRO}(\method{'orbitalclassic'}, astNum)}\\
-\\Estrae i parametri orbitali classici (Kepleriani) dato il numero {\tt astNum} dell'asteroide. Si suppone di aver caricato nella memoria della libreria \textbf{\textbf{ASTRO}} i dati degli asteroidi.
-\\
-\HRule
-\\
-{\tt [p, f, g, h, k ] = \class{ASTRO}(\method{'orbitalequinoctial'}, astNum)}\\
-\\Fornisce i parametri orbitali in coordinate equinoziali dell'asteroide numero {\tt astNum}. Si suppone di aver caricato nella memoria della libreria \textbf{\textbf{ASTRO}} i dati degli asteroidi.
-\\
-\HRule
-\\
-{\tt l  = \\
-\indent{\class{ASTRO}(\method{'invariantl'}, p, f, g, h, k)}}\\
-\\Fornisce il vettore di parametri invarianti {\tt l} per l'identificazione dei cluster.
-\\
-\HRule
-\\
-{\tt a  = \\
-\indent{\class{ASTRO}(\method{'invarianta'}, p, f, g, h, k)}}\\
-\\Fornisce il vettore di parametri invarianti {\tt a} per l'identificazione dei cluster.
-\\
-\HRule
-\\
-{\tt en  = \\
-\indent{\class{ASTRO}(\method{'orbitenergy'}, p, f, g, h, k)}}\\
-\\Fornisce l'energia associata ad un'orbita, dati i suoi parametri orbitali equinoziali.
-\\
-\HRule
-\\
-{\tt [p, f, g, h, k, L ]  = \\
-\indent{\class{ASTRO}(\method{'classictoequinoctial'}, e, a, i, Omega, omega, nu)}}\\
-\\Converte nelle coordinate equinoziali le coordinate classiche.
-\\
-\HRule
-\\
-{\tt [e, a, i, Omega, omega, nu]  = \\
-\indent{\class{ASTRO}(\method{'equinoctialtoclassic'}, p, f, g, h, k, L)}}\\
-\\Converte nelle coordinate classiche le coordinate equinoziali.
-\\
-\HRule
-\\
-{\tt [p, f, g, h, k, L ]  = \\
-\indent{\class{ASTRO}(\method{'cartesiantoequinoctial'}, x, y, z, vx, vy, vz)}}\\
-\\Converte nelle coordinate equinoziali le coordinate cartesiane.
-\\
-\HRule
-\\
-{\tt [x, y, z, vx, vy, vz]  = \\
-\indent{\class{ASTRO}(\method{'equinoctialtocartesian'}, p, f, g, h, k, L)}}\\
-\\Converte nelle coordinate cartesiane le coordinate equinoziali.
-\\
-\HRule
-\\
-{\tt [x, y, z] = \class{ASTRO}(\method{'position'}, astNum, timeSpan)}\\
-\\Fornisce la posizione in coordinate cartesiane dell'asteroide numero {\tt astNum} per l'intervallo di tempo {\tt timeSpan} definito in numero di giorni. Vengono restituiti tre vettori.
-\\
-\HRule
-\\
-{\tt [vx, vy, vz] = \class{ASTRO}(\method{'velocity'}, astNum, timeSpan)}\\
-\\Fornisce la velocità in coordinate cartesiane dell'asteroide numero {\tt astNum} per l'intervallo di tempo {\tt timeSpan} definito in numero di giorni. Vengono restituiti tre vettori.
-\\
-\HRule
-\\
-{\tt [x, y, z, vx, vy, vz] = \class{ASTRO}(\method{'pos+vel'}, astNum, timeSpan)}\\
-\\Fornisce in un'unica chiamata la posizione e la velocità in coordinate cartesiane dell'asteroide numero {\tt astNum} per l'intervallo di tempo {\tt timeSpan} definito in numero di giorni. Vengono restituiti sei vettori.
-\\
-\HRule
-\\
-{\tt [ax, ay, az] = \class{ASTRO}(\method{'acceleration'}, astNum, timeSpan)}\\
-\\Fornisce l'accelerazione in coordinate cartesiane dell'asteroide numero {\tt astNum} per l'intervallo di tempo {\tt timeSpan} definito in numero di giorni. Vengono restituiti tre vettori.
-\\
-\HRule
-\\
-{\tt [jx, jy, jz] = \class{ASTRO}(\method{'jerk'}, astNum, timeSpan)}\\
-\\Fornisce il jerk in coordinate cartesiane dell'asteroide numero {\tt astNum} per l'intervallo di tempo {\tt timeSpan} definito in numero di giorni. Vengono restituiti tre vettori.
-\\
-\HRule
-\\
-{\tt [e, a, i, Omega, omega, nu] = \\
-\indent{\class{ASTRO}(\method{'evalclassic'}, x, y, z, vx, vy, vz)}}\\
-\\Converte in coordinate classiche le coordinate cartesiane.
-\\
-\HRule
-\\
-{\tt [p, f, g, h, k, L] = \class{ASTRO}(\method{'evalequinoctial'}, x, y, z, vx, vy, vz)}\\
-\\Converte in coordinate equinoziali le coordinate cartesiane.
-\\
-\HRule
-\\
-{\tt [Drx, Dry, Drz, Dtx, Dty, Dtz, Dnx, Dny, Dnz ] =\\
-\indent{ \class{ASTRO}(\method{'evalfrenet'},x, y, z, vx, vy, vz)}}\\
-\\Converte in in coordinate cartesiane i versori $r,t,n$ della terna di Frenet solidale alla sonda.
-\\
-\HRule
-\\
-{\tt [x, y, z, vx, vy, vz, mass] = \\
-\indent{\class{ASTRO}(\method{'integratecartesian'},x0, y0, z0, vx0, vy0, vz0, mass0, timeSpan, Tr, Tt, Tn)}}\\
-\\Calcola in coordinate cartesiane posizione, velocità e massa della sonda per l'intervallo di tempo {\tt timeSpan} a partire dalle condizioni iniziali di posizione e velocità e data la storia dei controlli.
-\\
-\HRule
-\\
-{\tt [p, f, g, h, k, L, mass] = \\
-\indent{\class{ASTRO}(\method{'integrateequinoctial'}, p0, f0, g0, h0, k0, L0, mass0, timeSpan, Tr, Tt, Tn)}}\\
-\\Calcola in coordinate equinoziali posizione, velocità e massa della sonda per l'intervallo di tempo {\tt timeSpan} a partire dalle condizioni iniziali di posizione e velocità in coordinate equinoziali e data la storia dei controlli.
-\\
-\HRule
-\\
-{\tt RES = {\class{ASTRO}(\method{'trajectory'}, N, tStep, P0, P1, $\alpha$, $\lambda$)}}\\
-\\Calcola in coordinate equinoziali la traiettoria della sonda, il tempo t ed i controlli necessari a percorrerla. Gli ingressi sono il numero di punti {\tt N} in cui la si vuole discretizzare, il passo temporale {\tt tStep}, i vettori posizione iniziale e finale {\tt P0} e {\tt P1} di dimensione 6 in coordinate equinoziali, e due vettori di fattori di forma da 5 elementi, $\alpha [0:1]$ e $\lambda [-10:10]$. Questa funzione dovrebbe essere utilizzata soltanto dalle funzioni interne della libreria, senza necessità per l'utente di chiamarla manualmente.
-\\
-\HRule
-\\
-{\tt RES = {\class{ASTRO}(\method{'trajectory1'}, N, tStep, P0, P1, $\alpha$, $\lambda$)}}\\
-\\Simile alla precedente, calcola la traiettoria minimizzando il thrust, ma il tempo finale potrebbe non coincidere con quello dell'asteroide.
-\\
-\HRule\\
-{\tt structRendezvous = \\
-\indent{\class{ASTRO}(\method{'rendezvous'}, targetAst, ti, tf, n,}\\
-\indent \indent \indent{p0, f0, g0, h0, k0, L0, mass0)}}\\
-Restituisce una struttura di risultati {\tt structRendezvous} relativi alla manovra completa di rendezvous. La manovra viene calcolata sulla base delle coordinate equinoziali di parternza, espresse nel vettore {\tt [p0, f0, g0, h0, k0, L0, mass0]}, l'asteroide obiettivo per il rendezvous {\tt targetAst}, l'istante iniziale, l'istante finale stimato, la massa iniziale ed il numero {\tt n} di punti su cui calcolare la manovra ottima.\\
-\\
-\HRule
-\\
-{\tt structFlyby = \\
-\indent{\class{ASTRO}(\method{'flyby'}, targetAst, ti, tf, n,}\\
-\indent \indent \indent{p0, f0, g0, h0, k0, L0, mass0)}}\\
-\\Restituisce una struttura di risultati {\tt structFlyby} relativi alla manovra completa di flyby. La manovra viene calcolata sulla base delle coordinate equinoziali di partenza, espresse nel vettore {\tt [p0, f0, g0, h0, k0, L0, mass0]}, l'asteroide obiettivo per il flyby {\tt targetAst}, l'istante iniziale, l'istante finale stimato, la massa iniziale ed il numero {\tt n} di punti su cui calcolare la manovra ottima. La differenza con il precedente è solo nelle condizioni finali richieste, che caratterizzano le due manovre.\\
-\\
-\HRule
-\\
-{\tt structGuess = \\
-\indent{\class{ASTRO}(\method{'guess'}, P0, targetAst)}}\\
-\\Restituisce una struttura di risultati {\tt structGuess} relativi ad una manovra di primo tentativo che può essere usata dal solutore come soluzione iniziale, sulla base del vettore posizione iniziale in coordinate equinoziali e dell'asteroide a raggiungere.\\
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.72\textwidth]{coordinates_white_quaternion}
+\caption{Illustration of the rotation described by a unit quaternion
+$\bm q=[\cos\frac\vartheta2,\ \hatv e\sin\frac\vartheta2]$ between the inertial frame and a body frame
+(here $\vartheta$ is the rotation angle, not the true longitude).}\label{fig:quat}
+\end{figure}
 
+\subsection{RTN frame: rows are unit vectors}\label{sec:rtn}
+The radial--transversal--normal frame of a state $(\bm r,\bm v)$ is
+\begin{equation}
+  \hatv r=\frac{\bm r}{|\bm r|},\qquad \hatv n=\frac{\bm r\times\bm v}{|\bm r\times\bm v|},\qquad
+  \hatv t=\hatv n\times\hatv r .
+\end{equation}
+Perturbing accelerations and thrusts are given by their components $\bm T_{rtn}=(T_r,T_t,T_n)$ in this frame.
+\textbf{Rotation matrices of frames have the unit vectors as rows}:
+\begin{equation}
+  \bm M=\begin{pmatrix}\hatv r^T\\ \hatv t^T\\ \hatv n^T\end{pmatrix},\qquad
+  \bm T_{rtn}=\bm M\,\bm T_{xyz},\qquad \bm T_{xyz}=\bm M^T\bm T_{rtn},
+\end{equation}
+so that \cd{M*v} gives the components in the frame of the inertial vector \cd{v}; this holds for
+\mth{local_frame}, \mth{local_frame_by_L}, \mth{equinoctial_to_RTN_matrix}
+and, with rows $(\hatv f,\hatv g,\hatv w)$, for \mth{ellipse_frame}.
 
+\subsection{Gradients and Jacobians}\label{sec:grad}
+Gradients and Jacobians of \cls{Astro} are the derivatives with respect to the six elements
+$(p,f,g,h,k,L_0)$ of the orbit at the epoch $t_0$ ($L_0$ the true longitude at $t_0$), keeping
+$\mu$, $t_0$ and the retrograde flag fixed.  A gradient is a $6\times N$ matrix (one column per time),
+a Jacobian is $3\times 6$ with column $j$ the derivative with respect to the $j$-th element.
 
+% ======================================================================
+\section{Class \texorpdfstring{\cls{Astro}}{Astro}: one orbit}\label{sec:astro}
 
+\cls{Astro} is a \emph{handle} class that wraps the C++ object \cd{AstroLib::Astro}: the orbit of a
+planet, an asteroid or a spacecraft around an attractor of gravitational parameter $\mu$, elliptic or
+hyperbolic.  It stores the modified equinoctial elements (with the retrograde flag), the Keplerian
+elements, the epoch $t_0$ and the position on the orbit at the epoch ($M_0$, $\theta_0$, $L_0$).  The motion is
+\begin{equation}
+  M(t)=M_0+n\,(t-t_0),\quad n=\sqrt{\mu}\,|a|^{-3/2},\qquad L(t)=\theta(t)+\omega+I\Omega .
+\end{equation}
+Because it is a handle, assignment copies the reference; use \mth{copy} for an independent object.
+Times (and $\mu$) are in any consistent units, angles in radians.  In the signatures below \cd{A} is an \cls{Astro}
+object, \cd{t} and \cd{L} are arrays of $N$ times or true longitudes, and the results have the shape of the
+argument (vectors are $3\times N$) unless stated otherwise.
 
+\subsection{Construction and life cycle}
+\api{A = Astro()}{Empty object, named \cd{'noname'}; call a setup method before use.}
+\api{A = Astro( name )}{Empty object with the given name (character vector).}
+\api{A = Astro( S )}{Object defined by the struct \cd{S}, see \cref{sec:astro-setup} (\mth{setup}).}
+\api{delete( A )}{Destroys the underlying C++ object (called automatically when the handle is cleared).}
+\api{B = A.copy()}{Independent copy of the orbit object.}
+\api{h = A.obj_handle()}{Handle of the C++ object, a $2\times1$ \cd{uint64}; used by the other MEX files
+(\mth{minimum_DeltaV_trips}, \mth{D_SH_similarity}, \dots).}
+\api{res = A.name()}{Name of the body.}
 
-\section{Altre funzioni Matlab}
-Nella cartella di lavoro sono presenti anche alcune altre funzioni Matlab, utili per operazioni accessorie, post-processing e visualizzazione dei risultati. In particolare si trovano:\\
+\subsection{Setup}\label{sec:astro-setup}
+\api{A.setup_Keplerian( name, t0, a, e, Omega, omega, i, M0, muS )}{Orbit from the Keplerian elements:
+\cd{t0} epoch; \cd{a} semi-major axis (negative for hyperbolic orbits); \cd{e}; \cd{Omega} longitude of the
+ascending node, \cd{omega} argument of the periapsis, \cd{i} inclination (all in rad; \textbf{note the order:
+$\Omega$ before $\omega$, then $i$}); \cd{M0} mean anomaly at \cd{t0} [rad]; \cd{muS} gravitational parameter
+(e.g.\ \cd{AstroUnits.muSun_UA3DAY2} with times in days).}
+\api{A.setup_Keplerian( S )}{Same, from a struct \cd{S} with the fields \fld{name} (optional), \fld{t0}, \fld{a},
+\fld{e}, \fld{Omega}, \fld{omega}, \fld{i}, \fld{M0}, \fld{muS}.}
+\api{A.setup_Equinoctial( name, t0, p, f, g, h, k, retrograde, L0, muS )}{Orbit from the modified equinoctial elements
+of \cref{sec:equinoctial}; \cd{retrograde} is the logical flag of the representation, \cd{L0} the true longitude at
+\cd{t0} [rad].}
+\api{A.setup_Equinoctial( S )}{Same, from a struct with the fields \fld{name} (optional), \fld{t0}, \fld{p}, \fld{f}, \fld{g},
+\fld{h}, \fld{k}, \fld{retrograde} (default \cd{false}), \fld{L} or \fld{L0}, \fld{muS}.}
+\api{A.setup( S )}{Orbit from a struct: read as \mth{setup_Keplerian} if \cd{S} has the field \fld{i}, as
+\mth{setup_Equinoctial} otherwise.}
+\apii{A.setup_using_point_and_velocity( P, V, muS, t0 )}{A.setup_using_point_and_velocity( name, P, V, muS, t0 )}{Orbit through the
+state \cd{P}, \cd{V} (3-vectors in the inertial frame) at time \cd{t0}; circular and equatorial orbits are handled without singularities.}
+\api{A.setup_PV( name, P, V, t0, muS )}{Same as \mth{setup_using_point_and_velocity} with the order of the arguments
+\cd{name,P,V,t0,muS}; kept for compatibility with the previous versions of the toolbox.}
+\api{A.make_retrograde()}{Switches to the retrograde equinoctial representation; the orbit does not change, only
+the elements $h,k$ do.}
+\api{A.make_not_retrograde()}{Switches to the normal (prograde) representation.}
 
-{\tt [Tr, Tt, Tn, x, y, z, vx, vy, vz, mass] = \\
-\indent {\class{ASTROOpenLoopManoeuvre}(x0, y0, z0, vx0, vy0, vz0, mass0, Tri, Tti, Tni, Trf, Ttf, Tnf, t0, ti, tm, tf, steps)}}\\
-\\Calcola la traiettoria della sonda generata da una data storia di controlli, costituita da tre fasi: spinta costante, rilascio e spinta costante. Gli ingressi sono: posizione e velocità cartesiane iniziali, massa iniziale, componenti di spinta nella terna di Frenet nella prima e nell'ultima fase, istante iniziale, durata temporale delle tre fasi e numero di passi in cui si vuole suddividere la traiettoria. La funzione restituisce quindi i vettori con la storia di controlli, posizione, velocità e massa della sonda.\\
-\\
-\HRule
-\\
-{\tt y = {\class{asteroidYear}(a)}\\
-\\Calcola la durata dell'anno di un dato asteroide, data la lunghezza del suo semiasse maggiore {\tt a}.\\
-\\
-\HRule
-\\
-{\tt d = {\class{ASTRODistance}(ast1,ast2,timeSpan)}\\
-\\restituisce la storia delle distanze {\tt d} tra gli asteroidi {\tt ast1} e {\tt ast2} nell'arco di tempo {\tt timeSpan}.\\
-\\
-\HRule
-\\
-{\tt \class{ASTROPlotAsteroidXYZ}(astNum, viewPoint, ti, tf)}\\
-\\Disegna l'orbita annuale dell'asteroide {\tt astNum}, dal punto di vista specificato in {\tt viewPoint} (2 per una vista 2D dall'altro, 3 per la vista standard 3D, oppure un vettore {\tt [azimuth,elevation]} per una vista personalizzata). Se vengono forniti come ingressi opzionali anche due estremi temporali {\tt ti} e {\tt tf}, all'orbita annuale sovrappone la traiettoria percorsa nell'intervallo temporale specificato.\\
-\\
-\HRule
-\\
-{\tt \class{ASTROPlotRocketXYZ}(x, y, z, vx, vy, vz, Tr, Tt, Tn, timeStep, scale, viewPoint)}\\
-\\Disegna la traiettoria percorsa dalla sonda fornita in ingresso. Disegna inoltre una freccia ogni {\tt timeStep} punti, che rappresenta modulo e direzione della spinta in quell'istante. La dimensione delle frecce è scalabile modificando l'ingresso {\tt scale}, e la figura viene visualizzata secondo quanto impostato in {\tt viewPoint}, come nel caso precedente.\\
-\\
-\HRule
-\\
-{\tt [Iin, Dist, IDmin, Dmin] = \class{closeAst}(ast0, day, dist0, period, plt)}\\
-\\Trova i satelliti vicini all'asteroide dato {\tt ast0} per un specifico giorno {\tt day}. I satelliti sono cercati all'interno di una distanza {\tt dist0}. Quando il parametro {\tt plt} è uguale viene generato il grafico 3D della traiettoria per il periodo {\tt period}. La funzione restituisce {\tt Iin} il vettore degli indici degli asteroidi trovati, {\tt Dist} il vettpore delle distanze da {\tt ast0} e l'indice dell'asteroide {\tt IDmin} più vicino e la {\tt Dmin} e la sua distanza dall'asteoide {\tt ast0}.
-\\
-\HRule
-\\
-{\tt [Iin, Dist, IDmin, Dmin] = \class{ASTROPlotManoeuvre}(ast0,ast1,Manoeuvre, Tbegin, type)}\\
-\\Se {\tt type} uguale a 'trajectory' grafica la traiettoria dei due satelliti e quella della sonda.
-Se {\tt type} uguale a 'other' grafica i parametri della manovra: controlli, massa e velocità.
-\\
-\HRule
-\\
-{\tt [T, V0, V1, DIST, PP] = \class{ASTROTimeEstimation}(ast0,ast1,Tbegin,A)\\
-\\Restituisce il tempo stimato {\tt T} per il volo da {\tt ast0} ad {\tt ast1}, che inizia a {\tt Tbegin} e con accelerazione media {\tt A}. Restituisce inoltre i moduli delle velocità iniziali e finali, la distanza percorsa e la traiettoria {\tt PP} in coordinate cartesiane.
+\subsection{Elements and orbital quantities}
+\api{EQ = A.get_EQ()}{Equinoctial elements, struct with the fields \fld{p}, \fld{f}, \fld{g}, \fld{h}, \fld{k}, \fld{retrograde}.}
+\api{K = A.get_K()}{Keplerian elements, struct with the fields \fld{a}, \fld{e}, \fld{i}, \fld{Omega}, \fld{omega}.}
+\api{[e,a,i,Omega,omega] = A.get_Keplerian_orbital()}{Keplerian elements as five values (\textbf{order of the C++
+function: $e,a,i,\Omega,\omega$}).}
+\api{[p,f,g,h,k] = A.get_Equinoctial_orbital()}{Equinoctial elements as five values.}
 
+\begin{longtable}{@{}ND@{}}
+\toprule call & returns\\ \midrule\endhead
+\bottomrule\endfoot
+\tn{res = A.p_orbital()} & semi-latus rectum $p=a(1-e^2)$\\
+\tn{res = A.f_orbital()} & $f=e\cos(\omega+I\Omega)$\\
+\tn{res = A.g_orbital()} & $g=e\sin(\omega+I\Omega)$\\
+\tn{res = A.h_orbital()} & $h=\tan^I(i/2)\cos\Omega$\\
+\tn{res = A.k_orbital()} & $k=\tan^I(i/2)\sin\Omega$\\
+\tn{res = A.retrograde()} & true if the equinoctial representation is the retrograde one\\
+\tn{res = A.a_orbital()} & semi-major axis (negative for hyperbolic orbits)\\
+\tn{res = A.e_orbital()} & eccentricity\\
+\tn{res = A.i_orbital()} & inclination [rad]\\
+\tn{res = A.Omega_orbital()} & longitude of the ascending node [rad]\\
+\tn{res = A.omega_orbital()} & argument of the periapsis [rad]\\
+\tn{res = A.t0_orbital()} & epoch $t_0$\\
+\tn{res = A.M0_orbital()},\ \tn{A.M0()} & mean anomaly at the epoch [rad]\\
+\tn{res = A.L0_orbital()} & true longitude at the epoch [rad]\\
+\tn{res = A.theta0_orbital()},\ \tn{A.theta0()} & true anomaly at the epoch [rad]\\
+\tn{res = A.get_muS()},\ \tn{A.muS()} & gravitational parameter of the attractor\\
+\tn{res = A.period()} & period $2\pi/n$, with $n=\sqrt\mu|a|^{-3/2}$ the mean motion\\
+\tn{res = A.apoapsis()} & apoapsis distance $a(1+e)$\\
+\tn{res = A.periapsis()} & periapsis distance $a(1-e)$\\
+\tn{res = A.orbit_energy()} & specific orbital energy $-\mu/(2a)$\\
+\tn{res = A.latitude_of_periapsis()} & longitude of the periapsis $\omega+\Omega$ reduced to $[0,2\pi]$ [rad]\\
+\tn{res = A.latitude_of_apoapsis()} & longitude of the apoapsis $\omega+\Omega+\pi$ reduced to $[0,2\pi]$ [rad]\\
+\tn{res = A.E0_angle()} & eccentric anomaly $E$ at the epoch [rad] (elliptic orbits)\\
+\tn{res = A.H0_angle()} & hyperbolic anomaly $H$ at the epoch [rad] (hyperbolic orbits)\\
+\end{longtable}
 
+\subsection{Anomalies, longitude and time}
+\api{res = A.mean_anomaly( t )}{Mean anomaly $M(t)=M_0+n(t-t_0)$ [rad], not reduced to $[0,2\pi)$.}
+\api{res = A.true_anomaly( t )}{True anomaly $\theta(t)$ [rad], computed from the eccentric (or hyperbolic) anomaly.}
+\apii{res = A.L_orbital( t )}{res = A.L_orbital( t0, dt )}{True longitude $L(t)=\theta(t)+\omega+I\Omega$ [rad].  With one
+argument it is periodic in \cd{t} for elliptic orbits.  With two arguments it is the true longitude at \cd{t0+dt} with the
+revolutions counted from \cd{t0}, continuous in \cd{dt} (\textbf{here \cd{t0} is not the epoch of the orbit}).}
+\api{res = A.L_orbital_D( t )}{First time derivative $\dot L$ of the true longitude [rad/time].}
+\api{res = A.L_orbital_DD( t )}{Second time derivative $\ddot L$ of the true longitude.}
+\api{res = A.number_of_revolution( t )}{Number of complete revolutions $\lfloor M(t)/2\pi\rfloor$ (can be negative).}
+\api{res = A.time_from_L_angle( t, L )}{Time at which the true longitude equals \cd{L}; the result belongs to
+$[t,t+\text{period}]$, elliptic orbits only; \cd{t} is the base time (lower bound), \cd{L} any multiple of $2\pi$ is accepted.}
+\api{L = A.L_from_true_anomaly( nu )}{True longitude corresponding to the true anomaly \cd{nu} [rad].}
+\api{res = A.E_angle( t )}{Eccentric anomaly $E(t)\in[0,2\pi]$ solving $E-e\sin E=M(t)$ (elliptic orbits).}
+\api{res = A.H_angle( t )}{Hyperbolic anomaly $H(t)$ solving $e\sinh H-H=M(t)$ (hyperbolic orbits).}
+\api{res = A.mean_anomaly_to_E( M, nderiv )}{Eccentric anomaly and its time derivatives for the mean anomalies \cd{M} ($N$ values, rad);
+\cd{nderiv} $\in\{0,\dots,3\}$ is the highest derivative order; \cd{res} is $(\text{nderiv}+1)\times N$, row 1 the
+anomaly, row $k+1$ its $k$-th time derivative along $E-e\sin E=M_0+n(t-t_0)$.}
+\api{res = A.mean_anomaly_to_H( M, nderiv )}{Same for the hyperbolic anomaly $H$, along $e\sinh H-H=M_0+n(t-t_0)$.}
+\api{res = A.eval_E( t, nderiv )}{Eccentric (elliptic) or hyperbolic ($e>1$) anomaly at the times \cd{t} and its time
+derivatives, \cd{res} is $(\text{nderiv}+1)\times N$.}
+\api{res = A.eval_L( t, nderiv )}{True longitude at the times \cd{t} and its time derivatives, $(\text{nderiv}+1)\times N$.}
+\api{res = A.radius( t )}{Distance from the attractor $r(t)$.}
+\api{res = A.radius_by_L( L )}{Distance $r=p/(1+f\cos L+g\sin L)$ at the true longitude \cd{L}.}
+\api{res = A.radius_by_L_D( L )}{First derivative $\dd r/\dd L$.}
+\api{res = A.radius_by_L_DD( L )}{Second derivative $\dd^2 r/\dd L^2$.}
+\api{res = A.absolute_velocity( t )}{Speed $|\bm v|$ at time \cd{t}.}
+\api{res = A.absolute_velocity_by_angle( L )}{Speed $|\bm v|$ at the true longitude \cd{L}.}
 
-\end{document}             
+\subsection{Cartesian state}
+Components are in the inertial frame of the elements.  The motion is the unperturbed Keplerian one.
+\apii{P = A.position( t )}{[x,y,z] = A.position( t )}{Position; \cd{P} is $3\times N$, the second form returns the three rows.}
+\apii{V = A.velocity( t )}{[vx,vy,vz] = A.velocity( t )}{Velocity at time \cd{t}.}
+\apii{Acc = A.acceleration( t )}{[ax,ay,az] = A.acceleration( t )}{Acceleration, i.e.\ the time derivative of the velocity.}
+\apii{J = A.jerk( t )}{[jx,jy,jz] = A.jerk( t )}{Jerk, i.e.\ the second time derivative of the velocity.}
+\apii{P = A.position_by_L( L )}{[x,y,z] = A.position_by_L( L )}{Position at the true longitude \cd{L} (array of $N$ values).}
+\apii{V = A.velocity_by_L( L )}{[vx,vy,vz] = A.velocity_by_L( L )}{Velocity at the true longitude \cd{L}.}
+\api{[P,V] = A.position_and_velocity( t )}{Position and velocity ($3\times N$) solving the Kepler equation once.}
+\api{[P,V] = A.get_PV( t )}{Same as \mth{position_and_velocity}.}
+
+Single components (arrays of the shape of \cd{t}):
+\begin{longtable}{@{}ND@{}}
+\toprule call & returns\\ \midrule\endhead
+\bottomrule\endfoot
+\tn{res = A.x_position( t )} & $x$ component of the position\\
+\tn{res = A.y_position( t )} & $y$ component of the position\\
+\tn{res = A.z_position( t )} & $z$ component of the position\\
+\tn{res = A.x_velocity( t )} & $x$ component of the velocity\\
+\tn{res = A.y_velocity( t )} & $y$ component of the velocity\\
+\tn{res = A.z_velocity( t )} & $z$ component of the velocity\\
+\tn{res = A.x_acceleration( t )} & $x$ component of the acceleration\\
+\tn{res = A.y_acceleration( t )} & $y$ component of the acceleration\\
+\tn{res = A.z_acceleration( t )} & $z$ component of the acceleration\\
+\tn{res = A.x_jerk( t )} & $x$ component of the jerk\\
+\tn{res = A.y_jerk( t )} & $y$ component of the jerk\\
+\tn{res = A.z_jerk( t )} & $z$ component of the jerk\\
+\end{longtable}
+
+\subsection{Frames}
+\api{N = A.normal()}{Unit normal to the orbital plane ($3\times1$), i.e.\ $\hatv w$.}
+\api{M = A.ellipse_frame()}{$3\times3$ rotation matrix whose \textbf{rows} are the unit vectors $(\hatv f,\hatv g,\hatv w)$ of the
+equinoctial frame of the orbit in the inertial frame (\cref{eq:eqframe}); a point at true longitude $L$ is
+$r(\cos L\,\hatv f+\sin L\,\hatv g)$ and \cd{M*v} gives the components of \cd{v} in the frame.}
+\api{M = A.local_frame_by_L( L )}{Frame attached to the body at the true longitude \cd{L}; \cd{M} is $3\times3$
+($3\times3\times N$ for $N>1$), its \textbf{rows} are the radial, transversal and normal unit vectors in the inertial frame
+(\cref{sec:rtn}): \cd{M*v} gives the RTN components of the inertial vector \cd{v}.}
+\api{M = A.local_frame( t )}{Same at the times \cd{t}.}
+
+\subsection{Gradients and Jacobians}\label{sec:astro-grad}
+All derivatives are with respect to $(p,f,g,h,k,L_0)$, see \cref{sec:grad}.
+\begin{longtable}{@{}ND@{}}
+\toprule call & returns\\ \midrule\endhead
+\bottomrule\endfoot
+\tn{G = A.theta0_EQ_gradient()} & $6\times1$ gradient of the true anomaly $\theta_0$ at the epoch\\
+\tn{G = A.M0_EQ_gradient()} & gradient of the mean anomaly $M_0$ at the epoch\\
+\tn{G = A.E0_EQ_gradient()} & gradient of the eccentric anomaly $E_0$ at the epoch\\
+\tn{G = A.H0_EQ_gradient()} & gradient of the hyperbolic anomaly $H_0$ at the epoch\\
+\tn{[val,G] = A.E_EQ_gradient( t )} & value (shape of \cd{t}) and $6\times N$ gradient of $E(t)$\\
+\tn{[val,G] = A.H_EQ_gradient( t )} & value and $6\times N$ gradient of $H(t)$\\
+\tn{[val,G] = A.L_orbital_EQ_gradient( t )} & value and $6\times N$ gradient of the true longitude $L(t)$\\
+\tn{G = A.radius_EQ_gradient( t )} & $6\times N$ gradient of the distance $r(t)$\\
+\tn{G = A.absolute_velocity_EQ_gradient( t )} & $6\times N$ gradient of the speed $|\bm v|(t)$\\
+\tn{J = A.position0_EQ_jacobian( L0 )} & $3\times6$ Jacobian of the position at the true longitude \cd{L0} (scalar)\\
+\tn{J = A.velocity0_EQ_jacobian( L0 )} & $3\times6$ Jacobian of the velocity at the true longitude \cd{L0}\\
+\tn{J = A.position_EQ_jacobian( t )} & $3\times6$ Jacobian of the position at time \cd{t} (scalar)\\
+\tn{J = A.velocity_EQ_jacobian( t )} & $3\times6$ Jacobian of the velocity at time \cd{t}\\
+\tn{J = A.position_EQ_jacobian_FD( t )} & same as \mth{position_EQ_jacobian} by finite differences\\
+\tn{J = A.velocity_EQ_jacobian_FD( t )} & same as \mth{velocity_EQ_jacobian} by finite differences\\
+\end{longtable}
+The analytic Jacobians are checked against the finite-difference ones in the test suite.
+
+\subsection{Diagnostics}
+\api{txt = A.info()}{Multi-line text with name, retrograde/normal mode, $t_0$, $n$, $M_0$, $L(t_0)$, $\mu$, period and both sets
+of elements (the angles of the Keplerian set are in degrees).}
+\api{A.print_info()}{Prints \mth{info} on the command window.}
+\api{ok = A.check_for_consistency()}{True if the equinoctial elements and $L_0$ are consistent, see
+\mth{check_EQ_for_consistency}.}
+
+% ======================================================================
+\section{Class \texorpdfstring{\cls{AstroKepler}}{AstroKepler}: anomalies, conversions, frames}\label{sec:kepler}
+
+All methods are static (nothing to instantiate) and wrap the free functions of \cd{Astro/Kepler.hxx}; they are vectorised
+as in \cref{sec:units}.  \cd{EQ} is an equinoctial struct (\fld{p}, \fld{f}, \fld{g}, \fld{h}, \fld{k}, \fld{retrograde}), \cd{K} a Keplerian
+struct (\fld{a}, \fld{e}, \fld{i}, \fld{Omega}, \fld{omega}), \cd{L} the true longitude, \cd{theta} the true anomaly, \cd{muS} the gravitational parameter, \cd{P}, \cd{V} $3\times N$ states.
+\begin{lstlisting}
+K  = AstroKepler.make_keplerian( 1.5, 0.1, 0.2, 0.3, 0.4 );
+EQ = AstroKepler.from_Keplerian_to_Equinoctial( K );
+[P,V] = AstroKepler.equinoctial_to_point_and_velocity( EQ, 1.2, AstroUnits.muSun_UA3DAY2 );
+\end{lstlisting}
+
+\subsection{Builders}
+\api{EQ = AstroKepler.make_equinoctial( p, f, g, h, k [, retrograde] )}{Struct with the fields \fld{p}, \fld{f}, \fld{g}, \fld{h}, \fld{k}, \fld{retrograde}
+(logical, default \cd{false}).}
+\api{K = AstroKepler.make_keplerian( a, e, i, Omega, omega )}{Struct with the Keplerian elements ($a<0$ for hyperbolic orbits; angles in rad).}
+
+\subsection{Anomalies}
+\cd{M}, \cd{E}, \cd{H}, \cd{theta} [rad] and the eccentricity \cd{e} are arrays of the same size or one of them is a scalar.  All have the signature
+\cd{res = AstroKepler.name( x, e )}.
+\begin{longtable}{@{}ND@{}}
+\toprule name (arguments) & conversion\\ \midrule\endhead
+\bottomrule\endfoot
+\tn{mean_anomaly_to_E( M, e )} & solves $E-e\sin E=M$, elliptic; the result is in $[0,2\pi]$ ($M$ is reduced to $[0,2\pi)$)\\
+\tn{mean_anomaly_to_H( M, e )} & solves $e\sinh H-H=M$, hyperbolic; $M$ is not reduced, $H(-M)=-H(M)$\\
+\tn{eccentric_anomaly_to_true_anomaly( E, e )} & $E\to\theta$ for $e\le1$, $H\to\theta$ for $e>1$; the elliptic branch reduces $E$ to $(-2\pi,2\pi]$ (revolutions are not kept)\\
+\tn{E_to_true_anomaly( E, e )} & elliptic branch only, $0\le e<1$ (not checked)\\
+\tn{H_to_true_anomaly( H, e )} & hyperbolic branch only, $e>1$ (not checked)\\
+\tn{true_anomaly_to_mean_anomaly( theta, e )} & $\theta\to M$, elliptic (revolutions not kept) or hyperbolic (error beyond the asymptote)\\
+\tn{true_anomaly_to_eccentric_anomaly( theta, e )} & elliptic, continuous in $\theta$ (keeps the revolutions)\\
+\tn{eccentric_anomaly_to_mean_anomaly( E, e )} & $M=E-e\sin E$\\
+\tn{true_anomaly_to_H( theta, e )} & hyperbolic, valid for $|\theta|<\arccos(-1/e)$\\
+\tn{H_to_mean_anomaly( H, e )} & $M=e\sinh H-H$\\
+\tn{mean_anomaly_to_true_anomaly( M, e )} & elliptic or hyperbolic (solves Kepler's equation)\\
+\end{longtable}
+\api{lambda = AstroKepler.true_longitude_to_mean_longitude( EQ, L )}{Mean longitude $\lambda=M+\varpi$ from the true longitude $L=\theta+\varpi$, $\varpi=\atan(g,f)$;
+for elliptic orbits the map is continuous and keeps the revolutions.}
+\api{L = AstroKepler.mean_longitude_to_true_longitude( EQ, lambda )}{Inverse of the previous function.}
+
+\subsection{Conversions between element sets}
+\apii{EQ = AstroKepler.from_Keplerian_to_Equinoctial( K )}{[EQ,L] = AstroKepler.from_Keplerian_to_Equinoctial( K, theta )}{Keplerian to
+equinoctial elements; the representation is retrograde iff $|i|>\pi/2$.  With the true anomaly \cd{theta} the true longitude $L=\omega+\theta+I\Omega$ is also returned.}
+\apii{K = AstroKepler.from_equinoctial_to_Keplerian( EQ )}{[K,theta] = AstroKepler.from_equinoctial_to_Keplerian( EQ, L )}{Equinoctial to
+Keplerian elements (angles are the raw \cd{atan2} values in $(-\pi,\pi]$); with \cd{L} the true anomaly $\theta=L-\omega-I\Omega$ is also returned, not reduced to a fixed interval.}
+\api{[EQ,L,K,theta,M0] = AstroKepler.point_and_velocity_to_Equinoctial_and_Keplerian( P, V, muS )}{Equinoctial and Keplerian elements from the Cartesian
+state; \cd{L} true longitude, \cd{theta} true anomaly, \cd{M0} mean anomaly [rad].  Circular and equatorial orbits are handled without singularities.}
+\api{[P,V] = AstroKepler.Keplerian_to_point_and_velocity( K, theta, muS )}{Cartesian state from the Keplerian elements and the true anomaly.}
+\api{[P,V] = AstroKepler.equinoctial_to_point_and_velocity( EQ, L, muS )}{Position and velocity ($3\times N$) from the equinoctial elements (\cref{eq:eqstate}).}
+\api{P = AstroKepler.equinoctial_to_point( EQ, L )}{Position, $3\times N$.}
+\api{V = AstroKepler.equinoctial_to_velocity( EQ, L, muS )}{Velocity, $3\times N$ (use \mth{equinoctial_to_speed} for $|\bm v|$).}
+\api{e = AstroKepler.eccentricity_vector( P, V, muS )}{Eccentricity vector $\bm e=\bm v\times(\bm r\times\bm v)/\mu-\bm r/r$ (dimensionless, towards the periapsis), $3\times N$.}
+
+\subsection{Pointwise functions of the equinoctial elements}
+Same shape rules; \cd{L} true longitude [rad], \cd{muS} gravitational parameter.
+\begin{longtable}{@{}ND@{}}
+\toprule call & returns\\ \midrule\endhead
+\bottomrule\endfoot
+\tn{equinoctial_to_x( EQ, L )}, \tn{_y}, \tn{_z} & components of the position (\mth{equinoctial_to_y}, \mth{equinoctial_to_z} with the same arguments)\\
+\tn{equinoctial_to_vx( EQ, L, muS )} & $x$ component of the velocity (\mth{equinoctial_to_vy}, \mth{equinoctial_to_vz} likewise)\\
+\tn{equinoctial_to_radius( EQ, L )} & distance $r=p/(1+f\cos L+g\sin L)$\\
+\tn{equinoctial_to_speed( EQ, L, muS )} & speed $|\bm v|=\sqrt{\mu(1+f^2+g^2+2f\cos L+2g\sin L)/p}$\\
+\tn{equinoctial_to_apoapsis( EQ )} & apoapsis distance $p/(1-e)$, $e=\sqrt{f^2+g^2}$ (elliptic)\\
+\tn{equinoctial_to_periapsis( EQ )} & periapsis distance $p/(1+e)$\\
+\tn{equinoctial_to_orbit_energy( EQ, muS )} & specific energy $-\mu/(2a)=\mu(f^2+g^2-1)/(2p)$\\
+\end{longtable}
+
+\subsection{Invariants}
+The ``invariants'' are classical quantities extracted from the equinoctial elements, taking the retrograde flag into account.
+\begin{longtable}{@{}ND@{}}
+\toprule call & returns\\ \midrule\endhead
+\bottomrule\endfoot
+\tn{equinoctial_to_invariant_A( EQ )} & semi-major axis $a=p/(1-f^2-g^2)$\\
+\tn{equinoctial_to_invariant_E( EQ )} & eccentricity $e=\sqrt{f^2+g^2}$\\
+\tn{equinoctial_to_invariant_I( EQ )} & inclination $i$ [rad] in $(-\pi,\pi]$\\
+\tn{equinoctial_to_invariant_lowercase_omega( EQ )} & argument of the periapsis $\omega$, in $(-\pi,\pi]$\\
+\tn{equinoctial_to_invariant_uppercase_Omega( EQ )} & longitude of the node $\Omega=\atan(k,h)$, in $(-\pi,\pi]$\\
+\tn{equinoctial_to_invariant_Lvec( EQ, muS )} & angular momentum vector $\sqrt{\mu p}\,\hatv w$, $3\times N$\\
+\tn{equinoctial_to_invariant_Avec( EQ, muS )} & Laplace--Runge--Lenz vector $\mu(f\,\hatv f+g\,\hatv g)=\mu\bm e$, $3\times N$\\
+\end{longtable}
+\api{EQ = AstroKepler.invariant_to_equinoctial( L, A, muS, retrograde )}{Inverse map: equinoctial elements from the angular momentum \cd{L} and the
+Laplace--Runge--Lenz vector \cd{A} ($3\times N$); \cd{retrograde} selects the representation (singular for a retrograde representation of a direct equatorial orbit and vice versa).}
+
+\subsection{Reference frames and RTN}
+\api{[f,g,w] = AstroKepler.equinoctial_to_reference( EQ )}{Unit vectors of the equinoctial frame (\cref{eq:eqframe}), $3\times N$ each.}
+\api{[X,Y,Z] = AstroKepler.Keplerian_to_reference( K )}{Columns of $R_z(\Omega)R_x(i)R_z(\omega)$: $X$ towards the periapsis, $Y$ in the orbit plane $90^\circ$ ahead,
+$Z$ along the angular momentum; $3\times N$ each.}
+\api{[Dr,Dt,Dn] = AstroKepler.point_and_velocity_to_Frenet_RTN( P, V )}{Radial, transversal and normal unit vectors of the state, $3\times N$ each (\cref{sec:rtn}).}
+\api{[Dr,Dt,Dn] = AstroKepler.equinoctial_to_Frenet_RTN( EQ, L )}{Same, from the elements and the true longitude.}
+\api{R = AstroKepler.equinoctial_to_RTN_matrix( EQ, L )}{Rotation matrix $3\times3$ ($3\times3\times N$ for $N>1$) whose \textbf{rows} are $(\hatv r,\hatv t,\hatv n)$ in the inertial frame:
+$T_{rtn}=R\,T_{xyz}$, $T_{xyz}=R^TT_{rtn}$.}
+\api{Txyz = AstroKepler.equinoctial_Trtn_to_Txyz( EQ, L, Trtn )}{Inertial components of a vector given in RTN components (frame from the elements); \cd{Trtn} and the result are $3\times N$.}
+\api{Trtn = AstroKepler.equinoctial_Txyz_to_Trtn( EQ, L, Txyz )}{Inverse of the previous function.}
+\api{Txyz = AstroKepler.point_and_velocity_Trtn_to_Txyz( P, V, Trtn )}{Same as \mth{equinoctial_Trtn_to_Txyz} with the frame built from the state \cd{P}, \cd{V}.}
+\api{Trtn = AstroKepler.point_and_velocity_Txyz_to_Trtn( P, V, Txyz )}{Inverse of the previous function.}
+
+\subsection{Gauss matrix}
+\api{[A,b] = AstroKepler.equinoctial_matrix( EQ, L, muS )}{Matrix of the Gauss variational equations in equinoctial elements: $\dot Z=A\,T_{rtn}+[0;0;0;0;0;b]$ with $Z=(p,f,g,h,k,L)$,
+$A$ of size $6\times3$ ($6\times3\times N$), \cd{b} the Keplerian rate of $L$; see \cref{eq:gauss-eq}.}
+
+\subsection{Sanity checks and information}
+\api{ok = AstroKepler.equinoctial_sanity_check( EQ )}{True if all the elements are finite, $p>0$ and $f^2+g^2<1$.}
+\api{res = AstroKepler.equinoctial_is_singular( EQ [, tol_i] )}{True if the representation is (nearly) singular: the inclination within \cd{tol_i} (default $10^{-8}$) of
+$\pi$ (prograde) or $0$ (retrograde).}
+\api{ok = AstroKepler.keplerian_sanity_check( K [, allow_hyperbolic] )}{True if the elements are finite and admissible ($a>0$, $0\le e<1$);
+with \cd{allow_hyperbolic} the hyperbolic orbits ($a<0$, $e>1$) are accepted.  Singular (circular, equatorial) orbits are valid.}
+\api{res = AstroKepler.keplerian_is_singular( K [, tol_i [, tol_e]] )}{True if $|\sin i|<$ \cd{tol_i}, $e<$ \cd{tol_e} or $|e-1|<$ \cd{tol_e} (defaults $10^{-8}$).}
+\api{txt = AstroKepler.equinoctial_info( EQ )}{Text describing one set of equinoctial elements.}
+\api{txt = AstroKepler.keplerian_info( K )}{Text describing one set of Keplerian elements (angles in radians and degrees).}
+
+% ======================================================================
+\section{Class \texorpdfstring{\cls{AstroDynamics}}{AstroDynamics}: quaternions and equations of motion}\label{sec:dynamics}
+
+Static functions wrapping \cd{Astro/Dynamics.hxx} (ported from the Astro library of Davide Stocco~\cite{stocco}): quaternions, quaternionic elements
+(\cref{sec:quat}) and the equations of motion of Cartesian, Keplerian, equinoctial and quaternionic elements under a perturbing acceleration
+$\bm a=(a_r,a_t,a_n)$ given in the RTN frame of the current state (for instance the output of \mth{acceleration_rtn}).
+\begin{lstlisting}
+Q  = AstroDynamics.point_and_velocity_to_quaternionic( P, V, muS );
+dX = AstroDynamics.quaternionic_eom( Q, [0;1e-6;0], muS );
+\end{lstlisting}
+
+\subsection{Quaternions and quaternionic elements}
+\api{Q = AstroDynamics.make_quaternionic( p, f, g, q0, q1, q2, q3, theta )}{Struct with the fields \fld{p}, \fld{f}, \fld{g}, \fld{q0}, \fld{q1}, \fld{q2}, \fld{q3}, \fld{theta}:
+semi-latus rectum, components of the eccentricity vector along $\hatv x_I,\hatv y_I$ of the ideal frame, unit quaternion (scalar part $q_0$) of the rotation from the ideal frame to the inertial
+frame, true longitude in the ideal frame [rad].}
+\api{R = AstroDynamics.quaternion_to_rotation( q )}{Rotation matrix of the quaternion \cd{q} ($4\times N$, scalar part first); \cd{R} is $3\times3$ ($3\times3\times N$).  The matrix
+is divided by $\norm{\bm q}^2$, so it is a proper rotation even if \cd{q} is not exactly unitary.}
+\api{q = AstroDynamics.rotation_to_quaternion( R )}{Unit quaternion ($4\times N$, nonnegative scalar part) of a rotation matrix $3\times3$ (or $3\times3\times N$).}
+\api{[P,V] = AstroDynamics.quaternionic_to_point_and_velocity( Q, muS )}{Cartesian state from the quaternionic elements ($3\times N$).}
+\api{Q = AstroDynamics.point_and_velocity_to_quaternionic( P, V, muS )}{Quaternionic elements from the Cartesian state, $\theta\in[0,2\pi)$; accurate for inclinations arbitrarily close to $\pi$.}
+\api{Q = AstroDynamics.equinoctial_to_quaternionic( EQ, L )}{Exact conversion from the equinoctial elements and the true longitude (\cref{sec:quat}).}
+\api{[EQ,L] = AstroDynamics.quaternionic_to_equinoctial( Q )}{Exact conversion back; the revolutions of $\theta$ are kept in $L$ and the representation is retrograde iff the orbit normal has $w_z<0$.}
+\api{ok = AstroDynamics.quaternionic_sanity_check( Q [, tol] )}{True if the elements are finite, $p>0$, $f^2+g^2<1$ and $|\norm{\bm q}-1|\le$ \cd{tol} (default $10^{-8}$).}
+\api{txt = AstroDynamics.quaternionic_info( Q )}{Text describing one set of quaternionic elements.}
+
+\subsection{Equations of motion}
+All functions return the time derivative of the state in the ordering of the element set, as a matrix with one column per item.  \cd{Trtn} is $3\times N$.
+\begin{itemize}
+\item \textbf{Cartesian}: $\dot{\bm r}=\bm v$, $\dot{\bm v}=-\mu\bm r/r^3+\bm M^T\bm a$.
+\item \textbf{Equinoctial} (Walker et al.~\cite{walker1985}), with $w=1+f\cos L+g\sin L$, $s^2=1+h^2+k^2$,
+$\chi=Ih\sin L-k\cos L$:
+\begin{equation}\label{eq:gauss-eq}
+\begin{aligned}
+\dot p&=2\sqrt{p/\mu}\,\frac pw\,a_t, &
+\dot f&=\sqrt{p/\mu}\Big(a_r\sin L+\frac{(w+1)\cos L+f}{w}a_t-\frac{g\chi}{w}a_n\Big),\\
+\dot h&=\sqrt{p/\mu}\,\frac{I s^2\cos L}{2w}\,a_n, &
+\dot g&=\sqrt{p/\mu}\Big(-a_r\cos L+\frac{(w+1)\sin L+g}{w}a_t+\frac{f\chi}{w}a_n\Big),\\
+\dot k&=\sqrt{p/\mu}\,\frac{s^2\sin L}{2w}\,a_n, &
+\dot L&=\sqrt{\mu p}\,\Big(\frac wp\Big)^2+\sqrt{p/\mu}\,\frac{\chi}{w}\,a_n .
+\end{aligned}
+\end{equation}
+For $I=+1$ these are the original equations; the factor $I$ is the retrograde correction (the same matrix of \mth{equinoctial_matrix}).
+\item \textbf{Keplerian} (Battin~\cite{battin1999}, Sect.~10.3), with $h=\sqrt{\mu p}$, $r=p/(1+e\cos\theta)$, $u=\omega+\theta$ and $\theta$ obtained from $M$:
+\begin{align*}
+\dot a&=\frac{2a^2}{h}\Big(e\sin\theta\,a_r+\frac pr a_t\Big), \qquad
+\dot e=\frac1h\Big(p\sin\theta\,a_r+\big((p+r)\cos\theta+re\big)a_t\Big),\\
+\dot i&=\frac{r\cos u}{h}a_n, \qquad
+\dot\Omega=\frac{r\sin u}{h\sin i}a_n,\\
+\dot\omega&=\frac{-p\cos\theta\,a_r+(p+r)\sin\theta\,a_t}{he}-\cos i\,\dot\Omega,\\
+\dot M&=n+\frac{\sqrt{1-e^2}}{he}\Big((p\cos\theta-2er)a_r-(p+r)\sin\theta\,a_t\Big).
+\end{align*}
+\item \textbf{Quaternionic}, with $w=1+f\cos\theta+g\sin\theta$ and the angular velocity of the ideal frame
+$\bm\omega_I=(r\,a_n/h)\,[\cos\theta,\sin\theta,0]^T$ (no component along the normal, no twist):
+\begin{align*}
+\dot p&=2\sqrt{p/\mu}\,\frac pw a_t, &\dot{\bm q}&=\tfrac12\,\bm q\otimes[0;\bm\omega_I],\\
+\dot f&=\sqrt{p/\mu}\Big(a_r\sin\theta+\frac{(w+1)\cos\theta+f}{w}a_t\Big), &\dot\theta&=\sqrt{\mu p}\,(w/p)^2,\\
+\dot g&=\sqrt{p/\mu}\Big(-a_r\cos\theta+\frac{(w+1)\sin\theta+g}{w}a_t\Big). &&
+\end{align*}
+$\bm q\cdot\dot{\bm q}=0$: the norm of $\bm q$ is preserved.
+\end{itemize}
+\api{dX = AstroDynamics.cartesian_eom( P, V, Trtn, muS )}{Right-hand side $[\bm v;\,-\mu\bm r/r^3+\bm T]$, with \cd{Trtn} the perturbing acceleration in the RTN frame of the state;
+\cd{P}, \cd{V} are $3\times N$, \cd{dX} is $6\times N$.}
+\api{dX = AstroDynamics.keplerian_eom( K, M, Trtn, muS )}{Time derivatives of $(a,e,i,\Omega,\omega,M)$ ($6\times N$); \cd{M} is the mean anomaly [rad].  Defined for elliptic
+orbits only and singular for $e=0$ and $i=0,\pi$: the function raises an error in these cases (use the equinoctial or quaternionic elements instead).}
+\api{dX = AstroDynamics.equinoctial_eom( EQ, L, Trtn, muS )}{Time derivatives of $(p,f,g,h,k,L)$, $6\times N$ (\cref{eq:gauss-eq}); requires $p>0$.}
+\api{dX = AstroDynamics.quaternionic_eom( Q, Trtn, muS )}{Time derivatives of $(p,f,g,q_0,q_1,q_2,q_3,\theta)$, $8\times N$.}
+
+% ======================================================================
+\section{Class \texorpdfstring{\cls{AstroRocket}}{AstroRocket}: thrust dynamics}\label{sec:rocket}
+
+Static functions wrapping \cd{Astro/Rocket.hxx}: right-hand side of the equations of motion of a body of mass $m$ under the thrust
+$\bm T=(T_r,T_t,T_n)$ given in the RTN frame, ready to be passed to \cd{ode45}:
+\begin{lstlisting}
+f = @(t,Z) AstroRocket.odeEQ( [0;1e-5;0], 1, mu, Z );
+\end{lstlisting}
+Units must be consistent: $\bm T/m$ is an acceleration.  \cd{Thrust} is $3\times N$, \cd{m} the mass, \cd{mu} the gravitational parameter, \cd{Z} the state ($6\times N$).
+\api{res = AstroRocket.odeXYZ( Thrust, m, mu, Z )}{Cartesian equations of motion, $Z=(x;y;z;v_x;v_y;v_z)$; \cd{res} is $6\times N$: $(\bm v;\ \bm T/m-\mu\bm r/r^3)$.}
+\api{res = AstroRocket.odeEQ( Thrust, m, mu, Z [, retrograde] )}{Equations of motion in modified equinoctial elements, $Z=(p;f;g;h;k;L)$;
+\cd{retrograde} selects the representation (default \cd{false}).  \cd{res} is the $6\times N$ time derivative of $(p,f,g,h,k,L)$ given by the Gauss equations (\cref{eq:gauss-eq}, with $\bm a=\bm T/m$).}
+
+% ======================================================================
+\section{Class \texorpdfstring{\cls{AstroTransfer}}{AstroTransfer}: Lambert and minimum \texorpdfstring{$\Delta V$}{DeltaV}}\label{sec:transfer}
+
+Static functions wrapping the transfer functions of \cd{Astro.hh}.  Lists of results (the \cd{minimum_DeltaV_trip} and \cd{DV_collect} objects of the C++ library) are
+returned as structs of arrays with one column for each item.  \cd{from}, \cd{to}, \cd{a}, \cd{b} are \cls{Astro} objects.
+\begin{lstlisting}
+[V1,V2,flag] = AstroTransfer.Lambert( [1;0;0], [0;1;0], 0.7, 0, 1 );
+\end{lstlisting}
+
+\subsection{Lambert's problem}
+\api{[V1,V2,flag] = AstroTransfer.Lambert( R1, R2, tf, m, muC )}{Velocities at the end points of the conic going from \cd{R1} to \cd{R2} in the time \cd{tf} around a body of
+gravitational parameter \cd{muC} (Izzo's algorithm; if it fails the Lancaster--Blanchard--Gooding algorithm is used).  \cd{R1}, \cd{R2} are $3\times N$; a negative \cd{tf} selects the long way;
+\cd{m} is the number of complete revolutions (for $|m|>0$ there are generally two solutions, the right branch is the default and a negative \cd{m} selects the left branch).  \cd{flag} is $+1$ on success,
+$-1$ if the problem has no solution, $-2$ if the iteration failed.  Units are arbitrary but consistent; for a transfer angle of exactly $\pi$ the plane is not determined.}
+\api{[V1,V2,flag] = AstroTransfer.Lambert_Lancaster_Blanchard( R1, R2, tf, m, muC )}{Same problem solved with the Lancaster--Blanchard algorithm~\cite{lancaster1969} with Gooding's initial values~\cite{gooding1990}; same arguments and flags.}
+\api{[dmin,dmax] = AstroTransfer.Lambert_minmax_distances( R1, R2, dth, a, V1, V2, m, muC )}{Minimum and maximum distance from the central body along a Lambert arc: \cd{dth} turn angle
+[rad] ($|\text{dth}|>\pi$ means long way), \cd{a} semi-major axis of the transfer orbit, \cd{V1}, \cd{V2} the velocities at the end points, \cd{m} the number of revolutions.  The default values are $\min(|R_1|,|R_2|)$ and $\max(|R_1|,|R_2|)$ (replaced by the apsides that the arc crosses; both are crossed for $m>0$); the maximum is $+\infty$ when the apoapsis is the bound of a parabolic or hyperbolic arc.}
+
+\subsection{Minimum \texorpdfstring{$\Delta V$}{DeltaV} between two states}
+\api{[DV,DeltaV1,DeltaV2,extra] = AstroTransfer.minimum_DeltaV( mu, R1, V1, R2, V2 )}{Minimum of $\norm{\Delta\bm V_1}+\norm{\Delta\bm V_2}$ over all the two-impulse transfers (free time of flight)
+from the state $(R_1,V_1)$ on the departure orbit to $(R_2,V_2)$ on the arrival orbit, i.e.\ over all the conic arcs through $R_1$ and $R_2$ (Zhang, Zhou and Mortari~\cite{zhang2011}).  \cd{DV} is the minimum ($+\infty$ if none is found),
+\cd{DeltaV1}, \cd{DeltaV2} the impulses (\cd{NaN} if none).  \cd{extra} is a struct with the fields \fld{long_path}, \fld{left_branch}, \fld{optimal_travel_time}, \fld{period}, \fld{W1} and \fld{W2} (the velocities of the transfer orbit at \cd{R1} and
+\cd{R2}: the impulses are $V_1-W_1$ and $V_2-W_2$).}
+\api{[DV2,DeltaV1,DeltaV2] = AstroTransfer.minimum_DeltaV2( mu, R1, V1, R2, V2 )}{Minimum of $\norm{\Delta\bm V_1}^2+\norm{\Delta\bm V_2}^2$ over the two-impulse transfers (closed form, Avenda\~no and Mortari~\cite{avendano2010}); \cd{DV2} is $+\infty$ if no minimum is found.}
+
+\subsection{Minimum \texorpdfstring{$\Delta V$}{DeltaV} between two bodies}
+\api{trips = AstroTransfer.minimum_DeltaV_trips( who, t_begin, t_end, delta_t, from, to, max_accepted_DV, day_tolerance, day_equal, max_subiter )}{Best two-impulse transfers between two bodies in a time window:
+\cd{who} $=-1$ minimizes the first impulse, $+1$ the last one, $0$ the sum; \cd{[t_begin,t_end]} time window; \cd{delta_t} granularity of the search; \cd{max_accepted_DV} trips costing more are discarded;
+\cd{day_tolerance} tolerance of the pattern search; \cd{day_equal} trips closer than this in departure and arrival time are duplicates; \cd{max_subiter} maximum number of pattern-search iterations.  \cd{trips} is a struct of arrays
+(one column per trip) with the fields \fld{t_begin}, \fld{t_end}, \fld{P1}, \fld{V1}, \fld{W1}, \fld{P2}, \fld{V2}, \fld{W2}, \fld{DeltaV1}, \fld{DeltaV2}, \fld{DeltaV}.}
+\api{M = AstroTransfer.global_minimum_DeltaV( from, to, TABLE_SIZE, HJ_max_iter )}{Local minima of the $\Delta V$ as a function of the true longitudes $(L_\text{from},L_\text{to})$ of the departure and arrival orbits,
+independently of the time: a table of \cd{TABLE_SIZE}$\times$\cd{TABLE_SIZE} values is computed, its local minima are refined by a Hooke--Jeeves pattern search (at most \cd{HJ_max_iter} iterations) and the duplicates (longitudes closer than $5^\circ$) are removed.
+\cd{M} is a struct of arrays sorted by increasing $\Delta V$ with the fields \fld{DV}, \fld{L_from}, \fld{L_to} [rad].}
+\api{trips = AstroTransfer.global_minimum_DeltaV_trips( from, to, t_begin, t_end, t_tolerance, max_accepted_DV, TABLE_SIZE, HJ_max_iter )}{Converts the minima of \mth{global_minimum_DeltaV} into trips in the window
+\cd{[t_begin,t_end]}: departure and arrival times are refined by a pattern search (tolerance \cd{t_tolerance}) on the cost of the zero-revolution Lambert transfer; trips costing more than \cd{max_accepted_DV} are discarded.  \cd{trips} has the fields of \mth{minimum_DeltaV_trips}.}
+\api{M = AstroTransfer.global_minimum_DeltaV2( from, to, TABLE_SIZE, HJ_max_iter )}{As \mth{global_minimum_DeltaV} minimizing $\norm{\Delta\bm V_1}^2+\norm{\Delta\bm V_2}^2$ (the field \fld{DV} is the sum of squares).}
+\api{trips = AstroTransfer.global_minimum_DeltaV2_trips( from, to, t_begin, t_end, t_tolerance, max_accepted_DV, TABLE_SIZE, HJ_max_iter )}{Trips of minimum $\Delta V^2$, as \mth{global_minimum_DeltaV_trips}.}
+
+\subsection{Orbit similarity and consistency}
+\api{d = AstroTransfer.D_SH_similarity( a, b )}{\textbf{Square} of the orbital similarity distance of Southworth--Hawkins type (Jopek~\cite{jopek1993}) between the orbits of the \cls{Astro} objects \cd{a}, \cd{b}; it vanishes for identical orbits.
+With $\Delta x=x_b-x_a$, $\bar x=(x_a+x_b)/2$, $\Delta\omega,\Delta\Omega$ wrapped to $[-\pi,\pi]$,
+\begin{gather*}
+  D^2=\Delta e^2+\Delta a^2+s_I^2+\big(\bar e\;2\sin\tfrac{\Pi}{2}\big)^2,\\
+  s_I^2=\big(2\sin\tfrac{\Delta i}2\big)^2+\sin i_a\sin i_b\big(2\sin\tfrac{\Delta\Omega}2\big)^2,\quad
+  \Pi=\Delta\omega+2\arcsin\frac{\cos\bar i\,\sin(\Delta\Omega/2)}{\sqrt{1-s_I^2/4}},
+\end{gather*}
+where the semi-major axis difference replaces the perihelion distance of the original criterion ($s_I=2\sin(I_{ba}/2)$ with $I_{ba}$ the angle between the orbital planes).  Take the square root for the distance.}
+\apii{ok = AstroTransfer.check_EQ_for_consistency( EQ, L )}{ok = AstroTransfer.check_EQ_for_consistency( p, f, g, h, k, L )}{True if $p>0$, $h^2+k^2<1$ and, for hyperbolic orbits ($e>1$), the true longitude \cd{L} is on the branch actually travelled; the
+fields of \cd{EQ} can be vectors.  The second form assumes the prograde representation.}
+
+% ======================================================================
+\section{Class \texorpdfstring{\cls{AstroEnvironment}}{AstroEnvironment}: perturbations, dates, models}\label{sec:env}
+
+Handle class mirroring the struct \cd{AstroLib::Environment} of \cd{Astro/Environment.hxx} (ported from the Astro library of Davide Stocco~\cite{stocco}).  The parameters are properties; the methods
+\mth{acceleration} and \mth{acceleration_rtn} compute the perturbing acceleration of a spacecraft due to the zonal harmonic $J_2$ and to the atmospheric drag; the static methods give Julian dates, the Earth dipole field and the J2000 elements
+of the Earth and the Moon.
+\begin{lstlisting}
+env = AstroEnvironment( 'j2', AstroUnits.J2Earth, 'planet_radius', AstroUnits.radiusEarth_km );
+a   = env.acceleration( [7000;0;0], [0;7.5;0], AstroUnits.muEarth_km3s2 );
+\end{lstlisting}
+
+\subsection{Properties}
+Every field is in the consistent units $[L]$, $[T]$ of the state (e.g.\ km and s, or AU and day).
+\begin{longtable}{@{}p{0.28\linewidth}p{0.62\linewidth}@{}}
+\toprule property & meaning (default)\\ \midrule\endhead
+\bottomrule\endfoot
+\fld{j2} & zonal harmonic $J_2$, dimensionless (0: no $J_2$)\\
+\fld{planet_radius} & equatorial radius $R$ of the planet, $[L]$ (0)\\
+\fld{drag} & drag factor $\beta\rho_0$, $[1/L]$ (0: no drag); $\beta=C_DA/m$ in $[L^2/\mathrm{kg}]$, $\rho_0$ in $[\mathrm{kg}/L^3]$\\
+\fld{drag_radius} & radius $r_0$ of the reference density $\rho_0$, $[L]$ (1)\\
+\fld{scale_height} & scale height $H$ of the atmosphere, $[L]$ (1)\\
+\fld{planet_rate} & rotation rate $\omega_E$ of the planet and its atmosphere, $[1/T]$ (0)\\
+\fld{j2_mean_inplane} & logical: drop the in-plane short-period terms of $J_2$ (\cd{false})\\
+\end{longtable}
+Constant properties: \cd{AstroEnvironment.EarthMagneticMoment_Tm3} $=\num{7.96e15}\ \si{\tesla\metre\cubed}$ (magnetic dipole moment of the Earth),
+\cd{AstroEnvironment.Earth_M0_J2000_deg} $=357.51716$ (mean anomaly of the Earth at J2000 [deg], $L-\varpi$) and
+\cd{AstroEnvironment.Moon_M0_J2000_deg} $=134.96340251$ (mean anomaly of the Moon at J2000 [deg]).
+
+\subsection{Methods}
+\apiii{env = AstroEnvironment()}{env = AstroEnvironment( 'j2', 1.08e-3, 'planet_radius', 6378, ... )}{env = AstroEnvironment( S )}{Environment without perturbations, or with the parameters given as name/value pairs or as the fields of a struct.}
+\api{S = env.to_struct()}{Struct with the fields \fld{j2}, \fld{planet_radius}, \fld{drag}, \fld{drag_radius}, \fld{scale_height}, \fld{planet_rate}, \fld{j2_mean_inplane}.}
+\api{A = env.acceleration( P, V, muS )}{Perturbing acceleration (not including the Keplerian attraction) in the \emph{inertial} planet-centred frame whose $xy$ plane is the equator; \cd{P}, \cd{V} are $3\times N$ position and velocity,
+\cd{muS} the gravitational parameter of the planet; \cd{A} is $3\times N$ in $[L/T^2]$.}
+\api{A = env.acceleration_rtn( P, V, muS )}{The same acceleration in the RTN frame of the state: it is the \cd{Trtn} argument of the \cd{AstroDynamics.*_eom} functions.}
+\api{JD = AstroEnvironment.julian_date( year, month, day )}{Julian date of a Gregorian calendar date (Meeus~\cite{meeus1998}, Chapter 7).  \cd{year}, \cd{month} are integers, \cd{day} may have a fractional part: for an integer day the result is the Julian
+date at 0h, and \cd{julian_date(2000,1,1.5)} is \cd{AstroUnits.J2000_JD}.  Arrays are evaluated item by item.}
+\api{MJD = AstroEnvironment.modified_julian_date( year, month, day )}{Modified Julian date $\mathrm{JD}-2400000.5$, arguments as above.}
+\api{[year,month,day] = AstroEnvironment.JD_to_date( JD )}{Calendar date of a Julian date; \cd{day} is the integer day of the month (the fraction of the day is dropped).}
+\api{[year,month,day] = AstroEnvironment.MJD_to_date( MJD )}{Same for a modified Julian date.}
+\api{B = AstroEnvironment.earth_magnetic_field_dipole( position )}{Magnetic field of the Earth in the centred dipole model, aligned with $z$ (the tilt of $9.6^\circ$ is neglected):
+$\bm B=(3\hat{\bm r}(\bm m\cdot\hat{\bm r})-\bm m)/r^3$, $\bm m=[0,0,7.96\cdot10^{15}]^T\,\si{\tesla\metre\cubed}$.  \textbf{\cd{position} ($3\times N$) is in km and \cd{B} in nT} (zero if $r<10^{-8}$ km).}
+\api{K = AstroEnvironment.earth_keplerian_J2000()}{Keplerian elements of the Earth--Moon barycenter around the Sun at J2000 (mean ecliptic and equinox of J2000), struct with \fld{a} [AU], \fld{e}, \fld{i}, \fld{Omega}, \fld{omega} [rad]
+(Standish, JPL~\cite{standish}); see below.}
+\api{K = AstroEnvironment.moon_keplerian_J2000()}{Keplerian elements of the Moon around the Earth at J2000, struct with \fld{a} [AU], \fld{e}, \fld{i}, \fld{Omega}, \fld{omega} [rad].}
+
+\paragraph{$J_2$ and drag.}
+In the RTN frame $(\hatv r,\hatv t,\hatv h)$ of the state the $J_2$ acceleration is
+\begin{equation}
+  \bm a_{J_2}=-\varepsilon\,\big[\,1-3\hat r_z^2,\ \ 2\hat r_z\hat t_z,\ \ 2\hat r_z\hat h_z\,\big]^T,\qquad
+  \varepsilon=\frac32\,\frac{J_2\,\mu R^2}{r^4},
+\end{equation}
+with $\hat r_z,\hat t_z,\hat h_z$ the $z$ components of the unit vectors.  With \fld{j2_mean_inplane} the in-plane terms that oscillate at twice the orbital frequency on a circular orbit,
+$-\varepsilon[\tfrac32(\hat t_z^2-\hat r_z^2),\,2\hat r_z\hat t_z]$, are dropped: to first order in $J_2$ they only cause short-period oscillations of the radius and of the phase, while the secular
+drift of the phase and the regression of the node are unchanged (planning model of a constellation whose phases are held; the orbit plane is then defined by $\bm r\times\bm v\neq 0$).  The drag of an exponential atmosphere rotating with the planet is
+\begin{equation}
+  \bm a_D=-\tfrac12\,\beta\rho(r)\,\norm{\bm v_r}\,\bm v_r,\qquad
+  \bm v_r=\bm v-\omega_E\,\hatv z\times\bm r,\qquad \rho(r)=\rho_0\,e^{-(r-r_0)/H},
+\end{equation}
+and only the product $\beta\rho_0$ (\fld{drag}) matters.
+
+\paragraph{J2000 elements.}
+The Earth elements (Earth--Moon barycenter around the Sun, mean ecliptic and equinox of J2000, E.~M.~Standish, JPL~\cite{standish}) are
+$a=1.00000011\,\AUu$, $e=0.01671022$, $i=0.00005^\circ$, $\Omega=-11.26064^\circ$, longitude of perihelion $\varpi=102.94719^\circ$ and mean longitude $L=100.46435^\circ$.  The returned
+argument of periapsis is $\omega=\varpi-\Omega=\SI{114.20783}{\degree}$ (not $\varpi$) and the mean anomaly at J2000 is $M_0=L-\varpi=-2.48284^\circ\equiv\SI{357.51716}{\degree}$
+(\cd{Earth_M0_J2000_deg}).  The Moon elements are $a=0.002569555\,\AUu$, $e=0.0549006$, $i=5.145396^\circ$, $\Omega=125.1228^\circ$, $\omega=318.0634^\circ$, $M_0=\SI{134.96340251}{\degree}$.
+The Moon gravitational parameter of \cls{AstroUnits} is $\SI{4902.800066}{\kilo\metre\cubed\per\second\squared}$.
+
+% ======================================================================
+\section{Class \texorpdfstring{\cls{AstroSunAnalytic}}{AstroSunAnalytic}: direction of the Sun}\label{sec:sun}
+
+Handle class wrapping \cd{AstroLib::SunAnalytic} (Davide Stocco~\cite{stocco}): the problem starts at \cd{epoch_days} days after J2000.0 (TT) and the time unit of the problem is \cd{time_unit} seconds.  With
+$d=d_0+t\,(\text{time\_unit}/86400)$ the days from J2000.0, the low-precision formula of the Astronomical Almanac (about $0.01^\circ$ between 1950 and 2050) uses the mean longitude $L=280.460^\circ+0.9856474^\circ d$,
+the mean anomaly $g=357.528^\circ+0.9856003^\circ d$, the ecliptic longitude $\lambda=L+1.915^\circ\sin g+0.020^\circ\sin 2g$ and the obliquity $\varepsilon=23.439^\circ-0.0000004^\circ d$:
+\begin{equation}
+  \hat{\bm s}=\big[\cos\lambda,\ \cos\varepsilon\sin\lambda,\ \sin\varepsilon\sin\lambda\big]^T
+\end{equation}
+in the equatorial (GCRF) frame.
+\begin{lstlisting}
+sun = AstroSunAnalytic( 0, 86400 );    % time in days from J2000.0
+S   = sun.direction( 0:10:365 );       % 3 x 37
+\end{lstlisting}
+\api{sun = AstroSunAnalytic( epoch_days, time_unit )}{Model of the Sun: \cd{epoch_days} days from J2000.0 (TT) at the time zero of the problem, \cd{time_unit} seconds per time unit of the problem.}
+\api{delete( sun )}{Destroys the underlying C++ object.}
+\api{sun2 = sun.copy()}{Independent copy of the object.}
+\api{res = sun.epoch_days()}{Days from J2000.0 (TT) at the time zero of the problem.}
+\api{res = sun.time_unit()}{Seconds per time unit of the problem.}
+\api{S = sun.direction( t )}{Unit vector from the planet to the Sun at the $N$ times \cd{t} (from the time zero, in the time unit of the problem); \cd{S} is $3\times N$.}
+\api{dS = sun.rate( t )}{Time derivative of the direction of the Sun (analytic), $3\times N$, per time unit of the problem.}
+
+% ======================================================================
+\section{Class \texorpdfstring{\cls{AstroUnits}}{AstroUnits}: constants and conversions}\label{sec:units-class}
+
+Constants of \cd{Astro/Units.hxx} as constant properties (\cd{AstroUnits.one_UA_to_km}, \cd{AstroUnits.muSun_UA3DAY2}, \dots) and static conversion functions.  The heliocentric units are the astronomical unit (UA in the
+identifiers), the day and the kilogram.
+\begin{lstlisting}
+v_kms = AstroUnits.UA_by_DAY_to_km_by_s( 0.0172 );
+\end{lstlisting}
+
+\subsection{Constants}
+\begin{longtable}{@{}p{0.34\linewidth}p{0.22\linewidth}p{0.36\linewidth}@{}}
+\toprule property & value & unit / meaning\\ \midrule\endhead
+\bottomrule\endfoot
+\fld{one_UA_to_km} & \num{1.49597870691e8} & km/AU\\
+\fld{one_DAY_to_second} & \num{86400} & s/day\\
+\fld{one_km_to_UA} & \num{6.684587123e-9} & AU/km\\
+\fld{one_m_to_UA} & \num{6.684587123e-12} & AU/m\\
+\fld{one_second_to_DAY} & \num{1.157407407e-5} & day/s\\
+\fld{oneNewton_to_kg_UA_DAY2} & \num{4.990017549e-2} & one newton in kg\,AU/day$^2$\\
+\fld{gravity_kg_m_s2} & \num{9.80665} & standard gravity $g_0$, m/s$^2$\\
+\fld{gravity_kg_UA_DAY2} & \num{0.4893535559} & $g_0$ in AU/day$^2$\\
+\fld{muSun_km3s2} & \num{1.32712440018e11} & $\mu_\odot$, km$^3$/s$^2$\\
+\fld{muSun_UA3DAY2} & \num{2.959122083e-4} & $\mu_\odot$, AU$^3$/day$^2$\\
+\fld{km3s2_to_UA3DAY2} & \num{2.229724721e-15} & factor km$^3$/s$^2\to$ AU$^3$/day$^2$\\
+\fld{UA3DAY2_to_km3s2} & \num{4.484858559e14} & factor AU$^3$/day$^2\to$ km$^3$/s$^2$\\
+\fld{km3s2_to_km3DAY2} & \num{7.46496e9} & factor km$^3$/s$^2\to$ km$^3$/day$^2$\\
+\fld{massSun_kg} & \num{1.9885e30} & mass of the Sun, kg\\
+\fld{radiusSun_km} & \num{695700} & radius of the Sun, km\\
+\fld{radiusSun_UA} & \num{4.650467261e-3} & radius of the Sun, AU\\
+\fld{massEarth_kg} & \num{5.97219e24} & mass of the Earth, kg\\
+\fld{radiusEarth_km} & \num{6378.137} & equatorial radius of the Earth, km\\
+\fld{radiusEarth_UA} & \num{4.263521246e-5} & equatorial radius of the Earth, AU\\
+\fld{muEarth_km3s2} & \num{398600.4418} & $\mu_\oplus$, km$^3$/s$^2$\\
+\fld{muEarth_km3DAY2} & \num{2.975536354e15} & $\mu_\oplus$, km$^3$/day$^2$\\
+\fld{muEarth_UA3DAY2} & \num{8.887692589e-10} & $\mu_\oplus$, AU$^3$/day$^2$\\
+\fld{J2Earth} & \num{1.08262668e-3} & zonal harmonic $J_2$ of the Earth\\
+\fld{massMoon_kg} & \num{7.3458e22} & mass of the Moon, kg\\
+\fld{radiusMoon_km} & \num{1737.4} & radius of the Moon, km\\
+\fld{radiusMoon_UA} & \num{1.161380167e-5} & radius of the Moon, AU\\
+\fld{muMoon_m3s2} & \num{4.902800066e12} & $\mu_\mathrm{Moon}$, m$^3$/s$^2$\\
+\fld{muMoon_km3s2} & \num{4902.800066} & $\mu_\mathrm{Moon}$, km$^3$/s$^2$\\
+\fld{muMoon_UA3DAY2} & \num{1.093189451e-11} & $\mu_\mathrm{Moon}$, AU$^3$/day$^2$\\
+\fld{J2000_JD} & \num{2451545.0} & Julian date of J2000.0 (2000-01-01 12:00 TT)\\
+\fld{J2000_MJD} & \num{51544.5} & modified Julian date of J2000.0\\
+\end{longtable}
+
+\subsection{Methods}
+\api{S = AstroUnits.constants()}{Struct whose fields are all the constants above (same names).}
+\api{names = AstroUnits.constant_names()}{Cell array with the names of the constants.}
+\api{y = AstroUnits.UA_to_km( x )}{Length from AU to km (array in, array of the same shape out).}
+\api{y = AstroUnits.UA_by_DAY_to_km_by_s( x )}{Velocity from AU/day to km/s.}
+\api{y = AstroUnits.UA_by_DAY2_to_km_by_s2( x )}{Acceleration from AU/day$^2$ to km/s$^2$.}
+\api{y = AstroUnits.UA_by_DAY3_to_km_by_s3( x )}{Jerk from AU/day$^3$ to km/s$^3$.}
+\api{rad = AstroUnits.degrees_to_radiants( deg )}{Degrees to radians.}
+\api{deg = AstroUnits.radiants_to_degrees( rad )}{Radians to degrees.}
+\api{res = AstroUnits.angle_in_range( ang )}{Adds or removes multiples of $2\pi$ to bring the angle into $[0,2\pi]$.}
+\api{res = AstroUnits.angle_in_range_symm( ang )}{Same, into $[-\pi,\pi]$.}
+
+% ======================================================================
+\section{Asteroid list readers}\label{sec:readers}
+
+Two plain functions build lists of \cls{Astro} objects from the data files of the Global Trajectory Optimisation Competitions (the files are in \cd{toolbox/examples/asteroids}).  Both return a cell array
+of \cls{Astro} objects; angles in the files are in degrees and are converted to radians, epochs are modified Julian dates, \cd{muS} is the gravitational parameter of the Sun in the units of the problem
+(\cd{AstroUnits.muSun_UA3DAY2} for AU and days).
+\api{lst = load_asteroids( fname, muS )}{GTOC4/GTOC5 format: two header lines, then one asteroid per line \cd{'name' epoch(MJD) a(AU) e i(deg) LAN(deg) argperi(deg) M(deg)}.}
+\api{lst = load_asteroids2( fname, muS [, nmax] )}{GTOC12 format: one header line, then \cd{ID epoch(MJD) a(AU) e i(deg) LAN(deg) argperi(deg) M(deg)}; the name of the object is the ID; only the first \cd{nmax} asteroids are read if \cd{nmax} is given.}
+
+% ======================================================================
+\section{Worked examples}\label{sec:examples}
+
+The scripts below are complete (after \mth{astro_setup}); outputs are those obtained with the test installation.  More scripts are in \cd{toolbox/examples}: \cd{solar_system}, \cd{solar_system2},
+\cd{solar_system3}, \cd{test_asteroinds_gtoc4}, \cd{test_asteroinds_gtoc5}, \cd{test_asteroinds_gtoc12}, \cd{test_asteroinds_gtoc12_2}, \cd{test_deltaV} and \cd{test_LamberMindeltaV}.
+
+\subsection{An orbit of the \texorpdfstring{\cls{Astro}}{Astro} class}
+\begin{lstlisting}
+astro_setup;
+mu = AstroUnits.muSun_UA3DAY2;                     % AU^3/day^2
+A  = Astro( 'Earth' );
+A.setup_Keplerian( 'Earth', 54000, 1.00000261, 0.01671123, 0, 1.796, 0, 0.1, mu );
+t  = 54000 + (0:10:360);                           % days (MJD)
+[x,y,z] = A.position( t );                         % 1 x 37 each
+[P,V]   = A.position_and_velocity( 54100 );        % 3 x 1 each
+fprintf( 'period = %.4f days, r(54100) = %.5f AU\n', A.period(), norm(P) );
+J = A.position_EQ_jacobian( 54100 );               % 3 x 6, d(x,y,z)/d(p,f,g,h,k,L0)
+\end{lstlisting}
+\begin{lstlisting}[style=out]
+period = 365.2583 days, r(54100) = 1.00439 AU
+\end{lstlisting}
+
+\subsection{Element conversions and quaternionic elements}
+\begin{lstlisting}
+mu = AstroUnits.muSun_UA3DAY2;
+K  = AstroKepler.make_keplerian( 2.5, 0.3, 0.4, 1.0, 2.0 );      % a e i Omega omega
+theta = 0.7;                                                      % true anomaly
+[EQ,L]  = AstroKepler.from_Keplerian_to_Equinoctial( K, theta );
+[P,V]   = AstroKepler.equinoctial_to_point_and_velocity( EQ, L, mu );
+[EQ2,L2,K2,theta2,M0] = AstroKepler.point_and_velocity_to_Equinoctial_and_Keplerian( P, V, mu );
+err = max( abs( [EQ2.p-EQ.p, EQ2.f-EQ.f, EQ2.g-EQ.g, EQ2.h-EQ.h, EQ2.k-EQ.k, ...
+                 AstroUnits.angle_in_range_symm( L2-L )] ) );
+Q   = AstroDynamics.equinoctial_to_quaternionic( EQ, L );
+[P3,V3] = AstroDynamics.quaternionic_to_point_and_velocity( Q, mu );
+fprintf( 'element error = %.1e, quaternionic state error = %.1e\n', err, norm( [P3-P; V3-V] ) );
+\end{lstlisting}
+\begin{lstlisting}[style=out]
+element error = 1.7e-16, quaternionic state error = 1.1e-16
+\end{lstlisting}
+
+\subsection{Perturbed motion: node regression due to \texorpdfstring{$J_2$}{J2}}
+The equinoctial equations of motion of \cls{AstroDynamics} are integrated with \cd{ode45} under the $J_2$ acceleration of \cls{AstroEnvironment}; the regression of the node of a
+low Earth orbit is compared with the secular formula $\dot\Omega=-\tfrac32J_2(R/p)^2n\cos i$.
+\begin{lstlisting}
+mu  = AstroUnits.muEarth_km3s2;                    % km^3/s^2
+env = AstroEnvironment( 'j2', AstroUnits.J2Earth, 'planet_radius', AstroUnits.radiusEarth_km );
+K   = AstroKepler.make_keplerian( 7000, 0.01, deg2rad(51.6), 0.3, 0.5 );
+[EQ0,L0] = AstroKepler.from_Keplerian_to_Equinoctial( K, 0 );
+Z0  = [ EQ0.p; EQ0.f; EQ0.g; EQ0.h; EQ0.k; L0 ];
+opts = odeset( 'RelTol', 1e-10, 'AbsTol', 1e-12 );
+[t,Z] = ode45( @(t,Z) j2_rhs( Z, env, mu ), [0 10*86400], Z0, opts );
+Om   = atan2( Z(:,5), Z(:,4) );                    % longitude of the node
+rate = rad2deg( Om(end) - Om(1) ) / 10;            % deg/day
+p    = K.a*(1-K.e^2);  n = sqrt( mu/K.a^3 );
+ref  = rad2deg( -1.5*AstroUnits.J2Earth*(AstroUnits.radiusEarth_km/p)^2*n*cos(K.i) ) * 86400;
+fprintf( 'node regression %.4f deg/day (secular formula %.4f)\n', rate, ref );
+
+function dZ = j2_rhs( Z, env, mu )
+  EQ = AstroKepler.make_equinoctial( Z(1), Z(2), Z(3), Z(4), Z(5) );
+  [P,V] = AstroKepler.equinoctial_to_point_and_velocity( EQ, Z(6), mu );
+  Trtn  = env.acceleration_rtn( P, V, mu );
+  dZ    = AstroDynamics.equinoctial_eom( EQ, Z(6), Trtn, mu );
+end
+\end{lstlisting}
+\begin{lstlisting}[style=out]
+node regression -4.4827 deg/day (secular formula -4.4699)
+\end{lstlisting}
+The small difference is the short-period (osculating versus mean) effect.
+
+\subsection{Earth--Mars transfer}
+The planets are built from the J2000 mean elements of the JPL table (Standish~\cite{standish}) given at the epoch J2000 (\cd{AstroUnits.J2000_MJD}), with $\omega=\varpi-\Omega$ and $M_0=L-\varpi$.  For a departure
+on MJD 53600 the Lambert arcs of zero revolutions are scanned over the time of flight and compared with the minimum $\Delta V$ with free transfer time between the same end states.
+\begin{lstlisting}
+mu = AstroUnits.muSun_UA3DAY2;  t0 = AstroUnits.J2000_MJD;
+% [a e i(deg) L(deg) varpi(deg) Omega(deg)] at J2000
+TE = [1.00000261, 0.01671123, -0.00001531, 100.46457166, 102.93768193,  0         ];
+TM = [1.52371034, 0.09339410,  1.84969142,  -4.55343205, -23.94362959, 49.55953891];
+Earth = planet( 'Earth', t0, mu, TE );
+Mars  = planet( 'Mars',  t0, mu, TM );
+td = 53600;                                        % departure date (MJD)
+[R1,V1] = Earth.position_and_velocity( td );
+tof = 100:5:500;   DV = nan( size(tof) );
+for k = 1:numel(tof)
+  [R2,V2] = Mars.position_and_velocity( td + tof(k) );
+  [W1,W2,flag] = AstroTransfer.Lambert( R1, R2, tof(k), 0, mu );
+  if flag == 1, DV(k) = norm(V1-W1) + norm(V2-W2); end
+end
+[DVmin,k] = min( DV );
+fprintf( 'Lambert: tof = %d days, DV = %.2f km/s\n', tof(k), AstroUnits.UA_by_DAY_to_km_by_s( DVmin ) );
+[R2,V2] = Mars.position_and_velocity( td + tof(k) );
+[DVfree,~,~,extra] = AstroTransfer.minimum_DeltaV( mu, R1, V1, R2, V2 );
+fprintf( 'free time: DV = %.2f km/s, tof = %.1f days\n', AstroUnits.UA_by_DAY_to_km_by_s( DVfree ), extra.optimal_travel_time );
+
+function A = planet( name, t0, mu, T )        % T = [a e i(deg) L(deg) varpi(deg) Omega(deg)]
+  d2r = pi/180;
+  A = Astro( struct( 'name', name, 't0', t0, 'muS', mu, 'a', T(1), 'e', T(2), 'i', T(3)*d2r, ...
+                     'Omega', T(6)*d2r, 'omega', (T(5)-T(6))*d2r, 'M0', (T(4)-T(5))*d2r ) );
+end
+\end{lstlisting}
+\begin{lstlisting}[style=out]
+Lambert: tof = 215 days, DV = 6.79 km/s
+free time: DV = 6.73 km/s, tof = 219.0 days
+\end{lstlisting}
+
+\subsection{Asteroids, orbit similarity and a thrusting spacecraft}
+\begin{lstlisting}
+mu   = AstroUnits.muSun_UA3DAY2;
+root = fileparts( which( 'astro_setup' ) );
+lst  = load_asteroids2( fullfile( root, 'examples', 'asteroids', 'GTOC12_Asteroids_Data.txt' ), mu, 100 );
+fprintf( '%d asteroids, first: %s, period %.1f days\n', numel(lst), lst{1}.name(), lst{1}.period() );
+d2 = AstroTransfer.D_SH_similarity( lst{1}, lst{2} );     % squared distance
+fprintf( 'D_SH^2 = %.4f, D_SH = %.4f\n', d2, sqrt(d2) );
+
+% spacecraft in equinoctial elements, tangential acceleration 1e-6 AU/day^2, m = 1
+Z0 = [ 1; 0; 0; 0; 0; 0 ];                         % circular, equatorial, p = 1 AU
+[t,Z] = ode45( @(t,Z) AstroRocket.odeEQ( [0;1e-6;0], 1, mu, Z ), [0 200], Z0 );
+fprintf( 'p after 200 days: %.4f AU\n', Z(end,1) );
+\end{lstlisting}
+\begin{lstlisting}[style=out]
+100 asteroids, first: 1, period 1967.6 days
+D_SH^2 = 0.5684, D_SH = 0.7539
+p after 200 days: 1.0236 AU
+\end{lstlisting}
+
+% ======================================================================
+\section{Testing}\label{sec:tests}
+
+The test suite (\cd{toolbox/tests/Test*.m}, \cd{matlab.unittest}, 80 tests) checks every mapped function.  The references are closed formulas and an independent Kepler solver written in MATLAB
+(\cd{AstroTestHelpers}), not the C++ library itself.
+\begin{lstlisting}
+astro_setup;  results = run_all_tests;            % run the whole suite
+assert( all( [results.Passed] ) );
+run_all_tests( 'Name', 'TestKepler' );            % only the classes matching the name
+\end{lstlisting}
+or \cd{rake toolbox_test} from the repository root (build, then run in batch mode; the exit status is non-zero if a test fails).
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lp{0.74\linewidth}@{}}
+\toprule
+test class & what it checks\\
+\midrule
+\cd{TestAstro} (26) & life cycle and copies, setup variants (Keplerian, equinoctial, state), accessors, retrograde representation, state against the independent solver, derivatives of the motion,
+by-$L$ functions, radius and speed, period and apsides, anomalies and revolutions, \mth{time_from_L_angle}, hyperbolic orbits, frames, gradients at the epoch and in time, analytic against finite-difference Jacobians, error handling\\
+\cd{TestKepler} (16) & builders, elliptic and hyperbolic anomaly conversions, Keplerian/equinoctial conversions and round trips, vectorisation, Cartesian references, pointwise functions, mean longitudes, invariants,
+reference and RTN frames, Gauss equations, sanity checks, info text, errors\\
+\cd{TestDynamics} (8) & quaternion/rotation round trip, quaternionic state and equinoctial conversions (also hyperbolic), sanity checks, Cartesian equations of motion, consistency of the four equations of motion, bad arguments\\
+\cd{TestRocket} (2) & Cartesian equations of motion; equinoctial equations against the Cartesian ones\\
+\cd{TestTransfer} (11) & Lambert on a circular quarter orbit, propagation of the Lambert arcs, multi-revolution, vectorisation, \mth{Lambert_minmax_distances}, brute-force comparison of the minimum $\Delta V$ and $\Delta V^2$,
+global minima, trips, orbit similarity, consistency check\\
+\cd{TestEnvironment} (10) & constructors and properties, $J_2$ (also mean in-plane) and drag accelerations, Julian dates against Meeus and their inverse, dipole field, J2000 elements, Sun direction and rate\\
+\cd{TestUnits} (4) & values of the constants, struct and names, length and velocity conversions, angle helpers\\
+\cd{TestCoverage} (3) & every public method and constant property of the eight classes is used by at least one test; every MEX file is wrapped by a class and built; every class and method has a help text\\
+\bottomrule
+\end{tabular}
+\caption{Test classes (number of tests).}
+\end{table}
+
+% ======================================================================
+\section*{Acknowledgements}\label{sec:ack}
+\addcontentsline{toc}{section}{Acknowledgements}
+The quaternionic orbital elements and their equations of motion, the Gauss equations in Keplerian, equinoctial and quaternionic form, the sanity checks, and the environment models
+($J_2$ and drag accelerations, Julian dates, analytic direction of the Sun, Earth magnetic dipole field, J2000 elements of the Earth and the Moon) are ported, in non-templated form without automatic differentiation, from the
+Astro library of \textbf{Davide Stocco}~\cite{stocco} (Copyright \copyright{} 2025 Davide Stocco and Enrico Bertolazzi, BSD 2-Clause License); the original code and tests are by Davide Stocco, whom the authors thank.
+
+% ======================================================================
+\begin{thebibliography}{99}\addcontentsline{toc}{section}{References}
+\bibitem{battin1999} R.~H. Battin, \emph{An Introduction to the Mathematics and Methods of Astrodynamics}, revised edition, AIAA Education Series, 1999.
+\bibitem{walker1985} M.~J.~H. Walker, B.~Ireland, J.~Owens, A set of modified equinoctial orbit elements, \emph{Celestial Mechanics} 36 (1985) 409--419; erratum \emph{Celestial Mechanics} 38 (1986) 391--392.
+\bibitem{deprit1976} A.~Deprit, Ideal frames for perturbed Keplerian motions, \emph{Celestial Mechanics} 13 (1976) 253--263.
+\bibitem{pelaez2007} J.~Pelaez, J.~M. Hedo, P.~Rodriguez de Andres, A special perturbation method in orbital dynamics, \emph{Celestial Mechanics and Dynamical Astronomy} 97 (2007) 131--150.
+\bibitem{lancaster1969} E.~R. Lancaster, R.~C. Blanchard, A unified form of Lambert's theorem, NASA TN D-5368, 1969.
+\bibitem{gooding1990} R.~H. Gooding, A procedure for the solution of Lambert's orbital boundary-value problem, \emph{Celestial Mechanics and Dynamical Astronomy} 48 (1990) 145--165.
+\bibitem{zhang2011} G.~Zhang, D.~Zhou, D.~Mortari, Optimal two-impulse rendezvous using constrained multiple-revolution Lambert solutions, \emph{Celestial Mechanics and Dynamical Astronomy} 110 (2011) 305--317.
+\bibitem{avendano2010} M.~Avenda\~no, D.~Mortari, A closed-form solution to the minimum $\Delta V^2$ Lambert's problem, \emph{Celestial Mechanics and Dynamical Astronomy} 106 (2010) 25--37.
+\bibitem{jopek1993} T.~J. Jopek, Remarks on the meteor orbital similarity D-criterion, \emph{Icarus} 106 (1993) 603--607.
+\bibitem{meeus1998} J.~Meeus, \emph{Astronomical Algorithms}, 2nd edition, Willmann-Bell, 1998.
+\bibitem{standish} E.~M. Standish, Keplerian elements for approximate positions of the major planets, JPL Solar System Dynamics, \url{https://ssd.jpl.nasa.gov/planets/approx_pos.html}.
+\bibitem{stocco} D.~Stocco, Astro: an astrodynamics library, \url{https://github.com/StoccoDavide/Astro}.
+\end{thebibliography}
+
+\end{document}
