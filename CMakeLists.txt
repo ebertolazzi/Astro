@@ -648,6 +648,7 @@ if(BUILD_TESTING AND PROJECT_IS_TOP_LEVEL)
     test_kepler
     test_dynamics
     test_environment
+    test_conversions
     test_astro
     test_lambert
     test_generated_derivatives

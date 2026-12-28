@@ -360,6 +360,97 @@ namespace {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  //!
+  //! Each RTN component of the acceleration alone (isolates the terms of the
+  //! Gauss equations; port of ChainRulePerturbed of the Astro project,
+  //! Davide Stocco and Enrico Bertolazzi, BSD 2-Clause).
+  //!
+  void
+  test_rates_single_component() {
+    for ( Orbit const & O : sample_orbits(true) ) {
+      for ( int j = 0; j < 3; ++j ) {
+        dvec3_t Trtn = dvec3_t::Zero();
+        Trtn(j) = 2e-4;
+        real_type ref[6];
+        cartesian_eom( O.P, O.V, Trtn, muS, ref );
+        dvec3_t refP( ref[0], ref[1], ref[2] ), refV( ref[3], ref[4], ref[5] );
+        real_type sc;
+        dvec3_t   dP, dV;
+
+        Quaternionic Q;
+        point_and_velocity_to_quaternionic( O.P, O.V, muS, Q );
+        real_type dQ[8];
+        quaternionic_eom( Q, Trtn, muS, dQ );
+        auto conv = [&]( real_type s ) {
+          Quaternionic Qs{ Q.p+s*dQ[0], Q.f+s*dQ[1], Q.g+s*dQ[2], Q.q0+s*dQ[3],
+                           Q.q1+s*dQ[4], Q.q2+s*dQ[5], Q.q3+s*dQ[6], Q.theta+s*dQ[7] };
+          dvec3_t P, V;
+          quaternionic_to_point_and_velocity( Qs, muS, P, V );
+          Eigen::Matrix<real_type,6,1> x; x << P, V; return x;
+        };
+        mapped_rate( conv, dQ, 8, sc, dP, dV );
+        check( rel_diff(dP,refP) < 1e-6 && rel_diff(dV,refV) < 1e-6,
+               fmt::format( "quaternionic, component {}: {:.3g} {:.3g}", j, rel_diff(dP,refP), rel_diff(dV,refV) ) );
+
+        Equinoctial EQ;
+        real_type   L;
+        quaternionic_to_equinoctial( Q, EQ, L );
+        real_type dE[6];
+        equinoctial_eom( EQ, L, Trtn, muS, dE );
+        auto convE = [&]( real_type s ) {
+          Equinoctial Es{ EQ.p+s*dE[0], EQ.f+s*dE[1], EQ.g+s*dE[2], EQ.h+s*dE[3], EQ.k+s*dE[4], EQ.retrograde };
+          dvec3_t P, V;
+          equinoctial_to_point_and_velocity( Es, L+s*dE[5], muS, P.data(), V.data() );
+          Eigen::Matrix<real_type,6,1> x; x << P, V; return x;
+        };
+        mapped_rate( convE, dE, 6, sc, dP, dV );
+        check( rel_diff(dP,refP) < 1e-6 && rel_diff(dV,refV) < 1e-6,
+               fmt::format( "equinoctial, component {}: {:.3g} {:.3g}", j, rel_diff(dP,refP), rel_diff(dV,refV) ) );
+      }
+    }
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  //!
+  //! Gauge freedom of the ideal frame: a twist of the ideal frame about the
+  //! orbit normal, compensated by the in-plane elements, describes the same
+  //! orbit (port of QuaternionicGaugeFreedom of the Astro project, Davide
+  //! Stocco and Enrico Bertolazzi, BSD 2-Clause).
+  //!
+  void
+  test_gauge_freedom() {
+    for ( Keplerian const & K : sample_keplerian(false,6) ) {
+      for ( real_type th : { -2.0, 0.3, 1.5 } ) {
+        Orbit O = orbit_from_K( K, th );
+        Quaternionic Q;
+        point_and_velocity_to_quaternionic( O.P, O.V, muS, Q );
+        for ( real_type psi : { 0.9, -2.2, pi, 6.0 } ) {
+          real_type c = std::cos(psi/2), sn = std::sin(psi/2);
+          Quaternionic T = Q;
+          // q (x) [cos(psi/2),0,0,sin(psi/2)]
+          T.q0 = Q.q0*c - Q.q3*sn;
+          T.q1 = Q.q1*c + Q.q2*sn;
+          T.q2 = Q.q2*c - Q.q1*sn;
+          T.q3 = Q.q3*c + Q.q0*sn;
+          T.f  =  std::cos(psi)*Q.f + std::sin(psi)*Q.g;
+          T.g  = -std::sin(psi)*Q.f + std::cos(psi)*Q.g;
+          T.theta = Q.theta - psi;
+          check( T.sanity_check(), "twisted elements are valid" );
+          dvec3_t P, V;
+          quaternionic_to_point_and_velocity( T, muS, P, V );
+          check( rel_diff(P,O.P) < 1e-12 && rel_diff(V,O.V) < 1e-12,
+                 fmt::format( "gauge freedom psi={}: {:.3g} {:.3g}", psi, rel_diff(P,O.P), rel_diff(V,O.V) ) );
+          // p and the eccentricity are gauge independent
+          check_close( T.p, Q.p, 1e-15, "p gauge invariant" );
+          check_close( std::hypot(T.f,T.g), std::hypot(Q.f,Q.g), 1e-14, "e gauge invariant" );
+        }
+      }
+    }
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   // integration of the quaternionic and Cartesian flows (RK4) under the same
   // constant RTN acceleration
   void
@@ -434,6 +525,8 @@ main() {
   guarded( "Quaternionic -> Keplerian",       []{ test_keplerian_consistency(); } );
   guarded( "zero acceleration",               []{ test_zero_acceleration(); } );
   guarded( "rates vs Cartesian (FD)",         []{ test_rates_vs_cartesian(); } );
+  guarded( "rates, one RTN component at a time", []{ test_rates_single_component(); } );
+  guarded( "gauge freedom of the ideal frame",[]{ test_gauge_freedom(); } );
   guarded( "integration vs Cartesian",        []{ test_integration(); } );
   guarded( "singular cases rejected",         []{ test_rejections(); } );
   return report( "test_dynamics" );

@@ -428,6 +428,127 @@ namespace {
 
   // ---------------------------------------------------------------------------
 
+  //! valid true longitudes for the orbit (hyperbolic: below the asymptote)
+  std::vector<real_type>
+  sample_L( Astro const & A ) {
+    real_type w = std::atan2( A.g_orbital(), A.f_orbital() );
+    std::vector<real_type> v;
+    if ( A.e_orbital() < 1 ) {
+      for ( real_type L : { -3.0, -1.2, 0.0, 0.4, 2.0, 3.1, 5.5, 9.0 } ) v.push_back( L );
+    } else {
+      real_type tmax = theta_infinity( A.e_orbital() );
+      for ( real_type x : { -0.8, -0.4, 0.0, 0.3, 0.7 } ) v.push_back( w + x*tmax );
+    }
+    return v;
+  }
+
+  //!
+  //! Astro::local_frame_by_L: rows (r, t, n) of the RTN frame at the true
+  //! longitude L: orthonormal and right handed, equal to the RTN frame of the
+  //! state at L (equinoctial_to_Frenet_RTN, from the Cartesian state) and to
+  //! local_frame(t) when L = L_orbital(t); r and t rotate about the constant
+  //! normal n (finite differences in L).
+  //!
+  void
+  test_local_frame_by_L() {
+    for ( Astro const & A : sample_astro(true) ) {
+      Equinoctial const & EQ = A.get_EQ();
+      real_type N[3];
+      A.normal( N );
+      dvec3_t Nv( N[0], N[1], N[2] );
+      std::string tag = fmt::format( "(e={:.3},retro={})", A.e_orbital(), A.retrograde() );
+
+      auto frame = [&]( real_type L ) {
+        real_type M[3][3];
+        A.local_frame_by_L( L, M );
+        Eigen::Matrix<real_type,3,3> R;
+        for ( int i = 0; i < 3; ++i ) for ( int j = 0; j < 3; ++j ) R(i,j) = M[i][j];
+        return R;
+      };
+
+      for ( real_type L : sample_L(A) ) {
+        Eigen::Matrix<real_type,3,3> R = frame(L);
+        check( (R*R.transpose()-Eigen::Matrix<real_type,3,3>::Identity()).norm() < 1e-14, "local_frame_by_L orthonormal "+tag );
+        check_close( R.determinant(), 1.0, 1e-14, "local_frame_by_L right handed "+tag );
+
+        dvec3_t Er, Et, En;
+        equinoctial_to_Frenet_RTN( EQ, L, Er, Et, En );
+        check_vec( R.row(0).transpose(), Er, 1e-11, "local_frame_by_L row 0 = r "+tag );
+        check_vec( R.row(1).transpose(), Et, 1e-11, "local_frame_by_L row 1 = t "+tag );
+        check_vec( R.row(2).transpose(), En, 1e-11, "local_frame_by_L row 2 = n "+tag );
+
+        real_type P[3], V[3];
+        equinoctial_to_point_and_velocity( EQ, L, A.get_muS(), P, V );
+        dvec3_t Dr, Dt, Dn;
+        point_and_velocity_to_Frenet_RTN( dvec3_t(P[0],P[1],P[2]), dvec3_t(V[0],V[1],V[2]), Dr, Dt, Dn );
+        check_vec( R.row(0).transpose(), Dr, 1e-11, "local_frame_by_L r = P/|P| "+tag );
+        check_vec( R.row(1).transpose(), Dt, 1e-11, "local_frame_by_L t along motion "+tag );
+        check_vec( R.row(2).transpose(), Nv, 1e-11, "local_frame_by_L n = orbit normal "+tag );
+
+        // periodic in L (elliptic orbits)
+        if ( A.e_orbital() < 1 ) {
+          Eigen::Matrix<real_type,3,3> R2 = frame( L + m_2pi );
+          check( (R2-R).norm() < 1e-12, "local_frame_by_L 2pi periodic "+tag );
+        }
+        // n constant, d r/dL = s t, d t/dL = -s r (s = +1 prograde in L)
+        Eigen::Matrix<real_type,3,3> dR = diff5( frame, L, 1e-3 );
+        real_type s = dR.row(0).dot(R.row(1)) > 0 ? 1 : -1;
+        check( dR.row(2).norm() < 1e-9, "local_frame_by_L: n constant in L "+tag );
+        check( (dR.row(0)-s*R.row(1)).norm() < 1e-8 && (dR.row(1)+s*R.row(0)).norm() < 1e-8,
+               "local_frame_by_L: rotation about n "+tag );
+      }
+
+      // same as local_frame(t) at L = L_orbital(t)
+      for ( real_type t : sample_times(A,5) ) {
+        real_type M1[3][3], M2[3][3];
+        A.local_frame( t, M1 );
+        A.local_frame_by_L( A.L_orbital(t), M2 );
+        real_type d = 0;
+        for ( int i = 0; i < 3; ++i ) for ( int j = 0; j < 3; ++j ) d = std::max( d, std::abs(M1[i][j]-M2[i][j]) );
+        check( d < 1e-14, "local_frame(t) == local_frame_by_L(L(t)) "+tag );
+      }
+    }
+  }
+
+  //!
+  //! Astro::M0_Mdot_grad_eval is protected (it is called by the setups): it is
+  //! tested through its public effects, the mean motion
+  //! Mdot = sqrt(mu) |a|^(-3/2) (period, mean_anomaly slope), its derivatives
+  //! (compared with the analytic formulas by differences of the slope of
+  //! mean_anomaly over perturbed orbits) and the gradients of M0 (see also
+  //! test_gradients).
+  //!
+  void
+  test_mean_motion() {
+    for ( Astro const & A : sample_astro(true) ) {
+      real_type a    = std::abs( A.a_orbital() );
+      real_type Mdot = std::sqrt( A.get_muS()/(a*a*a) );
+      real_type dt   = 0.37*time_scale(A);
+      real_type slope = ( A.mean_anomaly(A.t0_orbital()+dt) - A.mean_anomaly(A.t0_orbital()) )/dt;
+      check_close( slope, Mdot, 1e-12, "mean motion = sqrt(mu/|a|^3)" );
+      if ( A.e_orbital() < 1 ) check_close( A.period(), m_2pi/Mdot, 1e-14, "period = 2 pi / Mdot" );
+
+      // derivatives of Mdot with respect to p, f, g (prograde representation only:
+      // setup_Equinoctial warns when h^2+k^2 > 1)
+      if ( A.retrograde() ) continue;
+      real_type e2 = A.f_orbital()*A.f_orbital()+A.g_orbital()*A.g_orbital();
+      real_type an[3] = { -1.5*Mdot/A.p_orbital(),
+                          -3*Mdot*A.f_orbital()/(1-e2),
+                          -3*Mdot*A.g_orbital()/(1-e2) };
+      for ( int i = 0; i < 3; ++i ) {
+        auto q = [&]( real_type d ) {
+          Astro B = perturbed( A, i, d );
+          return B.mean_anomaly(B.t0_orbital()+1) - B.mean_anomaly(B.t0_orbital());
+        };
+        real_type fd = diff5( q, 0.0, step(A,i) );
+        check( std::abs(fd-an[i]) <= 1e-6*(std::abs(an[i])+Mdot*1e-3),
+               fmt::format( "dMdot/d{} (e={:.3}): {:.10g} vs FD {:.10g}", "pfg"[i], A.e_orbital(), an[i], fd ) );
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+
   void
   test_time_from_L() {
     for ( Astro const & A : sample_astro(false) ) {
@@ -611,6 +732,8 @@ main() {
   guarded( "time derivatives",              []{ test_time_derivatives(); } );
   guarded( "autodiff",                      []{ test_autodiff(); } );
   guarded( "frames and retrograde",         []{ test_frames_and_retrograde(); } );
+  guarded( "local_frame_by_L",              []{ test_local_frame_by_L(); } );
+  guarded( "mean motion and its gradient",  []{ test_mean_motion(); } );
   guarded( "time_from_L_angle / revolutions",[]{ test_time_from_L(); } );
   guarded( "gradients and Jacobians",       []{ test_gradients(); } );
   guarded( "D_SH similarity",               []{ test_D_SH(); } );

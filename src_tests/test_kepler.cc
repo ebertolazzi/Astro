@@ -51,6 +51,14 @@ namespace {
     check_close( UA_by_DAY_to_km_by_s(1.0), one_UA_to_km/86400.0, 1e-15, "UA/day -> km/s" );
     check_close( UA_by_DAY2_to_km_by_s2(1.0), one_UA_to_km/(86400.0*86400.0), 1e-15, "UA/day^2 -> km/s^2" );
     check_close( UA_by_DAY3_to_km_by_s3(1.0), one_UA_to_km/(86400.0*86400.0*86400.0), 1e-15, "UA/day^3 -> km/s^3" );
+    // gravity and Newton constants against independent computations
+    check_close( oneNewton_to_kg_UA_DAY2, 86400.0*86400.0/(1000.0*1.49597870691E8), 1e-14, "oneNewton_to_kg_UA_DAY2 (independent)" );
+    check_close( oneNewton_to_kg_UA_DAY2, 0.04990, 1e-3, "1 m/s^2 ~ 0.0499 UA/day^2" );
+    check_close( UA_by_DAY2_to_km_by_s2(oneNewton_to_kg_UA_DAY2), 1e-3, 1e-14, "1 m/s^2 round trip to km/s^2" );
+    check_close( gravity_kg_UA_DAY2, 9.80665*86400.0*86400.0/(1000.0*1.49597870691E8), 1e-14, "gravity_kg_UA_DAY2 (independent)" );
+    check_close( gravity_kg_UA_DAY2, 9.80665*oneNewton_to_kg_UA_DAY2, 1e-15, "g = 9.80665 m/s^2" );
+    check_close( UA_by_DAY2_to_km_by_s2(gravity_kg_UA_DAY2), 9.80665e-3, 1e-14, "g round trip to km/s^2" );
+    check_close( gravity_kg_m_s2, 9.80665, 1e-15, "standard gravity" );
     check_close( degrees_to_radiants(180.0), pi, 1e-15, "deg->rad" );
     check_close( radiants_to_degrees(pi/2), 90.0, 1e-15, "rad->deg" );
     check_close( radiants_to_degrees(degrees_to_radiants(37.25)), 37.25, 1e-15, "deg<->rad" );
