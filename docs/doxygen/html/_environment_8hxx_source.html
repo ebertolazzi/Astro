@@ -1,0 +1,733 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Astro: include/Astro/Environment.hxx Source File &#8212; Astro</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8427d41d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=2d6fea69" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/_environment_8hxx_source';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/icon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/icon.png" class="logo__image only-light" alt="Astro - home"/>
+    <img src="../../_static/icon.png" class="logo__image only-dark pst-js-only" alt="Astro - home"/>
+  
+  
+    <p class="title logo__title">Astro</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Astro" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Astro/releases" title="Releases" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Astro" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Astro/releases" title="Releases" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Astro: include/Astro/Environment.hxx Source File</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="include-astro-environment-hxx-source-file">
+<h1>include/Astro/Environment.hxx Source File<a class="headerlink" href="#include-astro-environment-hxx-source-file" title="Link to this heading">#</a></h1>
+<div class="doxygen-content docutils container">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Astro: include/Astro/Environment.hxx Source File</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Astro
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><b>include</b></li><li class="navelem"><b>Astro</b></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="headertitle"><div class="title">Environment.hxx</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_environment_8hxx.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/*--------------------------------------------------------------------------*\</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment"> |                                                                          |</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"> |  Copyright (C) 2007                                                      |</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> |                                                                          |</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> |         , __                 , __                                        |</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment"> |        /|/  \               /|/  \                                       |</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment"> |         | __/ _   ,_         | __/ _   ,_                                |</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment"> |         |   \|/  /  |  |   | |   \|/  /  |  |   |                        |</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment"> |         |(__/|__/   |_/ \_/|/|(__/|__/   |_/ \_/|/                       |</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment"> |                           /|                   /|                        |</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"> |                           \|                   \|                        |</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment"> |                                                                          |</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment"> |      Enrico Bertolazzi                                                   |</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment"> |      Dipartimento di Ingegneria Industriale                              |</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment"> |      Università degli Studi di Trento                                    |</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment"> |      email: enrico.bertolazzi@unitn.it                                   |</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment"> |                                                                          |</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment"> |  Orbital environment: J2 and drag perturbations, Julian dates, Sun       |</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment"> |  ephemeris, Earth magnetic dipole, J2000 elements of Earth and Moon.     |</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment"> |  Ported (non-templated, no automatic differentiation) from Astro         |</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment"> |  (https://github.com/StoccoDavide/Astro), Copyright (c) 2025             |</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment"> |  Davide Stocco and Enrico Bertolazzi, BSD 2-Clause License.              |</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment"> |  Original code and tests by Davide Stocco.                               |</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment"> |                                                                          |</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment">\*--------------------------------------------------------------------------*/</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment">// ambiente orbitale: perturbazioni J2 e drag, date giuliane, Sole, campo magnetico terrestre</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="preprocessor">#ifndef ASTRO_LOCAL_ENVIRONMENT_dot_HH</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#define ASTRO_LOCAL_ENVIRONMENT_dot_HH</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespace_astro_lib.html">AstroLib</a> {</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>  <span class="comment">/*</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="comment">  //   ____            _             _           _   _</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="comment">  //  |  _ \ ___ _ __ | |_ _   _ _ _| |__   __ _| |_(_) ___  _ __  ___</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="comment">  //  | |_) / _ \ &#39;__|| __| | | | &#39;_| &#39;_ \ / _` | __| |/ _ \| &#39;_ \/ __|</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="comment">  //  |  __/  __/ |   | |_| |_| | |  | |_) | (_| | |_| | (_) | | | \__ \</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="comment">  //  |_|   \___|_|    \__|\__,_|_|  |_.__/ \__,_|\__|_|\___/|_| |_|___/</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="comment">  */</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span></div>
+<div class="foldopen" id="foldopen00082" data-start="{" data-end="};">
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="struct_astro_lib_1_1_environment.html">   82</a></span>  <span class="keyword">struct </span><a class="code hl_struct" href="struct_astro_lib_1_1_environment.html">Environment</a> {</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="struct_astro_lib_1_1_environment.html#a3ffcb353dc8cfafd9b2e4e0d635f7ecc">   83</a></span>    real_type <a class="code hl_variable" href="struct_astro_lib_1_1_environment.html#a3ffcb353dc8cfafd9b2e4e0d635f7ecc">j2</a>{0};               </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="struct_astro_lib_1_1_environment.html#accb9b0556d0c31976d2de1a4b3fc315f">   84</a></span>    real_type <a class="code hl_variable" href="struct_astro_lib_1_1_environment.html#accb9b0556d0c31976d2de1a4b3fc315f">planet_radius</a>{0};    </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="struct_astro_lib_1_1_environment.html#a9a049cbfcdee4e342b1fd5a2a509565f">   85</a></span>    real_type <a class="code hl_variable" href="struct_astro_lib_1_1_environment.html#a9a049cbfcdee4e342b1fd5a2a509565f">drag</a>{0};             </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno"><a class="line" href="struct_astro_lib_1_1_environment.html#a21949a39d8d7e1b437140cda79371470">   86</a></span>    real_type <a class="code hl_variable" href="struct_astro_lib_1_1_environment.html#a21949a39d8d7e1b437140cda79371470">drag_radius</a>{1};      </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="struct_astro_lib_1_1_environment.html#ac6fea3a7e9735a7687092ed023b7cc8d">   87</a></span>    real_type <a class="code hl_variable" href="struct_astro_lib_1_1_environment.html#ac6fea3a7e9735a7687092ed023b7cc8d">scale_height</a>{1};     </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="struct_astro_lib_1_1_environment.html#acbe5ebb43cbced0069dc95ed6cf78ccc">   88</a></span>    real_type <a class="code hl_variable" href="struct_astro_lib_1_1_environment.html#acbe5ebb43cbced0069dc95ed6cf78ccc">planet_rate</a>{0};      </div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="struct_astro_lib_1_1_environment.html#a6b4ae7d17b471f9b46f0ea8a0c0ca41a">   89</a></span>    <span class="keywordtype">bool</span>      <a class="code hl_variable" href="struct_astro_lib_1_1_environment.html#a6b4ae7d17b471f9b46f0ea8a0c0ca41a">j2_mean_inplane</a>{<span class="keyword">false</span>}; </div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <a class="code hl_typedef" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <a class="code hl_function" href="struct_astro_lib_1_1_environment.html#af1dce720692b892e627003a349f09bb8">acceleration</a>(</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>      <a class="code hl_typedef" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> <span class="keyword">const</span> &amp; P,</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>      <a class="code hl_typedef" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> <span class="keyword">const</span> &amp; V,</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>      real_type       muS</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    ) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span></div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <a class="code hl_typedef" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a></div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    <a class="code hl_function" href="struct_astro_lib_1_1_environment.html#adf71319dd757a5fbe59a8396a675ac8b">acceleration_rtn</a>(</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>      <a class="code hl_typedef" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> <span class="keyword">const</span> &amp; P,</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>      <a class="code hl_typedef" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> <span class="keyword">const</span> &amp; V,</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>      real_type       muS</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    ) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>  };</div>
+</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span> </div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>  <span class="comment">/*</span></div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span><span class="comment">  //       _       _ _</span></div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span><span class="comment">  //      | |_   _| (_) __ _ _ __</span></div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span><span class="comment">  //   _  | | | | | | |/ _` | &#39;_ \</span></div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span><span class="comment">  //  | |_| | |_| | | | (_| | | | |</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span><span class="comment">  //   \___/ \__,_|_|_|\__,_|_| |_|</span></div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span><span class="comment">  */</span></div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span></div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>  real_type</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>  <a class="code hl_function" href="namespace_astro_lib.html#ab97e47b361dfe4eb4291f5cb5682b0e4">julian_date</a>( <a class="code hl_typedef" href="namespace_astro_lib.html#a91ec809d307615981293bced50e4656a">integer</a> year, <a class="code hl_typedef" href="namespace_astro_lib.html#a91ec809d307615981293bced50e4656a">integer</a> month, real_type day );</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span></div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>  real_type</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>  <a class="code hl_function" href="namespace_astro_lib.html#a9d6aa7bf04075255c90790d2f6f506c0">modified_julian_date</a>( <a class="code hl_typedef" href="namespace_astro_lib.html#a91ec809d307615981293bced50e4656a">integer</a> year, <a class="code hl_typedef" href="namespace_astro_lib.html#a91ec809d307615981293bced50e4656a">integer</a> month, real_type day );</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span></div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>  <span class="keywordtype">void</span></div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>  <a class="code hl_function" href="namespace_astro_lib.html#ab1155c198e008f5360bff80284d134d7">JD_to_date</a>( real_type JD, <a class="code hl_typedef" href="namespace_astro_lib.html#a91ec809d307615981293bced50e4656a">integer</a> &amp; year, <a class="code hl_typedef" href="namespace_astro_lib.html#a91ec809d307615981293bced50e4656a">integer</a> &amp; month, <a class="code hl_typedef" href="namespace_astro_lib.html#a91ec809d307615981293bced50e4656a">integer</a> &amp; day );</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span></div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>  <span class="keywordtype">void</span></div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>  <a class="code hl_function" href="namespace_astro_lib.html#a8a11051d274b0c8589a269442590ad85">MJD_to_date</a>( real_type MJD, <a class="code hl_typedef" href="namespace_astro_lib.html#a91ec809d307615981293bced50e4656a">integer</a> &amp; year, <a class="code hl_typedef" href="namespace_astro_lib.html#a91ec809d307615981293bced50e4656a">integer</a> &amp; month, <a class="code hl_typedef" href="namespace_astro_lib.html#a91ec809d307615981293bced50e4656a">integer</a> &amp; day );</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span> </div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>  <span class="comment">/*</span></div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span><span class="comment">  //   ____</span></div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span><span class="comment">  //  / ___| _   _ _ __</span></div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span><span class="comment">  //  \___ \| | | | &#39;_ \</span></div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span><span class="comment">  //   ___) | |_| | | | |</span></div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span><span class="comment">  //  |____/ \__,_|_| |_|</span></div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span><span class="comment">  */</span></div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span></div>
+<div class="foldopen" id="foldopen00200" data-start="{" data-end="};">
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno"><a class="line" href="class_astro_lib_1_1_sun_analytic.html">  200</a></span>  <span class="keyword">class </span><a class="code hl_function" href="class_astro_lib_1_1_sun_analytic.html#a26f3505a880569037030a80e990fd52b">SunAnalytic</a> {</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    real_type m_epoch_days; </div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>    real_type m_time_unit;  </div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span> </div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>  <span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00209" data-start="{" data-end="}">
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno"><a class="line" href="class_astro_lib_1_1_sun_analytic.html#a26f3505a880569037030a80e990fd52b">  209</a></span>    <a class="code hl_function" href="class_astro_lib_1_1_sun_analytic.html#a26f3505a880569037030a80e990fd52b">SunAnalytic</a>( real_type <a class="code hl_function" href="class_astro_lib_1_1_sun_analytic.html#a220032c04942e581c9220bbbad6bebb7">epoch_days</a>, real_type <a class="code hl_function" href="class_astro_lib_1_1_sun_analytic.html#abbf49b22c9d5213454a4bb1d0b316a68">time_unit</a> )</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    : m_epoch_days(<a class="code hl_function" href="class_astro_lib_1_1_sun_analytic.html#a220032c04942e581c9220bbbad6bebb7">epoch_days</a>), m_time_unit(<a class="code hl_function" href="class_astro_lib_1_1_sun_analytic.html#abbf49b22c9d5213454a4bb1d0b316a68">time_unit</a>) {}</div>
+</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span></div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno"><a class="line" href="class_astro_lib_1_1_sun_analytic.html#a220032c04942e581c9220bbbad6bebb7">  213</a></span>    real_type <a class="code hl_function" href="class_astro_lib_1_1_sun_analytic.html#a220032c04942e581c9220bbbad6bebb7">epoch_days</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_epoch_days; }</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span></div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno"><a class="line" href="class_astro_lib_1_1_sun_analytic.html#abbf49b22c9d5213454a4bb1d0b316a68">  216</a></span>    real_type <a class="code hl_function" href="class_astro_lib_1_1_sun_analytic.html#abbf49b22c9d5213454a4bb1d0b316a68">time_unit</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_time_unit; }</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span></div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    <a class="code hl_typedef" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> <a class="code hl_function" href="class_astro_lib_1_1_sun_analytic.html#aeae7d5891bc6b29c108f75b4310c37f0">direction</a>( real_type t ) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span></div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    <a class="code hl_typedef" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> <a class="code hl_function" href="class_astro_lib_1_1_sun_analytic.html#a327535227cb7cdb0bcad8bbb8ac72f0d">rate</a>( real_type t ) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>  };</div>
+</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span> </div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>  <span class="comment">/*</span></div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span><span class="comment">  //   __  __                  _   _</span></div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span><span class="comment">  //  |  \/  | __ _  __ _ _ __ | | | | ___ _ __ ___</span></div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span><span class="comment">  //  | |\/| |/ _` |/ _` | &#39;_ \| |_| |/ _ \ &#39;__/ _ \</span></div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span><span class="comment">  //  | |  | | (_| | (_| | | | |  _  |  __/ | |  __/</span></div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span><span class="comment">  //  |_|  |_|\__,_|\__, |_| |_|_| |_|\___|_|  \___|</span></div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span><span class="comment">  //                |___/</span></div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span><span class="comment">  */</span></div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span></div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno"><a class="line" href="namespace_astro_lib.html#a647e924e35df8d2cb65235136d5fffd8">  235</a></span>  <span class="keyword">constexpr</span> real_type <span class="keyword">const</span> <a class="code hl_variable" href="namespace_astro_lib.html#a647e924e35df8d2cb65235136d5fffd8">EarthMagneticMoment_Tm3</a>{7.96E15};</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span></div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>  <a class="code hl_typedef" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a></div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>  <a class="code hl_function" href="namespace_astro_lib.html#a2c296ffd18806b157123fe4d40423b26">earth_magnetic_field_dipole</a>( <a class="code hl_typedef" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> <span class="keyword">const</span> &amp; position );</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span> </div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>  <span class="comment">/*</span></div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span><span class="comment">  //   _____          _   _        __  __</span></div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span><span class="comment">  //  | ____|__ _ _ __| |_| |__    |  \/  | ___   ___  _ __</span></div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span><span class="comment">  //  |  _| / _` | &#39;__| __| &#39;_ \   | |\/| |/ _ \ / _ \| &#39;_ \</span></div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span><span class="comment">  //  | |__| (_| | |  | |_| | | |  | |  | | (_) | (_) | | | |</span></div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span><span class="comment">  //  |_____\__,_|_|   \__|_| |_|  |_|  |_|\___/ \___/|_| |_|</span></div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span><span class="comment">  */</span></div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span></div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>  <a class="code hl_typedef" href="namespace_astro_lib.html#a4468bafc74f9a4eb3ee22e4060f8b52c">Keplerian</a> <a class="code hl_function" href="namespace_astro_lib.html#af711fd576dd6946d0449a701ce1d860a">earth_keplerian_J2000</a>();</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span> </div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno"><a class="line" href="namespace_astro_lib.html#a2aa50d32d4eceed76e921bcbeffe2dcf">  278</a></span>  <span class="keyword">constexpr</span> real_type <span class="keyword">const</span> <a class="code hl_variable" href="namespace_astro_lib.html#a2aa50d32d4eceed76e921bcbeffe2dcf">Earth_M0_J2000_deg</a>{357.51716};  </div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span></div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>  <a class="code hl_typedef" href="namespace_astro_lib.html#a4468bafc74f9a4eb3ee22e4060f8b52c">Keplerian</a> <a class="code hl_function" href="namespace_astro_lib.html#a94e25ad67fd962614e260e989bb7a897">moon_keplerian_J2000</a>();</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span> </div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno"><a class="line" href="namespace_astro_lib.html#acc499e3010ed9b120fe07b9f0209c724">  289</a></span>  <span class="keyword">constexpr</span> real_type <span class="keyword">const</span> <a class="code hl_variable" href="namespace_astro_lib.html#acc499e3010ed9b120fe07b9f0209c724">Moon_M0_J2000_deg</a>{134.96340251}; </div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span> </div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>}</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span> </div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aclass_astro_lib_1_1_sun_analytic_html_a220032c04942e581c9220bbbad6bebb7"><div class="ttname"><a href="class_astro_lib_1_1_sun_analytic.html#a220032c04942e581c9220bbbad6bebb7">AstroLib::SunAnalytic::epoch_days</a></div><div class="ttdeci">real_type epoch_days() const</div><div class="ttdoc">Days from J2000.0 at the time zero.</div><div class="ttdef"><b>Definition</b> Environment.hxx:213</div></div>
+<div class="ttc" id="aclass_astro_lib_1_1_sun_analytic_html_a26f3505a880569037030a80e990fd52b"><div class="ttname"><a href="class_astro_lib_1_1_sun_analytic.html#a26f3505a880569037030a80e990fd52b">AstroLib::SunAnalytic::SunAnalytic</a></div><div class="ttdeci">SunAnalytic(real_type epoch_days, real_type time_unit)</div><div class="ttdef"><b>Definition</b> Environment.hxx:209</div></div>
+<div class="ttc" id="aclass_astro_lib_1_1_sun_analytic_html_a327535227cb7cdb0bcad8bbb8ac72f0d"><div class="ttname"><a href="class_astro_lib_1_1_sun_analytic.html#a327535227cb7cdb0bcad8bbb8ac72f0d">AstroLib::SunAnalytic::rate</a></div><div class="ttdeci">dvec3_t rate(real_type t) const</div><div class="ttdoc">Time derivative  (per time unit of the problem).</div><div class="ttdef"><b>Definition</b> Environment.cc:174</div></div>
+<div class="ttc" id="aclass_astro_lib_1_1_sun_analytic_html_abbf49b22c9d5213454a4bb1d0b316a68"><div class="ttname"><a href="class_astro_lib_1_1_sun_analytic.html#abbf49b22c9d5213454a4bb1d0b316a68">AstroLib::SunAnalytic::time_unit</a></div><div class="ttdeci">real_type time_unit() const</div><div class="ttdoc">Seconds per time unit of the problem.</div><div class="ttdef"><b>Definition</b> Environment.hxx:216</div></div>
+<div class="ttc" id="aclass_astro_lib_1_1_sun_analytic_html_aeae7d5891bc6b29c108f75b4310c37f0"><div class="ttname"><a href="class_astro_lib_1_1_sun_analytic.html#aeae7d5891bc6b29c108f75b4310c37f0">AstroLib::SunAnalytic::direction</a></div><div class="ttdeci">dvec3_t direction(real_type t) const</div><div class="ttdoc">Unit vector  towards the Sun (GCRF) at the time  of the problem.</div><div class="ttdef"><b>Definition</b> Environment.cc:160</div></div>
+<div class="ttc" id="anamespace_astro_lib_html"><div class="ttname"><a href="namespace_astro_lib.html">AstroLib</a></div><div class="ttdef"><b>Definition</b> Astro.hh:60</div></div>
+<div class="ttc" id="anamespace_astro_lib_html_a1d9efb6e623c65f4c0ecf15cdf68dcc5"><div class="ttname"><a href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">AstroLib::dvec3_t</a></div><div class="ttdeci">Eigen::Matrix&lt; real_type, 3, 1 &gt; dvec3_t</div><div class="ttdoc">Fixed size column vector of 3 reals (positions, velocities, unit vectors).</div><div class="ttdef"><b>Definition</b> Astro.hh:78</div></div>
+<div class="ttc" id="anamespace_astro_lib_html_a2aa50d32d4eceed76e921bcbeffe2dcf"><div class="ttname"><a href="namespace_astro_lib.html#a2aa50d32d4eceed76e921bcbeffe2dcf">AstroLib::Earth_M0_J2000_deg</a></div><div class="ttdeci">constexpr real_type const Earth_M0_J2000_deg</div><div class="ttdoc">Mean anomaly of the Earth at J2000 [deg],  (see earth_keplerian_J2000()).</div><div class="ttdef"><b>Definition</b> Environment.hxx:278</div></div>
+<div class="ttc" id="anamespace_astro_lib_html_a2c296ffd18806b157123fe4d40423b26"><div class="ttname"><a href="namespace_astro_lib.html#a2c296ffd18806b157123fe4d40423b26">AstroLib::earth_magnetic_field_dipole</a></div><div class="ttdeci">dvec3_t earth_magnetic_field_dipole(dvec3_t const &amp;position)</div><div class="ttdef"><b>Definition</b> Environment.cc:200</div></div>
+<div class="ttc" id="anamespace_astro_lib_html_a4468bafc74f9a4eb3ee22e4060f8b52c"><div class="ttname"><a href="namespace_astro_lib.html#a4468bafc74f9a4eb3ee22e4060f8b52c">AstroLib::Keplerian</a></div><div class="ttdeci">struct Keplerian Keplerian</div><div class="ttdoc">Alias of the struct Keplerian (C-style typedef).</div><div class="ttdef"><b>Definition</b> Kepler.hxx:194</div></div>
+<div class="ttc" id="anamespace_astro_lib_html_a647e924e35df8d2cb65235136d5fffd8"><div class="ttname"><a href="namespace_astro_lib.html#a647e924e35df8d2cb65235136d5fffd8">AstroLib::EarthMagneticMoment_Tm3</a></div><div class="ttdeci">constexpr real_type const EarthMagneticMoment_Tm3</div><div class="ttdoc">Magnetic dipole moment of the Earth .</div><div class="ttdef"><b>Definition</b> Environment.hxx:235</div></div>
+<div class="ttc" id="anamespace_astro_lib_html_a8a11051d274b0c8589a269442590ad85"><div class="ttname"><a href="namespace_astro_lib.html#a8a11051d274b0c8589a269442590ad85">AstroLib::MJD_to_date</a></div><div class="ttdeci">void MJD_to_date(real_type MJD, integer &amp;year, integer &amp;month, integer &amp;day)</div><div class="ttdoc">Gregorian calendar date of a modified Julian date (see JD_to_date()).</div><div class="ttdef"><b>Definition</b> Environment.cc:147</div></div>
+<div class="ttc" id="anamespace_astro_lib_html_a91ec809d307615981293bced50e4656a"><div class="ttname"><a href="namespace_astro_lib.html#a91ec809d307615981293bced50e4656a">AstroLib::integer</a></div><div class="ttdeci">GC_namespace::int_type integer</div><div class="ttdoc">Integer type used by the library (the integer type of GenericContainer).</div><div class="ttdef"><b>Definition</b> Astro.hh:66</div></div>
+<div class="ttc" id="anamespace_astro_lib_html_a94e25ad67fd962614e260e989bb7a897"><div class="ttname"><a href="namespace_astro_lib.html#a94e25ad67fd962614e260e989bb7a897">AstroLib::moon_keplerian_J2000</a></div><div class="ttdeci">Keplerian moon_keplerian_J2000()</div><div class="ttdef"><b>Definition</b> Environment.cc:230</div></div>
+<div class="ttc" id="anamespace_astro_lib_html_a9d6aa7bf04075255c90790d2f6f506c0"><div class="ttname"><a href="namespace_astro_lib.html#a9d6aa7bf04075255c90790d2f6f506c0">AstroLib::modified_julian_date</a></div><div class="ttdeci">real_type modified_julian_date(integer year, integer month, real_type day)</div><div class="ttdoc">Modified Julian date  of a Gregorian calendar date (see julian_date()).</div><div class="ttdef"><b>Definition</b> Environment.cc:120</div></div>
+<div class="ttc" id="anamespace_astro_lib_html_ab1155c198e008f5360bff80284d134d7"><div class="ttname"><a href="namespace_astro_lib.html#ab1155c198e008f5360bff80284d134d7">AstroLib::JD_to_date</a></div><div class="ttdeci">void JD_to_date(real_type JD, integer &amp;year, integer &amp;month, integer &amp;day)</div><div class="ttdef"><b>Definition</b> Environment.cc:127</div></div>
+<div class="ttc" id="anamespace_astro_lib_html_ab97e47b361dfe4eb4291f5cb5682b0e4"><div class="ttname"><a href="namespace_astro_lib.html#ab97e47b361dfe4eb4291f5cb5682b0e4">AstroLib::julian_date</a></div><div class="ttdeci">real_type julian_date(integer year, integer month, real_type day)</div><div class="ttdef"><b>Definition</b> Environment.cc:107</div></div>
+<div class="ttc" id="anamespace_astro_lib_html_acc499e3010ed9b120fe07b9f0209c724"><div class="ttname"><a href="namespace_astro_lib.html#acc499e3010ed9b120fe07b9f0209c724">AstroLib::Moon_M0_J2000_deg</a></div><div class="ttdeci">constexpr real_type const Moon_M0_J2000_deg</div><div class="ttdoc">Mean anomaly of the Moon at J2000 [deg], value of Astro-main/Planets.hh.</div><div class="ttdef"><b>Definition</b> Environment.hxx:289</div></div>
+<div class="ttc" id="anamespace_astro_lib_html_af711fd576dd6946d0449a701ce1d860a"><div class="ttname"><a href="namespace_astro_lib.html#af711fd576dd6946d0449a701ce1d860a">AstroLib::earth_keplerian_J2000</a></div><div class="ttdeci">Keplerian earth_keplerian_J2000()</div><div class="ttdef"><b>Definition</b> Environment.cc:217</div></div>
+<div class="ttc" id="astruct_astro_lib_1_1_environment_html"><div class="ttname"><a href="struct_astro_lib_1_1_environment.html">AstroLib::Environment</a></div><div class="ttdef"><b>Definition</b> Environment.hxx:82</div></div>
+<div class="ttc" id="astruct_astro_lib_1_1_environment_html_a21949a39d8d7e1b437140cda79371470"><div class="ttname"><a href="struct_astro_lib_1_1_environment.html#a21949a39d8d7e1b437140cda79371470">AstroLib::Environment::drag_radius</a></div><div class="ttdeci">real_type drag_radius</div><div class="ttdoc">Radius  of the reference density  .</div><div class="ttdef"><b>Definition</b> Environment.hxx:86</div></div>
+<div class="ttc" id="astruct_astro_lib_1_1_environment_html_a3ffcb353dc8cfafd9b2e4e0d635f7ecc"><div class="ttname"><a href="struct_astro_lib_1_1_environment.html#a3ffcb353dc8cfafd9b2e4e0d635f7ecc">AstroLib::Environment::j2</a></div><div class="ttdeci">real_type j2</div><div class="ttdoc">Zonal harmonic  (zero to neglect it).</div><div class="ttdef"><b>Definition</b> Environment.hxx:83</div></div>
+<div class="ttc" id="astruct_astro_lib_1_1_environment_html_a6b4ae7d17b471f9b46f0ea8a0c0ca41a"><div class="ttname"><a href="struct_astro_lib_1_1_environment.html#a6b4ae7d17b471f9b46f0ea8a0c0ca41a">AstroLib::Environment::j2_mean_inplane</a></div><div class="ttdeci">bool j2_mean_inplane</div><div class="ttdoc">Drop the in-plane short-period terms of  (see acceleration()).</div><div class="ttdef"><b>Definition</b> Environment.hxx:89</div></div>
+<div class="ttc" id="astruct_astro_lib_1_1_environment_html_a9a049cbfcdee4e342b1fd5a2a509565f"><div class="ttname"><a href="struct_astro_lib_1_1_environment.html#a9a049cbfcdee4e342b1fd5a2a509565f">AstroLib::Environment::drag</a></div><div class="ttdeci">real_type drag</div><div class="ttdoc">Drag factor   (zero to neglect the drag).</div><div class="ttdef"><b>Definition</b> Environment.hxx:85</div></div>
+<div class="ttc" id="astruct_astro_lib_1_1_environment_html_ac6fea3a7e9735a7687092ed023b7cc8d"><div class="ttname"><a href="struct_astro_lib_1_1_environment.html#ac6fea3a7e9735a7687092ed023b7cc8d">AstroLib::Environment::scale_height</a></div><div class="ttdeci">real_type scale_height</div><div class="ttdoc">Scale height  of the atmosphere .</div><div class="ttdef"><b>Definition</b> Environment.hxx:87</div></div>
+<div class="ttc" id="astruct_astro_lib_1_1_environment_html_acbe5ebb43cbced0069dc95ed6cf78ccc"><div class="ttname"><a href="struct_astro_lib_1_1_environment.html#acbe5ebb43cbced0069dc95ed6cf78ccc">AstroLib::Environment::planet_rate</a></div><div class="ttdeci">real_type planet_rate</div><div class="ttdoc">Rotation rate  of the planet and its atmosphere .</div><div class="ttdef"><b>Definition</b> Environment.hxx:88</div></div>
+<div class="ttc" id="astruct_astro_lib_1_1_environment_html_accb9b0556d0c31976d2de1a4b3fc315f"><div class="ttname"><a href="struct_astro_lib_1_1_environment.html#accb9b0556d0c31976d2de1a4b3fc315f">AstroLib::Environment::planet_radius</a></div><div class="ttdeci">real_type planet_radius</div><div class="ttdoc">Equatorial radius of the planet  .</div><div class="ttdef"><b>Definition</b> Environment.hxx:84</div></div>
+<div class="ttc" id="astruct_astro_lib_1_1_environment_html_adf71319dd757a5fbe59a8396a675ac8b"><div class="ttname"><a href="struct_astro_lib_1_1_environment.html#adf71319dd757a5fbe59a8396a675ac8b">AstroLib::Environment::acceleration_rtn</a></div><div class="ttdeci">dvec3_t acceleration_rtn(dvec3_t const &amp;P, dvec3_t const &amp;V, real_type muS) const</div><div class="ttdef"><b>Definition</b> Environment.cc:88</div></div>
+<div class="ttc" id="astruct_astro_lib_1_1_environment_html_af1dce720692b892e627003a349f09bb8"><div class="ttname"><a href="struct_astro_lib_1_1_environment.html#af1dce720692b892e627003a349f09bb8">AstroLib::Environment::acceleration</a></div><div class="ttdeci">dvec3_t acceleration(dvec3_t const &amp;P, dvec3_t const &amp;V, real_type muS) const</div><div class="ttdef"><b>Definition</b> Environment.cc:52</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

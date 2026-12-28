@@ -1,0 +1,14 @@
+.. meta::260e99af49738a60019015e9961e36696bc6601cfba28af2b2020d0bc822a7289a13bc48fd5fa22af3641cbac3a9f4de51433c79a2a3a0cb530e4d8ead5c8281
+
+:orphan:
+
+.. title:: Astro: include/Astro/Environment.hxx File Reference
+
+include/Astro/Environment.hxx File Reference
+============================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: _environment_8hxx.html

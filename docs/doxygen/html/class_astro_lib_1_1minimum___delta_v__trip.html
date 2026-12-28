@@ -505,38 +505,57 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   <div class="headertitle"><div class="title">AstroLib::minimum_DeltaV_trip Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p><code>#include &lt;<a class="el" href="_astro_8hh_source.html">Astro.hh</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:a14021eb8d4c8e4a7adc7de02f46e3ecf" id="r_a14021eb8d4c8e4a7adc7de02f46e3ecf"><td class="memItemLeft"><a id="a14021eb8d4c8e4a7adc7de02f46e3ecf" name="a14021eb8d4c8e4a7adc7de02f46e3ecf"></a>
+&#160;</td><td class="memItemRight"><b>minimum_DeltaV_trip</b> ()=default</td></tr>
+<tr class="memdesc:a14021eb8d4c8e4a7adc7de02f46e3ecf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor: all zero. <br /></td></tr>
 <tr class="memitem:a2d91c1968d667bde767c348e0e0754a2" id="r_a2d91c1968d667bde767c348e0e0754a2"><td class="memItemLeft"><a id="a2d91c1968d667bde767c348e0e0754a2" name="a2d91c1968d667bde767c348e0e0754a2"></a>
-&#160;</td><td class="memItemRight"><b>minimum_DeltaV_trip</b> (real_type t1, dvec3_t const &amp;_P1, dvec3_t const &amp;_V1, dvec3_t const &amp;_W1, real_type t2, dvec3_t const &amp;_P2, dvec3_t const &amp;_V2, dvec3_t const &amp;_W2)</td></tr>
+&#160;</td><td class="memItemRight"><b>minimum_DeltaV_trip</b> (real_type t1, <a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> const &amp;_P1, <a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> const &amp;_V1, <a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> const &amp;_W1, real_type t2, <a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> const &amp;_P2, <a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> const &amp;_V2, <a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> const &amp;_W2)</td></tr>
+<tr class="memdesc:a2d91c1968d667bde767c348e0e0754a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build the trip from the states; the impulses are computed from <span class="tt">_V1</span>, <span class="tt">_W1</span>, <span class="tt">_V2</span>, <span class="tt">_W2</span>. <br /></td></tr>
 <tr class="memitem:a030937af7ee8e32a929942e1b916f6ad" id="r_a030937af7ee8e32a929942e1b916f6ad"><td class="memItemLeft"><a id="a030937af7ee8e32a929942e1b916f6ad" name="a030937af7ee8e32a929942e1b916f6ad"></a>
 real_type&#160;</td><td class="memItemRight"><b>DeltaV</b> () const</td></tr>
+<tr class="memdesc:a030937af7ee8e32a929942e1b916f6ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Total cost \( \Delta V_1+\Delta V_2 \). <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:ad0a54465160d72e9513a58ae1ca093c3" id="r_ad0a54465160d72e9513a58ae1ca093c3"><td class="memItemLeft"><a id="ad0a54465160d72e9513a58ae1ca093c3" name="ad0a54465160d72e9513a58ae1ca093c3"></a>
 real_type&#160;</td><td class="memItemRight"><b>t_begin</b> {0}</td></tr>
+<tr class="memdesc:ad0a54465160d72e9513a58ae1ca093c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">departure time <br /></td></tr>
 <tr class="memitem:afc7be87a29a5b57ed63550629e1f76ad" id="r_afc7be87a29a5b57ed63550629e1f76ad"><td class="memItemLeft"><a id="afc7be87a29a5b57ed63550629e1f76ad" name="afc7be87a29a5b57ed63550629e1f76ad"></a>
 real_type&#160;</td><td class="memItemRight"><b>t_end</b> {0}</td></tr>
+<tr class="memdesc:afc7be87a29a5b57ed63550629e1f76ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">arrival time <br /></td></tr>
 <tr class="memitem:ae667dedd53343dd1923e4bbc1f4b364d" id="r_ae667dedd53343dd1923e4bbc1f4b364d"><td class="memItemLeft"><a id="ae667dedd53343dd1923e4bbc1f4b364d" name="ae667dedd53343dd1923e4bbc1f4b364d"></a>
-dvec3_t&#160;</td><td class="memItemRight"><b>P1</b> {dvec3_t::Zero()}</td></tr>
+<a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a>&#160;</td><td class="memItemRight"><b>P1</b> {dvec3_t::Zero()}</td></tr>
+<tr class="memdesc:ae667dedd53343dd1923e4bbc1f4b364d"><td class="mdescLeft">&#160;</td><td class="mdescRight">position of the departure body at <span class="tt"><a class="el" href="#ad0a54465160d72e9513a58ae1ca093c3" title="departure time">t_begin</a></span> <br /></td></tr>
 <tr class="memitem:ab6e01ae8a06246ad626374d2a08928cc" id="r_ab6e01ae8a06246ad626374d2a08928cc"><td class="memItemLeft"><a id="ab6e01ae8a06246ad626374d2a08928cc" name="ab6e01ae8a06246ad626374d2a08928cc"></a>
-dvec3_t&#160;</td><td class="memItemRight"><b>V1</b> {dvec3_t::Zero()}</td></tr>
+<a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a>&#160;</td><td class="memItemRight"><b>V1</b> {dvec3_t::Zero()}</td></tr>
+<tr class="memdesc:ab6e01ae8a06246ad626374d2a08928cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">velocity of the departure body at <span class="tt"><a class="el" href="#ad0a54465160d72e9513a58ae1ca093c3" title="departure time">t_begin</a></span> <br /></td></tr>
 <tr class="memitem:a8241478673dbff9708eeee47ee824506" id="r_a8241478673dbff9708eeee47ee824506"><td class="memItemLeft"><a id="a8241478673dbff9708eeee47ee824506" name="a8241478673dbff9708eeee47ee824506"></a>
-dvec3_t&#160;</td><td class="memItemRight"><b>W1</b> {dvec3_t::Zero()}</td></tr>
+<a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a>&#160;</td><td class="memItemRight"><b>W1</b> {dvec3_t::Zero()}</td></tr>
+<tr class="memdesc:a8241478673dbff9708eeee47ee824506"><td class="mdescLeft">&#160;</td><td class="mdescRight">velocity of the transfer orbit at departure <br /></td></tr>
 <tr class="memitem:ad313fab3c4edb3e9cb1ca82c6f6b6191" id="r_ad313fab3c4edb3e9cb1ca82c6f6b6191"><td class="memItemLeft"><a id="ad313fab3c4edb3e9cb1ca82c6f6b6191" name="ad313fab3c4edb3e9cb1ca82c6f6b6191"></a>
-dvec3_t&#160;</td><td class="memItemRight"><b>P2</b> {dvec3_t::Zero()}</td></tr>
+<a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a>&#160;</td><td class="memItemRight"><b>P2</b> {dvec3_t::Zero()}</td></tr>
+<tr class="memdesc:ad313fab3c4edb3e9cb1ca82c6f6b6191"><td class="mdescLeft">&#160;</td><td class="mdescRight">position of the arrival body at <span class="tt"><a class="el" href="#afc7be87a29a5b57ed63550629e1f76ad" title="arrival time">t_end</a></span> <br /></td></tr>
 <tr class="memitem:a95e6f3beb0b6cb0e98c739e1191df46d" id="r_a95e6f3beb0b6cb0e98c739e1191df46d"><td class="memItemLeft"><a id="a95e6f3beb0b6cb0e98c739e1191df46d" name="a95e6f3beb0b6cb0e98c739e1191df46d"></a>
-dvec3_t&#160;</td><td class="memItemRight"><b>V2</b> {dvec3_t::Zero()}</td></tr>
+<a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a>&#160;</td><td class="memItemRight"><b>V2</b> {dvec3_t::Zero()}</td></tr>
+<tr class="memdesc:a95e6f3beb0b6cb0e98c739e1191df46d"><td class="mdescLeft">&#160;</td><td class="mdescRight">velocity of the arrival body at <span class="tt"><a class="el" href="#afc7be87a29a5b57ed63550629e1f76ad" title="arrival time">t_end</a></span> <br /></td></tr>
 <tr class="memitem:af9d118354eea612490a0aedd68deba51" id="r_af9d118354eea612490a0aedd68deba51"><td class="memItemLeft"><a id="af9d118354eea612490a0aedd68deba51" name="af9d118354eea612490a0aedd68deba51"></a>
-dvec3_t&#160;</td><td class="memItemRight"><b>W2</b> {dvec3_t::Zero()}</td></tr>
+<a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a>&#160;</td><td class="memItemRight"><b>W2</b> {dvec3_t::Zero()}</td></tr>
+<tr class="memdesc:af9d118354eea612490a0aedd68deba51"><td class="mdescLeft">&#160;</td><td class="mdescRight">velocity of the transfer orbit at arrival <br /></td></tr>
 <tr class="memitem:aa77dcc8b1340439f2dbd0ac7d2d7fedd" id="r_aa77dcc8b1340439f2dbd0ac7d2d7fedd"><td class="memItemLeft"><a id="aa77dcc8b1340439f2dbd0ac7d2d7fedd" name="aa77dcc8b1340439f2dbd0ac7d2d7fedd"></a>
 real_type&#160;</td><td class="memItemRight"><b>DeltaV1</b> {0}</td></tr>
+<tr class="memdesc:aa77dcc8b1340439f2dbd0ac7d2d7fedd"><td class="mdescLeft">&#160;</td><td class="mdescRight">first impulse magnitude \( \|V_1-W_1\| \) <br /></td></tr>
 <tr class="memitem:aa6e095279e92d10853866c02a5c44eb5" id="r_aa6e095279e92d10853866c02a5c44eb5"><td class="memItemLeft"><a id="aa6e095279e92d10853866c02a5c44eb5" name="aa6e095279e92d10853866c02a5c44eb5"></a>
 real_type&#160;</td><td class="memItemRight"><b>DeltaV2</b> {0}</td></tr>
+<tr class="memdesc:aa6e095279e92d10853866c02a5c44eb5"><td class="mdescLeft">&#160;</td><td class="mdescRight">second impulse magnitude \( \|V_2-W_2\| \) <br /></td></tr>
 </table>
-<hr/>The documentation for this class was generated from the following file:<ul>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>A two-impulse transfer between two bodies (see <a class="el" href="class_astro_lib_1_1_astro.html">Astro</a>): departure and arrival times, positions, velocities of the bodies (<span class="tt"><a class="el" href="#ab6e01ae8a06246ad626374d2a08928cc" title="velocity of the departure body at t_begin">V1</a></span>, <span class="tt"><a class="el" href="#a95e6f3beb0b6cb0e98c739e1191df46d" title="velocity of the arrival body at t_end">V2</a></span>) and of the transfer orbit (<span class="tt"><a class="el" href="#a8241478673dbff9708eeee47ee824506" title="velocity of the transfer orbit at departure">W1</a></span>, <span class="tt"><a class="el" href="#af9d118354eea612490a0aedd68deba51" title="velocity of the transfer orbit at arrival">W2</a></span>), and the corresponding impulses \( \Delta V_1=\|V_1-W_1\| \), \( \Delta V_2=\|V_2-W_2\| \). </p>
+</div><hr/>The documentation for this class was generated from the following file:<ul>
 <li>include/<a class="el" href="_astro_8hh_source.html">Astro.hh</a></li>
 </ul>
 </div><!-- contents -->

@@ -505,29 +505,112 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   <div class="headertitle"><div class="title">AstroLib::Equinoctial Struct Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p><code>#include &lt;<a class="el" href="_kepler_8hxx_source.html">Astro/Kepler.hxx</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a5db69e3f8593ed75d2c53bf0403cd1a3" id="r_a5db69e3f8593ed75d2c53bf0403cd1a3"><td class="memItemLeft"><a id="a5db69e3f8593ed75d2c53bf0403cd1a3" name="a5db69e3f8593ed75d2c53bf0403cd1a3"></a>
 void&#160;</td><td class="memItemRight"><b>info</b> (std::ostream &amp;stream) const</td></tr>
+<tr class="memdesc:a5db69e3f8593ed75d2c53bf0403cd1a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Print the elements and the representation (NORMAL/RETROGRADE tag) on <span class="tt">stream</span>. <br /></td></tr>
+<tr class="memitem:a4a89c44982312e45a04e485aa3bbf8b0" id="r_a4a89c44982312e45a04e485aa3bbf8b0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a4a89c44982312e45a04e485aa3bbf8b0">sanity_check</a> () const</td></tr>
+<tr class="memitem:aea7605eb6b2be75648ed73d5c3400288" id="r_aea7605eb6b2be75648ed73d5c3400288"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aea7605eb6b2be75648ed73d5c3400288">is_singular</a> (real_type tol_i=1e-8) const</td></tr>
+<tr class="memitem:aa86d207cde2abecf9aca4211a84e650b" id="r_aa86d207cde2abecf9aca4211a84e650b"><td class="memItemLeft"><a id="aa86d207cde2abecf9aca4211a84e650b" name="aa86d207cde2abecf9aca4211a84e650b"></a>
+bool&#160;</td><td class="memItemRight"><b>is_nonsingular</b> (real_type tol_i=1e-8) const</td></tr>
+<tr class="memdesc:aa86d207cde2abecf9aca4211a84e650b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Negation of <a class="el" href="#aea7605eb6b2be75648ed73d5c3400288">is_singular()</a>. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:aa86b95984df54eca021790263613e76e" id="r_aa86b95984df54eca021790263613e76e"><td class="memItemLeft"><a id="aa86b95984df54eca021790263613e76e" name="aa86b95984df54eca021790263613e76e"></a>
 real_type&#160;</td><td class="memItemRight"><b>p</b></td></tr>
+<tr class="memdesc:aa86b95984df54eca021790263613e76e"><td class="mdescLeft">&#160;</td><td class="mdescRight">semi-latus rectum \( p=a(1-e^2) \) (length) <br /></td></tr>
 <tr class="memitem:a4c60bd3974f5c27846087cf5404c1817" id="r_a4c60bd3974f5c27846087cf5404c1817"><td class="memItemLeft"><a id="a4c60bd3974f5c27846087cf5404c1817" name="a4c60bd3974f5c27846087cf5404c1817"></a>
 real_type&#160;</td><td class="memItemRight"><b>f</b></td></tr>
+<tr class="memdesc:a4c60bd3974f5c27846087cf5404c1817"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( f=e\cos(\omega+I\Omega) \) (dimensionless) <br /></td></tr>
 <tr class="memitem:a70ab9317795bc13a6e7627a3de277b5e" id="r_a70ab9317795bc13a6e7627a3de277b5e"><td class="memItemLeft"><a id="a70ab9317795bc13a6e7627a3de277b5e" name="a70ab9317795bc13a6e7627a3de277b5e"></a>
 real_type&#160;</td><td class="memItemRight"><b>g</b></td></tr>
+<tr class="memdesc:a70ab9317795bc13a6e7627a3de277b5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( g=e\sin(\omega+I\Omega) \) (dimensionless) <br /></td></tr>
 <tr class="memitem:a4c45b4eb36e0bef9342c3b0c9fe5799c" id="r_a4c45b4eb36e0bef9342c3b0c9fe5799c"><td class="memItemLeft"><a id="a4c45b4eb36e0bef9342c3b0c9fe5799c" name="a4c45b4eb36e0bef9342c3b0c9fe5799c"></a>
 real_type&#160;</td><td class="memItemRight"><b>h</b></td></tr>
+<tr class="memdesc:a4c45b4eb36e0bef9342c3b0c9fe5799c"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( h=\tan^{I}(i/2)\cos\Omega \) (dimensionless) <br /></td></tr>
 <tr class="memitem:aea729aec9685e7a8fce23946a458c361" id="r_aea729aec9685e7a8fce23946a458c361"><td class="memItemLeft"><a id="aea729aec9685e7a8fce23946a458c361" name="aea729aec9685e7a8fce23946a458c361"></a>
 real_type&#160;</td><td class="memItemRight"><b>k</b></td></tr>
+<tr class="memdesc:aea729aec9685e7a8fce23946a458c361"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( k=\tan^{I}(i/2)\sin\Omega \) (dimensionless) <br /></td></tr>
 <tr class="memitem:aa9941ffa3cb76c8bc1fb5a6b8cd685f7" id="r_aa9941ffa3cb76c8bc1fb5a6b8cd685f7"><td class="memItemLeft"><a id="aa9941ffa3cb76c8bc1fb5a6b8cd685f7" name="aa9941ffa3cb76c8bc1fb5a6b8cd685f7"></a>
 bool&#160;</td><td class="memItemRight"><b>retrograde</b></td></tr>
+<tr class="memdesc:aa9941ffa3cb76c8bc1fb5a6b8cd685f7"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">true</span> for the retrograde representation ( \( I=-1 \), singular at \( i=0 \)) <br /></td></tr>
 </table>
-<hr/>The documentation for this struct was generated from the following file:<ul>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Modified equinoctial orbital elements \( (p,f,g,h,k) \) (Walker, Ireland, Owens), free of the singularities of the classical elements for circular and (almost) equatorial orbits. The true longitude \( L \) is not stored here: it is passed separately to the functions that need it.</p>
+<p>In terms of the <a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a> elements (see <a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a>), with \( I=+1 \) for the prograde and \( I=-1 \) for the retrograde representation:      </p><p class="formulaDsp">
+\[  p = a(1-e^2),\quad
+  f = e\cos(\omega+I\,\Omega),\quad
+  g = e\sin(\omega+I\,\Omega),\quad
+  L = \omega+I\,\Omega+\theta
+\]
+</p>
+   <p class="formulaDsp">
+\[  (h,k) = \tan^{I}(i/2)\,(\cos\Omega,\sin\Omega)
+\]
+</p>
+<p> i.e. \( h=\tan(i/2)\cos\Omega \) (prograde) and \( h=\cot(i/2)\cos\Omega \) (retrograde), and similarly for \( k \).</p>
+<dl class="section user"><dt>Retrograde convention</dt><dd>The prograde representation (<span class="tt"><a class="el" href="#aa9941ffa3cb76c8bc1fb5a6b8cd685f7" title="true for the retrograde representation ( , singular at )">retrograde</a> == false</span>) is singular for \( i=\pi \); the retrograde one (<span class="tt"><a class="el" href="#aa9941ffa3cb76c8bc1fb5a6b8cd685f7" title="true for the retrograde representation ( , singular at )">retrograde</a> == true</span>) is singular for \( i=0 \). The flag selects the representation and must be kept together with the other fields: it is set by from_Keplerian_to_Equinoctial (retrograde when \( |i|&gt;\pi/2 \)) and by point_and_velocity_to_Equinoctial_and_Keplerian (retrograde when the \( z \) component of the angular momentum is negative).</dd></dl>
+<p>Angles are in radians, \( p \) in the length unit consistent with the gravitational parameter \( \mu \) passed to the conversion functions. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="aea7605eb6b2be75648ed73d5c3400288" name="aea7605eb6b2be75648ed73d5c3400288"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea7605eb6b2be75648ed73d5c3400288">&#9670;&#160;</a></span>is_singular()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool AstroLib::Equinoctial::is_singular </td>
+          <td>(</td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>tol_i</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1e-8</span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The representation is singular for the inclination for which \( h,k \) diverge: \( i=\pi \) for the prograde representation (<span class="tt"><a class="el" href="#aa9941ffa3cb76c8bc1fb5a6b8cd685f7" title="true for the retrograde representation ( , singular at )">retrograde</a> == false</span>), \( i=0 \) for the retrograde one. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">tol_i</td><td>Tolerance on the distance (rad) of \( i \) (see equinoctial_to_invariant_I) from the singular value. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the elements are within <span class="tt">tol_i</span> of the singularity. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Generalizes Astro-main <a class="el" href="#aea7605eb6b2be75648ed73d5c3400288">Equinoctial::is_singular</a> (prograde only). </dd></dl>
+
+</div>
+</div>
+<a id="a4a89c44982312e45a04e485aa3bbf8b0" name="a4a89c44982312e45a04e485aa3bbf8b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a89c44982312e45a04e485aa3bbf8b0">&#9670;&#160;</a></span>sanity_check()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool AstroLib::Equinoctial::sanity_check </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Check that the equinoctial elements are valid: all finite, \( p&gt;0 \) and \( f^2+g^2&lt;1 \) (elliptic orbits). </p><dl class="section note"><dt>Note</dt><dd>Sanity checks ported from Astro-main/OrbitalElements.hh (Davide Stocco and Enrico Bertolazzi, BSD 2-Clause). </dd></dl>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
 <li>include/Astro/<a class="el" href="_kepler_8hxx_source.html">Kepler.hxx</a></li>
+<li>src/<b>Kepler.cc</b></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->

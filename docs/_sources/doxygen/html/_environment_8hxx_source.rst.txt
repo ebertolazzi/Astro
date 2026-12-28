@@ -1,0 +1,14 @@
+.. meta::f9df2a24bc4f867705c23e8dfa5cfa9b334cd30a253300fe3aa55261167a9354d954665959e3584fb45d3cbee6f0128cb2236eb20ed37fced2fb8f5c1468445a
+
+:orphan:
+
+.. title:: Astro: include/Astro/Environment.hxx Source File
+
+include/Astro/Environment.hxx Source File
+=========================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: _environment_8hxx_source.html

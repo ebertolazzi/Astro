@@ -506,313 +506,625 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   <div class="headertitle"><div class="title">AstroLib::Astro Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p><code>#include &lt;<a class="el" href="_astro_8hh_source.html">Astro.hh</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:ab2895b417c4f33e5ebda66634c34d202" id="r_ab2895b417c4f33e5ebda66634c34d202"><td class="memItemLeft"><a id="ab2895b417c4f33e5ebda66634c34d202" name="ab2895b417c4f33e5ebda66634c34d202"></a>
+&#160;</td><td class="memItemRight"><b>Astro</b> ()</td></tr>
+<tr class="memdesc:ab2895b417c4f33e5ebda66634c34d202"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor: an empty object named <span class="tt">"noname"</span> (call a <span class="tt">setup*</span> method before use). <br /></td></tr>
 <tr class="memitem:ae6a7440cb03c6a9a167f3c590c9993f6" id="r_ae6a7440cb03c6a9a167f3c590c9993f6"><td class="memItemLeft"><a id="ae6a7440cb03c6a9a167f3c590c9993f6" name="ae6a7440cb03c6a9a167f3c590c9993f6"></a>
 &#160;</td><td class="memItemRight"><b>Astro</b> (string_view)</td></tr>
+<tr class="memdesc:ae6a7440cb03c6a9a167f3c590c9993f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct an empty object with the given name (call a <span class="tt">setup*</span> method before use). <br /></td></tr>
 <tr class="memitem:a1dcefc1763c6fab30084132ddcd08968" id="r_a1dcefc1763c6fab30084132ddcd08968"><td class="memItemLeft"><a id="a1dcefc1763c6fab30084132ddcd08968" name="a1dcefc1763c6fab30084132ddcd08968"></a>
 &#160;</td><td class="memItemRight"><b>Astro</b> (Astro const &amp;)=default</td></tr>
+<tr class="memdesc:a1dcefc1763c6fab30084132ddcd08968"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy constructor. <br /></td></tr>
 <tr class="memitem:af88a903a6ec7a2d13afd79c46d451e68" id="r_af88a903a6ec7a2d13afd79c46d451e68"><td class="memItemLeft"><a id="af88a903a6ec7a2d13afd79c46d451e68" name="af88a903a6ec7a2d13afd79c46d451e68"></a>
 &#160;</td><td class="memItemRight"><b>Astro</b> (Astro &amp;&amp;)=default</td></tr>
+<tr class="memdesc:af88a903a6ec7a2d13afd79c46d451e68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move constructor. <br /></td></tr>
 <tr class="memitem:ac06668ce0da6c45faced2d70e469d3df" id="r_ac06668ce0da6c45faced2d70e469d3df"><td class="memItemLeft"><a id="ac06668ce0da6c45faced2d70e469d3df" name="ac06668ce0da6c45faced2d70e469d3df"></a>
-Astro &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (Astro const &amp;)=default</td></tr>
+<a class="el" href="#ab2895b417c4f33e5ebda66634c34d202">Astro</a> &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (<a class="el" href="#ab2895b417c4f33e5ebda66634c34d202">Astro</a> const &amp;)=default</td></tr>
+<tr class="memdesc:ac06668ce0da6c45faced2d70e469d3df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy assignment. <br /></td></tr>
 <tr class="memitem:ad5dd7ac6daa4366e4823aa7919c973b3" id="r_ad5dd7ac6daa4366e4823aa7919c973b3"><td class="memItemLeft"><a id="ad5dd7ac6daa4366e4823aa7919c973b3" name="ad5dd7ac6daa4366e4823aa7919c973b3"></a>
-Astro &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (Astro &amp;&amp;)=default</td></tr>
+<a class="el" href="#ab2895b417c4f33e5ebda66634c34d202">Astro</a> &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (<a class="el" href="#ab2895b417c4f33e5ebda66634c34d202">Astro</a> &amp;&amp;)=default</td></tr>
+<tr class="memdesc:ad5dd7ac6daa4366e4823aa7919c973b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move assignment. <br /></td></tr>
 <tr class="memitem:af674ab61402fec447a2b56e95772115a" id="r_af674ab61402fec447a2b56e95772115a"><td class="memItemLeft"><a id="af674ab61402fec447a2b56e95772115a" name="af674ab61402fec447a2b56e95772115a"></a>
 string_view&#160;</td><td class="memItemRight"><b>name</b> () const</td></tr>
-<tr class="memitem:a4958d854725d4c5cec33850a0d2d9e57" id="r_a4958d854725d4c5cec33850a0d2d9e57"><td class="memItemLeft"><a id="a4958d854725d4c5cec33850a0d2d9e57" name="a4958d854725d4c5cec33850a0d2d9e57"></a>
-bool&#160;</td><td class="memItemRight"><b>check_for_consistency</b> () const</td></tr>
-<tr class="memitem:a56920c0cdec60a5fb2a6269f9054640f" id="r_a56920c0cdec60a5fb2a6269f9054640f"><td class="memItemLeft"><a id="a56920c0cdec60a5fb2a6269f9054640f" name="a56920c0cdec60a5fb2a6269f9054640f"></a>
-string&#160;</td><td class="memItemRight"><b>info</b> () const</td></tr>
+<tr class="memdesc:af674ab61402fec447a2b56e95772115a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name of the body. <br /></td></tr>
+<tr class="memitem:a4958d854725d4c5cec33850a0d2d9e57" id="r_a4958d854725d4c5cec33850a0d2d9e57"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a4958d854725d4c5cec33850a0d2d9e57">check_for_consistency</a> () const</td></tr>
+<tr class="memitem:a56920c0cdec60a5fb2a6269f9054640f" id="r_a56920c0cdec60a5fb2a6269f9054640f"><td class="memItemLeft">string&#160;</td><td class="memItemRight"><a class="el" href="#a56920c0cdec60a5fb2a6269f9054640f">info</a> () const</td></tr>
 <tr class="memitem:a46b3d4aa71504993d25ac7b1bb3551e3" id="r_a46b3d4aa71504993d25ac7b1bb3551e3"><td class="memItemLeft"><a id="a46b3d4aa71504993d25ac7b1bb3551e3" name="a46b3d4aa71504993d25ac7b1bb3551e3"></a>
-Astro const &amp;&#160;</td><td class="memItemRight"><b>info</b> (ostream_type &amp;stream) const</td></tr>
-<tr class="memitem:a687f5db68aedd17b178991f3443937a8" id="r_a687f5db68aedd17b178991f3443937a8"><td class="memItemLeft"><a id="a687f5db68aedd17b178991f3443937a8" name="a687f5db68aedd17b178991f3443937a8"></a>
-Astro const &amp;&#160;</td><td class="memItemRight"><b>setup_Keplerian</b> (string_view n, real_type t0, real_type a, real_type e, real_type Omega, real_type omega, real_type i, real_type M0, real_type muS)</td></tr>
-<tr class="memitem:a2c666d44290e275968b4d5bdfe0e6541" id="r_a2c666d44290e275968b4d5bdfe0e6541"><td class="memItemLeft"><a id="a2c666d44290e275968b4d5bdfe0e6541" name="a2c666d44290e275968b4d5bdfe0e6541"></a>
-Astro const &amp;&#160;</td><td class="memItemRight"><b>setup_Equinoctial</b> (string_view n, real_type t0, real_type p, real_type f, real_type g, real_type h, real_type k, bool retrograde, real_type L0, real_type muS)</td></tr>
+<a class="el" href="#ab2895b417c4f33e5ebda66634c34d202">Astro</a> const &amp;&#160;</td><td class="memItemRight"><b>info</b> (ostream_type &amp;stream) const</td></tr>
+<tr class="memdesc:a46b3d4aa71504993d25ac7b1bb3551e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write <a class="el" href="#a56920c0cdec60a5fb2a6269f9054640f">info()</a> followed by a newline on <span class="tt">stream</span>; returns <span class="tt">*this</span>. <br /></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Setup of the orbit</div></td></tr>
+<tr><td colspan="2" class="ititle"><div class="groupText"><p>Each setup method defines the orbit, the epoch and the attractor and returns <span class="tt">*this</span> (the Cartesian-state version returns <span class="tt">true</span>). Angles are in radians and <span class="tt">muS</span> is the gravitational parameter of the attractor. </p>
+</div></td></tr>
+<tr class="memitem:a687f5db68aedd17b178991f3443937a8" id="r_a687f5db68aedd17b178991f3443937a8"><td class="memItemLeft"><a class="el" href="#ab2895b417c4f33e5ebda66634c34d202">Astro</a> const &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a687f5db68aedd17b178991f3443937a8">setup_Keplerian</a> (string_view n, real_type t0, real_type a, real_type e, real_type Omega, real_type omega, real_type i, real_type M0, real_type muS)</td></tr>
+<tr class="memitem:a2c666d44290e275968b4d5bdfe0e6541" id="r_a2c666d44290e275968b4d5bdfe0e6541"><td class="memItemLeft"><a class="el" href="#ab2895b417c4f33e5ebda66634c34d202">Astro</a> const &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a2c666d44290e275968b4d5bdfe0e6541">setup_Equinoctial</a> (string_view n, real_type t0, real_type p, real_type f, real_type g, real_type h, real_type k, bool retrograde, real_type L0, real_type muS)</td></tr>
 <tr class="memitem:a52d4ef127e39b9512a13e329eca72bbc" id="r_a52d4ef127e39b9512a13e329eca72bbc"><td class="memItemLeft"><a id="a52d4ef127e39b9512a13e329eca72bbc" name="a52d4ef127e39b9512a13e329eca72bbc"></a>
-Astro const &amp;&#160;</td><td class="memItemRight"><b>setup</b> (string_view n, real_type t0, <a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a> const &amp;K, real_type M0, real_type muS)</td></tr>
+<a class="el" href="#ab2895b417c4f33e5ebda66634c34d202">Astro</a> const &amp;&#160;</td><td class="memItemRight"><b>setup</b> (string_view n, real_type t0, <a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a> const &amp;K, real_type M0, real_type muS)</td></tr>
+<tr class="memdesc:a52d4ef127e39b9512a13e329eca72bbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as <a class="el" href="#a687f5db68aedd17b178991f3443937a8">setup_Keplerian()</a> with the elements packed in a <a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a> struct (<span class="tt">M0</span> is the mean anomaly at <span class="tt">t0</span>). <br /></td></tr>
 <tr class="memitem:a1445ceac2574aa2ee74bde0da02a50cd" id="r_a1445ceac2574aa2ee74bde0da02a50cd"><td class="memItemLeft"><a id="a1445ceac2574aa2ee74bde0da02a50cd" name="a1445ceac2574aa2ee74bde0da02a50cd"></a>
-Astro const &amp;&#160;</td><td class="memItemRight"><b>setup</b> (string_view n, real_type t0, <a class="el" href="struct_astro_lib_1_1_equinoctial.html">Equinoctial</a> const &amp;EQ, real_type L, real_type muS)</td></tr>
+<a class="el" href="#ab2895b417c4f33e5ebda66634c34d202">Astro</a> const &amp;&#160;</td><td class="memItemRight"><b>setup</b> (string_view n, real_type t0, <a class="el" href="struct_astro_lib_1_1_equinoctial.html">Equinoctial</a> const &amp;EQ, real_type L, real_type muS)</td></tr>
+<tr class="memdesc:a1445ceac2574aa2ee74bde0da02a50cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as <a class="el" href="#a2c666d44290e275968b4d5bdfe0e6541">setup_Equinoctial()</a> with the elements packed in an <a class="el" href="struct_astro_lib_1_1_equinoctial.html">Equinoctial</a> struct (<span class="tt">L</span> is the true longitude at <span class="tt">t0</span>). <br /></td></tr>
 <tr class="memitem:acff412c03c10bfe50eb412f89bef0444" id="r_acff412c03c10bfe50eb412f89bef0444"><td class="memItemLeft"><a id="acff412c03c10bfe50eb412f89bef0444" name="acff412c03c10bfe50eb412f89bef0444"></a>
-bool&#160;</td><td class="memItemRight"><b>setup_using_point_and_velocity</b> (string_view n, dvec3_t const &amp;P, dvec3_t const &amp;V, real_type muS, real_type t0)</td></tr>
-<tr class="memitem:ab80275fb8cf3993b9535f878b4eb0524" id="r_ab80275fb8cf3993b9535f878b4eb0524"><td class="memItemLeft"><a id="ab80275fb8cf3993b9535f878b4eb0524" name="ab80275fb8cf3993b9535f878b4eb0524"></a>
-bool&#160;</td><td class="memItemRight"><b>setup_using_point_and_velocity</b> (dvec3_t const &amp;P, dvec3_t const &amp;V, real_type muS, real_type t0)</td></tr>
+bool&#160;</td><td class="memItemRight"><b>setup_using_point_and_velocity</b> (string_view n, <a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> const &amp;P, <a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> const &amp;V, real_type muS, real_type t0)</td></tr>
+<tr class="memdesc:acff412c03c10bfe50eb412f89bef0444"><td class="mdescLeft">&#160;</td><td class="mdescRight">Setup from a Cartesian state, with name; see the overload without name. <br /></td></tr>
+<tr class="memitem:ab80275fb8cf3993b9535f878b4eb0524" id="r_ab80275fb8cf3993b9535f878b4eb0524"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab80275fb8cf3993b9535f878b4eb0524">setup_using_point_and_velocity</a> (<a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> const &amp;P, <a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> const &amp;V, real_type muS, real_type t0)</td></tr>
 <tr class="memitem:a21a60a28adb001219b6b98320c2ada50" id="r_a21a60a28adb001219b6b98320c2ada50"><td class="memItemLeft"><a id="a21a60a28adb001219b6b98320c2ada50" name="a21a60a28adb001219b6b98320c2ada50"></a>
 bool&#160;</td><td class="memItemRight"><b>check_parameters</b> (<a class="el" href="struct_astro_lib_1_1_equinoctial.html">Equinoctial</a> const &amp;EQ) const</td></tr>
-<tr class="memitem:a8c7a38d9d48075ad5b64bafa925e5994" id="r_a8c7a38d9d48075ad5b64bafa925e5994"><td class="memItemLeft"><a id="a8c7a38d9d48075ad5b64bafa925e5994" name="a8c7a38d9d48075ad5b64bafa925e5994"></a>
-Astro const &amp;&#160;</td><td class="memItemRight"><b>setup</b> (GenericContainer &amp;vars)</td></tr>
+<tr class="memdesc:a21a60a28adb001219b6b98320c2ada50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check the equinoctial parameters: \( p&gt;0 \) and \( h^2+k^2\le1 \). <br /></td></tr>
+<tr class="memitem:a8c7a38d9d48075ad5b64bafa925e5994" id="r_a8c7a38d9d48075ad5b64bafa925e5994"><td class="memItemLeft"><a class="el" href="#ab2895b417c4f33e5ebda66634c34d202">Astro</a> const &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a8c7a38d9d48075ad5b64bafa925e5994">setup</a> (GenericContainer &amp;vars)</td></tr>
 <tr class="memitem:aa0571528197402f951153c99bdc95f44" id="r_aa0571528197402f951153c99bdc95f44"><td class="memItemLeft"><a id="aa0571528197402f951153c99bdc95f44" name="aa0571528197402f951153c99bdc95f44"></a>
-Astro const &amp;&#160;</td><td class="memItemRight"><b>setup_Keplerian</b> (string_view n, GenericContainer const &amp;vars)</td></tr>
+<a class="el" href="#ab2895b417c4f33e5ebda66634c34d202">Astro</a> const &amp;&#160;</td><td class="memItemRight"><b>setup_Keplerian</b> (string_view n, GenericContainer const &amp;vars)</td></tr>
+<tr class="memdesc:aa0571528197402f951153c99bdc95f44"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a> setup from a GenericContainer with the keys <span class="tt">t0</span>, <span class="tt">a</span>, <span class="tt">e</span>, <span class="tt">Omega</span>, <span class="tt">omega</span>, <span class="tt">i</span>, <span class="tt">M0</span>, <span class="tt">muS</span>. <br /></td></tr>
 <tr class="memitem:a6acf3e619db5435f399bc86eab619b8e" id="r_a6acf3e619db5435f399bc86eab619b8e"><td class="memItemLeft"><a id="a6acf3e619db5435f399bc86eab619b8e" name="a6acf3e619db5435f399bc86eab619b8e"></a>
-Astro const &amp;&#160;</td><td class="memItemRight"><b>setup_Equinoctial</b> (string_view n, GenericContainer const &amp;vars)</td></tr>
+<a class="el" href="#ab2895b417c4f33e5ebda66634c34d202">Astro</a> const &amp;&#160;</td><td class="memItemRight"><b>setup_Equinoctial</b> (string_view n, GenericContainer const &amp;vars)</td></tr>
+<tr class="memdesc:a6acf3e619db5435f399bc86eab619b8e"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="struct_astro_lib_1_1_equinoctial.html">Equinoctial</a> setup from a GenericContainer with the keys <span class="tt">t0</span>, <span class="tt">p</span>, <span class="tt">f</span>, <span class="tt">g</span>, <span class="tt">h</span>, <span class="tt">k</span>, <span class="tt"><a class="el" href="#a609c898b296d3530d38a5560b874638e" title="true if the equinoctial representation is the retrograde one (see Equinoctial).">retrograde</a></span> (bool or integer), <span class="tt">L</span>, <span class="tt">muS</span>. <br /></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Elements, anomalies and true longitude</div></td></tr>
 <tr class="memitem:a572b12c82b8f15142c9c1a2e9f4d6ff9" id="r_a572b12c82b8f15142c9c1a2e9f4d6ff9"><td class="memItemLeft"><a id="a572b12c82b8f15142c9c1a2e9f4d6ff9" name="a572b12c82b8f15142c9c1a2e9f4d6ff9"></a>
 <a class="el" href="struct_astro_lib_1_1_equinoctial.html">Equinoctial</a> const &amp;&#160;</td><td class="memItemRight"><b>get_EQ</b> () const</td></tr>
+<tr class="memdesc:a572b12c82b8f15142c9c1a2e9f4d6ff9"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="struct_astro_lib_1_1_equinoctial.html">Equinoctial</a> elements of the orbit. <br /></td></tr>
 <tr class="memitem:a7d2be9b764bf735b80fa076a9c26b06f" id="r_a7d2be9b764bf735b80fa076a9c26b06f"><td class="memItemLeft"><a id="a7d2be9b764bf735b80fa076a9c26b06f" name="a7d2be9b764bf735b80fa076a9c26b06f"></a>
 <a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a> const &amp;&#160;</td><td class="memItemRight"><b>get_K</b> () const</td></tr>
+<tr class="memdesc:a7d2be9b764bf735b80fa076a9c26b06f"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a> elements of the orbit. <br /></td></tr>
 <tr class="memitem:a6fa2a847133d282be077bf7d292d30d4" id="r_a6fa2a847133d282be077bf7d292d30d4"><td class="memItemLeft"><a id="a6fa2a847133d282be077bf7d292d30d4" name="a6fa2a847133d282be077bf7d292d30d4"></a>
 real_type&#160;</td><td class="memItemRight"><b>mean_anomaly</b> (real_type t) const</td></tr>
-<tr class="memitem:a19c0590ec34778a3d8431acc107174c5" id="r_a19c0590ec34778a3d8431acc107174c5"><td class="memItemLeft"><a id="a19c0590ec34778a3d8431acc107174c5" name="a19c0590ec34778a3d8431acc107174c5"></a>
-real_type&#160;</td><td class="memItemRight"><b>true_anomaly</b> (real_type t) const</td></tr>
-<tr class="memitem:aec6bec32f1e96867ffcc2fbe095bdab6" id="r_aec6bec32f1e96867ffcc2fbe095bdab6"><td class="memItemLeft"><a id="aec6bec32f1e96867ffcc2fbe095bdab6" name="aec6bec32f1e96867ffcc2fbe095bdab6"></a>
-real_type&#160;</td><td class="memItemRight"><b>L_orbital</b> (real_type t) const</td></tr>
+<tr class="memdesc:a6fa2a847133d282be077bf7d292d30d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mean anomaly \( M(t)=M_0+\dot{M}(t-t_0) \) (rad), not reduced to \( [0,2\pi) \). <br /></td></tr>
+<tr class="memitem:a19c0590ec34778a3d8431acc107174c5" id="r_a19c0590ec34778a3d8431acc107174c5"><td class="memItemLeft">real_type&#160;</td><td class="memItemRight"><a class="el" href="#a19c0590ec34778a3d8431acc107174c5">true_anomaly</a> (real_type t) const</td></tr>
+<tr class="memitem:aec6bec32f1e96867ffcc2fbe095bdab6" id="r_aec6bec32f1e96867ffcc2fbe095bdab6"><td class="memItemLeft">real_type&#160;</td><td class="memItemRight"><a class="el" href="#aec6bec32f1e96867ffcc2fbe095bdab6">L_orbital</a> (real_type t) const</td></tr>
 <tr class="memitem:abe235505db0b7b65ea470410d7dc0ae2" id="r_abe235505db0b7b65ea470410d7dc0ae2"><td class="memItemLeft"><a id="abe235505db0b7b65ea470410d7dc0ae2" name="abe235505db0b7b65ea470410d7dc0ae2"></a>
 real_type&#160;</td><td class="memItemRight"><b>L_orbital_D</b> (real_type t) const</td></tr>
+<tr class="memdesc:abe235505db0b7b65ea470410d7dc0ae2"><td class="mdescLeft">&#160;</td><td class="mdescRight">First time derivative \( \dot{L}(t) \) of the true longitude (rad per time unit). <br /></td></tr>
 <tr class="memitem:ac762816a6864e9c44b2ac10133a71f93" id="r_ac762816a6864e9c44b2ac10133a71f93"><td class="memItemLeft"><a id="ac762816a6864e9c44b2ac10133a71f93" name="ac762816a6864e9c44b2ac10133a71f93"></a>
 real_type&#160;</td><td class="memItemRight"><b>L_orbital_DD</b> (real_type t) const</td></tr>
-<tr class="memitem:ae4c5313867fadaebbbba77d1362d4fbf" id="r_ae4c5313867fadaebbbba77d1362d4fbf"><td class="memItemLeft"><a id="ae4c5313867fadaebbbba77d1362d4fbf" name="ae4c5313867fadaebbbba77d1362d4fbf"></a>
-real_type&#160;</td><td class="memItemRight"><b>L_orbital</b> (real_type t0, real_type dt) const</td></tr>
-<tr class="memitem:a1fc17f7dcfbbdebaf96ca39c821d999c" id="r_a1fc17f7dcfbbdebaf96ca39c821d999c"><td class="memItemLeft"><a id="a1fc17f7dcfbbdebaf96ca39c821d999c" name="a1fc17f7dcfbbdebaf96ca39c821d999c"></a>
-void&#160;</td><td class="memItemRight"><b>mean_anomaly_to_E</b> (real_type M, real_type Evalues[], integer nderiv) const</td></tr>
-<tr class="memitem:ad15657804c031f07047903a7efc92dd8" id="r_ad15657804c031f07047903a7efc92dd8"><td class="memItemLeft"><a id="ad15657804c031f07047903a7efc92dd8" name="ad15657804c031f07047903a7efc92dd8"></a>
-void&#160;</td><td class="memItemRight"><b>mean_anomaly_to_H</b> (real_type M, real_type Evalues[], integer nderiv) const</td></tr>
+<tr class="memdesc:ac762816a6864e9c44b2ac10133a71f93"><td class="mdescLeft">&#160;</td><td class="mdescRight">Second time derivative \( \ddot{L}(t) \) of the true longitude. <br /></td></tr>
+<tr class="memitem:ae4c5313867fadaebbbba77d1362d4fbf" id="r_ae4c5313867fadaebbbba77d1362d4fbf"><td class="memItemLeft">real_type&#160;</td><td class="memItemRight"><a class="el" href="#ae4c5313867fadaebbbba77d1362d4fbf">L_orbital</a> (real_type t0, real_type dt) const</td></tr>
+<tr class="memitem:a1fc17f7dcfbbdebaf96ca39c821d999c" id="r_a1fc17f7dcfbbdebaf96ca39c821d999c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1fc17f7dcfbbdebaf96ca39c821d999c">mean_anomaly_to_E</a> (real_type M, real_type Evalues[], <a class="el" href="namespace_astro_lib.html#a91ec809d307615981293bced50e4656a">integer</a> nderiv) const</td></tr>
+<tr class="memitem:ad15657804c031f07047903a7efc92dd8" id="r_ad15657804c031f07047903a7efc92dd8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad15657804c031f07047903a7efc92dd8">mean_anomaly_to_H</a> (real_type M, real_type Evalues[], <a class="el" href="namespace_astro_lib.html#a91ec809d307615981293bced50e4656a">integer</a> nderiv) const</td></tr>
 <tr class="memitem:ac2636e99ea0676796aa1ad29ea31a879" id="r_ac2636e99ea0676796aa1ad29ea31a879"><td class="memItemLeft"><a id="ac2636e99ea0676796aa1ad29ea31a879" name="ac2636e99ea0676796aa1ad29ea31a879"></a>
 real_type&#160;</td><td class="memItemRight"><b>latitude_of_periapsis</b> () const</td></tr>
+<tr class="memdesc:ac2636e99ea0676796aa1ad29ea31a879"><td class="mdescLeft">&#160;</td><td class="mdescRight">Longitude of the periapsis \( \omega+\Omega \) reduced to \( [0,2\pi] \) (rad). <br /></td></tr>
 <tr class="memitem:a4565376d7cbb6038384f5ac09545d216" id="r_a4565376d7cbb6038384f5ac09545d216"><td class="memItemLeft"><a id="a4565376d7cbb6038384f5ac09545d216" name="a4565376d7cbb6038384f5ac09545d216"></a>
 real_type&#160;</td><td class="memItemRight"><b>latitude_of_apoapsis</b> () const</td></tr>
+<tr class="memdesc:a4565376d7cbb6038384f5ac09545d216"><td class="mdescLeft">&#160;</td><td class="mdescRight">Longitude of the apoapsis \( \omega+\Omega+\pi \) reduced to \( [0,2\pi] \) (rad). <br /></td></tr>
+<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Access to the elements</div></td></tr>
+<tr><td colspan="2" class="ititle"><div class="groupText"><p><a class="el" href="struct_astro_lib_1_1_equinoctial.html">Equinoctial</a> (<span class="tt">*_orbital</span> of p, f, g, h, k) and <a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a> (<span class="tt">*_orbital</span> of a, e, i, Omega, omega) elements and the state at the epoch. Angles in radians. </p>
+</div></td></tr>
 <tr class="memitem:ad2d8e63ff21f012ff93b2b9bff10cbbf" id="r_ad2d8e63ff21f012ff93b2b9bff10cbbf"><td class="memItemLeft"><a id="ad2d8e63ff21f012ff93b2b9bff10cbbf" name="ad2d8e63ff21f012ff93b2b9bff10cbbf"></a>
 real_type&#160;</td><td class="memItemRight"><b>p_orbital</b> () const</td></tr>
+<tr class="memdesc:ad2d8e63ff21f012ff93b2b9bff10cbbf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Semi-latus rectum \( p \). <br /></td></tr>
 <tr class="memitem:a619245f3f650c67df834528c8312e7f5" id="r_a619245f3f650c67df834528c8312e7f5"><td class="memItemLeft"><a id="a619245f3f650c67df834528c8312e7f5" name="a619245f3f650c67df834528c8312e7f5"></a>
 real_type&#160;</td><td class="memItemRight"><b>f_orbital</b> () const</td></tr>
+<tr class="memdesc:a619245f3f650c67df834528c8312e7f5"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="struct_astro_lib_1_1_equinoctial.html">Equinoctial</a> element \( f \). <br /></td></tr>
 <tr class="memitem:af48bfbcbe099d61c44ee593759a74fe8" id="r_af48bfbcbe099d61c44ee593759a74fe8"><td class="memItemLeft"><a id="af48bfbcbe099d61c44ee593759a74fe8" name="af48bfbcbe099d61c44ee593759a74fe8"></a>
 real_type&#160;</td><td class="memItemRight"><b>g_orbital</b> () const</td></tr>
+<tr class="memdesc:af48bfbcbe099d61c44ee593759a74fe8"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="struct_astro_lib_1_1_equinoctial.html">Equinoctial</a> element \( g \). <br /></td></tr>
 <tr class="memitem:a4f462d5e4875f2c5c1b26b90123cdabc" id="r_a4f462d5e4875f2c5c1b26b90123cdabc"><td class="memItemLeft"><a id="a4f462d5e4875f2c5c1b26b90123cdabc" name="a4f462d5e4875f2c5c1b26b90123cdabc"></a>
 real_type&#160;</td><td class="memItemRight"><b>h_orbital</b> () const</td></tr>
+<tr class="memdesc:a4f462d5e4875f2c5c1b26b90123cdabc"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="struct_astro_lib_1_1_equinoctial.html">Equinoctial</a> element \( h \). <br /></td></tr>
 <tr class="memitem:a772a0fb4cad6507feb7b6bb8d16b008d" id="r_a772a0fb4cad6507feb7b6bb8d16b008d"><td class="memItemLeft"><a id="a772a0fb4cad6507feb7b6bb8d16b008d" name="a772a0fb4cad6507feb7b6bb8d16b008d"></a>
 real_type&#160;</td><td class="memItemRight"><b>k_orbital</b> () const</td></tr>
+<tr class="memdesc:a772a0fb4cad6507feb7b6bb8d16b008d"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="struct_astro_lib_1_1_equinoctial.html">Equinoctial</a> element \( k \). <br /></td></tr>
 <tr class="memitem:a609c898b296d3530d38a5560b874638e" id="r_a609c898b296d3530d38a5560b874638e"><td class="memItemLeft"><a id="a609c898b296d3530d38a5560b874638e" name="a609c898b296d3530d38a5560b874638e"></a>
 bool&#160;</td><td class="memItemRight"><b>retrograde</b> () const</td></tr>
+<tr class="memdesc:a609c898b296d3530d38a5560b874638e"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">true</span> if the equinoctial representation is the retrograde one (see <a class="el" href="struct_astro_lib_1_1_equinoctial.html">Equinoctial</a>). <br /></td></tr>
 <tr class="memitem:af86430e7b0d69dd1b0be9f681291324c" id="r_af86430e7b0d69dd1b0be9f681291324c"><td class="memItemLeft"><a id="af86430e7b0d69dd1b0be9f681291324c" name="af86430e7b0d69dd1b0be9f681291324c"></a>
 real_type&#160;</td><td class="memItemRight"><b>a_orbital</b> () const</td></tr>
+<tr class="memdesc:af86430e7b0d69dd1b0be9f681291324c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Semi-major axis \( a \) (negative for hyperbolic orbits). <br /></td></tr>
 <tr class="memitem:a28f6bf0d02700cb8d9e910aeab7a9f7b" id="r_a28f6bf0d02700cb8d9e910aeab7a9f7b"><td class="memItemLeft"><a id="a28f6bf0d02700cb8d9e910aeab7a9f7b" name="a28f6bf0d02700cb8d9e910aeab7a9f7b"></a>
 real_type&#160;</td><td class="memItemRight"><b>e_orbital</b> () const</td></tr>
+<tr class="memdesc:a28f6bf0d02700cb8d9e910aeab7a9f7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Eccentricity \( e \). <br /></td></tr>
 <tr class="memitem:a4c6ed2ea98d22c9a1f3c0a7990606ea1" id="r_a4c6ed2ea98d22c9a1f3c0a7990606ea1"><td class="memItemLeft"><a id="a4c6ed2ea98d22c9a1f3c0a7990606ea1" name="a4c6ed2ea98d22c9a1f3c0a7990606ea1"></a>
 real_type&#160;</td><td class="memItemRight"><b>i_orbital</b> () const</td></tr>
+<tr class="memdesc:a4c6ed2ea98d22c9a1f3c0a7990606ea1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inclination \( i \) (rad). <br /></td></tr>
 <tr class="memitem:a09eb49fb7c96f78fd21bc236c119aa34" id="r_a09eb49fb7c96f78fd21bc236c119aa34"><td class="memItemLeft"><a id="a09eb49fb7c96f78fd21bc236c119aa34" name="a09eb49fb7c96f78fd21bc236c119aa34"></a>
 real_type&#160;</td><td class="memItemRight"><b>Omega_orbital</b> () const</td></tr>
+<tr class="memdesc:a09eb49fb7c96f78fd21bc236c119aa34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Longitude of the ascending node \( \Omega \) (rad). <br /></td></tr>
 <tr class="memitem:a80d4e9ebb0909248c090b2d2c489f427" id="r_a80d4e9ebb0909248c090b2d2c489f427"><td class="memItemLeft"><a id="a80d4e9ebb0909248c090b2d2c489f427" name="a80d4e9ebb0909248c090b2d2c489f427"></a>
 real_type&#160;</td><td class="memItemRight"><b>omega_orbital</b> () const</td></tr>
+<tr class="memdesc:a80d4e9ebb0909248c090b2d2c489f427"><td class="mdescLeft">&#160;</td><td class="mdescRight">Argument of the periapsis \( \omega \) (rad). <br /></td></tr>
 <tr class="memitem:a626324d1d53f8b117837a1396e7112a9" id="r_a626324d1d53f8b117837a1396e7112a9"><td class="memItemLeft"><a id="a626324d1d53f8b117837a1396e7112a9" name="a626324d1d53f8b117837a1396e7112a9"></a>
 real_type&#160;</td><td class="memItemRight"><b>t0_orbital</b> () const</td></tr>
+<tr class="memdesc:a626324d1d53f8b117837a1396e7112a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Epoch \( t_0 \). <br /></td></tr>
 <tr class="memitem:aeb5057f95d552cb32dfee26e22f4479a" id="r_aeb5057f95d552cb32dfee26e22f4479a"><td class="memItemLeft"><a id="aeb5057f95d552cb32dfee26e22f4479a" name="aeb5057f95d552cb32dfee26e22f4479a"></a>
 real_type&#160;</td><td class="memItemRight"><b>M0_orbital</b> () const</td></tr>
+<tr class="memdesc:aeb5057f95d552cb32dfee26e22f4479a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mean anomaly at the epoch \( M_0 \) (rad). <br /></td></tr>
 <tr class="memitem:ae639ecaa3eaeec92dfe78219b14b8e59" id="r_ae639ecaa3eaeec92dfe78219b14b8e59"><td class="memItemLeft"><a id="ae639ecaa3eaeec92dfe78219b14b8e59" name="ae639ecaa3eaeec92dfe78219b14b8e59"></a>
 real_type&#160;</td><td class="memItemRight"><b>L0_orbital</b> () const</td></tr>
+<tr class="memdesc:ae639ecaa3eaeec92dfe78219b14b8e59"><td class="mdescLeft">&#160;</td><td class="mdescRight">True longitude at the epoch \( L_0 \) (rad). <br /></td></tr>
 <tr class="memitem:adb4cee8fdc7d8a00a0aa7b5b6a0fc383" id="r_adb4cee8fdc7d8a00a0aa7b5b6a0fc383"><td class="memItemLeft"><a id="adb4cee8fdc7d8a00a0aa7b5b6a0fc383" name="adb4cee8fdc7d8a00a0aa7b5b6a0fc383"></a>
 real_type&#160;</td><td class="memItemRight"><b>theta0_orbital</b> () const</td></tr>
+<tr class="memdesc:adb4cee8fdc7d8a00a0aa7b5b6a0fc383"><td class="mdescLeft">&#160;</td><td class="mdescRight">True anomaly at the epoch \( \theta_0 \) (rad). <br /></td></tr>
+<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Time, revolutions and anomalies</div></td></tr>
 <tr class="memitem:a6e6e8b4d203877b15992b12342b31586" id="r_a6e6e8b4d203877b15992b12342b31586"><td class="memItemLeft"><a id="a6e6e8b4d203877b15992b12342b31586" name="a6e6e8b4d203877b15992b12342b31586"></a>
-integer&#160;</td><td class="memItemRight"><b>number_of_revolution</b> (real_type t) const</td></tr>
-<tr class="memitem:aa184057e547b7dba6974f6cf2fbbc95f" id="r_aa184057e547b7dba6974f6cf2fbbc95f"><td class="memItemLeft"><a id="aa184057e547b7dba6974f6cf2fbbc95f" name="aa184057e547b7dba6974f6cf2fbbc95f"></a>
-real_type&#160;</td><td class="memItemRight"><b>time_from_L_angle</b> (real_type t, real_type L) const</td></tr>
+<a class="el" href="namespace_astro_lib.html#a91ec809d307615981293bced50e4656a">integer</a>&#160;</td><td class="memItemRight"><b>number_of_revolution</b> (real_type t) const</td></tr>
+<tr class="memdesc:a6e6e8b4d203877b15992b12342b31586"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of complete revolutions \( \lfloor M(t)/2\pi\rfloor \) (can be negative). <br /></td></tr>
+<tr class="memitem:aa184057e547b7dba6974f6cf2fbbc95f" id="r_aa184057e547b7dba6974f6cf2fbbc95f"><td class="memItemLeft">real_type&#160;</td><td class="memItemRight"><a class="el" href="#aa184057e547b7dba6974f6cf2fbbc95f">time_from_L_angle</a> (real_type t, real_type L) const</td></tr>
 <tr class="memitem:a5cdc5955ecb41c04616ea56af392a330" id="r_a5cdc5955ecb41c04616ea56af392a330"><td class="memItemLeft"><a id="a5cdc5955ecb41c04616ea56af392a330" name="a5cdc5955ecb41c04616ea56af392a330"></a>
 real_type&#160;</td><td class="memItemRight"><b>radius</b> (real_type t) const</td></tr>
+<tr class="memdesc:a5cdc5955ecb41c04616ea56af392a330"><td class="mdescLeft">&#160;</td><td class="mdescRight">Distance from the attractor at time <span class="tt">t</span>. <br /></td></tr>
 <tr class="memitem:a1e8df9411a3e228623a4d9a3dda4061e" id="r_a1e8df9411a3e228623a4d9a3dda4061e"><td class="memItemLeft"><a id="a1e8df9411a3e228623a4d9a3dda4061e" name="a1e8df9411a3e228623a4d9a3dda4061e"></a>
 real_type&#160;</td><td class="memItemRight"><b>absolute_velocity</b> (real_type t) const</td></tr>
-<tr class="memitem:af891add43e9cb96653159631fca7de1d" id="r_af891add43e9cb96653159631fca7de1d"><td class="memItemLeft"><a id="af891add43e9cb96653159631fca7de1d" name="af891add43e9cb96653159631fca7de1d"></a>
-void&#160;</td><td class="memItemRight"><b>eval_E</b> (real_type t, real_type E[], integer nderiv) const</td></tr>
-<tr class="memitem:a248bbc55ad36643686de7911d8900124" id="r_a248bbc55ad36643686de7911d8900124"><td class="memItemLeft"><a id="a248bbc55ad36643686de7911d8900124" name="a248bbc55ad36643686de7911d8900124"></a>
-void&#160;</td><td class="memItemRight"><b>eval_L</b> (real_type t, real_type L[], integer nderiv) const</td></tr>
+<tr class="memdesc:a1e8df9411a3e228623a4d9a3dda4061e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Speed \( |\mathbf{v}| \) at time <span class="tt">t</span>. <br /></td></tr>
+<tr class="memitem:af891add43e9cb96653159631fca7de1d" id="r_af891add43e9cb96653159631fca7de1d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af891add43e9cb96653159631fca7de1d">eval_E</a> (real_type t, real_type E[], <a class="el" href="namespace_astro_lib.html#a91ec809d307615981293bced50e4656a">integer</a> nderiv) const</td></tr>
+<tr class="memitem:a248bbc55ad36643686de7911d8900124" id="r_a248bbc55ad36643686de7911d8900124"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a248bbc55ad36643686de7911d8900124">eval_L</a> (real_type t, real_type L[], <a class="el" href="namespace_astro_lib.html#a91ec809d307615981293bced50e4656a">integer</a> nderiv) const</td></tr>
+<tr id="pub-methods-4" class="groupHeader"><td colspan="2"><div class="groupHeader">Cartesian state</div></td></tr>
+<tr><td colspan="2" class="ititle"><div class="groupText"><p>Components in the inertial frame. The <span class="tt">*_by_L</span> versions take the true longitude (rad) instead of the time; the vector overloads fill <span class="tt">P[0..2]</span>, or an Eigen <span class="tt"><a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5" title="Fixed size column vector of 3 reals (positions, velocities, unit vectors).">dvec3_t</a></span>, in order x, y, z. </p>
+</div></td></tr>
 <tr class="memitem:a54edf48127df663eee0694f6a05176db" id="r_a54edf48127df663eee0694f6a05176db"><td class="memItemLeft"><a id="a54edf48127df663eee0694f6a05176db" name="a54edf48127df663eee0694f6a05176db"></a>
 void&#160;</td><td class="memItemRight"><b>position_by_L</b> (real_type L, real_type &amp;x, real_type &amp;y, real_type &amp;z) const</td></tr>
+<tr class="memdesc:a54edf48127df663eee0694f6a05176db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Position \( (x,y,z) \) at the true longitude <span class="tt">L</span>. <br /></td></tr>
 <tr class="memitem:ab3664ea81f4cfd43f2faddb7fd271202" id="r_ab3664ea81f4cfd43f2faddb7fd271202"><td class="memItemLeft"><a id="ab3664ea81f4cfd43f2faddb7fd271202" name="ab3664ea81f4cfd43f2faddb7fd271202"></a>
 void&#160;</td><td class="memItemRight"><b>velocity_by_L</b> (real_type L, real_type &amp;vx, real_type &amp;vy, real_type &amp;vz) const</td></tr>
+<tr class="memdesc:ab3664ea81f4cfd43f2faddb7fd271202"><td class="mdescLeft">&#160;</td><td class="mdescRight">Velocity \( (v_x,v_y,v_z) \) at the true longitude <span class="tt">L</span>. <br /></td></tr>
 <tr class="memitem:ab65e42dba5e894bd1bf1a1121882c92a" id="r_ab65e42dba5e894bd1bf1a1121882c92a"><td class="memItemLeft"><a id="ab65e42dba5e894bd1bf1a1121882c92a" name="ab65e42dba5e894bd1bf1a1121882c92a"></a>
 void&#160;</td><td class="memItemRight"><b>position</b> (real_type t, real_type &amp;x, real_type &amp;y, real_type &amp;z) const</td></tr>
+<tr class="memdesc:ab65e42dba5e894bd1bf1a1121882c92a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Position \( (x,y,z) \) at time <span class="tt">t</span>. <br /></td></tr>
 <tr class="memitem:a919b4a32ca102ff26734416ee366d293" id="r_a919b4a32ca102ff26734416ee366d293"><td class="memItemLeft"><a id="a919b4a32ca102ff26734416ee366d293" name="a919b4a32ca102ff26734416ee366d293"></a>
 void&#160;</td><td class="memItemRight"><b>velocity</b> (real_type t, real_type &amp;vx, real_type &amp;vy, real_type &amp;vz) const</td></tr>
+<tr class="memdesc:a919b4a32ca102ff26734416ee366d293"><td class="mdescLeft">&#160;</td><td class="mdescRight">Velocity \( (v_x,v_y,v_z) \) at time <span class="tt">t</span>. <br /></td></tr>
 <tr class="memitem:ab8982d498a09cbd84ee23ce4847670b9" id="r_ab8982d498a09cbd84ee23ce4847670b9"><td class="memItemLeft"><a id="ab8982d498a09cbd84ee23ce4847670b9" name="ab8982d498a09cbd84ee23ce4847670b9"></a>
-void&#160;</td><td class="memItemRight"><b>position_and_velocity</b> (real_type t, dvec3_t &amp;P, dvec3_t &amp;V) const</td></tr>
+void&#160;</td><td class="memItemRight"><b>position_and_velocity</b> (real_type t, <a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> &amp;P, <a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> &amp;V) const</td></tr>
 <tr class="memdesc:ab8982d498a09cbd84ee23ce4847670b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">position and velocity at time t solving the Kepler equation only once <br /></td></tr>
 <tr class="memitem:a02c3b1af737546c7227e897b96e96ee8" id="r_a02c3b1af737546c7227e897b96e96ee8"><td class="memItemLeft"><a id="a02c3b1af737546c7227e897b96e96ee8" name="a02c3b1af737546c7227e897b96e96ee8"></a>
 void&#160;</td><td class="memItemRight"><b>acceleration</b> (real_type t, real_type &amp;ax, real_type &amp;ay, real_type &amp;az) const</td></tr>
+<tr class="memdesc:a02c3b1af737546c7227e897b96e96ee8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Time derivative of the velocity, \( \dot{\mathbf{v}}(t) \), of the <a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a> motion. <br /></td></tr>
 <tr class="memitem:a1f3f02971a2150de6eb9f353f4176047" id="r_a1f3f02971a2150de6eb9f353f4176047"><td class="memItemLeft"><a id="a1f3f02971a2150de6eb9f353f4176047" name="a1f3f02971a2150de6eb9f353f4176047"></a>
 void&#160;</td><td class="memItemRight"><b>jerk</b> (real_type t, real_type &amp;jx, real_type &amp;jy, real_type &amp;jz) const</td></tr>
+<tr class="memdesc:a1f3f02971a2150de6eb9f353f4176047"><td class="mdescLeft">&#160;</td><td class="mdescRight">Second time derivative of the velocity, \( \ddot{\mathbf{v}}(t) \), of the <a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a> motion. <br /></td></tr>
+<tr id="pub-methods-5" class="groupHeader"><td colspan="2"><div class="groupHeader">Cartesian components as dual numbers (autodiff)</div></td></tr>
+<tr><td colspan="2" class="ititle"><div class="groupText"><p>The coordinate (or velocity component) as a function of the time <span class="tt">t</span>; the value is computed as the corresponding scalar methods and the dual part carries the derivatives with respect to the variable with which <span class="tt">t</span> was seeded: the chain rule uses the velocity, acceleration and jerk of the <a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a> motion (derivative order <span class="tt">N</span> up to 2, explicit instantiations in Astro_autodiff.cc). The overloads taking the generic type <span class="tt">T</span> select <span class="tt">N</span> with <span class="tt">DualOrder&lt;T&gt;</span>. </p>
+</div></td></tr>
 <tr class="memitem:a371122f23a2b4d9a6baef800675c0856" id="r_a371122f23a2b4d9a6baef800675c0856"><td class="memTemplParams" colspan="2"><a id="a371122f23a2b4d9a6baef800675c0856" name="a371122f23a2b4d9a6baef800675c0856"></a>
 template&lt;size_t N&gt; </td></tr>
-<tr class="memitem:a371122f23a2b4d9a6baef800675c0856 template"><td class="memItemLeft">DualN&lt; N &gt;&#160;</td><td class="memItemRight"><b>x_position</b> (DualN&lt; N &gt; const &amp;t) const</td></tr>
+<tr class="memitem:a371122f23a2b4d9a6baef800675c0856 template"><td class="memItemLeft"><a class="el" href="namespace_astro_lib.html#a3896f1ec844910fe6def98c4c856e538">DualN</a>&lt; N &gt;&#160;</td><td class="memItemRight"><b>x_position</b> (<a class="el" href="namespace_astro_lib.html#a3896f1ec844910fe6def98c4c856e538">DualN</a>&lt; N &gt; const &amp;t) const</td></tr>
+<tr class="memdesc:a371122f23a2b4d9a6baef800675c0856"><td class="mdescLeft">&#160;</td><td class="mdescRight">x position as a dual number of time (order <span class="tt">N</span>). <br /></td></tr>
 <tr class="memitem:a42b6c1ee3a7ac0955625ebb207e47e5d" id="r_a42b6c1ee3a7ac0955625ebb207e47e5d"><td class="memTemplParams" colspan="2"><a id="a42b6c1ee3a7ac0955625ebb207e47e5d" name="a42b6c1ee3a7ac0955625ebb207e47e5d"></a>
 template&lt;size_t N&gt; </td></tr>
-<tr class="memitem:a42b6c1ee3a7ac0955625ebb207e47e5d template"><td class="memItemLeft">DualN&lt; N &gt;&#160;</td><td class="memItemRight"><b>y_position</b> (DualN&lt; N &gt; const &amp;t) const</td></tr>
+<tr class="memitem:a42b6c1ee3a7ac0955625ebb207e47e5d template"><td class="memItemLeft"><a class="el" href="namespace_astro_lib.html#a3896f1ec844910fe6def98c4c856e538">DualN</a>&lt; N &gt;&#160;</td><td class="memItemRight"><b>y_position</b> (<a class="el" href="namespace_astro_lib.html#a3896f1ec844910fe6def98c4c856e538">DualN</a>&lt; N &gt; const &amp;t) const</td></tr>
+<tr class="memdesc:a42b6c1ee3a7ac0955625ebb207e47e5d"><td class="mdescLeft">&#160;</td><td class="mdescRight">y position as a dual number of time (order <span class="tt">N</span>). <br /></td></tr>
 <tr class="memitem:a691b503e4ef2f9768adbe4d8b8281e20" id="r_a691b503e4ef2f9768adbe4d8b8281e20"><td class="memTemplParams" colspan="2"><a id="a691b503e4ef2f9768adbe4d8b8281e20" name="a691b503e4ef2f9768adbe4d8b8281e20"></a>
 template&lt;size_t N&gt; </td></tr>
-<tr class="memitem:a691b503e4ef2f9768adbe4d8b8281e20 template"><td class="memItemLeft">DualN&lt; N &gt;&#160;</td><td class="memItemRight"><b>z_position</b> (DualN&lt; N &gt; const &amp;t) const</td></tr>
+<tr class="memitem:a691b503e4ef2f9768adbe4d8b8281e20 template"><td class="memItemLeft"><a class="el" href="namespace_astro_lib.html#a3896f1ec844910fe6def98c4c856e538">DualN</a>&lt; N &gt;&#160;</td><td class="memItemRight"><b>z_position</b> (<a class="el" href="namespace_astro_lib.html#a3896f1ec844910fe6def98c4c856e538">DualN</a>&lt; N &gt; const &amp;t) const</td></tr>
+<tr class="memdesc:a691b503e4ef2f9768adbe4d8b8281e20"><td class="mdescLeft">&#160;</td><td class="mdescRight">z position as a dual number of time (order <span class="tt">N</span>). <br /></td></tr>
 <tr class="memitem:a6ff29e0e9f29fe417810fc8208cb6476" id="r_a6ff29e0e9f29fe417810fc8208cb6476"><td class="memTemplParams" colspan="2"><a id="a6ff29e0e9f29fe417810fc8208cb6476" name="a6ff29e0e9f29fe417810fc8208cb6476"></a>
 template&lt;size_t N&gt; </td></tr>
-<tr class="memitem:a6ff29e0e9f29fe417810fc8208cb6476 template"><td class="memItemLeft">DualN&lt; N &gt;&#160;</td><td class="memItemRight"><b>x_velocity</b> (DualN&lt; N &gt; const &amp;t) const</td></tr>
+<tr class="memitem:a6ff29e0e9f29fe417810fc8208cb6476 template"><td class="memItemLeft"><a class="el" href="namespace_astro_lib.html#a3896f1ec844910fe6def98c4c856e538">DualN</a>&lt; N &gt;&#160;</td><td class="memItemRight"><b>x_velocity</b> (<a class="el" href="namespace_astro_lib.html#a3896f1ec844910fe6def98c4c856e538">DualN</a>&lt; N &gt; const &amp;t) const</td></tr>
+<tr class="memdesc:a6ff29e0e9f29fe417810fc8208cb6476"><td class="mdescLeft">&#160;</td><td class="mdescRight">x velocity as a dual number of time (order <span class="tt">N</span>). <br /></td></tr>
 <tr class="memitem:a31fbec508db3cfd73c3f5a350faf9a76" id="r_a31fbec508db3cfd73c3f5a350faf9a76"><td class="memTemplParams" colspan="2"><a id="a31fbec508db3cfd73c3f5a350faf9a76" name="a31fbec508db3cfd73c3f5a350faf9a76"></a>
 template&lt;size_t N&gt; </td></tr>
-<tr class="memitem:a31fbec508db3cfd73c3f5a350faf9a76 template"><td class="memItemLeft">DualN&lt; N &gt;&#160;</td><td class="memItemRight"><b>y_velocity</b> (DualN&lt; N &gt; const &amp;t) const</td></tr>
+<tr class="memitem:a31fbec508db3cfd73c3f5a350faf9a76 template"><td class="memItemLeft"><a class="el" href="namespace_astro_lib.html#a3896f1ec844910fe6def98c4c856e538">DualN</a>&lt; N &gt;&#160;</td><td class="memItemRight"><b>y_velocity</b> (<a class="el" href="namespace_astro_lib.html#a3896f1ec844910fe6def98c4c856e538">DualN</a>&lt; N &gt; const &amp;t) const</td></tr>
+<tr class="memdesc:a31fbec508db3cfd73c3f5a350faf9a76"><td class="mdescLeft">&#160;</td><td class="mdescRight">y velocity as a dual number of time (order <span class="tt">N</span>). <br /></td></tr>
 <tr class="memitem:adef975a2945cef83f624908e643b403b" id="r_adef975a2945cef83f624908e643b403b"><td class="memTemplParams" colspan="2"><a id="adef975a2945cef83f624908e643b403b" name="adef975a2945cef83f624908e643b403b"></a>
 template&lt;size_t N&gt; </td></tr>
-<tr class="memitem:adef975a2945cef83f624908e643b403b template"><td class="memItemLeft">DualN&lt; N &gt;&#160;</td><td class="memItemRight"><b>z_velocity</b> (DualN&lt; N &gt; const &amp;t) const</td></tr>
+<tr class="memitem:adef975a2945cef83f624908e643b403b template"><td class="memItemLeft"><a class="el" href="namespace_astro_lib.html#a3896f1ec844910fe6def98c4c856e538">DualN</a>&lt; N &gt;&#160;</td><td class="memItemRight"><b>z_velocity</b> (<a class="el" href="namespace_astro_lib.html#a3896f1ec844910fe6def98c4c856e538">DualN</a>&lt; N &gt; const &amp;t) const</td></tr>
+<tr class="memdesc:adef975a2945cef83f624908e643b403b"><td class="mdescLeft">&#160;</td><td class="mdescRight">z velocity as a dual number of time (order <span class="tt">N</span>). <br /></td></tr>
 <tr class="memitem:aee11ca77af9ce2d886583cc923883d52" id="r_aee11ca77af9ce2d886583cc923883d52"><td class="memTemplParams" colspan="2"><a id="aee11ca77af9ce2d886583cc923883d52" name="aee11ca77af9ce2d886583cc923883d52"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:aee11ca77af9ce2d886583cc923883d52 template"><td class="memItemLeft">DualT&lt; T &gt;&#160;</td><td class="memItemRight"><b>x_position</b> (T const &amp;t) const</td></tr>
+<tr class="memitem:aee11ca77af9ce2d886583cc923883d52 template"><td class="memItemLeft"><a class="el" href="namespace_astro_lib.html#a098b62bf6d41c09b0b167751e2c7e2b3">DualT</a>&lt; T &gt;&#160;</td><td class="memItemRight"><b>x_position</b> (T const &amp;t) const</td></tr>
+<tr class="memdesc:aee11ca77af9ce2d886583cc923883d52"><td class="mdescLeft">&#160;</td><td class="mdescRight">x position, the dual order is deduced from the type <span class="tt">T</span> of <span class="tt">t</span>. <br /></td></tr>
 <tr class="memitem:a0a100e66d5421af164e968ebe4257bca" id="r_a0a100e66d5421af164e968ebe4257bca"><td class="memTemplParams" colspan="2"><a id="a0a100e66d5421af164e968ebe4257bca" name="a0a100e66d5421af164e968ebe4257bca"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:a0a100e66d5421af164e968ebe4257bca template"><td class="memItemLeft">DualT&lt; T &gt;&#160;</td><td class="memItemRight"><b>y_position</b> (T const &amp;t) const</td></tr>
+<tr class="memitem:a0a100e66d5421af164e968ebe4257bca template"><td class="memItemLeft"><a class="el" href="namespace_astro_lib.html#a098b62bf6d41c09b0b167751e2c7e2b3">DualT</a>&lt; T &gt;&#160;</td><td class="memItemRight"><b>y_position</b> (T const &amp;t) const</td></tr>
+<tr class="memdesc:a0a100e66d5421af164e968ebe4257bca"><td class="mdescLeft">&#160;</td><td class="mdescRight">y position, the dual order is deduced from the type <span class="tt">T</span> of <span class="tt">t</span>. <br /></td></tr>
 <tr class="memitem:a5791649b5c74730a6049a94926f1dc92" id="r_a5791649b5c74730a6049a94926f1dc92"><td class="memTemplParams" colspan="2"><a id="a5791649b5c74730a6049a94926f1dc92" name="a5791649b5c74730a6049a94926f1dc92"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:a5791649b5c74730a6049a94926f1dc92 template"><td class="memItemLeft">DualT&lt; T &gt;&#160;</td><td class="memItemRight"><b>z_position</b> (T const &amp;t) const</td></tr>
+<tr class="memitem:a5791649b5c74730a6049a94926f1dc92 template"><td class="memItemLeft"><a class="el" href="namespace_astro_lib.html#a098b62bf6d41c09b0b167751e2c7e2b3">DualT</a>&lt; T &gt;&#160;</td><td class="memItemRight"><b>z_position</b> (T const &amp;t) const</td></tr>
+<tr class="memdesc:a5791649b5c74730a6049a94926f1dc92"><td class="mdescLeft">&#160;</td><td class="mdescRight">z position, the dual order is deduced from the type <span class="tt">T</span> of <span class="tt">t</span>. <br /></td></tr>
 <tr class="memitem:a96b151ab43574a90bcb962324181774d" id="r_a96b151ab43574a90bcb962324181774d"><td class="memTemplParams" colspan="2"><a id="a96b151ab43574a90bcb962324181774d" name="a96b151ab43574a90bcb962324181774d"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:a96b151ab43574a90bcb962324181774d template"><td class="memItemLeft">DualT&lt; T &gt;&#160;</td><td class="memItemRight"><b>x_velocity</b> (T const &amp;t) const</td></tr>
+<tr class="memitem:a96b151ab43574a90bcb962324181774d template"><td class="memItemLeft"><a class="el" href="namespace_astro_lib.html#a098b62bf6d41c09b0b167751e2c7e2b3">DualT</a>&lt; T &gt;&#160;</td><td class="memItemRight"><b>x_velocity</b> (T const &amp;t) const</td></tr>
+<tr class="memdesc:a96b151ab43574a90bcb962324181774d"><td class="mdescLeft">&#160;</td><td class="mdescRight">x velocity, the dual order is deduced from the type <span class="tt">T</span> of <span class="tt">t</span>. <br /></td></tr>
 <tr class="memitem:acd43efa5c9f16c150bfdaf798eb861de" id="r_acd43efa5c9f16c150bfdaf798eb861de"><td class="memTemplParams" colspan="2"><a id="acd43efa5c9f16c150bfdaf798eb861de" name="acd43efa5c9f16c150bfdaf798eb861de"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:acd43efa5c9f16c150bfdaf798eb861de template"><td class="memItemLeft">DualT&lt; T &gt;&#160;</td><td class="memItemRight"><b>y_velocity</b> (T const &amp;t) const</td></tr>
+<tr class="memitem:acd43efa5c9f16c150bfdaf798eb861de template"><td class="memItemLeft"><a class="el" href="namespace_astro_lib.html#a098b62bf6d41c09b0b167751e2c7e2b3">DualT</a>&lt; T &gt;&#160;</td><td class="memItemRight"><b>y_velocity</b> (T const &amp;t) const</td></tr>
+<tr class="memdesc:acd43efa5c9f16c150bfdaf798eb861de"><td class="mdescLeft">&#160;</td><td class="mdescRight">y velocity, the dual order is deduced from the type <span class="tt">T</span> of <span class="tt">t</span>. <br /></td></tr>
 <tr class="memitem:a0478c7aa88467be32c91c1761374e762" id="r_a0478c7aa88467be32c91c1761374e762"><td class="memTemplParams" colspan="2"><a id="a0478c7aa88467be32c91c1761374e762" name="a0478c7aa88467be32c91c1761374e762"></a>
 template&lt;typename T&gt; </td></tr>
-<tr class="memitem:a0478c7aa88467be32c91c1761374e762 template"><td class="memItemLeft">DualT&lt; T &gt;&#160;</td><td class="memItemRight"><b>z_velocity</b> (T const &amp;t) const</td></tr>
+<tr class="memitem:a0478c7aa88467be32c91c1761374e762 template"><td class="memItemLeft"><a class="el" href="namespace_astro_lib.html#a098b62bf6d41c09b0b167751e2c7e2b3">DualT</a>&lt; T &gt;&#160;</td><td class="memItemRight"><b>z_velocity</b> (T const &amp;t) const</td></tr>
+<tr class="memdesc:a0478c7aa88467be32c91c1761374e762"><td class="mdescLeft">&#160;</td><td class="mdescRight">z velocity, the dual order is deduced from the type <span class="tt">T</span> of <span class="tt">t</span>. <br /></td></tr>
+<tr id="pub-methods-6" class="groupHeader"><td colspan="2"><div class="groupHeader">Single components of acceleration and jerk</div></td></tr>
+<tr><td colspan="2" class="ititle"><div class="groupText"><p>Components of <a class="el" href="#a02c3b1af737546c7227e897b96e96ee8" title="Time derivative of the velocity, , of the Keplerian motion.">acceleration()</a> (time derivative of the velocity) and of <a class="el" href="#a1f3f02971a2150de6eb9f353f4176047" title="Second time derivative of the velocity, , of the Keplerian motion.">jerk()</a> (its second derivative) at time <span class="tt">t</span>. </p>
+</div></td></tr>
 <tr class="memitem:a14bab5e2ae930112fb7feb20ac0abc9e" id="r_a14bab5e2ae930112fb7feb20ac0abc9e"><td class="memItemLeft"><a id="a14bab5e2ae930112fb7feb20ac0abc9e" name="a14bab5e2ae930112fb7feb20ac0abc9e"></a>
 real_type&#160;</td><td class="memItemRight"><b>x_acceleration</b> (real_type t) const</td></tr>
+<tr class="memdesc:a14bab5e2ae930112fb7feb20ac0abc9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( x \) component of <a class="el" href="#a02c3b1af737546c7227e897b96e96ee8" title="Time derivative of the velocity, , of the Keplerian motion.">acceleration()</a>. <br /></td></tr>
 <tr class="memitem:a3aafc3d8ee504fb6a8f49263109e6e83" id="r_a3aafc3d8ee504fb6a8f49263109e6e83"><td class="memItemLeft"><a id="a3aafc3d8ee504fb6a8f49263109e6e83" name="a3aafc3d8ee504fb6a8f49263109e6e83"></a>
 real_type&#160;</td><td class="memItemRight"><b>y_acceleration</b> (real_type t) const</td></tr>
+<tr class="memdesc:a3aafc3d8ee504fb6a8f49263109e6e83"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( y \) component of <a class="el" href="#a02c3b1af737546c7227e897b96e96ee8" title="Time derivative of the velocity, , of the Keplerian motion.">acceleration()</a>. <br /></td></tr>
 <tr class="memitem:a06846dc92b82ea25e4d5f211f72a6e6a" id="r_a06846dc92b82ea25e4d5f211f72a6e6a"><td class="memItemLeft"><a id="a06846dc92b82ea25e4d5f211f72a6e6a" name="a06846dc92b82ea25e4d5f211f72a6e6a"></a>
 real_type&#160;</td><td class="memItemRight"><b>z_acceleration</b> (real_type t) const</td></tr>
+<tr class="memdesc:a06846dc92b82ea25e4d5f211f72a6e6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( z \) component of <a class="el" href="#a02c3b1af737546c7227e897b96e96ee8" title="Time derivative of the velocity, , of the Keplerian motion.">acceleration()</a>. <br /></td></tr>
 <tr class="memitem:ad5d2ad126be025ac2ca66ec339e896f8" id="r_ad5d2ad126be025ac2ca66ec339e896f8"><td class="memItemLeft"><a id="ad5d2ad126be025ac2ca66ec339e896f8" name="ad5d2ad126be025ac2ca66ec339e896f8"></a>
 real_type&#160;</td><td class="memItemRight"><b>x_jerk</b> (real_type t) const</td></tr>
+<tr class="memdesc:ad5d2ad126be025ac2ca66ec339e896f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( x \) component of <a class="el" href="#a1f3f02971a2150de6eb9f353f4176047" title="Second time derivative of the velocity, , of the Keplerian motion.">jerk()</a>. <br /></td></tr>
 <tr class="memitem:a6b0f3d5de45c24a9ea5dbd532e429e41" id="r_a6b0f3d5de45c24a9ea5dbd532e429e41"><td class="memItemLeft"><a id="a6b0f3d5de45c24a9ea5dbd532e429e41" name="a6b0f3d5de45c24a9ea5dbd532e429e41"></a>
 real_type&#160;</td><td class="memItemRight"><b>y_jerk</b> (real_type t) const</td></tr>
+<tr class="memdesc:a6b0f3d5de45c24a9ea5dbd532e429e41"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( y \) component of <a class="el" href="#a1f3f02971a2150de6eb9f353f4176047" title="Second time derivative of the velocity, , of the Keplerian motion.">jerk()</a>. <br /></td></tr>
 <tr class="memitem:af558e83dff131bb8c0c796fab0872cae" id="r_af558e83dff131bb8c0c796fab0872cae"><td class="memItemLeft"><a id="af558e83dff131bb8c0c796fab0872cae" name="af558e83dff131bb8c0c796fab0872cae"></a>
 real_type&#160;</td><td class="memItemRight"><b>z_jerk</b> (real_type t) const</td></tr>
+<tr class="memdesc:af558e83dff131bb8c0c796fab0872cae"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( z \) component of <a class="el" href="#a1f3f02971a2150de6eb9f353f4176047" title="Second time derivative of the velocity, , of the Keplerian motion.">jerk()</a>. <br /></td></tr>
+<tr id="pub-methods-7" class="groupHeader"><td colspan="2"><div class="groupHeader">Cartesian state in array form</div></td></tr>
+<tr><td colspan="2" class="ititle"><div class="groupText"><p>Overloads of <a class="el" href="#a54edf48127df663eee0694f6a05176db" title="Position  at the true longitude L.">position_by_L()</a>, <a class="el" href="#ab3664ea81f4cfd43f2faddb7fd271202" title="Velocity  at the true longitude L.">velocity_by_L()</a>, <a class="el" href="#ab65e42dba5e894bd1bf1a1121882c92a" title="Position  at time t.">position()</a>, <a class="el" href="#a919b4a32ca102ff26734416ee366d293" title="Velocity  at time t.">velocity()</a>, <a class="el" href="#a02c3b1af737546c7227e897b96e96ee8" title="Time derivative of the velocity, , of the Keplerian motion.">acceleration()</a> and <a class="el" href="#a1f3f02971a2150de6eb9f353f4176047" title="Second time derivative of the velocity, , of the Keplerian motion.">jerk()</a> that write the three components into a C array <span class="tt">[3]</span> (x, y, z) or into an Eigen 3-vector. </p>
+</div></td></tr>
 <tr class="memitem:a9b6f685f2796fc83c9cd225d2b03bfe6" id="r_a9b6f685f2796fc83c9cd225d2b03bfe6"><td class="memItemLeft"><a id="a9b6f685f2796fc83c9cd225d2b03bfe6" name="a9b6f685f2796fc83c9cd225d2b03bfe6"></a>
 void&#160;</td><td class="memItemRight"><b>position_by_L</b> (real_type L, real_type P[3]) const</td></tr>
+<tr class="memdesc:a9b6f685f2796fc83c9cd225d2b03bfe6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Position at the true longitude <span class="tt">L</span> into <span class="tt">P[0..2]</span>. <br /></td></tr>
 <tr class="memitem:ab3df9e0747c46ecf3147fadf643aa04d" id="r_ab3df9e0747c46ecf3147fadf643aa04d"><td class="memItemLeft"><a id="ab3df9e0747c46ecf3147fadf643aa04d" name="ab3df9e0747c46ecf3147fadf643aa04d"></a>
 void&#160;</td><td class="memItemRight"><b>velocity_by_L</b> (real_type L, real_type V[3]) const</td></tr>
+<tr class="memdesc:ab3df9e0747c46ecf3147fadf643aa04d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Velocity at the true longitude <span class="tt">L</span> into <span class="tt">V[0..2]</span>. <br /></td></tr>
 <tr class="memitem:a2c1fc3285153e20dcd99f21137c6821a" id="r_a2c1fc3285153e20dcd99f21137c6821a"><td class="memItemLeft"><a id="a2c1fc3285153e20dcd99f21137c6821a" name="a2c1fc3285153e20dcd99f21137c6821a"></a>
 void&#160;</td><td class="memItemRight"><b>position</b> (real_type t, real_type P[3]) const</td></tr>
+<tr class="memdesc:a2c1fc3285153e20dcd99f21137c6821a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Position at time <span class="tt">t</span> into <span class="tt">P[0..2]</span>. <br /></td></tr>
 <tr class="memitem:aca4fe3b104af404d741f5a0fa8e40ac0" id="r_aca4fe3b104af404d741f5a0fa8e40ac0"><td class="memItemLeft"><a id="aca4fe3b104af404d741f5a0fa8e40ac0" name="aca4fe3b104af404d741f5a0fa8e40ac0"></a>
 void&#160;</td><td class="memItemRight"><b>velocity</b> (real_type t, real_type V[3]) const</td></tr>
+<tr class="memdesc:aca4fe3b104af404d741f5a0fa8e40ac0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Velocity at time <span class="tt">t</span> into <span class="tt">V[0..2]</span>. <br /></td></tr>
 <tr class="memitem:a1af735e655f50ddfca3629d54d189e92" id="r_a1af735e655f50ddfca3629d54d189e92"><td class="memItemLeft"><a id="a1af735e655f50ddfca3629d54d189e92" name="a1af735e655f50ddfca3629d54d189e92"></a>
 void&#160;</td><td class="memItemRight"><b>acceleration</b> (real_type t, real_type A[3]) const</td></tr>
+<tr class="memdesc:a1af735e655f50ddfca3629d54d189e92"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="#a02c3b1af737546c7227e897b96e96ee8" title="Time derivative of the velocity, , of the Keplerian motion.">acceleration()</a> at time <span class="tt">t</span> into <span class="tt">A[0..2]</span>. <br /></td></tr>
 <tr class="memitem:a0d2472ea3aeb2693ddac2abd379f904a" id="r_a0d2472ea3aeb2693ddac2abd379f904a"><td class="memItemLeft"><a id="a0d2472ea3aeb2693ddac2abd379f904a" name="a0d2472ea3aeb2693ddac2abd379f904a"></a>
 void&#160;</td><td class="memItemRight"><b>jerk</b> (real_type t, real_type J[3]) const</td></tr>
+<tr class="memdesc:a0d2472ea3aeb2693ddac2abd379f904a"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="#a1f3f02971a2150de6eb9f353f4176047" title="Second time derivative of the velocity, , of the Keplerian motion.">jerk()</a> at time <span class="tt">t</span> into <span class="tt">J[0..2]</span>. <br /></td></tr>
 <tr class="memitem:a6d567522e3e2efb0fb43c5aa69062a03" id="r_a6d567522e3e2efb0fb43c5aa69062a03"><td class="memItemLeft"><a id="a6d567522e3e2efb0fb43c5aa69062a03" name="a6d567522e3e2efb0fb43c5aa69062a03"></a>
-void&#160;</td><td class="memItemRight"><b>position_by_L</b> (real_type L, dvec3_t &amp;P) const</td></tr>
+void&#160;</td><td class="memItemRight"><b>position_by_L</b> (real_type L, <a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> &amp;P) const</td></tr>
+<tr class="memdesc:a6d567522e3e2efb0fb43c5aa69062a03"><td class="mdescLeft">&#160;</td><td class="mdescRight">Position at the true longitude <span class="tt">L</span> into an Eigen 3-vector. <br /></td></tr>
 <tr class="memitem:a60e4b16337b1c18be93e3eca9c276610" id="r_a60e4b16337b1c18be93e3eca9c276610"><td class="memItemLeft"><a id="a60e4b16337b1c18be93e3eca9c276610" name="a60e4b16337b1c18be93e3eca9c276610"></a>
-void&#160;</td><td class="memItemRight"><b>velocity_by_L</b> (real_type L, dvec3_t &amp;V) const</td></tr>
+void&#160;</td><td class="memItemRight"><b>velocity_by_L</b> (real_type L, <a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> &amp;V) const</td></tr>
+<tr class="memdesc:a60e4b16337b1c18be93e3eca9c276610"><td class="mdescLeft">&#160;</td><td class="mdescRight">Velocity at the true longitude <span class="tt">L</span> into an Eigen 3-vector. <br /></td></tr>
 <tr class="memitem:a3c7492cac277b15f938d977a70d2235c" id="r_a3c7492cac277b15f938d977a70d2235c"><td class="memItemLeft"><a id="a3c7492cac277b15f938d977a70d2235c" name="a3c7492cac277b15f938d977a70d2235c"></a>
-void&#160;</td><td class="memItemRight"><b>position</b> (real_type t, dvec3_t &amp;P) const</td></tr>
+void&#160;</td><td class="memItemRight"><b>position</b> (real_type t, <a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> &amp;P) const</td></tr>
+<tr class="memdesc:a3c7492cac277b15f938d977a70d2235c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Position at time <span class="tt">t</span> into an Eigen 3-vector. <br /></td></tr>
 <tr class="memitem:a651d8682c20a17b847b8842f7e7a139d" id="r_a651d8682c20a17b847b8842f7e7a139d"><td class="memItemLeft"><a id="a651d8682c20a17b847b8842f7e7a139d" name="a651d8682c20a17b847b8842f7e7a139d"></a>
-void&#160;</td><td class="memItemRight"><b>velocity</b> (real_type t, dvec3_t &amp;V) const</td></tr>
+void&#160;</td><td class="memItemRight"><b>velocity</b> (real_type t, <a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> &amp;V) const</td></tr>
+<tr class="memdesc:a651d8682c20a17b847b8842f7e7a139d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Velocity at time <span class="tt">t</span> into an Eigen 3-vector. <br /></td></tr>
 <tr class="memitem:adbcf4178af266a26ebe4487930dd11d2" id="r_adbcf4178af266a26ebe4487930dd11d2"><td class="memItemLeft"><a id="adbcf4178af266a26ebe4487930dd11d2" name="adbcf4178af266a26ebe4487930dd11d2"></a>
-void&#160;</td><td class="memItemRight"><b>acceleration</b> (real_type t, dvec3_t &amp;A) const</td></tr>
+void&#160;</td><td class="memItemRight"><b>acceleration</b> (real_type t, <a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> &amp;A) const</td></tr>
+<tr class="memdesc:adbcf4178af266a26ebe4487930dd11d2"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="#a02c3b1af737546c7227e897b96e96ee8" title="Time derivative of the velocity, , of the Keplerian motion.">acceleration()</a> at time <span class="tt">t</span> into an Eigen 3-vector. <br /></td></tr>
 <tr class="memitem:ad686c8540a04895edf928c5ec46929eb" id="r_ad686c8540a04895edf928c5ec46929eb"><td class="memItemLeft"><a id="ad686c8540a04895edf928c5ec46929eb" name="ad686c8540a04895edf928c5ec46929eb"></a>
-void&#160;</td><td class="memItemRight"><b>jerk</b> (real_type t, dvec3_t &amp;J) const</td></tr>
+void&#160;</td><td class="memItemRight"><b>jerk</b> (real_type t, <a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> &amp;J) const</td></tr>
+<tr class="memdesc:ad686c8540a04895edf928c5ec46929eb"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="#a1f3f02971a2150de6eb9f353f4176047" title="Second time derivative of the velocity, , of the Keplerian motion.">jerk()</a> at time <span class="tt">t</span> into an Eigen 3-vector. <br /></td></tr>
+<tr id="pub-methods-8" class="groupHeader"><td colspan="2"><div class="groupHeader">Further accessors and derived quantities</div></td></tr>
 <tr class="memitem:a00523ec6fb64e6689773a6b15e617597" id="r_a00523ec6fb64e6689773a6b15e617597"><td class="memItemLeft"><a id="a00523ec6fb64e6689773a6b15e617597" name="a00523ec6fb64e6689773a6b15e617597"></a>
 void&#160;</td><td class="memItemRight"><b>get_Keplerian_orbital</b> (real_type &amp;e, real_type &amp;a, real_type &amp;i, real_type &amp;Omega, real_type &amp;omega) const</td></tr>
+<tr class="memdesc:a00523ec6fb64e6689773a6b15e617597"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a> elements in the order of the arguments: <span class="tt">e</span>, <span class="tt">a</span>, <span class="tt">i</span>, <span class="tt">Omega</span>, <span class="tt">omega</span> (NB: <span class="tt">e</span> before <span class="tt">a</span>). <br /></td></tr>
 <tr class="memitem:abb48ed723eaa53e172010d53c97725b1" id="r_abb48ed723eaa53e172010d53c97725b1"><td class="memItemLeft"><a id="abb48ed723eaa53e172010d53c97725b1" name="abb48ed723eaa53e172010d53c97725b1"></a>
 void&#160;</td><td class="memItemRight"><b>get_Equinoctial_orbital</b> (real_type &amp;p, real_type &amp;f, real_type &amp;g, real_type &amp;h, real_type &amp;k) const</td></tr>
+<tr class="memdesc:abb48ed723eaa53e172010d53c97725b1"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="struct_astro_lib_1_1_equinoctial.html">Equinoctial</a> elements <span class="tt">p</span>, <span class="tt">f</span>, <span class="tt">g</span>, <span class="tt">h</span>, <span class="tt">k</span> (the retrograde flag is available through <a class="el" href="#a609c898b296d3530d38a5560b874638e" title="true if the equinoctial representation is the retrograde one (see Equinoctial).">retrograde()</a>). <br /></td></tr>
 <tr class="memitem:a4124bb3bb6ffb8bca554ac983541f1b5" id="r_a4124bb3bb6ffb8bca554ac983541f1b5"><td class="memItemLeft"><a id="a4124bb3bb6ffb8bca554ac983541f1b5" name="a4124bb3bb6ffb8bca554ac983541f1b5"></a>
 real_type&#160;</td><td class="memItemRight"><b>get_muS</b> () const</td></tr>
+<tr class="memdesc:a4124bb3bb6ffb8bca554ac983541f1b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gravitational parameter \( \mu \) of the attractor. <br /></td></tr>
 <tr class="memitem:a1fd0f8cdda0771efada82c502a618217" id="r_a1fd0f8cdda0771efada82c502a618217"><td class="memItemLeft"><a id="a1fd0f8cdda0771efada82c502a618217" name="a1fd0f8cdda0771efada82c502a618217"></a>
 real_type&#160;</td><td class="memItemRight"><b>period</b> () const</td></tr>
+<tr class="memdesc:a1fd0f8cdda0771efada82c502a618217"><td class="mdescLeft">&#160;</td><td class="mdescRight">Orbital period \( 2\pi/\dot{M} \) (time unit of \( \mu \); formal value for hyperbolic orbits). <br /></td></tr>
 <tr class="memitem:a576b3e239af741d7f7685d045c417f79" id="r_a576b3e239af741d7f7685d045c417f79"><td class="memItemLeft"><a id="a576b3e239af741d7f7685d045c417f79" name="a576b3e239af741d7f7685d045c417f79"></a>
 real_type&#160;</td><td class="memItemRight"><b>apoapsis</b> () const</td></tr>
+<tr class="memdesc:a576b3e239af741d7f7685d045c417f79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apoapsis distance \( a(1+e) \) (meaningful for elliptic orbits only). <br /></td></tr>
 <tr class="memitem:aa4f9e10fc0e1894407934929dfd04bb2" id="r_aa4f9e10fc0e1894407934929dfd04bb2"><td class="memItemLeft"><a id="aa4f9e10fc0e1894407934929dfd04bb2" name="aa4f9e10fc0e1894407934929dfd04bb2"></a>
 real_type&#160;</td><td class="memItemRight"><b>periapsis</b> () const</td></tr>
+<tr class="memdesc:aa4f9e10fc0e1894407934929dfd04bb2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Periapsis distance \( a(1-e) \). <br /></td></tr>
 <tr class="memitem:a78f4ad51072709138af29d86b1711d02" id="r_a78f4ad51072709138af29d86b1711d02"><td class="memItemLeft"><a id="a78f4ad51072709138af29d86b1711d02" name="a78f4ad51072709138af29d86b1711d02"></a>
 real_type&#160;</td><td class="memItemRight"><b>absolute_velocity_by_angle</b> (real_type L) const</td></tr>
+<tr class="memdesc:a78f4ad51072709138af29d86b1711d02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Speed at the true longitude <span class="tt">L</span>, see <a class="el" href="namespace_astro_lib.html#adb16217ead2a41921f94e93c301d01e9">equinoctial_to_velocity()</a>. <br /></td></tr>
 <tr class="memitem:aa66ae69d27605615c1d49d30f05cc337" id="r_aa66ae69d27605615c1d49d30f05cc337"><td class="memItemLeft"><a id="aa66ae69d27605615c1d49d30f05cc337" name="aa66ae69d27605615c1d49d30f05cc337"></a>
 real_type&#160;</td><td class="memItemRight"><b>L_from_true_anomaly</b> (real_type const nu) const</td></tr>
+<tr class="memdesc:aa66ae69d27605615c1d49d30f05cc337"><td class="mdescLeft">&#160;</td><td class="mdescRight">True longitude \( L=\nu+\omega+I\,\Omega \) corresponding to the true anomaly <span class="tt">nu</span> (rad). <br /></td></tr>
 <tr class="memitem:a4cb98ac47ddbdef684492318d25f437e" id="r_a4cb98ac47ddbdef684492318d25f437e"><td class="memTemplParams" colspan="2"><a id="a4cb98ac47ddbdef684492318d25f437e" name="a4cb98ac47ddbdef684492318d25f437e"></a>
 template&lt;size_t N&gt; </td></tr>
-<tr class="memitem:a4cb98ac47ddbdef684492318d25f437e template"><td class="memItemLeft">DualN&lt; N &gt;&#160;</td><td class="memItemRight"><b>radius_by_L</b> (DualN&lt; N &gt; const &amp;L) const</td></tr>
+<tr class="memitem:a4cb98ac47ddbdef684492318d25f437e template"><td class="memItemLeft"><a class="el" href="namespace_astro_lib.html#a3896f1ec844910fe6def98c4c856e538">DualN</a>&lt; N &gt;&#160;</td><td class="memItemRight"><b>radius_by_L</b> (<a class="el" href="namespace_astro_lib.html#a3896f1ec844910fe6def98c4c856e538">DualN</a>&lt; N &gt; const &amp;L) const</td></tr>
+<tr class="memdesc:a4cb98ac47ddbdef684492318d25f437e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Distance from the attractor \( r(L)=p/(1+f\cos L+g\sin L) \) as dual number of the true longitude <span class="tt">L</span> (order <span class="tt">N</span>, up to 2). <br /></td></tr>
 <tr class="memitem:a75708caa007ca2c761de11eab1da9c31" id="r_a75708caa007ca2c761de11eab1da9c31"><td class="memItemLeft"><a id="a75708caa007ca2c761de11eab1da9c31" name="a75708caa007ca2c761de11eab1da9c31"></a>
 real_type&#160;</td><td class="memItemRight"><b>radius_by_L</b> (real_type L) const</td></tr>
+<tr class="memdesc:a75708caa007ca2c761de11eab1da9c31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Distance from the attractor \( r(L)=p/(1+f\cos L+g\sin L) \). <br /></td></tr>
 <tr class="memitem:ac4704a8ae632e6fe95720b53dc75e491" id="r_ac4704a8ae632e6fe95720b53dc75e491"><td class="memItemLeft"><a id="ac4704a8ae632e6fe95720b53dc75e491" name="ac4704a8ae632e6fe95720b53dc75e491"></a>
 real_type&#160;</td><td class="memItemRight"><b>radius_by_L_D</b> (real_type L) const</td></tr>
+<tr class="memdesc:ac4704a8ae632e6fe95720b53dc75e491"><td class="mdescLeft">&#160;</td><td class="mdescRight">Derivative \( dr/dL \) of the distance with respect to the true longitude. <br /></td></tr>
 <tr class="memitem:a6a318a0fa56903ef75900bcefbe467d3" id="r_a6a318a0fa56903ef75900bcefbe467d3"><td class="memItemLeft"><a id="a6a318a0fa56903ef75900bcefbe467d3" name="a6a318a0fa56903ef75900bcefbe467d3"></a>
 real_type&#160;</td><td class="memItemRight"><b>radius_by_L_DD</b> (real_type L) const</td></tr>
+<tr class="memdesc:a6a318a0fa56903ef75900bcefbe467d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Second derivative \( d^2r/dL^2 \) of the distance with respect to the true longitude. <br /></td></tr>
 <tr class="memitem:a6566f89f640606312e4c78a246e3dabf" id="r_a6566f89f640606312e4c78a246e3dabf"><td class="memItemLeft"><a id="a6566f89f640606312e4c78a246e3dabf" name="a6566f89f640606312e4c78a246e3dabf"></a>
 real_type&#160;</td><td class="memItemRight"><b>orbit_energy</b> () const</td></tr>
+<tr class="memdesc:a6566f89f640606312e4c78a246e3dabf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Specific orbital energy \( -\mu/(2a) \). <br /></td></tr>
+<tr id="pub-methods-9" class="groupHeader"><td colspan="2"><div class="groupHeader">Frames and change of representation</div></td></tr>
+<tr><td colspan="2" class="ititle"><div class="groupText"><p>Frames are returned as 3x3 matrices <span class="tt">M[row][col]</span> whose <b>rows</b> are the components, in the inertial frame, of the unit vectors of the frame (so <span class="tt">M</span> maps inertial components into frame components). </p>
+</div></td></tr>
 <tr class="memitem:a71d41974098fe76ed345b4c38e3fd82f" id="r_a71d41974098fe76ed345b4c38e3fd82f"><td class="memItemLeft"><a id="a71d41974098fe76ed345b4c38e3fd82f" name="a71d41974098fe76ed345b4c38e3fd82f"></a>
 void&#160;</td><td class="memItemRight"><b>normal</b> (real_type N[3]) const</td></tr>
-<tr class="memitem:a5223a1bce7eff7ac4a2379e27a74c0cc" id="r_a5223a1bce7eff7ac4a2379e27a74c0cc"><td class="memItemLeft"><a id="a5223a1bce7eff7ac4a2379e27a74c0cc" name="a5223a1bce7eff7ac4a2379e27a74c0cc"></a>
-void&#160;</td><td class="memItemRight"><b>local_frame_by_L</b> (real_type L, real_type M[3][3]) const</td></tr>
+<tr class="memdesc:a71d41974098fe76ed345b4c38e3fd82f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unit vector normal to the orbital plane (direction of the angular momentum, \( \hat{w} \) of <a class="el" href="namespace_astro_lib.html#a5f9e6f6ef8bdfb8c548d6200c4b678e3">equinoctial_to_reference()</a>). <br /></td></tr>
+<tr class="memitem:a5223a1bce7eff7ac4a2379e27a74c0cc" id="r_a5223a1bce7eff7ac4a2379e27a74c0cc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5223a1bce7eff7ac4a2379e27a74c0cc">local_frame_by_L</a> (real_type L, real_type M[3][3]) const</td></tr>
 <tr class="memitem:a09d90ff4fc0f9f508a84fe280154f196" id="r_a09d90ff4fc0f9f508a84fe280154f196"><td class="memItemLeft"><a id="a09d90ff4fc0f9f508a84fe280154f196" name="a09d90ff4fc0f9f508a84fe280154f196"></a>
 void&#160;</td><td class="memItemRight"><b>local_frame</b> (real_type t, real_type M[3][3]) const</td></tr>
-<tr class="memitem:aece9463bed7dd904d5ba3dc419a78322" id="r_aece9463bed7dd904d5ba3dc419a78322"><td class="memItemLeft"><a id="aece9463bed7dd904d5ba3dc419a78322" name="aece9463bed7dd904d5ba3dc419a78322"></a>
-void&#160;</td><td class="memItemRight"><b>ellipse_frame</b> (real_type M[3][3]) const</td></tr>
-<tr class="memitem:a00ffc55d560271c6672ec91c58041d4c" id="r_a00ffc55d560271c6672ec91c58041d4c"><td class="memItemLeft"><a id="a00ffc55d560271c6672ec91c58041d4c" name="a00ffc55d560271c6672ec91c58041d4c"></a>
-void&#160;</td><td class="memItemRight"><b>make_retrograde</b> ()</td></tr>
+<tr class="memdesc:a09d90ff4fc0f9f508a84fe280154f196"><td class="mdescLeft">&#160;</td><td class="mdescRight">Local frame (RTN) at time <span class="tt">t</span>, see <a class="el" href="#a5223a1bce7eff7ac4a2379e27a74c0cc">local_frame_by_L()</a>. <br /></td></tr>
+<tr class="memitem:aece9463bed7dd904d5ba3dc419a78322" id="r_aece9463bed7dd904d5ba3dc419a78322"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aece9463bed7dd904d5ba3dc419a78322">ellipse_frame</a> (real_type M[3][3]) const</td></tr>
+<tr class="memitem:a00ffc55d560271c6672ec91c58041d4c" id="r_a00ffc55d560271c6672ec91c58041d4c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a00ffc55d560271c6672ec91c58041d4c">make_retrograde</a> ()</td></tr>
 <tr class="memitem:a55a69b777c743d23ad16f7658e3a12e5" id="r_a55a69b777c743d23ad16f7658e3a12e5"><td class="memItemLeft"><a id="a55a69b777c743d23ad16f7658e3a12e5" name="a55a69b777c743d23ad16f7658e3a12e5"></a>
 void&#160;</td><td class="memItemRight"><b>make_not_retrograde</b> ()</td></tr>
+<tr class="memdesc:a55a69b777c743d23ad16f7658e3a12e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Switch to the prograde representation (the same physical orbit); singular for \( i=\pi \). <br /></td></tr>
+<tr id="pub-methods-10" class="groupHeader"><td colspan="2"><div class="groupHeader">Gradients and Jacobians with respect to the equinoctial elements</div></td></tr>
+<tr><td colspan="2" class="ititle"><div class="groupText"><p>All gradients are taken with respect to the six variables \( (p,f,g,h,k,L_0) \) (in this order) where \( L_0 \) is the true longitude at the epoch (the mean motion depends on \( p,f,g \) only). The result is written into <span class="tt">grad[6]</span> (or a 3x6 matrix for Jacobians). </p>
+</div></td></tr>
 <tr class="memitem:a08ad8acf4220cb78eb5f95afab2e92b7" id="r_a08ad8acf4220cb78eb5f95afab2e92b7"><td class="memItemLeft"><a id="a08ad8acf4220cb78eb5f95afab2e92b7" name="a08ad8acf4220cb78eb5f95afab2e92b7"></a>
 void&#160;</td><td class="memItemRight"><b>theta0_EQ_gradient</b> (real_type grad[6]) const</td></tr>
+<tr class="memdesc:a08ad8acf4220cb78eb5f95afab2e92b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gradient of \( \theta_0=L_0-{\rm atan2}(g,f) \) with respect to \( (p,f,g,h,k,L_0) \). <br /></td></tr>
 <tr class="memitem:a29bf21c82c67e3a8a1ac238284240155" id="r_a29bf21c82c67e3a8a1ac238284240155"><td class="memItemLeft"><a id="a29bf21c82c67e3a8a1ac238284240155" name="a29bf21c82c67e3a8a1ac238284240155"></a>
 void&#160;</td><td class="memItemRight"><b>M0_EQ_gradient</b> (real_type grad[6]) const</td></tr>
+<tr class="memdesc:a29bf21c82c67e3a8a1ac238284240155"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gradient of the mean anomaly at the epoch \( M_0(\theta_0,e) \) with respect to \( (p,f,g,h,k,L_0) \). <br /></td></tr>
 <tr class="memitem:aee2719993b233f5c6a953e1c841ea5a8" id="r_aee2719993b233f5c6a953e1c841ea5a8"><td class="memItemLeft"><a id="aee2719993b233f5c6a953e1c841ea5a8" name="aee2719993b233f5c6a953e1c841ea5a8"></a>
 real_type&#160;</td><td class="memItemRight"><b>E0_angle</b> () const</td></tr>
+<tr class="memdesc:aee2719993b233f5c6a953e1c841ea5a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Eccentric anomaly \( E_0 \) at the epoch (elliptic orbits). <br /></td></tr>
 <tr class="memitem:a233ed5ca144c3817b7964474a90293dc" id="r_a233ed5ca144c3817b7964474a90293dc"><td class="memItemLeft"><a id="a233ed5ca144c3817b7964474a90293dc" name="a233ed5ca144c3817b7964474a90293dc"></a>
 real_type&#160;</td><td class="memItemRight"><b>E0_EQ_gradient</b> (real_type grad[6]) const</td></tr>
+<tr class="memdesc:a233ed5ca144c3817b7964474a90293dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns \( E_0 \) and its gradient with respect to \( (p,f,g,h,k,L_0) \) (elliptic orbits). <br /></td></tr>
 <tr class="memitem:ab3b1788633fb96367a52604f590d3e8c" id="r_ab3b1788633fb96367a52604f590d3e8c"><td class="memItemLeft"><a id="ab3b1788633fb96367a52604f590d3e8c" name="ab3b1788633fb96367a52604f590d3e8c"></a>
 real_type&#160;</td><td class="memItemRight"><b>H0_angle</b> () const</td></tr>
+<tr class="memdesc:ab3b1788633fb96367a52604f590d3e8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hyperbolic anomaly \( H_0 \) at the epoch (hyperbolic orbits). <br /></td></tr>
 <tr class="memitem:a812e5a2957ad094fba132b4c81a6a09e" id="r_a812e5a2957ad094fba132b4c81a6a09e"><td class="memItemLeft"><a id="a812e5a2957ad094fba132b4c81a6a09e" name="a812e5a2957ad094fba132b4c81a6a09e"></a>
 real_type&#160;</td><td class="memItemRight"><b>H0_EQ_gradient</b> (real_type grad[6]) const</td></tr>
+<tr class="memdesc:a812e5a2957ad094fba132b4c81a6a09e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns \( H_0 \) and its gradient with respect to \( (p,f,g,h,k,L_0) \) (hyperbolic orbits). <br /></td></tr>
 <tr class="memitem:a1f0ec5afdbb431474d5b67bb37ea4dde" id="r_a1f0ec5afdbb431474d5b67bb37ea4dde"><td class="memItemLeft"><a id="a1f0ec5afdbb431474d5b67bb37ea4dde" name="a1f0ec5afdbb431474d5b67bb37ea4dde"></a>
 real_type&#160;</td><td class="memItemRight"><b>E_angle</b> (real_type t) const</td></tr>
+<tr class="memdesc:a1f0ec5afdbb431474d5b67bb37ea4dde"><td class="mdescLeft">&#160;</td><td class="mdescRight">Eccentric anomaly \( E(t) \) at time <span class="tt">t</span> (elliptic orbits). <br /></td></tr>
 <tr class="memitem:a22b60b70d761310aa6c5db353e3c616d" id="r_a22b60b70d761310aa6c5db353e3c616d"><td class="memItemLeft"><a id="a22b60b70d761310aa6c5db353e3c616d" name="a22b60b70d761310aa6c5db353e3c616d"></a>
 real_type&#160;</td><td class="memItemRight"><b>E_EQ_gradient</b> (real_type t, real_type grad[6]) const</td></tr>
+<tr class="memdesc:a22b60b70d761310aa6c5db353e3c616d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns \( E(t) \) and its gradient with respect to \( (p,f,g,h,k,L_0) \) (elliptic orbits). <br /></td></tr>
 <tr class="memitem:a37e77fef22e7ab37a65a7db2fa574f51" id="r_a37e77fef22e7ab37a65a7db2fa574f51"><td class="memItemLeft"><a id="a37e77fef22e7ab37a65a7db2fa574f51" name="a37e77fef22e7ab37a65a7db2fa574f51"></a>
 real_type&#160;</td><td class="memItemRight"><b>H_angle</b> (real_type t) const</td></tr>
+<tr class="memdesc:a37e77fef22e7ab37a65a7db2fa574f51"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hyperbolic anomaly \( H(t) \) at time <span class="tt">t</span> (hyperbolic orbits). <br /></td></tr>
 <tr class="memitem:a8712382d9dcb6a68d9b7052a92d388c0" id="r_a8712382d9dcb6a68d9b7052a92d388c0"><td class="memItemLeft"><a id="a8712382d9dcb6a68d9b7052a92d388c0" name="a8712382d9dcb6a68d9b7052a92d388c0"></a>
 real_type&#160;</td><td class="memItemRight"><b>H_EQ_gradient</b> (real_type t, real_type grad[6]) const</td></tr>
+<tr class="memdesc:a8712382d9dcb6a68d9b7052a92d388c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns \( H(t) \) and its gradient with respect to \( (p,f,g,h,k,L_0) \) (hyperbolic orbits). <br /></td></tr>
 <tr class="memitem:a450ef9045b1730375bf2bd8887cf316b" id="r_a450ef9045b1730375bf2bd8887cf316b"><td class="memItemLeft">real_type&#160;</td><td class="memItemRight"><a class="el" href="#a450ef9045b1730375bf2bd8887cf316b">L_orbital_EQ_gradient</a> (real_type t, real_type grad[6]) const</td></tr>
 <tr class="memitem:af5eea7369df8c6c681c5024c9db9b3eb" id="r_af5eea7369df8c6c681c5024c9db9b3eb"><td class="memItemLeft"><a id="af5eea7369df8c6c681c5024c9db9b3eb" name="af5eea7369df8c6c681c5024c9db9b3eb"></a>
 void&#160;</td><td class="memItemRight"><b>radius_EQ_gradient</b> (real_type t, real_type grad[6]) const</td></tr>
+<tr class="memdesc:af5eea7369df8c6c681c5024c9db9b3eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gradient of the distance \( r(t) \) with respect to \( (p,f,g,h,k,L_0) \) (total derivative, includes the dependence of \( L(t) \) on the elements). <br /></td></tr>
 <tr class="memitem:a1d968b302e4166a6c3a8ce7c538fe795" id="r_a1d968b302e4166a6c3a8ce7c538fe795"><td class="memItemLeft"><a id="a1d968b302e4166a6c3a8ce7c538fe795" name="a1d968b302e4166a6c3a8ce7c538fe795"></a>
 void&#160;</td><td class="memItemRight"><b>absolute_velocity_EQ_gradient</b> (real_type t, real_type grad[6]) const</td></tr>
+<tr class="memdesc:a1d968b302e4166a6c3a8ce7c538fe795"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gradient of the speed \( |\mathbf{v}(t)| \) with respect to \( (p,f,g,h,k,L_0) \) (total derivative). <br /></td></tr>
 <tr class="memitem:a7a6c1c693165510abc82d79397e94629" id="r_a7a6c1c693165510abc82d79397e94629"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7a6c1c693165510abc82d79397e94629">position0_EQ_jacobian</a> (real_type JP[3][6], real_type L0) const</td></tr>
+<tr class="memdesc:a7a6c1c693165510abc82d79397e94629"><td class="mdescLeft">&#160;</td><td class="mdescRight">Jacobian \( \partial\mathbf{r}/\partial(p,f,g,h,k,L) \) of the position (3x6) evaluated at the fixed true longitude <span class="tt">L0</span> (last column: derivative with respect to the angle <span class="tt">L0</span> itself).  <br /></td></tr>
 <tr class="memitem:aa40e016c82ea6b3e585ca97fefb125d7" id="r_aa40e016c82ea6b3e585ca97fefb125d7"><td class="memItemLeft"><a id="aa40e016c82ea6b3e585ca97fefb125d7" name="aa40e016c82ea6b3e585ca97fefb125d7"></a>
 void&#160;</td><td class="memItemRight"><b>velocity0_EQ_jacobian</b> (real_type JV[3][6], real_type L0) const</td></tr>
+<tr class="memdesc:aa40e016c82ea6b3e585ca97fefb125d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Jacobian \( \partial\mathbf{v}/\partial(p,f,g,h,k,L) \) of the velocity (3x6) evaluated at the fixed true longitude <span class="tt">L0</span>. <br /></td></tr>
 <tr class="memitem:a930c09c55a2669daf71707d0b757c198" id="r_a930c09c55a2669daf71707d0b757c198"><td class="memItemLeft"><a id="a930c09c55a2669daf71707d0b757c198" name="a930c09c55a2669daf71707d0b757c198"></a>
 void&#160;</td><td class="memItemRight"><b>position_EQ_jacobian</b> (real_type t, real_type JP[3][6]) const</td></tr>
+<tr class="memdesc:a930c09c55a2669daf71707d0b757c198"><td class="mdescLeft">&#160;</td><td class="mdescRight">Total Jacobian of the position \( \mathbf{r}(t) \) (3x6) with respect to \( (p,f,g,h,k,L_0) \), composing <a class="el" href="#a7a6c1c693165510abc82d79397e94629" title="Jacobian  of the position (3x6) evaluated at the fixed true longitude L0 (last column: derivative wit...">position0_EQ_jacobian()</a> with <a class="el" href="#a450ef9045b1730375bf2bd8887cf316b">L_orbital_EQ_gradient()</a>. <br /></td></tr>
 <tr class="memitem:a7d3f7d6deb6a5c041f74dac8c7b03fad" id="r_a7d3f7d6deb6a5c041f74dac8c7b03fad"><td class="memItemLeft"><a id="a7d3f7d6deb6a5c041f74dac8c7b03fad" name="a7d3f7d6deb6a5c041f74dac8c7b03fad"></a>
 void&#160;</td><td class="memItemRight"><b>velocity_EQ_jacobian</b> (real_type t, real_type JV[3][6]) const</td></tr>
+<tr class="memdesc:a7d3f7d6deb6a5c041f74dac8c7b03fad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Total Jacobian of the velocity \( \mathbf{v}(t) \) (3x6) with respect to \( (p,f,g,h,k,L_0) \). <br /></td></tr>
 <tr class="memitem:aab3614f8ad7ce1d5f118f757aab2a05f" id="r_aab3614f8ad7ce1d5f118f757aab2a05f"><td class="memItemLeft"><a id="aab3614f8ad7ce1d5f118f757aab2a05f" name="aab3614f8ad7ce1d5f118f757aab2a05f"></a>
 void&#160;</td><td class="memItemRight"><b>position_EQ_jacobian_FD</b> (real_type t, real_type JP[3][6]) const</td></tr>
+<tr class="memdesc:aab3614f8ad7ce1d5f118f757aab2a05f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finite-difference version (central differences on re-setup copies) of <a class="el" href="#a930c09c55a2669daf71707d0b757c198" title="Total Jacobian of the position  (3x6) with respect to , composing position0_EQ_jacobian() with L_orbi...">position_EQ_jacobian()</a>, for testing. <br /></td></tr>
 <tr class="memitem:a5fa2175f976d85aff6da8b12a744afb9" id="r_a5fa2175f976d85aff6da8b12a744afb9"><td class="memItemLeft"><a id="a5fa2175f976d85aff6da8b12a744afb9" name="a5fa2175f976d85aff6da8b12a744afb9"></a>
 void&#160;</td><td class="memItemRight"><b>velocity_EQ_jacobian_FD</b> (real_type t, real_type JV[3][6]) const</td></tr>
+<tr class="memdesc:a5fa2175f976d85aff6da8b12a744afb9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finite-difference version of <a class="el" href="#a7d3f7d6deb6a5c041f74dac8c7b03fad" title="Total Jacobian of the velocity  (3x6) with respect to .">velocity_EQ_jacobian()</a>, for testing. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
-<tr class="memitem:a2453c76efdc77b1b6e66eaa2bc82ce35" id="r_a2453c76efdc77b1b6e66eaa2bc82ce35"><td class="memItemLeft"><a id="a2453c76efdc77b1b6e66eaa2bc82ce35" name="a2453c76efdc77b1b6e66eaa2bc82ce35"></a>
-void&#160;</td><td class="memItemRight"><b>M0_Mdot_grad_eval</b> ()</td></tr>
+<tr class="memitem:a2453c76efdc77b1b6e66eaa2bc82ce35" id="r_a2453c76efdc77b1b6e66eaa2bc82ce35"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2453c76efdc77b1b6e66eaa2bc82ce35">M0_Mdot_grad_eval</a> ()</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
 <tr class="memitem:ac19f90fff68456b84d91096b6988b6a4" id="r_ac19f90fff68456b84d91096b6988b6a4"><td class="memItemLeft"><a id="ac19f90fff68456b84d91096b6988b6a4" name="ac19f90fff68456b84d91096b6988b6a4"></a>
 <a class="el" href="struct_astro_lib_1_1_equinoctial.html">Equinoctial</a>&#160;</td><td class="memItemRight"><b>m_EQ</b></td></tr>
+<tr class="memdesc:ac19f90fff68456b84d91096b6988b6a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">equinoctial elements (including the retrograde flag) <br /></td></tr>
 <tr class="memitem:afed244af23a03fae5f440a6feb6120c6" id="r_afed244af23a03fae5f440a6feb6120c6"><td class="memItemLeft"><a id="afed244af23a03fae5f440a6feb6120c6" name="afed244af23a03fae5f440a6feb6120c6"></a>
 <a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a>&#160;</td><td class="memItemRight"><b>m_K</b></td></tr>
+<tr class="memdesc:afed244af23a03fae5f440a6feb6120c6"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a> elements. <br /></td></tr>
 <tr class="memitem:a5ec3b7c884be95a42634a71108e7102e" id="r_a5ec3b7c884be95a42634a71108e7102e"><td class="memItemLeft"><a id="a5ec3b7c884be95a42634a71108e7102e" name="a5ec3b7c884be95a42634a71108e7102e"></a>
 real_type&#160;</td><td class="memItemRight"><b>m_t0</b> {0}</td></tr>
-<tr class="memdesc:a5ec3b7c884be95a42634a71108e7102e"><td class="mdescLeft">&#160;</td><td class="mdescRight">days <br /></td></tr>
+<tr class="memdesc:a5ec3b7c884be95a42634a71108e7102e"><td class="mdescLeft">&#160;</td><td class="mdescRight">epoch \( t_0 \) (time unit of \( \mu \), days in the heliocentric units) <br /></td></tr>
 <tr class="memitem:acfebaa0d180a51dbceb84b3509d3e553" id="r_acfebaa0d180a51dbceb84b3509d3e553"><td class="memItemLeft"><a id="acfebaa0d180a51dbceb84b3509d3e553" name="acfebaa0d180a51dbceb84b3509d3e553"></a>
 real_type&#160;</td><td class="memItemRight"><b>m_M0</b> {0}</td></tr>
-<tr class="memdesc:acfebaa0d180a51dbceb84b3509d3e553"><td class="mdescLeft">&#160;</td><td class="mdescRight">Angle corresponding to time t0. <br /></td></tr>
+<tr class="memdesc:acfebaa0d180a51dbceb84b3509d3e553"><td class="mdescLeft">&#160;</td><td class="mdescRight">mean anomaly corresponding to time t0 (rad) <br /></td></tr>
 <tr class="memitem:a8c15759757d45909c7982d7cc2898a9c" id="r_a8c15759757d45909c7982d7cc2898a9c"><td class="memItemLeft"><a id="a8c15759757d45909c7982d7cc2898a9c" name="a8c15759757d45909c7982d7cc2898a9c"></a>
 real_type&#160;</td><td class="memItemRight"><b>m_M0_theta0</b> {0}</td></tr>
+<tr class="memdesc:a8c15759757d45909c7982d7cc2898a9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( \partial M_0/\partial\theta_0 \) (cached by <a class="el" href="#a2453c76efdc77b1b6e66eaa2bc82ce35">M0_Mdot_grad_eval()</a>) <br /></td></tr>
 <tr class="memitem:a0752189d38b2fb3aff971abe1120e4cd" id="r_a0752189d38b2fb3aff971abe1120e4cd"><td class="memItemLeft"><a id="a0752189d38b2fb3aff971abe1120e4cd" name="a0752189d38b2fb3aff971abe1120e4cd"></a>
 real_type&#160;</td><td class="memItemRight"><b>m_M0_e</b> {0}</td></tr>
+<tr class="memdesc:a0752189d38b2fb3aff971abe1120e4cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( \partial M_0/\partial e \) (cached by <a class="el" href="#a2453c76efdc77b1b6e66eaa2bc82ce35">M0_Mdot_grad_eval()</a>) <br /></td></tr>
 <tr class="memitem:aa6e6718a0875da810b004f17163c2394" id="r_aa6e6718a0875da810b004f17163c2394"><td class="memItemLeft"><a id="aa6e6718a0875da810b004f17163c2394" name="aa6e6718a0875da810b004f17163c2394"></a>
 real_type&#160;</td><td class="memItemRight"><b>m_theta0</b> {0}</td></tr>
+<tr class="memdesc:aa6e6718a0875da810b004f17163c2394"><td class="mdescLeft">&#160;</td><td class="mdescRight">true anomaly at time t0 (rad) <br /></td></tr>
 <tr class="memitem:a0241429950da134f7f632d740c31a2db" id="r_a0241429950da134f7f632d740c31a2db"><td class="memItemLeft"><a id="a0241429950da134f7f632d740c31a2db" name="a0241429950da134f7f632d740c31a2db"></a>
 real_type&#160;</td><td class="memItemRight"><b>m_L0</b> {0}</td></tr>
+<tr class="memdesc:a0241429950da134f7f632d740c31a2db"><td class="mdescLeft">&#160;</td><td class="mdescRight">true longitude at time t0 (rad) <br /></td></tr>
 <tr class="memitem:aa1dc0b58169793a7ec1f9a6df3eb6959" id="r_aa1dc0b58169793a7ec1f9a6df3eb6959"><td class="memItemLeft"><a id="aa1dc0b58169793a7ec1f9a6df3eb6959" name="aa1dc0b58169793a7ec1f9a6df3eb6959"></a>
 real_type&#160;</td><td class="memItemRight"><b>m_Mdot</b> {0}</td></tr>
+<tr class="memdesc:aa1dc0b58169793a7ec1f9a6df3eb6959"><td class="mdescLeft">&#160;</td><td class="mdescRight">mean motion \( \dot{M}=\sqrt{\mu}|a|^{-3/2} \) (rad per time unit) <br /></td></tr>
 <tr class="memitem:aae5adeefe595c7b63a1145ff2a7dc5e5" id="r_aae5adeefe595c7b63a1145ff2a7dc5e5"><td class="memItemLeft"><a id="aae5adeefe595c7b63a1145ff2a7dc5e5" name="aae5adeefe595c7b63a1145ff2a7dc5e5"></a>
 real_type&#160;</td><td class="memItemRight"><b>m_Mdot_p</b> {0}</td></tr>
+<tr class="memdesc:aae5adeefe595c7b63a1145ff2a7dc5e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( \partial\dot{M}/\partial p \) <br /></td></tr>
 <tr class="memitem:a53982b4ed4481f31bc48b4b0267e4362" id="r_a53982b4ed4481f31bc48b4b0267e4362"><td class="memItemLeft"><a id="a53982b4ed4481f31bc48b4b0267e4362" name="a53982b4ed4481f31bc48b4b0267e4362"></a>
 real_type&#160;</td><td class="memItemRight"><b>m_Mdot_f</b> {0}</td></tr>
+<tr class="memdesc:a53982b4ed4481f31bc48b4b0267e4362"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( \partial\dot{M}/\partial f \) <br /></td></tr>
 <tr class="memitem:a1674ebe8528254e866792f91709b9ca0" id="r_a1674ebe8528254e866792f91709b9ca0"><td class="memItemLeft"><a id="a1674ebe8528254e866792f91709b9ca0" name="a1674ebe8528254e866792f91709b9ca0"></a>
 real_type&#160;</td><td class="memItemRight"><b>m_Mdot_g</b> {0}</td></tr>
+<tr class="memdesc:a1674ebe8528254e866792f91709b9ca0"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( \partial\dot{M}/\partial g \) <br /></td></tr>
 <tr class="memitem:a132fd13c43a6d0d326a776c596b85087" id="r_a132fd13c43a6d0d326a776c596b85087"><td class="memItemLeft"><a id="a132fd13c43a6d0d326a776c596b85087" name="a132fd13c43a6d0d326a776c596b85087"></a>
 real_type&#160;</td><td class="memItemRight"><b>m_muS</b> {0}</td></tr>
+<tr class="memdesc:a132fd13c43a6d0d326a776c596b85087"><td class="mdescLeft">&#160;</td><td class="mdescRight">gravitational parameter of the attractor (attorno a quale astro gira) <br /></td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Unperturbed (<a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a>) orbit of a body (planet, asteroid, spacecraft) around an attractor of gravitational parameter \( \mu \) (<span class="tt">muS</span>), elliptic ( \( e\le1 \)) or hyperbolic ( \( e&gt;1 \), \( a&lt;0 \)).</p>
+<p>The orbit is stored both with the modified equinoctial elements (<a class="el" href="struct_astro_lib_1_1_equinoctial.html">Equinoctial</a>, with the retrograde flag convention described there) and with the classical <a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a> ones (<a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a>), plus the epoch \( t_0 \) and the position on the orbit at the epoch (mean anomaly \( M_0 \), true anomaly \( \theta_0 \), true longitude \( L_0 \)). The motion is   </p><p class="formulaDsp">
+\[  M(t) = M_0 + \dot{M}\,(t-t_0),\qquad \dot{M}=\sqrt{\mu}\,|a|^{-3/2}
+\]
+</p>
+<p> and the true longitude is \( L=\theta+\omega+I\,\Omega \) with \( I=+1 \) (prograde) or \( I=-1 \) (retrograde).</p>
+<dl class="section user"><dt>Units</dt><dd>The class is unit agnostic: lengths, times and \( \mu \) must be consistent (e.g. AU, days and muSun_UA3DAY2, see <a class="el" href="_units_8hxx_source.html">Units.hxx</a>). Angles are in radians. The epoch \( t_0 \) and every time <span class="tt">t</span> are expressed in the time unit of \( \mu \) (days with the heliocentric units of <a class="el" href="_units_8hxx_source.html">Units.hxx</a>).</dd></dl>
+<dl class="section user"><dt>Inertial frame</dt><dd>Positions, velocities, accelerations and jerks are the components in the inertial frame \( xyz \) in which the elements are defined (the reference plane has normal \( z \)).</dd></dl>
+<dl class="section user"><dt>Cartesian derivatives</dt><dd>The methods named acceleration and jerk return the first and second time derivative of the <em>velocity</em> of the unperturbed <a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a> motion.</dd></dl>
+<p>Most methods are <span class="tt">const</span>; the object is modified only by the <span class="tt">setup*</span> family, <a class="el" href="#a00ffc55d560271c6672ec91c58041d4c">make_retrograde()</a> and <a class="el" href="#a55a69b777c743d23ad16f7658e3a12e5" title="Switch to the prograde representation (the same physical orbit); singular for .">make_not_retrograde()</a>. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a4958d854725d4c5cec33850a0d2d9e57" name="a4958d854725d4c5cec33850a0d2d9e57"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4958d854725d4c5cec33850a0d2d9e57">&#9670;&#160;</a></span>check_for_consistency()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool AstroLib::Astro::check_for_consistency </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Check that the equinoctial elements and \( L_0 \) are consistent, see <a class="el" href="namespace_astro_lib.html#abef4cbdae15203dcbc9f3e521bc499ac">check_EQ_for_consistency()</a>. </p>
+
+</div>
+</div>
+<a id="aece9463bed7dd904d5ba3dc419a78322" name="aece9463bed7dd904d5ba3dc419a78322"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aece9463bed7dd904d5ba3dc419a78322">&#9670;&#160;</a></span>ellipse_frame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AstroLib::Astro::ellipse_frame </td>
+          <td>(</td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>M</em></span>[3][3]</td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p><a class="el" href="struct_astro_lib_1_1_equinoctial.html">Equinoctial</a> frame of the orbit: rows \( \hat{f},\hat{g},\hat{w} \) of <a class="el" href="namespace_astro_lib.html#a5f9e6f6ef8bdfb8c548d6200c4b678e3">equinoctial_to_reference()</a> ( \( \hat{w} \) = normal to the orbital plane). </p><dl class="section note"><dt>Note</dt><dd>The source comment calls them "columns"; the matrix is stored by rows. </dd></dl>
+
+</div>
+</div>
+<a id="af891add43e9cb96653159631fca7de1d" name="af891add43e9cb96653159631fca7de1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af891add43e9cb96653159631fca7de1d">&#9670;&#160;</a></span>eval_E()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AstroLib::Astro::eval_E </td>
+          <td>(</td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>t</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>E</em></span>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_astro_lib.html#a91ec809d307615981293bced50e4656a">integer</a></td>          <td class="paramname"><span class="paramname"><em>nderiv</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Eccentric anomaly \( E \) ( \( e\le1 \)) or hyperbolic anomaly \( H \) ( \( e&gt;1 \)) at time <span class="tt">t</span> and its time derivatives, see <a class="el" href="#a1fc17f7dcfbbdebaf96ca39c821d999c">mean_anomaly_to_E()</a>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">t</td><td>time </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">E</td><td><span class="tt">E[0]</span> anomaly, <span class="tt">E[k]</span> k-th time derivative (<span class="tt">k&lt;=nderiv</span>) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nderiv</td><td>highest derivative order (0..3) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a248bbc55ad36643686de7911d8900124" name="a248bbc55ad36643686de7911d8900124"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a248bbc55ad36643686de7911d8900124">&#9670;&#160;</a></span>eval_L()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AstroLib::Astro::eval_L </td>
+          <td>(</td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>t</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>L</em></span>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_astro_lib.html#a91ec809d307615981293bced50e4656a">integer</a></td>          <td class="paramname"><span class="paramname"><em>nderiv</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>True longitude \( L(t) \) and its time derivatives up to order <span class="tt">nderiv</span> (chain rule from the derivatives of \( E \) or \( H \)). </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">t</td><td>time </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">L</td><td><span class="tt">L[0]=L(t)</span>, <span class="tt">L[k]</span> k-th time derivative (<span class="tt">k&lt;=nderiv</span>) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nderiv</td><td>highest derivative order (0..3) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a56920c0cdec60a5fb2a6269f9054640f" name="a56920c0cdec60a5fb2a6269f9054640f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56920c0cdec60a5fb2a6269f9054640f">&#9670;&#160;</a></span>info()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">string AstroLib::Astro::info </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Multi-line text with name, retrograde/normal mode, \( t_0, \dot{M}, M_0, L(t_0), \mu \), period and both sets of elements (angles of the <a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a> set in degrees). </p>
+
+</div>
+</div>
+<a id="aec6bec32f1e96867ffcc2fbe095bdab6" name="aec6bec32f1e96867ffcc2fbe095bdab6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec6bec32f1e96867ffcc2fbe095bdab6">&#9670;&#160;</a></span>L_orbital() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">real_type AstroLib::Astro::L_orbital </td>
+          <td>(</td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>t</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>True longitude \( L(t)=\theta(t)+\omega+I\,\Omega \) (rad). For elliptic orbits it is periodic in <span class="tt">t</span>: it belongs to \( [\omega+I\Omega,\omega+I\Omega+2\pi] \) (use L_orbital(t0,dt) to keep the revolutions). </p>
+
+</div>
+</div>
+<a id="ae4c5313867fadaebbbba77d1362d4fbf" name="ae4c5313867fadaebbbba77d1362d4fbf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4c5313867fadaebbbba77d1362d4fbf">&#9670;&#160;</a></span>L_orbital() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">real_type AstroLib::Astro::L_orbital </td>
+          <td>(</td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>t0</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>dt</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>True longitude at time <span class="tt">t0+dt</span> with the revolutions counted starting from <span class="tt">t0</span> (continuous in <span class="tt">dt</span>; elliptic orbits; for hyperbolic orbits it is <span class="tt"><a class="el" href="#aec6bec32f1e96867ffcc2fbe095bdab6">L_orbital</a>(t0+dt)</span>). </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">t0</td><td>initial time (NB: it is NOT the epoch of the orbit) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">dt</td><td>time increment </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a450ef9045b1730375bf2bd8887cf316b" name="a450ef9045b1730375bf2bd8887cf316b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a450ef9045b1730375bf2bd8887cf316b">&#9670;&#160;</a></span>L_orbital_EQ_gradient()</h2>
 
@@ -843,6 +1155,133 @@ real_type&#160;</td><td class="memItemRight"><b>m_muS</b> {0}</td></tr>
 
 </div>
 </div>
+<a id="a5223a1bce7eff7ac4a2379e27a74c0cc" name="a5223a1bce7eff7ac4a2379e27a74c0cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5223a1bce7eff7ac4a2379e27a74c0cc">&#9670;&#160;</a></span>local_frame_by_L()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AstroLib::Astro::local_frame_by_L </td>
+          <td>(</td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>L</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>M</em></span>[3][3]&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Local frame (RTN) attached to the body at the true longitude <span class="tt">L</span>: row 0 = radial unit vector \( \hat{r} \) (from the attractor to the body), row 2 = angular momentum unit vector \( \hat{n}=\hat{r}\times\hat{v}/\|\hat{r}\times\hat{v}\| \), row 1 = \( \hat{n}\times\hat{r} \) (transversal unit vector). The inverse of <span class="tt">M</span> is its transpose. </p><dl class="section note"><dt>Note</dt><dd>The original comment in the source describes the vectors as columns and with different orientation; the description above is what the code computes. </dd></dl>
+
+</div>
+</div>
+<a id="a2453c76efdc77b1b6e66eaa2bc82ce35" name="a2453c76efdc77b1b6e66eaa2bc82ce35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2453c76efdc77b1b6e66eaa2bc82ce35">&#9670;&#160;</a></span>M0_Mdot_grad_eval()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AstroLib::Astro::M0_Mdot_grad_eval </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Recompute the mean motion \( \dot{M} \) and the cached gradients \( \partial\dot{M}/\partial(p,f,g) \), \( \partial M_0/\partial(\theta_0,e) \) from the current elements (called by every <span class="tt">setup*</span> and make_*retrograde). </p>
+
+</div>
+</div>
+<a id="a00ffc55d560271c6672ec91c58041d4c" name="a00ffc55d560271c6672ec91c58041d4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00ffc55d560271c6672ec91c58041d4c">&#9670;&#160;</a></span>make_retrograde()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AstroLib::Astro::make_retrograde </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Switch to the retrograde representation (the same physical orbit): \( f,g,h,k \) and \( L_0 \) are recomputed, the <a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a> elements, \( M_0 \) and \( \theta_0 \) are unchanged. Singular for \( i=0 \) ( \( h,k\to\infty \)). </p>
+
+</div>
+</div>
+<a id="a1fc17f7dcfbbdebaf96ca39c821d999c" name="a1fc17f7dcfbbdebaf96ca39c821d999c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fc17f7dcfbbdebaf96ca39c821d999c">&#9670;&#160;</a></span>mean_anomaly_to_E()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AstroLib::Astro::mean_anomaly_to_E </td>
+          <td>(</td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>M</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>Evalues</em></span>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_astro_lib.html#a91ec809d307615981293bced50e4656a">integer</a></td>          <td class="paramname"><span class="paramname"><em>nderiv</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Eccentric anomaly \( E \) (elliptic orbits) for the mean anomaly <span class="tt">M</span> and its time derivatives \( \dot{E},\ddot{E},\dddot{E} \) obtained by differentiating \( E-e\sin E=M_0+\dot{M}(t-t_0) \). </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">M</td><td>mean anomaly (rad) </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">Evalues</td><td><span class="tt">Evalues[0]=E</span> (in \( [0,2\pi] \)), <span class="tt">Evalues[k]</span> = k-th time derivative, <span class="tt">k&lt;=nderiv</span> </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nderiv</td><td>highest derivative order required (0..3); <span class="tt">Evalues</span> must have <span class="tt">nderiv+1</span> entries </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ad15657804c031f07047903a7efc92dd8" name="ad15657804c031f07047903a7efc92dd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad15657804c031f07047903a7efc92dd8">&#9670;&#160;</a></span>mean_anomaly_to_H()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void AstroLib::Astro::mean_anomaly_to_H </td>
+          <td>(</td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>M</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>Evalues</em></span>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_astro_lib.html#a91ec809d307615981293bced50e4656a">integer</a></td>          <td class="paramname"><span class="paramname"><em>nderiv</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Hyperbolic version of <a class="el" href="#a1fc17f7dcfbbdebaf96ca39c821d999c">mean_anomaly_to_E()</a>: hyperbolic anomaly \( H \) solving \( e\sinh H-H=M \) and its time derivatives (<span class="tt">Evalues[0]=H</span>; <span class="tt">M</span> is not reduced). </p>
+
+</div>
+</div>
 <a id="a7a6c1c693165510abc82d79397e94629" name="a7a6c1c693165510abc82d79397e94629"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7a6c1c693165510abc82d79397e94629">&#9670;&#160;</a></span>position0_EQ_jacobian()</h2>
 
@@ -861,7 +1300,269 @@ real_type&#160;</td><td class="memItemRight"><b>m_muS</b> {0}</td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Jacobian \( \partial\mathbf{r}/\partial(p,f,g,h,k,L) \) of the position (3x6) evaluated at the fixed true longitude <span class="tt">L0</span> (last column: derivative with respect to the angle <span class="tt">L0</span> itself). </p>
 <p>Compute the Jacobian of P(p,f,g,h,k,L(t0)) as a function of equinoctial coordinates. </p>
+
+</div>
+</div>
+<a id="a8c7a38d9d48075ad5b64bafa925e5994" name="a8c7a38d9d48075ad5b64bafa925e5994"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c7a38d9d48075ad5b64bafa925e5994">&#9670;&#160;</a></span>setup()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ab2895b417c4f33e5ebda66634c34d202">Astro</a> const  &amp; AstroLib::Astro::setup </td>
+          <td>(</td>
+          <td class="paramtype">GenericContainer &amp;</td>          <td class="paramname"><span class="paramname"><em>vars</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Setup from a GenericContainer: the <a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a> version (keys <span class="tt"><a class="el" href="#af674ab61402fec447a2b56e95772115a" title="Name of the body.">name</a></span>, <span class="tt">t0</span>, <span class="tt">a</span>, <span class="tt">e</span>, <span class="tt">Omega</span>, <span class="tt">omega</span>, <span class="tt">i</span>, <span class="tt">M0</span>, <span class="tt">muS</span>) is used if the key <span class="tt">i</span> exists, otherwise the equinoctial one (keys <span class="tt"><a class="el" href="#af674ab61402fec447a2b56e95772115a" title="Name of the body.">name</a></span>, <span class="tt">t0</span>, <span class="tt">p</span>, <span class="tt">f</span>, <span class="tt">g</span>, <span class="tt">h</span>, <span class="tt">k</span>, <span class="tt"><a class="el" href="#a609c898b296d3530d38a5560b874638e" title="true if the equinoctial representation is the retrograde one (see Equinoctial).">retrograde</a></span>, <span class="tt">L</span>, <span class="tt">muS</span>, where <span class="tt">L</span> is \( L_0 \)). </p>
+
+</div>
+</div>
+<a id="a2c666d44290e275968b4d5bdfe0e6541" name="a2c666d44290e275968b4d5bdfe0e6541"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c666d44290e275968b4d5bdfe0e6541">&#9670;&#160;</a></span>setup_Equinoctial()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ab2895b417c4f33e5ebda66634c34d202">Astro</a> const  &amp; AstroLib::Astro::setup_Equinoctial </td>
+          <td>(</td>
+          <td class="paramtype">string_view</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>t0</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>f</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>g</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>h</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>k</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>retrograde</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>L0</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>muS</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Setup with modified equinoctial elements. The <a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a> elements, \( \theta_0=L_0-{\rm atan2}(g,f) \), \( M_0 \) and the mean motion are then computed. An error is raised if <span class="tt">p</span> is not positive and a warning is issued if \( h^2+k^2&gt;1 \).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">n</td><td>name of the body </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">t0</td><td>epoch (time unit of \( \mu \)) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>semi-latus rectum \( p=a(1-e^2) \) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">f,g</td><td>\( e\cos(\omega+I\Omega) \), \( e\sin(\omega+I\Omega) \) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">h,k</td><td>\( \tan^I(i/2)\cos\Omega \), \( \tan^I(i/2)\sin\Omega \) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">retrograde</td><td>representation flag (see <a class="el" href="struct_astro_lib_1_1_equinoctial.html">Equinoctial</a>) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">L0</td><td>true longitude at the epoch (rad) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">muS</td><td>gravitational parameter of the attractor </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a687f5db68aedd17b178991f3443937a8" name="a687f5db68aedd17b178991f3443937a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a687f5db68aedd17b178991f3443937a8">&#9670;&#160;</a></span>setup_Keplerian()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ab2895b417c4f33e5ebda66634c34d202">Astro</a> const  &amp; AstroLib::Astro::setup_Keplerian </td>
+          <td>(</td>
+          <td class="paramtype">string_view</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>t0</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>e</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>Omega</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>omega</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>i</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>M0</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>muS</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Setup with <a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a> elements. The equinoctial elements and \( \theta_0 \) (by solving the Kepler equation for <span class="tt">M0</span>), \( L_0 \) and the mean motion are then computed.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">n</td><td>name of the body </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">t0</td><td>epoch (time unit of \( \mu \)) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">a</td><td>semi-major axis (negative for hyperbolic orbits) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">e</td><td>eccentricity </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">Omega</td><td>longitude of the ascending node \( \Omega \) (rad), NB: before <span class="tt">omega</span> </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">omega</td><td>argument of the periapsis \( \omega \) (rad) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">i</td><td>inclination (rad) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">M0</td><td>mean anomaly at the epoch (rad) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">muS</td><td>gravitational parameter of the attractor </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ab80275fb8cf3993b9535f878b4eb0524" name="ab80275fb8cf3993b9535f878b4eb0524"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab80275fb8cf3993b9535f878b4eb0524">&#9670;&#160;</a></span>setup_using_point_and_velocity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool AstroLib::Astro::setup_using_point_and_velocity </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>P</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>V</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>muS</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>t0</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Setup from the Cartesian state at the epoch, using <a class="el" href="namespace_astro_lib.html#a532aebc1d9242b4c2a39e1d1ce965828">point_and_velocity_to_Equinoctial_and_Keplerian()</a> (circular and equatorial orbits are handled without singularities). The name is left unchanged.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">P</td><td>position at time <span class="tt">t0</span> (inertial frame) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">V</td><td>velocity at time <span class="tt">t0</span> (inertial frame) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">muS</td><td>gravitational parameter of the attractor </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">t0</td><td>epoch </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>always <span class="tt">true</span> (invalid input raises an error) </dd></dl>
+
+</div>
+</div>
+<a id="aa184057e547b7dba6974f6cf2fbbc95f" name="aa184057e547b7dba6974f6cf2fbbc95f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa184057e547b7dba6974f6cf2fbbc95f">&#9670;&#160;</a></span>time_from_L_angle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">real_type AstroLib::Astro::time_from_L_angle </td>
+          <td>(</td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>t</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>L</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Time at which the true longitude equals <span class="tt">L</span>, in the interval \( [t_{base},t_{base}+T] \) ( \( T \) = period). Elliptic orbits only (an error is raised otherwise). </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">t</td><td>base time (lower bound of the returned time) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">L</td><td>true longitude (rad), any multiple of \( 2\pi \) is accepted </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a19c0590ec34778a3d8431acc107174c5" name="a19c0590ec34778a3d8431acc107174c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19c0590ec34778a3d8431acc107174c5">&#9670;&#160;</a></span>true_anomaly()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">real_type AstroLib::Astro::true_anomaly </td>
+          <td>(</td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>t</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>True anomaly \( \theta(t) \) (rad) from the eccentric (or hyperbolic) anomaly at time <span class="tt">t</span> (see <a class="el" href="namespace_astro_lib.html#adfbfd7fe09cfedf3e6d9a45eba3ca7c1">eccentric_anomaly_to_true_anomaly()</a> for the branch of the result). </p>
 
 </div>
 </div>

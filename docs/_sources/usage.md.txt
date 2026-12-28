@@ -58,6 +58,41 @@ the conversion constants (`one_UA_to_km`, `one_DAY_to_second`, ...), the
 gravitational parameter of the Sun `muSun_UA3DAY2` and the helpers
 `UA_to_km`, `UA_by_DAY_to_km_by_s`, ...
 
+Planetary constants (Sun, Earth, Moon: masses, radii, gravitational
+parameters in km^3/s^2, km^3/day^2 and UA^3/day^2, `J2Earth`) are in the same
+header; the library itself is unit agnostic, so a low Earth orbit can be
+computed in km and s with `muEarth_km3s2`.
+
+## Perturbed motion and environment
+
+`Astro/Dynamics.hxx` provides the quaternionic orbital elements
+(`Quaternionic`) and the Gauss variational equations (`cartesian_eom`,
+`keplerian_eom`, `equinoctial_eom`, `quaternionic_eom`) for a perturbing
+acceleration given in the RTN frame; `Astro/Environment.hxx` provides the J2
+and drag acceleration (`Environment`), Julian dates (`julian_date`,
+`JD_to_date`, ...), the Sun direction (`SunAnalytic`) and the Earth dipole
+field (`earth_magnetic_field_dipole`). Both are included by `Astro.hh`:
+
+```cpp
+#include "Astro.hh"
+using namespace AstroLib;
+
+Environment env;                       // km and s
+env.j2            = J2Earth;
+env.planet_radius = radiusEarth_km;
+
+dvec3_t P, V;                          // state in the inertial frame
+Keplerian_to_point_and_velocity( Keplerian{ 7000.0, 0.01, 1.7, 0.3, 1.0 }, 0.5, muEarth_km3s2, P, V );
+
+Quaternionic Q;
+point_and_velocity_to_quaternionic( P, V, muEarth_km3s2, Q );
+real_type dQ[8];                       // d/dt (p,f,g,q0,q1,q2,q3,theta)
+quaternionic_eom( Q, env.acceleration_rtn( P, V, muEarth_km3s2 ), muEarth_km3s2, dQ );
+```
+
+See the [tutorial](doxygen/html/index) for the equations and the full list of
+functions.
+
 ## First example in C++
 
 ```cpp

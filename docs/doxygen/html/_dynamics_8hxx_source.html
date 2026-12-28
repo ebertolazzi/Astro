@@ -1,0 +1,740 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Astro: include/Astro/Dynamics.hxx Source File &#8212; Astro</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8427d41d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=2d6fea69" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/_dynamics_8hxx_source';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/icon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/icon.png" class="logo__image only-light" alt="Astro - home"/>
+    <img src="../../_static/icon.png" class="logo__image only-dark pst-js-only" alt="Astro - home"/>
+  
+  
+    <p class="title logo__title">Astro</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Astro" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Astro/releases" title="Releases" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Astro" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Astro/releases" title="Releases" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Astro: include/Astro/Dynamics.hxx Source File</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="include-astro-dynamics-hxx-source-file">
+<h1>include/Astro/Dynamics.hxx Source File<a class="headerlink" href="#include-astro-dynamics-hxx-source-file" title="Link to this heading">#</a></h1>
+<div class="doxygen-content docutils container">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Astro: include/Astro/Dynamics.hxx Source File</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Astro
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><b>include</b></li><li class="navelem"><b>Astro</b></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="headertitle"><div class="title">Dynamics.hxx</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/*--------------------------------------------------------------------------*\</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment"> |                                                                          |</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"> |  Copyright (C) 2007                                                      |</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> |                                                                          |</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> |         , __                 , __                                        |</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment"> |        /|/  \               /|/  \                                       |</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment"> |         | __/ _   ,_         | __/ _   ,_                                |</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment"> |         |   \|/  /  |  |   | |   \|/  /  |  |   |                        |</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment"> |         |(__/|__/   |_/ \_/|/|(__/|__/   |_/ \_/|/                       |</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment"> |                           /|                   /|                        |</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"> |                           \|                   \|                        |</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment"> |                                                                          |</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment"> |      Enrico Bertolazzi                                                   |</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment"> |      Dipartimento di Ingegneria Industriale                              |</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment"> |      Università degli Studi di Trento                                    |</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment"> |      email: enrico.bertolazzi@unitn.it                                   |</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment"> |                                                                          |</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment"> |  Quaternionic orbital elements and Gauss variational equations.          |</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment"> |  Ported (non-templated, no automatic differentiation) from the Astro     |</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment"> |  project, Copyright (c) 2025, Davide Stocco and Enrico Bertolazzi,       |</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment"> |  distributed under the BSD 2-Clause License.                             |</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment"> |                                                                          |</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment">\*--------------------------------------------------------------------------*/</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment">// quaternionic elements, equazioni di Gauss ed equazioni del moto perturbato</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="preprocessor">#ifndef ASTRO_LOCAL_DYNAMICS_dot_HH</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="preprocessor">#define ASTRO_LOCAL_DYNAMICS_dot_HH</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespace_astro_lib.html">AstroLib</a> {</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="namespace_astro_lib.html#ab69bf1fca873c6ec8a200ce6134704a4">   35</a></span>  <span class="keyword">using </span><a class="code hl_typedef" href="namespace_astro_lib.html#ab69bf1fca873c6ec8a200ce6134704a4">dvec4_t</a> = Eigen::Matrix&lt;real_type,4,1&gt;;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="namespace_astro_lib.html#ab19f4685026ae6cb80bcbd651846e075">   37</a></span>  <span class="keyword">using </span><a class="code hl_typedef" href="namespace_astro_lib.html#ab19f4685026ae6cb80bcbd651846e075">dmat3_t</a> = Eigen::Matrix&lt;real_type,3,3&gt;;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>  <span class="comment">// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span></div>
+<div class="foldopen" id="foldopen00068" data-start="{" data-end="};">
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="struct_astro_lib_1_1_quaternionic.html">   68</a></span>  <span class="keyword">struct </span><a class="code hl_struct" href="struct_astro_lib_1_1_quaternionic.html">Quaternionic</a> {</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="struct_astro_lib_1_1_quaternionic.html#a2c81b07c4759223db2d36cc9e7b1d611">   69</a></span>    real_type <a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#a2c81b07c4759223db2d36cc9e7b1d611">p</a>;     </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="struct_astro_lib_1_1_quaternionic.html#ac7d3c84dba60aa7b980ce3771fb4447d">   70</a></span>    real_type <a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#ac7d3c84dba60aa7b980ce3771fb4447d">f</a>;     </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="struct_astro_lib_1_1_quaternionic.html#a89299d1a51e54d1aa2586dce51a7af2d">   71</a></span>    real_type <a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#a89299d1a51e54d1aa2586dce51a7af2d">g</a>;     </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="struct_astro_lib_1_1_quaternionic.html#a63f74ca04cf6c290335b314facf596e0">   72</a></span>    real_type <a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#a63f74ca04cf6c290335b314facf596e0">q0</a>;    </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="struct_astro_lib_1_1_quaternionic.html#ae9a1ca54dd1ef99868670edfe68f6528">   73</a></span>    real_type <a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#ae9a1ca54dd1ef99868670edfe68f6528">q1</a>;    </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="struct_astro_lib_1_1_quaternionic.html#a06519d039e3699b5e5bbe7fbbc40e547">   74</a></span>    real_type <a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#a06519d039e3699b5e5bbe7fbbc40e547">q2</a>;    </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="struct_astro_lib_1_1_quaternionic.html#a7cc972f9e918fad8ba907108713ca74a">   75</a></span>    real_type <a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#a7cc972f9e918fad8ba907108713ca74a">q3</a>;    </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="struct_astro_lib_1_1_quaternionic.html#ab3c3c883eca6f11b3cbdeb4261a6b4b7">   76</a></span>    real_type <a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#ab3c3c883eca6f11b3cbdeb4261a6b4b7">theta</a>; </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keywordtype">void</span></div>
+<div class="foldopen" id="foldopen00079" data-start="{" data-end="}">
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="struct_astro_lib_1_1_quaternionic.html#abf510c0c704093307f0a33caea9e8c2c">   79</a></span>    <a class="code hl_function" href="struct_astro_lib_1_1_quaternionic.html#abf510c0c704093307f0a33caea9e8c2c">info</a>( std::ostream &amp; stream )<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>      fmt::print( stream,</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        <span class="stringliteral">&quot;p     = {}\n&quot;</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        <span class="stringliteral">&quot;f     = {}\n&quot;</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        <span class="stringliteral">&quot;g     = {}\n&quot;</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        <span class="stringliteral">&quot;q     = [{}, {}, {}, {}]\n&quot;</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        <span class="stringliteral">&quot;theta = {}\n&quot;</span>,</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#a2c81b07c4759223db2d36cc9e7b1d611">p</a>, <a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#ac7d3c84dba60aa7b980ce3771fb4447d">f</a>, <a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#a89299d1a51e54d1aa2586dce51a7af2d">g</a>, <a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#a63f74ca04cf6c290335b314facf596e0">q0</a>, <a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#ae9a1ca54dd1ef99868670edfe68f6528">q1</a>, <a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#a06519d039e3699b5e5bbe7fbbc40e547">q2</a>, <a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#a7cc972f9e918fad8ba907108713ca74a">q3</a>, <a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#ab3c3c883eca6f11b3cbdeb4261a6b4b7">theta</a></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>      );</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    }</div>
+</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keywordtype">bool</span></div>
+<div class="foldopen" id="foldopen00098" data-start="{" data-end="}">
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="struct_astro_lib_1_1_quaternionic.html#a7b8e6d8f41bf86b281a852076f21130c">   98</a></span>    <a class="code hl_function" href="struct_astro_lib_1_1_quaternionic.html#a7b8e6d8f41bf86b281a852076f21130c">sanity_check</a>( real_type tol = 1e-8 )<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>      <span class="keyword">using </span>std::isfinite;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>      <span class="keywordflow">if</span> ( !isfinite(<a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#a2c81b07c4759223db2d36cc9e7b1d611">p</a>) || <a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#a2c81b07c4759223db2d36cc9e7b1d611">p</a> &lt;= 0 ) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>      <span class="keywordflow">if</span> ( !isfinite(<a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#ac7d3c84dba60aa7b980ce3771fb4447d">f</a>) || !isfinite(<a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#a89299d1a51e54d1aa2586dce51a7af2d">g</a>) || <a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#ac7d3c84dba60aa7b980ce3771fb4447d">f</a>*<a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#ac7d3c84dba60aa7b980ce3771fb4447d">f</a>+<a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#a89299d1a51e54d1aa2586dce51a7af2d">g</a>*<a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#a89299d1a51e54d1aa2586dce51a7af2d">g</a> &gt;= 1 ) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>      <span class="keywordflow">if</span> ( !isfinite(<a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#ab3c3c883eca6f11b3cbdeb4261a6b4b7">theta</a>) ) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>      real_type <span class="keyword">const</span> n{ std::sqrt(<a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#a63f74ca04cf6c290335b314facf596e0">q0</a>*<a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#a63f74ca04cf6c290335b314facf596e0">q0</a>+<a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#ae9a1ca54dd1ef99868670edfe68f6528">q1</a>*<a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#ae9a1ca54dd1ef99868670edfe68f6528">q1</a>+<a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#a06519d039e3699b5e5bbe7fbbc40e547">q2</a>*<a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#a06519d039e3699b5e5bbe7fbbc40e547">q2</a>+<a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#a7cc972f9e918fad8ba907108713ca74a">q3</a>*<a class="code hl_variable" href="struct_astro_lib_1_1_quaternionic.html#a7cc972f9e918fad8ba907108713ca74a">q3</a>) };</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>      <span class="keywordflow">return</span> isfinite(n) &amp;&amp; std::abs(n-1) &lt;= tol;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    }</div>
+</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>  };</div>
+</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>  <span class="comment">// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span></div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno"><a class="line" href="namespace_astro_lib.html#a10193b342a8abb09b559ca9b9be09474">  111</a></span>  <span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="struct_astro_lib_1_1_quaternionic.html">Quaternionic</a> <a class="code hl_struct" href="struct_astro_lib_1_1_quaternionic.html">Quaternionic</a>;</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>  <span class="comment">// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>  <a class="code hl_typedef" href="namespace_astro_lib.html#ab19f4685026ae6cb80bcbd651846e075">dmat3_t</a> <a class="code hl_function" href="namespace_astro_lib.html#a7963e68f6438954eb941d2dbff7c7c11">quaternion_to_rotation</a>( <a class="code hl_typedef" href="namespace_astro_lib.html#ab69bf1fca873c6ec8a200ce6134704a4">dvec4_t</a> <span class="keyword">const</span> &amp; q );</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>  <a class="code hl_typedef" href="namespace_astro_lib.html#ab69bf1fca873c6ec8a200ce6134704a4">dvec4_t</a> <a class="code hl_function" href="namespace_astro_lib.html#a67e31de0b42502d432585eaea2c60ceb">rotation_to_quaternion</a>( <a class="code hl_typedef" href="namespace_astro_lib.html#ab19f4685026ae6cb80bcbd651846e075">dmat3_t</a> <span class="keyword">const</span> &amp; R );</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span> </div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>  <span class="comment">// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</span></div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span></div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>  <span class="keywordtype">void</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>  <a class="code hl_function" href="namespace_astro_lib.html#ae1df1925959799888690027ef7d5a1e6">quaternionic_to_point_and_velocity</a>(</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    <a class="code hl_struct" href="struct_astro_lib_1_1_quaternionic.html">Quaternionic</a> <span class="keyword">const</span> &amp; Q,</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    real_type            muS,</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    <a class="code hl_typedef" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a>            &amp; P,</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    <a class="code hl_typedef" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a>            &amp; V</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>  );</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span></div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>  <span class="keywordtype">void</span></div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>  <a class="code hl_function" href="namespace_astro_lib.html#aa63b9ea00f32d3a2cabadfcf519eed89">point_and_velocity_to_quaternionic</a>(</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <a class="code hl_typedef" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> <span class="keyword">const</span> &amp; P,</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    <a class="code hl_typedef" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> <span class="keyword">const</span> &amp; V,</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    real_type       muS,</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    <a class="code hl_struct" href="struct_astro_lib_1_1_quaternionic.html">Quaternionic</a>  &amp; Q</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>  );</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span> </div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>  <span class="comment">// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</span></div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span></div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>  <span class="keywordtype">void</span></div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>  <a class="code hl_function" href="namespace_astro_lib.html#a5e7569e28de36cd5ec44e6a4e8dacd30">equinoctial_to_quaternionic</a>(</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    <a class="code hl_struct" href="struct_astro_lib_1_1_equinoctial.html">Equinoctial</a> <span class="keyword">const</span> &amp; EQ,</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    real_type           L,</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    <a class="code hl_struct" href="struct_astro_lib_1_1_quaternionic.html">Quaternionic</a>      &amp; Q</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>  );</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span></div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>  <span class="keywordtype">void</span></div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>  <a class="code hl_function" href="namespace_astro_lib.html#acb2925a433db0234c33026611826a455">quaternionic_to_equinoctial</a>(</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <a class="code hl_struct" href="struct_astro_lib_1_1_quaternionic.html">Quaternionic</a> <span class="keyword">const</span> &amp; Q,</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    <a class="code hl_struct" href="struct_astro_lib_1_1_equinoctial.html">Equinoctial</a>        &amp; EQ,</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    real_type          &amp; L</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>  );</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span> </div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>  <span class="comment">// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</span></div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span></div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span></div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>  <span class="keywordtype">void</span></div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>  <a class="code hl_function" href="namespace_astro_lib.html#a5ee3e0faff7f37529564c56b16166158">cartesian_eom</a>(</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>    <a class="code hl_typedef" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> <span class="keyword">const</span> &amp; P,</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    <a class="code hl_typedef" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> <span class="keyword">const</span> &amp; V,</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>    <a class="code hl_typedef" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> <span class="keyword">const</span> &amp; Trtn,</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>    real_type       muS,</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    real_type       dX[6]</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>  );</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span></div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>  <span class="keywordtype">void</span></div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>  <a class="code hl_function" href="namespace_astro_lib.html#af2c45642da32698efb47045a4433e323">keplerian_eom</a>(</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    <a class="code hl_struct" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a> <span class="keyword">const</span> &amp; K,</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    real_type         M,</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>    <a class="code hl_typedef" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a>   <span class="keyword">const</span> &amp; Trtn,</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>    real_type         muS,</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>    real_type         dX[6]</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>  );</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span></div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>  <span class="keywordtype">void</span></div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>  <a class="code hl_function" href="namespace_astro_lib.html#aeb193251287ae7733f565d636799ef7d">equinoctial_eom</a>(</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>    <a class="code hl_struct" href="struct_astro_lib_1_1_equinoctial.html">Equinoctial</a> <span class="keyword">const</span> &amp; EQ,</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>    real_type           L,</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>    <a class="code hl_typedef" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a>     <span class="keyword">const</span> &amp; Trtn,</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>    real_type           muS,</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>    real_type           dX[6]</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>  );</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span></div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>  <span class="keywordtype">void</span></div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>  <a class="code hl_function" href="namespace_astro_lib.html#ad318aa5b5c31214fe0de1ba9ac066aec">quaternionic_eom</a>(</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>    <a class="code hl_struct" href="struct_astro_lib_1_1_quaternionic.html">Quaternionic</a> <span class="keyword">const</span> &amp; Q,</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>    <a class="code hl_typedef" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a>      <span class="keyword">const</span> &amp; Trtn,</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>    real_type            muS,</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>    real_type            dX[8]</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>  );</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span> </div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>}</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span> </div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="anamespace_astro_lib_html"><div class="ttname"><a href="namespace_astro_lib.html">AstroLib</a></div><div class="ttdef"><b>Definition</b> Astro.hh:60</div></div>
+<div class="ttc" id="anamespace_astro_lib_html_a1d9efb6e623c65f4c0ecf15cdf68dcc5"><div class="ttname"><a href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">AstroLib::dvec3_t</a></div><div class="ttdeci">Eigen::Matrix&lt; real_type, 3, 1 &gt; dvec3_t</div><div class="ttdoc">Fixed size column vector of 3 reals (positions, velocities, unit vectors).</div><div class="ttdef"><b>Definition</b> Astro.hh:78</div></div>
+<div class="ttc" id="anamespace_astro_lib_html_a5e7569e28de36cd5ec44e6a4e8dacd30"><div class="ttname"><a href="namespace_astro_lib.html#a5e7569e28de36cd5ec44e6a4e8dacd30">AstroLib::equinoctial_to_quaternionic</a></div><div class="ttdeci">void equinoctial_to_quaternionic(Equinoctial const &amp;EQ, real_type L, Quaternionic &amp;Q)</div><div class="ttdef"><b>Definition</b> Dynamics.cc:143</div></div>
+<div class="ttc" id="anamespace_astro_lib_html_a5ee3e0faff7f37529564c56b16166158"><div class="ttname"><a href="namespace_astro_lib.html#a5ee3e0faff7f37529564c56b16166158">AstroLib::cartesian_eom</a></div><div class="ttdeci">void cartesian_eom(dvec3_t const &amp;P, dvec3_t const &amp;V, dvec3_t const &amp;Trtn, real_type muS, real_type dX[6])</div><div class="ttdef"><b>Definition</b> Dynamics.cc:202</div></div>
+<div class="ttc" id="anamespace_astro_lib_html_a67e31de0b42502d432585eaea2c60ceb"><div class="ttname"><a href="namespace_astro_lib.html#a67e31de0b42502d432585eaea2c60ceb">AstroLib::rotation_to_quaternion</a></div><div class="ttdeci">dvec4_t rotation_to_quaternion(dmat3_t const &amp;R)</div><div class="ttdef"><b>Definition</b> Dynamics.cc:62</div></div>
+<div class="ttc" id="anamespace_astro_lib_html_a7963e68f6438954eb941d2dbff7c7c11"><div class="ttname"><a href="namespace_astro_lib.html#a7963e68f6438954eb941d2dbff7c7c11">AstroLib::quaternion_to_rotation</a></div><div class="ttdeci">dmat3_t quaternion_to_rotation(dvec4_t const &amp;q)</div><div class="ttdef"><b>Definition</b> Dynamics.cc:41</div></div>
+<div class="ttc" id="anamespace_astro_lib_html_aa63b9ea00f32d3a2cabadfcf519eed89"><div class="ttname"><a href="namespace_astro_lib.html#aa63b9ea00f32d3a2cabadfcf519eed89">AstroLib::point_and_velocity_to_quaternionic</a></div><div class="ttdeci">void point_and_velocity_to_quaternionic(dvec3_t const &amp;P, dvec3_t const &amp;V, real_type muS, Quaternionic &amp;Q)</div><div class="ttdef"><b>Definition</b> Dynamics.cc:97</div></div>
+<div class="ttc" id="anamespace_astro_lib_html_ab19f4685026ae6cb80bcbd651846e075"><div class="ttname"><a href="namespace_astro_lib.html#ab19f4685026ae6cb80bcbd651846e075">AstroLib::dmat3_t</a></div><div class="ttdeci">Eigen::Matrix&lt; real_type, 3, 3 &gt; dmat3_t</div><div class="ttdoc">Fixed size 3x3 matrix of reals (rotation matrices).</div><div class="ttdef"><b>Definition</b> Dynamics.hxx:37</div></div>
+<div class="ttc" id="anamespace_astro_lib_html_ab69bf1fca873c6ec8a200ce6134704a4"><div class="ttname"><a href="namespace_astro_lib.html#ab69bf1fca873c6ec8a200ce6134704a4">AstroLib::dvec4_t</a></div><div class="ttdeci">Eigen::Matrix&lt; real_type, 4, 1 &gt; dvec4_t</div><div class="ttdoc">Fixed size column vector of 4 reals (e.g. quaternion components, scalar first).</div><div class="ttdef"><b>Definition</b> Dynamics.hxx:35</div></div>
+<div class="ttc" id="anamespace_astro_lib_html_acb2925a433db0234c33026611826a455"><div class="ttname"><a href="namespace_astro_lib.html#acb2925a433db0234c33026611826a455">AstroLib::quaternionic_to_equinoctial</a></div><div class="ttdeci">void quaternionic_to_equinoctial(Quaternionic const &amp;Q, Equinoctial &amp;EQ, real_type &amp;L)</div><div class="ttdef"><b>Definition</b> Dynamics.cc:170</div></div>
+<div class="ttc" id="anamespace_astro_lib_html_ad318aa5b5c31214fe0de1ba9ac066aec"><div class="ttname"><a href="namespace_astro_lib.html#ad318aa5b5c31214fe0de1ba9ac066aec">AstroLib::quaternionic_eom</a></div><div class="ttdeci">void quaternionic_eom(Quaternionic const &amp;Q, dvec3_t const &amp;Trtn, real_type muS, real_type dX[8])</div><div class="ttdef"><b>Definition</b> Dynamics.cc:287</div></div>
+<div class="ttc" id="anamespace_astro_lib_html_ae1df1925959799888690027ef7d5a1e6"><div class="ttname"><a href="namespace_astro_lib.html#ae1df1925959799888690027ef7d5a1e6">AstroLib::quaternionic_to_point_and_velocity</a></div><div class="ttdeci">void quaternionic_to_point_and_velocity(Quaternionic const &amp;Q, real_type muS, dvec3_t &amp;P, dvec3_t &amp;V)</div><div class="ttdef"><b>Definition</b> Dynamics.cc:73</div></div>
+<div class="ttc" id="anamespace_astro_lib_html_aeb193251287ae7733f565d636799ef7d"><div class="ttname"><a href="namespace_astro_lib.html#aeb193251287ae7733f565d636799ef7d">AstroLib::equinoctial_eom</a></div><div class="ttdeci">void equinoctial_eom(Equinoctial const &amp;EQ, real_type L, dvec3_t const &amp;Trtn, real_type muS, real_type dX[6])</div><div class="ttdef"><b>Definition</b> Dynamics.cc:264</div></div>
+<div class="ttc" id="anamespace_astro_lib_html_af2c45642da32698efb47045a4433e323"><div class="ttname"><a href="namespace_astro_lib.html#af2c45642da32698efb47045a4433e323">AstroLib::keplerian_eom</a></div><div class="ttdeci">void keplerian_eom(Keplerian const &amp;K, real_type M, dvec3_t const &amp;Trtn, real_type muS, real_type dX[6])</div><div class="ttdef"><b>Definition</b> Dynamics.cc:220</div></div>
+<div class="ttc" id="astruct_astro_lib_1_1_equinoctial_html"><div class="ttname"><a href="struct_astro_lib_1_1_equinoctial.html">AstroLib::Equinoctial</a></div><div class="ttdef"><b>Definition</b> Kepler.hxx:65</div></div>
+<div class="ttc" id="astruct_astro_lib_1_1_keplerian_html"><div class="ttname"><a href="struct_astro_lib_1_1_keplerian.html">AstroLib::Keplerian</a></div><div class="ttdef"><b>Definition</b> Kepler.hxx:134</div></div>
+<div class="ttc" id="astruct_astro_lib_1_1_quaternionic_html"><div class="ttname"><a href="struct_astro_lib_1_1_quaternionic.html">AstroLib::Quaternionic</a></div><div class="ttdef"><b>Definition</b> Dynamics.hxx:68</div></div>
+<div class="ttc" id="astruct_astro_lib_1_1_quaternionic_html_a06519d039e3699b5e5bbe7fbbc40e547"><div class="ttname"><a href="struct_astro_lib_1_1_quaternionic.html#a06519d039e3699b5e5bbe7fbbc40e547">AstroLib::Quaternionic::q2</a></div><div class="ttdeci">real_type q2</div><div class="ttdoc">vector part, second component</div><div class="ttdef"><b>Definition</b> Dynamics.hxx:74</div></div>
+<div class="ttc" id="astruct_astro_lib_1_1_quaternionic_html_a2c81b07c4759223db2d36cc9e7b1d611"><div class="ttname"><a href="struct_astro_lib_1_1_quaternionic.html#a2c81b07c4759223db2d36cc9e7b1d611">AstroLib::Quaternionic::p</a></div><div class="ttdeci">real_type p</div><div class="ttdoc">semi-latus rectum  (length)</div><div class="ttdef"><b>Definition</b> Dynamics.hxx:69</div></div>
+<div class="ttc" id="astruct_astro_lib_1_1_quaternionic_html_a63f74ca04cf6c290335b314facf596e0"><div class="ttname"><a href="struct_astro_lib_1_1_quaternionic.html#a63f74ca04cf6c290335b314facf596e0">AstroLib::Quaternionic::q0</a></div><div class="ttdeci">real_type q0</div><div class="ttdoc">scalar part  of the unit quaternion</div><div class="ttdef"><b>Definition</b> Dynamics.hxx:72</div></div>
+<div class="ttc" id="astruct_astro_lib_1_1_quaternionic_html_a7b8e6d8f41bf86b281a852076f21130c"><div class="ttname"><a href="struct_astro_lib_1_1_quaternionic.html#a7b8e6d8f41bf86b281a852076f21130c">AstroLib::Quaternionic::sanity_check</a></div><div class="ttdeci">bool sanity_check(real_type tol=1e-8) const</div><div class="ttdef"><b>Definition</b> Dynamics.hxx:98</div></div>
+<div class="ttc" id="astruct_astro_lib_1_1_quaternionic_html_a7cc972f9e918fad8ba907108713ca74a"><div class="ttname"><a href="struct_astro_lib_1_1_quaternionic.html#a7cc972f9e918fad8ba907108713ca74a">AstroLib::Quaternionic::q3</a></div><div class="ttdeci">real_type q3</div><div class="ttdoc">vector part, third component</div><div class="ttdef"><b>Definition</b> Dynamics.hxx:75</div></div>
+<div class="ttc" id="astruct_astro_lib_1_1_quaternionic_html_a89299d1a51e54d1aa2586dce51a7af2d"><div class="ttname"><a href="struct_astro_lib_1_1_quaternionic.html#a89299d1a51e54d1aa2586dce51a7af2d">AstroLib::Quaternionic::g</a></div><div class="ttdeci">real_type g</div><div class="ttdoc">, component of the eccentricity vector along  of the ideal frame</div><div class="ttdef"><b>Definition</b> Dynamics.hxx:71</div></div>
+<div class="ttc" id="astruct_astro_lib_1_1_quaternionic_html_ab3c3c883eca6f11b3cbdeb4261a6b4b7"><div class="ttname"><a href="struct_astro_lib_1_1_quaternionic.html#ab3c3c883eca6f11b3cbdeb4261a6b4b7">AstroLib::Quaternionic::theta</a></div><div class="ttdeci">real_type theta</div><div class="ttdef"><b>Definition</b> Dynamics.hxx:76</div></div>
+<div class="ttc" id="astruct_astro_lib_1_1_quaternionic_html_abf510c0c704093307f0a33caea9e8c2c"><div class="ttname"><a href="struct_astro_lib_1_1_quaternionic.html#abf510c0c704093307f0a33caea9e8c2c">AstroLib::Quaternionic::info</a></div><div class="ttdeci">void info(std::ostream &amp;stream) const</div><div class="ttdoc">Print the elements on stream.</div><div class="ttdef"><b>Definition</b> Dynamics.hxx:79</div></div>
+<div class="ttc" id="astruct_astro_lib_1_1_quaternionic_html_ac7d3c84dba60aa7b980ce3771fb4447d"><div class="ttname"><a href="struct_astro_lib_1_1_quaternionic.html#ac7d3c84dba60aa7b980ce3771fb4447d">AstroLib::Quaternionic::f</a></div><div class="ttdeci">real_type f</div><div class="ttdoc">, component of the eccentricity vector along  of the ideal frame</div><div class="ttdef"><b>Definition</b> Dynamics.hxx:70</div></div>
+<div class="ttc" id="astruct_astro_lib_1_1_quaternionic_html_ae9a1ca54dd1ef99868670edfe68f6528"><div class="ttname"><a href="struct_astro_lib_1_1_quaternionic.html#ae9a1ca54dd1ef99868670edfe68f6528">AstroLib::Quaternionic::q1</a></div><div class="ttdeci">real_type q1</div><div class="ttdoc">vector part, first component</div><div class="ttdef"><b>Definition</b> Dynamics.hxx:73</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

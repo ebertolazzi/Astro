@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=7e2685ef" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=8427d41d" />
     <link rel="stylesheet" type="text/css" href="_static/doxygen-dark.css?v=2d6fea69" />
   
   <!-- So that users can add custom icons -->
@@ -504,6 +504,38 @@ checkouts):</p>
 the conversion constants (<code class="docutils literal notranslate"><span class="pre">one_UA_to_km</span></code>, <code class="docutils literal notranslate"><span class="pre">one_DAY_to_second</span></code>, …), the
 gravitational parameter of the Sun <code class="docutils literal notranslate"><span class="pre">muSun_UA3DAY2</span></code> and the helpers
 <code class="docutils literal notranslate"><span class="pre">UA_to_km</span></code>, <code class="docutils literal notranslate"><span class="pre">UA_by_DAY_to_km_by_s</span></code>, …</p>
+<p>Planetary constants (Sun, Earth, Moon: masses, radii, gravitational
+parameters in km^3/s^2, km^3/day^2 and UA^3/day^2, <code class="docutils literal notranslate"><span class="pre">J2Earth</span></code>) are in the same
+header; the library itself is unit agnostic, so a low Earth orbit can be
+computed in km and s with <code class="docutils literal notranslate"><span class="pre">muEarth_km3s2</span></code>.</p>
+</section>
+<section id="perturbed-motion-and-environment">
+<h2>Perturbed motion and environment<a class="headerlink" href="#perturbed-motion-and-environment" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Astro/Dynamics.hxx</span></code> provides the quaternionic orbital elements
+(<code class="docutils literal notranslate"><span class="pre">Quaternionic</span></code>) and the Gauss variational equations (<code class="docutils literal notranslate"><span class="pre">cartesian_eom</span></code>,
+<code class="docutils literal notranslate"><span class="pre">keplerian_eom</span></code>, <code class="docutils literal notranslate"><span class="pre">equinoctial_eom</span></code>, <code class="docutils literal notranslate"><span class="pre">quaternionic_eom</span></code>) for a perturbing
+acceleration given in the RTN frame; <code class="docutils literal notranslate"><span class="pre">Astro/Environment.hxx</span></code> provides the J2
+and drag acceleration (<code class="docutils literal notranslate"><span class="pre">Environment</span></code>), Julian dates (<code class="docutils literal notranslate"><span class="pre">julian_date</span></code>,
+<code class="docutils literal notranslate"><span class="pre">JD_to_date</span></code>, …), the Sun direction (<code class="docutils literal notranslate"><span class="pre">SunAnalytic</span></code>) and the Earth dipole
+field (<code class="docutils literal notranslate"><span class="pre">earth_magnetic_field_dipole</span></code>). Both are included by <code class="docutils literal notranslate"><span class="pre">Astro.hh</span></code>:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"Astro.hh"</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">AstroLib</span><span class="p">;</span>
+
+<span class="n">Environment</span><span class="w"> </span><span class="n">env</span><span class="p">;</span><span class="w">                       </span><span class="c1">// km and s</span>
+<span class="n">env</span><span class="p">.</span><span class="n">j2</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="n">J2Earth</span><span class="p">;</span>
+<span class="n">env</span><span class="p">.</span><span class="n">planet_radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">radiusEarth_km</span><span class="p">;</span>
+
+<span class="n">dvec3_t</span><span class="w"> </span><span class="n">P</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="p">;</span><span class="w">                          </span><span class="c1">// state in the inertial frame</span>
+<span class="n">Keplerian_to_point_and_velocity</span><span class="p">(</span><span class="w"> </span><span class="n">Keplerian</span><span class="p">{</span><span class="w"> </span><span class="mf">7000.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.01</span><span class="p">,</span><span class="w"> </span><span class="mf">1.7</span><span class="p">,</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="n">muEarth_km3s2</span><span class="p">,</span><span class="w"> </span><span class="n">P</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="w"> </span><span class="p">);</span>
+
+<span class="n">Quaternionic</span><span class="w"> </span><span class="n">Q</span><span class="p">;</span>
+<span class="n">point_and_velocity_to_quaternionic</span><span class="p">(</span><span class="w"> </span><span class="n">P</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="p">,</span><span class="w"> </span><span class="n">muEarth_km3s2</span><span class="p">,</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="p">);</span>
+<span class="n">real_type</span><span class="w"> </span><span class="n">dQ</span><span class="p">[</span><span class="mi">8</span><span class="p">];</span><span class="w">                       </span><span class="c1">// d/dt (p,f,g,q0,q1,q2,q3,theta)</span>
+<span class="n">quaternionic_eom</span><span class="p">(</span><span class="w"> </span><span class="n">Q</span><span class="p">,</span><span class="w"> </span><span class="n">env</span><span class="p">.</span><span class="n">acceleration_rtn</span><span class="p">(</span><span class="w"> </span><span class="n">P</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="p">,</span><span class="w"> </span><span class="n">muEarth_km3s2</span><span class="w"> </span><span class="p">),</span><span class="w"> </span><span class="n">muEarth_km3s2</span><span class="p">,</span><span class="w"> </span><span class="n">dQ</span><span class="w"> </span><span class="p">);</span>
+</pre></div>
+</div>
+<p>See the <a class="reference internal" href="doxygen/html/index.html"><span class="doc std std-doc">tutorial</span></a> for the equations and the full list of
+functions.</p>
 </section>
 <section id="first-example-in-c">
 <h2>First example in C++<a class="headerlink" href="#first-example-in-c" title="Link to this heading">#</a></h2>
@@ -568,6 +600,7 @@ gravitational parameter of the Sun <code class="docutils literal notranslate"><s
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-and-install">Build and install</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-from-another-cmake-project">Use from another CMake project</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#units">Units</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perturbed-motion-and-environment">Perturbed motion and environment</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#first-example-in-c">First example in C++</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#first-example-in-matlab">First example in MATLAB</a></li>
 </ul>

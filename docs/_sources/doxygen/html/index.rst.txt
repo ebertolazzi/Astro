@@ -1,4 +1,4 @@
-.. meta::9c94cecb58d693aa52f7f1e7e4984587ac032764788004b677508bfd989fbe01dd00f25bf823dacc1a451627b458b1265cdeff766687ffdf835c2a949f17bc5f
+.. meta::670e8aff9a9976ffeac45e5d650064d425d6195c957f1034e42d0d19fad5b5e8bb04c3dc68a1df7fa6bb47506dcaf5ca242db575c72da439fd105327c03740a1
 
 :orphan:
 
@@ -12,6 +12,7 @@ Astro
    :maxdepth: 2
    :hidden:
 
+   Related Pages <pages>
    Namespaces <namespaces_namespaces>
    Classes <annotated_classes>
    Files <files>

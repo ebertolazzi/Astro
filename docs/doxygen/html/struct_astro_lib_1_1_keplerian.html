@@ -505,25 +505,97 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   <div class="headertitle"><div class="title">AstroLib::Keplerian Struct Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p><code>#include &lt;<a class="el" href="_kepler_8hxx_source.html">Astro/Kepler.hxx</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a25ad0a00a8f03a9bb3fc3189d2e3453e" id="r_a25ad0a00a8f03a9bb3fc3189d2e3453e"><td class="memItemLeft"><a id="a25ad0a00a8f03a9bb3fc3189d2e3453e" name="a25ad0a00a8f03a9bb3fc3189d2e3453e"></a>
 void&#160;</td><td class="memItemRight"><b>info</b> (std::ostream &amp;stream) const</td></tr>
+<tr class="memdesc:a25ad0a00a8f03a9bb3fc3189d2e3453e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Print the elements on <span class="tt">stream</span> (angles in rad and deg). <br /></td></tr>
+<tr class="memitem:aed91514b3c83d455c6bfd76d3dd955a5" id="r_aed91514b3c83d455c6bfd76d3dd955a5"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aed91514b3c83d455c6bfd76d3dd955a5">sanity_check</a> (bool allow_hyperbolic=false) const</td></tr>
+<tr class="memitem:a45830b259494ab1c6ac3dfb41489b9d2" id="r_a45830b259494ab1c6ac3dfb41489b9d2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a45830b259494ab1c6ac3dfb41489b9d2">is_singular</a> (real_type tol_i=1<a class="el" href="#abd150a01e2ea503aab6c8a78438ee520">e</a>-8, real_type tol_e=1<a class="el" href="#abd150a01e2ea503aab6c8a78438ee520">e</a>-8) const</td></tr>
+<tr class="memitem:aadca37173e7ce75d04d80383c17cad94" id="r_aadca37173e7ce75d04d80383c17cad94"><td class="memItemLeft"><a id="aadca37173e7ce75d04d80383c17cad94" name="aadca37173e7ce75d04d80383c17cad94"></a>
+bool&#160;</td><td class="memItemRight"><b>is_nonsingular</b> (real_type tol_i=1<a class="el" href="#abd150a01e2ea503aab6c8a78438ee520">e</a>-8, real_type tol_e=1<a class="el" href="#abd150a01e2ea503aab6c8a78438ee520">e</a>-8) const</td></tr>
+<tr class="memdesc:aadca37173e7ce75d04d80383c17cad94"><td class="mdescLeft">&#160;</td><td class="mdescRight">Negation of <a class="el" href="#a45830b259494ab1c6ac3dfb41489b9d2">is_singular()</a>. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:ab99b659198799eaee36e9e8c2afdc5aa" id="r_ab99b659198799eaee36e9e8c2afdc5aa"><td class="memItemLeft"><a id="ab99b659198799eaee36e9e8c2afdc5aa" name="ab99b659198799eaee36e9e8c2afdc5aa"></a>
 real_type&#160;</td><td class="memItemRight"><b>a</b></td></tr>
+<tr class="memdesc:ab99b659198799eaee36e9e8c2afdc5aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">semi-major axis (length), \( a&lt;0 \) for hyperbolic orbits <br /></td></tr>
 <tr class="memitem:abd150a01e2ea503aab6c8a78438ee520" id="r_abd150a01e2ea503aab6c8a78438ee520"><td class="memItemLeft"><a id="abd150a01e2ea503aab6c8a78438ee520" name="abd150a01e2ea503aab6c8a78438ee520"></a>
 real_type&#160;</td><td class="memItemRight"><b>e</b></td></tr>
+<tr class="memdesc:abd150a01e2ea503aab6c8a78438ee520"><td class="mdescLeft">&#160;</td><td class="mdescRight">eccentricity (dimensionless) <br /></td></tr>
 <tr class="memitem:a390b7ae85f73f9ca9fafed3a21df96ca" id="r_a390b7ae85f73f9ca9fafed3a21df96ca"><td class="memItemLeft"><a id="a390b7ae85f73f9ca9fafed3a21df96ca" name="a390b7ae85f73f9ca9fafed3a21df96ca"></a>
 real_type&#160;</td><td class="memItemRight"><b>i</b></td></tr>
+<tr class="memdesc:a390b7ae85f73f9ca9fafed3a21df96ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">inclination \( i \) (rad), \( i&gt;\pi/2 \) means retrograde orbit <br /></td></tr>
 <tr class="memitem:a19f0a01f4be5d64deb5fd40a443d6565" id="r_a19f0a01f4be5d64deb5fd40a443d6565"><td class="memItemLeft"><a id="a19f0a01f4be5d64deb5fd40a443d6565" name="a19f0a01f4be5d64deb5fd40a443d6565"></a>
 real_type&#160;</td><td class="memItemRight"><b>Omega</b></td></tr>
+<tr class="memdesc:a19f0a01f4be5d64deb5fd40a443d6565"><td class="mdescLeft">&#160;</td><td class="mdescRight">longitude of the ascending node \( \Omega \) (rad) <br /></td></tr>
 <tr class="memitem:a529a195163584d4856c9708c45c67b70" id="r_a529a195163584d4856c9708c45c67b70"><td class="memItemLeft"><a id="a529a195163584d4856c9708c45c67b70" name="a529a195163584d4856c9708c45c67b70"></a>
 real_type&#160;</td><td class="memItemRight"><b>omega</b></td></tr>
+<tr class="memdesc:a529a195163584d4856c9708c45c67b70"><td class="mdescLeft">&#160;</td><td class="mdescRight">argument of the periapsis \( \omega \) (rad) <br /></td></tr>
 </table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Classical <a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a> orbital elements. Angles are in radians; the reference frame is the inertial \( xyz \) frame of the Cartesian state, the orbit plane being identified by the inclination \( i \) and the longitude of the ascending node \( \Omega \). The semi-major axis is negative and \( e&gt;1 \) for hyperbolic orbits. Conversion to the equinoctial elements (<a class="el" href="struct_astro_lib_1_1_equinoctial.html">Equinoctial</a>) is done by from_Keplerian_to_Equinoctial and the reverse by from_equinoctial_to_Keplerian; the elements are singular for \( e=0 \) and \( \sin i=0 \) (see <a class="el" href="#a45830b259494ab1c6ac3dfb41489b9d2">is_singular()</a>). </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a45830b259494ab1c6ac3dfb41489b9d2" name="a45830b259494ab1c6ac3dfb41489b9d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45830b259494ab1c6ac3dfb41489b9d2">&#9670;&#160;</a></span>is_singular()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool AstroLib::Keplerian::is_singular </td>
+          <td>(</td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>tol_i</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1<a class="el" href="#abd150a01e2ea503aab6c8a78438ee520">e</a>-8</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>tol_e</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1<a class="el" href="#abd150a01e2ea503aab6c8a78438ee520">e</a>-8</span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Singular orbit: equatorial ( \( |\sin i|&lt;\varepsilon_i \)), circular ( \( e&lt;\varepsilon_e \)) or parabolic ( \( |e-1|&lt;\varepsilon_e \)); in these cases \( \Omega \), \( \omega \) (or the <a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a> Gauss equations) are not defined. </p>
+
+</div>
+</div>
+<a id="aed91514b3c83d455c6bfd76d3dd955a5" name="aed91514b3c83d455c6bfd76d3dd955a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed91514b3c83d455c6bfd76d3dd955a5">&#9670;&#160;</a></span>sanity_check()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool AstroLib::Keplerian::sanity_check </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>allow_hyperbolic</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Check that the <a class="el" href="struct_astro_lib_1_1_keplerian.html">Keplerian</a> elements are valid: all finite and, for elliptic orbits (default), \( a&gt;0 \) and \( 0\le e&lt;1 \). With <span class="tt">allow_hyperbolic</span> also the hyperbolic orbits \( a&lt;0 \), \( e&gt;1 \) (the convention of this library) are valid. Singular orbits (circular, equatorial) are valid. </p><dl class="section note"><dt>Note</dt><dd>Ported from Astro-main/OrbitalElements.hh (Davide Stocco and Enrico Bertolazzi, BSD 2-Clause), elliptic case. </dd></dl>
+
+</div>
+</div>
 <hr/>The documentation for this struct was generated from the following file:<ul>
 <li>include/Astro/<a class="el" href="_kepler_8hxx_source.html">Kepler.hxx</a></li>
 </ul>

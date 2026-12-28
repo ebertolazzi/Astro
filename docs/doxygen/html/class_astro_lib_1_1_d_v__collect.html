@@ -505,22 +505,33 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   <div class="headertitle"><div class="title">AstroLib::DV_collect Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p><code>#include &lt;<a class="el" href="_astro_8hh_source.html">Astro.hh</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a2ed48aecc0508e08f2a3007c5e92b013" id="r_a2ed48aecc0508e08f2a3007c5e92b013"><td class="memItemLeft"><a id="a2ed48aecc0508e08f2a3007c5e92b013" name="a2ed48aecc0508e08f2a3007c5e92b013"></a>
 &#160;</td><td class="memItemRight"><b>DV_collect</b> (real_type _DV, real_type _L_from, real_type _L_to)</td></tr>
+<tr class="memdesc:a2ed48aecc0508e08f2a3007c5e92b013"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build the candidate from the value and the two true longitudes. <br /></td></tr>
+<tr class="memitem:ad9bb4bdeadd486abd3a8ee031310669f" id="r_ad9bb4bdeadd486abd3a8ee031310669f"><td class="memItemLeft"><a id="ad9bb4bdeadd486abd3a8ee031310669f" name="ad9bb4bdeadd486abd3a8ee031310669f"></a>
+&#160;</td><td class="memItemRight"><b>DV_collect</b> ()=default</td></tr>
+<tr class="memdesc:ad9bb4bdeadd486abd3a8ee031310669f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor: all zero. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a57159340f870a60058a002ae7c1bbb6b" id="r_a57159340f870a60058a002ae7c1bbb6b"><td class="memItemLeft"><a id="a57159340f870a60058a002ae7c1bbb6b" name="a57159340f870a60058a002ae7c1bbb6b"></a>
 real_type&#160;</td><td class="memItemRight"><b>DV</b> {0}</td></tr>
+<tr class="memdesc:a57159340f870a60058a002ae7c1bbb6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">value of the \( \Delta V \) (or \( \Delta V^2 \)) at the minimum <br /></td></tr>
 <tr class="memitem:a1f5a0e72542549de3f2d2aeef741ad8c" id="r_a1f5a0e72542549de3f2d2aeef741ad8c"><td class="memItemLeft"><a id="a1f5a0e72542549de3f2d2aeef741ad8c" name="a1f5a0e72542549de3f2d2aeef741ad8c"></a>
 real_type&#160;</td><td class="memItemRight"><b>L_from</b> {0}</td></tr>
+<tr class="memdesc:a1f5a0e72542549de3f2d2aeef741ad8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">true longitude (rad) on the departure orbit <br /></td></tr>
 <tr class="memitem:a176553b6a6f257b3242fb2900056fbcd" id="r_a176553b6a6f257b3242fb2900056fbcd"><td class="memItemLeft"><a id="a176553b6a6f257b3242fb2900056fbcd" name="a176553b6a6f257b3242fb2900056fbcd"></a>
 real_type&#160;</td><td class="memItemRight"><b>L_to</b> {0}</td></tr>
+<tr class="memdesc:a176553b6a6f257b3242fb2900056fbcd"><td class="mdescLeft">&#160;</td><td class="mdescRight">true longitude (rad) on the arrival orbit <br /></td></tr>
 </table>
-<hr/>The documentation for this class was generated from the following file:<ul>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>A candidate minimum of the \( \Delta V \) as function of the true longitudes of departure and arrival, collected by <a class="el" href="namespace_astro_lib.html#ab36ad8e06e4fb49af6953af8edcdfd07">global_minimum_DeltaV()</a>. </p>
+</div><hr/>The documentation for this class was generated from the following file:<ul>
 <li>include/<a class="el" href="_astro_8hh_source.html">Astro.hh</a></li>
 </ul>
 </div><!-- contents -->

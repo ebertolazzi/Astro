@@ -15,7 +15,6 @@ Classes
       Class List <annotated>
       Class Index <classes>
       Class Hierarchy <hierarchy>
-      Class Members <functions_class_members>
 
    .. raw:: html
 

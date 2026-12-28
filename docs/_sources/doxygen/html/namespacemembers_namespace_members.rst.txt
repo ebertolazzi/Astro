@@ -12,8 +12,10 @@ Namespace Members
    .. toctree::
       :maxdepth: 4
 
-      All <namespacemembers>
-      Functions <namespacemembers_func>
+      All <namespacemembers_all>
+      Functions <namespacemembers_func_functions>
+      Variables <namespacemembers_vars>
+      Typedefs <namespacemembers_type>
 
    .. raw:: html
 

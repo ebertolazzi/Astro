@@ -1,0 +1,672 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Astro: AstroLib::Environment Struct Reference &#8212; Astro</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8427d41d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=2d6fea69" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/struct_astro_lib_1_1_environment';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/icon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/icon.png" class="logo__image only-light" alt="Astro - home"/>
+    <img src="../../_static/icon.png" class="logo__image only-dark pst-js-only" alt="Astro - home"/>
+  
+  
+    <p class="title logo__title">Astro</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Astro" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Astro/releases" title="Releases" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Astro" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Astro/releases" title="Releases" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Astro: AstroLib::Environment Struct Reference</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="environment-struct-reference">
+<h1>Environment Struct Reference<a class="headerlink" href="#environment-struct-reference" title="Link to this heading">#</a></h1>
+<div class="doxygen-content docutils container">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Astro: AstroLib::Environment Struct Reference</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Astro
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a href="namespace_astro_lib.html">AstroLib</a></li><li class="navelem"><a href="struct_astro_lib_1_1_environment.html">Environment</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="struct_astro_lib_1_1_environment-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">AstroLib::Environment Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><code>#include &lt;<a class="el" href="_environment_8hxx_source.html">Astro/Environment.hxx</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:af1dce720692b892e627003a349f09bb8" id="r_af1dce720692b892e627003a349f09bb8"><td class="memItemLeft"><a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#af1dce720692b892e627003a349f09bb8">acceleration</a> (<a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> const &amp;P, <a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> const &amp;V, real_type muS) const</td></tr>
+<tr class="memitem:adf71319dd757a5fbe59a8396a675ac8b" id="r_adf71319dd757a5fbe59a8396a675ac8b"><td class="memItemLeft"><a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#adf71319dd757a5fbe59a8396a675ac8b">acceleration_rtn</a> (<a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> const &amp;P, <a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> const &amp;V, real_type muS) const</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a3ffcb353dc8cfafd9b2e4e0d635f7ecc" id="r_a3ffcb353dc8cfafd9b2e4e0d635f7ecc"><td class="memItemLeft"><a id="a3ffcb353dc8cfafd9b2e4e0d635f7ecc" name="a3ffcb353dc8cfafd9b2e4e0d635f7ecc"></a>
+real_type&#160;</td><td class="memItemRight"><b>j2</b> {0}</td></tr>
+<tr class="memdesc:a3ffcb353dc8cfafd9b2e4e0d635f7ecc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zonal harmonic \( J_2 \) (zero to neglect it). <br /></td></tr>
+<tr class="memitem:accb9b0556d0c31976d2de1a4b3fc315f" id="r_accb9b0556d0c31976d2de1a4b3fc315f"><td class="memItemLeft"><a id="accb9b0556d0c31976d2de1a4b3fc315f" name="accb9b0556d0c31976d2de1a4b3fc315f"></a>
+real_type&#160;</td><td class="memItemRight"><b>planet_radius</b> {0}</td></tr>
+<tr class="memdesc:accb9b0556d0c31976d2de1a4b3fc315f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Equatorial radius of the planet \( R \) \( [L] \). <br /></td></tr>
+<tr class="memitem:a9a049cbfcdee4e342b1fd5a2a509565f" id="r_a9a049cbfcdee4e342b1fd5a2a509565f"><td class="memItemLeft"><a id="a9a049cbfcdee4e342b1fd5a2a509565f" name="a9a049cbfcdee4e342b1fd5a2a509565f"></a>
+real_type&#160;</td><td class="memItemRight"><b>drag</b> {0}</td></tr>
+<tr class="memdesc:a9a049cbfcdee4e342b1fd5a2a509565f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drag factor \( \beta\rho_0 \) \( [1/L] \) (zero to neglect the drag). <br /></td></tr>
+<tr class="memitem:a21949a39d8d7e1b437140cda79371470" id="r_a21949a39d8d7e1b437140cda79371470"><td class="memItemLeft"><a id="a21949a39d8d7e1b437140cda79371470" name="a21949a39d8d7e1b437140cda79371470"></a>
+real_type&#160;</td><td class="memItemRight"><b>drag_radius</b> {1}</td></tr>
+<tr class="memdesc:a21949a39d8d7e1b437140cda79371470"><td class="mdescLeft">&#160;</td><td class="mdescRight">Radius \( r_0 \) of the reference density \( \rho_0 \) \( [L] \). <br /></td></tr>
+<tr class="memitem:ac6fea3a7e9735a7687092ed023b7cc8d" id="r_ac6fea3a7e9735a7687092ed023b7cc8d"><td class="memItemLeft"><a id="ac6fea3a7e9735a7687092ed023b7cc8d" name="ac6fea3a7e9735a7687092ed023b7cc8d"></a>
+real_type&#160;</td><td class="memItemRight"><b>scale_height</b> {1}</td></tr>
+<tr class="memdesc:ac6fea3a7e9735a7687092ed023b7cc8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scale height \( H \) of the atmosphere \( [L] \). <br /></td></tr>
+<tr class="memitem:acbe5ebb43cbced0069dc95ed6cf78ccc" id="r_acbe5ebb43cbced0069dc95ed6cf78ccc"><td class="memItemLeft"><a id="acbe5ebb43cbced0069dc95ed6cf78ccc" name="acbe5ebb43cbced0069dc95ed6cf78ccc"></a>
+real_type&#160;</td><td class="memItemRight"><b>planet_rate</b> {0}</td></tr>
+<tr class="memdesc:acbe5ebb43cbced0069dc95ed6cf78ccc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rotation rate \( \omega_E \) of the planet and its atmosphere \( [1/T] \). <br /></td></tr>
+<tr class="memitem:a6b4ae7d17b471f9b46f0ea8a0c0ca41a" id="r_a6b4ae7d17b471f9b46f0ea8a0c0ca41a"><td class="memItemLeft"><a id="a6b4ae7d17b471f9b46f0ea8a0c0ca41a" name="a6b4ae7d17b471f9b46f0ea8a0c0ca41a"></a>
+bool&#160;</td><td class="memItemRight"><b>j2_mean_inplane</b> {false}</td></tr>
+<tr class="memdesc:a6b4ae7d17b471f9b46f0ea8a0c0ca41a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drop the in-plane short-period terms of \( J_2 \) (see <a class="el" href="#af1dce720692b892e627003a349f09bb8">acceleration()</a>). <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Perturbations of a low orbit around a planet: the zonal harmonic \( J_2 \) and the drag of an exponential atmosphere rotating with the planet.</p>
+<p>The drag acceleration is \( \mathbf{a}_D=-\tfrac12\beta\rho(r)\|\mathbf{v}_r\|\mathbf{v}_r \), with the velocity relative to the atmosphere \( \mathbf{v}_r=\mathbf{v}-\omega_E\hat{\mathbf{z}}\times\mathbf{r} \), the ballistic coefficient \( \beta=C_DA/m \) and the density \( \rho(r)=\rho_0e^{-(r-r_0)/H} \). Only the product \( \beta\rho_0 \) matters: it is the field <a class="el" href="#a9a049cbfcdee4e342b1fd5a2a509565f" title="Drag factor   (zero to neglect the drag).">drag</a>.</p>
+<dl class="section user"><dt>Units</dt><dd>The structure is unit agnostic: every field must be expressed in a consistent set of length unit \( [L] \) and time unit \( [T] \) (for example km and s, or UA and day). With \( \mu \) in \( [L^3/T^2] \) and the state in \( [L] \), \( [L/T] \) the accelerations are in \( [L/T^2] \). Fields: <a class="el" href="#a3ffcb353dc8cfafd9b2e4e0d635f7ecc" title="Zonal harmonic  (zero to neglect it).">j2</a> [-], <a class="el" href="#accb9b0556d0c31976d2de1a4b3fc315f" title="Equatorial radius of the planet  .">planet_radius</a> \( [L] \), <a class="el" href="#a9a049cbfcdee4e342b1fd5a2a509565f" title="Drag factor   (zero to neglect the drag).">drag</a> \( [1/L] \) ( \( \beta \) in \( [L^2/\mathrm{kg}] \) times \( \rho_0 \) in \( [\mathrm{kg}/L^3] \)), <a class="el" href="#a21949a39d8d7e1b437140cda79371470" title="Radius  of the reference density  .">drag_radius</a> \( [L] \), <a class="el" href="#ac6fea3a7e9735a7687092ed023b7cc8d" title="Scale height  of the atmosphere .">scale_height</a> \( [L] \), <a class="el" href="#acbe5ebb43cbced0069dc95ed6cf78ccc" title="Rotation rate  of the planet and its atmosphere .">planet_rate</a> \( [1/T] \).</dd></dl>
+<dl class="section user"><dt>Frames</dt><dd>The position and velocity are in the <em>inertial</em> planet-centred frame whose \( xy \) plane is the planet equator (the rotation axis is \( \hat{\mathbf{z}} \)). <a class="el" href="#af1dce720692b892e627003a349f09bb8">acceleration()</a> returns the acceleration in the same <em>inertial</em> frame; the equations of motion of this library (<a class="el" href="namespace_astro_lib.html#a5ee3e0faff7f37529564c56b16166158">cartesian_eom()</a>, <a class="el" href="namespace_astro_lib.html#af2c45642da32698efb47045a4433e323">keplerian_eom()</a>, <a class="el" href="namespace_astro_lib.html#aeb193251287ae7733f565d636799ef7d">equinoctial_eom()</a>, <a class="el" href="namespace_astro_lib.html#ad318aa5b5c31214fe0de1ba9ac066aec">quaternionic_eom()</a>) take the acceleration in the <em>RTN</em> frame of the current state, see <a class="el" href="#adf71319dd757a5fbe59a8396a675ac8b">acceleration_rtn()</a>.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Ported from Astro-main/include/Astro/Constellation.hh (<a class="el" href="#af1dce720692b892e627003a349f09bb8">Environment::acceleration</a>), non-templated. </dd></dl>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="af1dce720692b892e627003a349f09bb8" name="af1dce720692b892e627003a349f09bb8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1dce720692b892e627003a349f09bb8">&#9670;&#160;</a></span>acceleration()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> AstroLib::Environment::acceleration </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>P</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>V</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>muS</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Perturbing acceleration <em>in the inertial frame</em> (the planet equator is the \( xy \) plane), in \( [L/T^2] \).</p>
+<p>In the RTN frame \( (\hat{\mathbf{r}},\hat{\mathbf{t}},\hat{\mathbf{h}}) \) the \( J_2 \) acceleration is \( -\varepsilon\,[1-3\hat{r}_z^2,\ 2\hat{r}_z\hat{t}_z,\ 2\hat{r}_z\hat{h}_z] \), with \( \varepsilon=\tfrac32J_2\mu R^2/r^4 \). With <a class="el" href="#a6b4ae7d17b471f9b46f0ea8a0c0ca41a" title="Drop the in-plane short-period terms of  (see acceleration()).">j2_mean_inplane</a> the in-plane terms that oscillate at twice the orbital frequency on a circular orbit, \( -\varepsilon\,[\tfrac32(\hat{t}_z^2-\hat{r}_z^2),\ 2\hat{r}_z\hat{t}_z] \), are dropped: to first order in \( J_2 \) they cause only short-period oscillations of the radius and of the phase (an along-track oscillation of amplitude \( \tfrac18J_2(R/a)^2\sin^2i \) rad), while the secular drift of the phase and the regression of the node are unchanged. This is the planning model of a constellation whose phases are held. In this mode the orbit plane is defined by \( \mathbf{r}\times\mathbf{v} \) (nonzero).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">P</td><td>Position \( \mathbf{r} \) \( [L] \) (inertial). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">V</td><td>Velocity \( \mathbf{v} \) \( [L/T] \) (inertial). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">muS</td><td>Gravitational parameter \( \mu \) \( [L^3/T^2] \). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The perturbing acceleration (inertial frame). </dd></dl>
+
+</div>
+</div>
+<a id="adf71319dd757a5fbe59a8396a675ac8b" name="adf71319dd757a5fbe59a8396a675ac8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf71319dd757a5fbe59a8396a675ac8b">&#9670;&#160;</a></span>acceleration_rtn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> AstroLib::Environment::acceleration_rtn </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>P</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_astro_lib.html#a1d9efb6e623c65f4c0ecf15cdf68dcc5">dvec3_t</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>V</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">real_type</td>          <td class="paramname"><span class="paramname"><em>muS</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The same perturbing acceleration of <a class="el" href="#af1dce720692b892e627003a349f09bb8">acceleration()</a> expressed in the RTN frame of the state (see point_and_velocity_to_Frenet_RTN), i.e. the argument <span class="tt">Trtn</span> of <a class="el" href="namespace_astro_lib.html#a5ee3e0faff7f37529564c56b16166158">cartesian_eom()</a>, <a class="el" href="namespace_astro_lib.html#af2c45642da32698efb47045a4433e323">keplerian_eom()</a>, <a class="el" href="namespace_astro_lib.html#aeb193251287ae7733f565d636799ef7d">equinoctial_eom()</a> and <a class="el" href="namespace_astro_lib.html#ad318aa5b5c31214fe0de1ba9ac066aec">quaternionic_eom()</a>. Same units of <a class="el" href="#af1dce720692b892e627003a349f09bb8">acceleration()</a>. </p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>include/Astro/<a class="el" href="_environment_8hxx_source.html">Environment.hxx</a></li>
+<li>src/<b>Environment.cc</b></li>
+</ul>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+.. meta::7bab084cc891edf21b46007795433385330873440e53b3bf0d86777c6a7c8bc30eff72989604184c2dcea43af612255cc4a1cbe44d2def1b5af8289e803cd24d
+
+:orphan:
+
+.. title:: Astro: AstroLib::Environment Struct Reference
+
+Environment Struct Reference
+============================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: struct_astro_lib_1_1_environment.html

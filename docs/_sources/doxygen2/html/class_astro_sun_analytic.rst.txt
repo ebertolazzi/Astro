@@ -1,0 +1,14 @@
+.. meta::58ce7c684af7e24a9d11438621e23849847260bda92c656f268504fbeb10d1cd57e3623c003b7a857e807ec7b604e6424b8482a40c62ba800a5397055fa869a6
+
+:orphan:
+
+.. title:: Astro: AstroSunAnalytic Class Reference
+
+AstroSunAnalytic Class Reference
+================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_astro_sun_analytic.html

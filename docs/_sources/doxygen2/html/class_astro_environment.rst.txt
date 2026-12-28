@@ -1,0 +1,14 @@
+.. meta::38e6517a4a119fa6828c27e10db223008e42b5ef0c40e3c7955387b850649c5e829a1d904a03ad22d36cb9ba3df83cc536ba0ac3b3b31d1bfedf8ff90154c502
+
+:orphan:
+
+.. title:: Astro: AstroEnvironment Class Reference
+
+AstroEnvironment Class Reference
+================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_astro_environment.html

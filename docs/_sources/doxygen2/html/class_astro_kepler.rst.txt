@@ -1,0 +1,14 @@
+.. meta::6d5e03ae3664787033874bdbee9c21f114fd5e28a1fd2937eaf052d415def4e34bbb08f2a5c76b6ff72d044386bb7e338580a2b105aebcbc46dd8c7f0336dbfc
+
+:orphan:
+
+.. title:: Astro: AstroKepler Class Reference
+
+AstroKepler Class Reference
+===========================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_astro_kepler.html

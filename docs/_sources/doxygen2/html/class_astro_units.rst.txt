@@ -1,0 +1,14 @@
+.. meta::ad7139f484d4336f905b9ff70fc3e73eff14e1d00355f2dadb5ecbba0ea888c5666bd21ff7b6caecef67f325de46133566e7b7b2660aba928263aac20d68ec6c
+
+:orphan:
+
+.. title:: Astro: AstroUnits Class Reference
+
+AstroUnits Class Reference
+==========================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_astro_units.html

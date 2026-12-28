@@ -1,0 +1,683 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Astro: AstroKepler Class Reference &#8212; Astro</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8427d41d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=2d6fea69" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen2/html/class_astro_kepler';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/icon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/icon.png" class="logo__image only-light" alt="Astro - home"/>
+    <img src="../../_static/icon.png" class="logo__image only-dark pst-js-only" alt="Astro - home"/>
+  
+  
+    <p class="title logo__title">Astro</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Astro" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Astro/releases" title="Releases" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Astro" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Astro/releases" title="Releases" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Astro: AstroKepler Class Reference</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="astrokepler-class-reference">
+<h1>AstroKepler Class Reference<a class="headerlink" href="#astrokepler-class-reference" title="Link to this heading">#</a></h1>
+<div class="doxygen-content docutils container">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Astro: AstroKepler Class Reference</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Astro
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="summary">
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="class_astro_kepler-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">AstroKepler Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:af8f614b71debbf149ea0c04e1c987533" id="r_af8f614b71debbf149ea0c04e1c987533"><td class="memItemLeft"><a id="af8f614b71debbf149ea0c04e1c987533" name="af8f614b71debbf149ea0c04e1c987533"></a>
+static function&#160;</td><td class="memItemRight"><b>make_equinoctial</b> (in p, in f, in g, in h, in k, in varargin)</td></tr>
+<tr class="memitem:a1b3540c780a43057fd2ab5543bbdec18" id="r_a1b3540c780a43057fd2ab5543bbdec18"><td class="memItemLeft"><a id="a1b3540c780a43057fd2ab5543bbdec18" name="a1b3540c780a43057fd2ab5543bbdec18"></a>
+static function&#160;</td><td class="memItemRight"><b>make_keplerian</b> (in a, in e, in i, in Omega, in omega)</td></tr>
+<tr class="memitem:ada971dbd1aab28611fc3f9e3e22ff695" id="r_ada971dbd1aab28611fc3f9e3e22ff695"><td class="memItemLeft"><a id="ada971dbd1aab28611fc3f9e3e22ff695" name="ada971dbd1aab28611fc3f9e3e22ff695"></a>
+static function&#160;</td><td class="memItemRight"><b>mean_anomaly_to_E</b> (in M, in e)</td></tr>
+<tr class="memitem:ac23a3ed4835a6d0477671cd0908faeab" id="r_ac23a3ed4835a6d0477671cd0908faeab"><td class="memItemLeft"><a id="ac23a3ed4835a6d0477671cd0908faeab" name="ac23a3ed4835a6d0477671cd0908faeab"></a>
+static function&#160;</td><td class="memItemRight"><b>mean_anomaly_to_H</b> (in M, in e)</td></tr>
+<tr class="memitem:a4cd929d2a280b5f7160a6dd2006ab220" id="r_a4cd929d2a280b5f7160a6dd2006ab220"><td class="memItemLeft"><a id="a4cd929d2a280b5f7160a6dd2006ab220" name="a4cd929d2a280b5f7160a6dd2006ab220"></a>
+static function&#160;</td><td class="memItemRight"><b>eccentric_anomaly_to_true_anomaly</b> (in E, in e)</td></tr>
+<tr class="memitem:ae0e01d74bf1b1b52f5653d18ab375050" id="r_ae0e01d74bf1b1b52f5653d18ab375050"><td class="memItemLeft"><a id="ae0e01d74bf1b1b52f5653d18ab375050" name="ae0e01d74bf1b1b52f5653d18ab375050"></a>
+static function&#160;</td><td class="memItemRight"><b>E_to_true_anomaly</b> (in E, in e)</td></tr>
+<tr class="memitem:a64179a2fd238606b26208d1e26162e8a" id="r_a64179a2fd238606b26208d1e26162e8a"><td class="memItemLeft"><a id="a64179a2fd238606b26208d1e26162e8a" name="a64179a2fd238606b26208d1e26162e8a"></a>
+static function&#160;</td><td class="memItemRight"><b>H_to_true_anomaly</b> (in H, in e)</td></tr>
+<tr class="memitem:a7bd9fcc2a9e25a1ccba9a48eca576753" id="r_a7bd9fcc2a9e25a1ccba9a48eca576753"><td class="memItemLeft"><a id="a7bd9fcc2a9e25a1ccba9a48eca576753" name="a7bd9fcc2a9e25a1ccba9a48eca576753"></a>
+static function&#160;</td><td class="memItemRight"><b>true_anomaly_to_mean_anomaly</b> (in theta, in e)</td></tr>
+<tr class="memitem:a4be7626e6f1f1091663995b992b0519a" id="r_a4be7626e6f1f1091663995b992b0519a"><td class="memItemLeft"><a id="a4be7626e6f1f1091663995b992b0519a" name="a4be7626e6f1f1091663995b992b0519a"></a>
+static function&#160;</td><td class="memItemRight"><b>true_anomaly_to_eccentric_anomaly</b> (in theta, in e)</td></tr>
+<tr class="memitem:ac979b4d4aef807c7f364bee9aa5865b0" id="r_ac979b4d4aef807c7f364bee9aa5865b0"><td class="memItemLeft"><a id="ac979b4d4aef807c7f364bee9aa5865b0" name="ac979b4d4aef807c7f364bee9aa5865b0"></a>
+static function&#160;</td><td class="memItemRight"><b>eccentric_anomaly_to_mean_anomaly</b> (in E, in e)</td></tr>
+<tr class="memitem:af2ec27bc37499715d3cee41d2c6b3c7c" id="r_af2ec27bc37499715d3cee41d2c6b3c7c"><td class="memItemLeft"><a id="af2ec27bc37499715d3cee41d2c6b3c7c" name="af2ec27bc37499715d3cee41d2c6b3c7c"></a>
+static function&#160;</td><td class="memItemRight"><b>true_anomaly_to_H</b> (in theta, in e)</td></tr>
+<tr class="memitem:a325cd1fc9ed1402add3ddbb270efd274" id="r_a325cd1fc9ed1402add3ddbb270efd274"><td class="memItemLeft"><a id="a325cd1fc9ed1402add3ddbb270efd274" name="a325cd1fc9ed1402add3ddbb270efd274"></a>
+static function&#160;</td><td class="memItemRight"><b>H_to_mean_anomaly</b> (in H, in e)</td></tr>
+<tr class="memitem:a08cd3e374e63bc05967e7a516ca1b81a" id="r_a08cd3e374e63bc05967e7a516ca1b81a"><td class="memItemLeft"><a id="a08cd3e374e63bc05967e7a516ca1b81a" name="a08cd3e374e63bc05967e7a516ca1b81a"></a>
+static function&#160;</td><td class="memItemRight"><b>mean_anomaly_to_true_anomaly</b> (in M, in e)</td></tr>
+<tr class="memitem:ab8037f818095abce361ee445a888dd6c" id="r_ab8037f818095abce361ee445a888dd6c"><td class="memItemLeft"><a id="ab8037f818095abce361ee445a888dd6c" name="ab8037f818095abce361ee445a888dd6c"></a>
+static function&#160;</td><td class="memItemRight"><b>true_longitude_to_mean_longitude</b> (in EQ, in L)</td></tr>
+<tr class="memitem:a2598fae6cd54aca66fcb068fb13009df" id="r_a2598fae6cd54aca66fcb068fb13009df"><td class="memItemLeft"><a id="a2598fae6cd54aca66fcb068fb13009df" name="a2598fae6cd54aca66fcb068fb13009df"></a>
+static function&#160;</td><td class="memItemRight"><b>mean_longitude_to_true_longitude</b> (in EQ, in lambda)</td></tr>
+<tr class="memitem:aa38e53fbdd90cefcf2af3214f9110469" id="r_aa38e53fbdd90cefcf2af3214f9110469"><td class="memItemLeft"><a id="aa38e53fbdd90cefcf2af3214f9110469" name="aa38e53fbdd90cefcf2af3214f9110469"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_to_invariant_A</b> (in EQ)</td></tr>
+<tr class="memitem:a56e6108aefffa68fde10972aac649fe5" id="r_a56e6108aefffa68fde10972aac649fe5"><td class="memItemLeft"><a id="a56e6108aefffa68fde10972aac649fe5" name="a56e6108aefffa68fde10972aac649fe5"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_to_invariant_E</b> (in EQ)</td></tr>
+<tr class="memitem:aea9f6ae4699b0e6a2d74088551d5bfb2" id="r_aea9f6ae4699b0e6a2d74088551d5bfb2"><td class="memItemLeft"><a id="aea9f6ae4699b0e6a2d74088551d5bfb2" name="aea9f6ae4699b0e6a2d74088551d5bfb2"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_to_invariant_I</b> (in EQ)</td></tr>
+<tr class="memitem:a437965ee4378f32050d189c9ef2a73f9" id="r_a437965ee4378f32050d189c9ef2a73f9"><td class="memItemLeft"><a id="a437965ee4378f32050d189c9ef2a73f9" name="a437965ee4378f32050d189c9ef2a73f9"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_to_invariant_lowercase_omega</b> (in EQ)</td></tr>
+<tr class="memitem:aa85bea7896be5bb1703562f356fffa00" id="r_aa85bea7896be5bb1703562f356fffa00"><td class="memItemLeft"><a id="aa85bea7896be5bb1703562f356fffa00" name="aa85bea7896be5bb1703562f356fffa00"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_to_invariant_uppercase_Omega</b> (in EQ)</td></tr>
+<tr class="memitem:a2c9ac78886903f1164f3b52dd92ce66c" id="r_a2c9ac78886903f1164f3b52dd92ce66c"><td class="memItemLeft"><a id="a2c9ac78886903f1164f3b52dd92ce66c" name="a2c9ac78886903f1164f3b52dd92ce66c"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_to_apoapsis</b> (in EQ)</td></tr>
+<tr class="memitem:abba6232d83095c13a6c181d381af10ee" id="r_abba6232d83095c13a6c181d381af10ee"><td class="memItemLeft"><a id="abba6232d83095c13a6c181d381af10ee" name="abba6232d83095c13a6c181d381af10ee"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_to_periapsis</b> (in EQ)</td></tr>
+<tr class="memitem:a0f02c23f4dd7081dd2a2a8f2bde6a32a" id="r_a0f02c23f4dd7081dd2a2a8f2bde6a32a"><td class="memItemLeft"><a id="a0f02c23f4dd7081dd2a2a8f2bde6a32a" name="a0f02c23f4dd7081dd2a2a8f2bde6a32a"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_to_orbit_energy</b> (in EQ, in muS)</td></tr>
+<tr class="memitem:a8116caa6e96f149d07244373a80790ea" id="r_a8116caa6e96f149d07244373a80790ea"><td class="memItemLeft"><a id="a8116caa6e96f149d07244373a80790ea" name="a8116caa6e96f149d07244373a80790ea"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_to_invariant_Lvec</b> (in EQ, in muS)</td></tr>
+<tr class="memitem:aea9eca55e39cac21bb935eac761c1f78" id="r_aea9eca55e39cac21bb935eac761c1f78"><td class="memItemLeft"><a id="aea9eca55e39cac21bb935eac761c1f78" name="aea9eca55e39cac21bb935eac761c1f78"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_to_invariant_Avec</b> (in EQ, in muS)</td></tr>
+<tr class="memitem:a83eac45c8402245228737595a91a17ba" id="r_a83eac45c8402245228737595a91a17ba"><td class="memItemLeft"><a id="a83eac45c8402245228737595a91a17ba" name="a83eac45c8402245228737595a91a17ba"></a>
+static function&#160;</td><td class="memItemRight"><b>invariant_to_equinoctial</b> (in L, in A, in muS, in retrograde)</td></tr>
+<tr class="memitem:a597beceefcc64f26b4ee99c0960602a7" id="r_a597beceefcc64f26b4ee99c0960602a7"><td class="memItemLeft"><a id="a597beceefcc64f26b4ee99c0960602a7" name="a597beceefcc64f26b4ee99c0960602a7"></a>
+static function&#160;</td><td class="memItemRight"><b>eccentricity_vector</b> (in P, in V, in muS)</td></tr>
+<tr class="memitem:ab69175ca88417aa3ed7f22f49346c61e" id="r_ab69175ca88417aa3ed7f22f49346c61e"><td class="memItemLeft"><a id="ab69175ca88417aa3ed7f22f49346c61e" name="ab69175ca88417aa3ed7f22f49346c61e"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_to_x</b> (in EQ, in L)</td></tr>
+<tr class="memitem:a8bbc348c6496277e2dcc171152b267b9" id="r_a8bbc348c6496277e2dcc171152b267b9"><td class="memItemLeft"><a id="a8bbc348c6496277e2dcc171152b267b9" name="a8bbc348c6496277e2dcc171152b267b9"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_to_y</b> (in EQ, in L)</td></tr>
+<tr class="memitem:ad91d9e93f0ad1111545fb7149ebb99a8" id="r_ad91d9e93f0ad1111545fb7149ebb99a8"><td class="memItemLeft"><a id="ad91d9e93f0ad1111545fb7149ebb99a8" name="ad91d9e93f0ad1111545fb7149ebb99a8"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_to_z</b> (in EQ, in L)</td></tr>
+<tr class="memitem:aa3c660c9e150aee6a6a5ad91ea975419" id="r_aa3c660c9e150aee6a6a5ad91ea975419"><td class="memItemLeft"><a id="aa3c660c9e150aee6a6a5ad91ea975419" name="aa3c660c9e150aee6a6a5ad91ea975419"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_to_vx</b> (in EQ, in L, in muS)</td></tr>
+<tr class="memitem:a913c6d38d147945b6df5f73bb98d667c" id="r_a913c6d38d147945b6df5f73bb98d667c"><td class="memItemLeft"><a id="a913c6d38d147945b6df5f73bb98d667c" name="a913c6d38d147945b6df5f73bb98d667c"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_to_vy</b> (in EQ, in L, in muS)</td></tr>
+<tr class="memitem:a10e587984290060cabe666bbdcf4e063" id="r_a10e587984290060cabe666bbdcf4e063"><td class="memItemLeft"><a id="a10e587984290060cabe666bbdcf4e063" name="a10e587984290060cabe666bbdcf4e063"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_to_vz</b> (in EQ, in L, in muS)</td></tr>
+<tr class="memitem:a47747fa795c6af2d17c1d8a843140c5d" id="r_a47747fa795c6af2d17c1d8a843140c5d"><td class="memItemLeft"><a id="a47747fa795c6af2d17c1d8a843140c5d" name="a47747fa795c6af2d17c1d8a843140c5d"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_to_radius</b> (in EQ, in L)</td></tr>
+<tr class="memitem:a8ec74629725062fb393b5e19574c4b59" id="r_a8ec74629725062fb393b5e19574c4b59"><td class="memItemLeft"><a id="a8ec74629725062fb393b5e19574c4b59" name="a8ec74629725062fb393b5e19574c4b59"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_to_speed</b> (in EQ, in L, in muS)</td></tr>
+<tr class="memitem:a97c54b6d4e231cff8393950dd5a3c69d" id="r_a97c54b6d4e231cff8393950dd5a3c69d"><td class="memItemLeft"><a id="a97c54b6d4e231cff8393950dd5a3c69d" name="a97c54b6d4e231cff8393950dd5a3c69d"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_to_point</b> (in EQ, in L)</td></tr>
+<tr class="memitem:ac6ea7d59f3b43c701273955e2cb1b328" id="r_ac6ea7d59f3b43c701273955e2cb1b328"><td class="memItemLeft"><a id="ac6ea7d59f3b43c701273955e2cb1b328" name="ac6ea7d59f3b43c701273955e2cb1b328"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_to_velocity</b> (in EQ, in L, in muS)</td></tr>
+<tr class="memitem:a41fcf1ea97fa9437a2326e27320b0248" id="r_a41fcf1ea97fa9437a2326e27320b0248"><td class="memItemLeft"><a id="a41fcf1ea97fa9437a2326e27320b0248" name="a41fcf1ea97fa9437a2326e27320b0248"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_to_point_and_velocity</b> (in EQ, in L, in muS)</td></tr>
+<tr class="memitem:a3b46a19dde718de991c17c9b2dd3ddfd" id="r_a3b46a19dde718de991c17c9b2dd3ddfd"><td class="memItemLeft"><a id="a3b46a19dde718de991c17c9b2dd3ddfd" name="a3b46a19dde718de991c17c9b2dd3ddfd"></a>
+static function&#160;</td><td class="memItemRight"><b>point_and_velocity_to_Equinoctial_and_Keplerian</b> (in P, in V, in muS)</td></tr>
+<tr class="memitem:a88090567bc8d261e1cc96e6f4aecb8fe" id="r_a88090567bc8d261e1cc96e6f4aecb8fe"><td class="memItemLeft"><a id="a88090567bc8d261e1cc96e6f4aecb8fe" name="a88090567bc8d261e1cc96e6f4aecb8fe"></a>
+static function&#160;</td><td class="memItemRight"><b>Keplerian_to_point_and_velocity</b> (in K, in theta, in muS)</td></tr>
+<tr class="memitem:a8ee474105a759870b35046ae19fb6d64" id="r_a8ee474105a759870b35046ae19fb6d64"><td class="memItemLeft"><a id="a8ee474105a759870b35046ae19fb6d64" name="a8ee474105a759870b35046ae19fb6d64"></a>
+static function&#160;</td><td class="memItemRight"><b>from_Keplerian_to_Equinoctial</b> (in K, in varargin)</td></tr>
+<tr class="memitem:aa3ba6ce8a8bf75df86dfe67779594e04" id="r_aa3ba6ce8a8bf75df86dfe67779594e04"><td class="memItemLeft"><a id="aa3ba6ce8a8bf75df86dfe67779594e04" name="aa3ba6ce8a8bf75df86dfe67779594e04"></a>
+static function&#160;</td><td class="memItemRight"><b>from_equinoctial_to_Keplerian</b> (in EQ, in varargin)</td></tr>
+<tr class="memitem:a057681e5287a17ca8d68a4c26f4cb58d" id="r_a057681e5287a17ca8d68a4c26f4cb58d"><td class="memItemLeft"><a id="a057681e5287a17ca8d68a4c26f4cb58d" name="a057681e5287a17ca8d68a4c26f4cb58d"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_to_reference</b> (in EQ)</td></tr>
+<tr class="memitem:a53ae856fa632d46b2c2ee77b69f95e84" id="r_a53ae856fa632d46b2c2ee77b69f95e84"><td class="memItemLeft"><a id="a53ae856fa632d46b2c2ee77b69f95e84" name="a53ae856fa632d46b2c2ee77b69f95e84"></a>
+static function&#160;</td><td class="memItemRight"><b>Keplerian_to_reference</b> (in K)</td></tr>
+<tr class="memitem:a512bf3de3f602b611c3edc27f5953e0a" id="r_a512bf3de3f602b611c3edc27f5953e0a"><td class="memItemLeft"><a id="a512bf3de3f602b611c3edc27f5953e0a" name="a512bf3de3f602b611c3edc27f5953e0a"></a>
+static function&#160;</td><td class="memItemRight"><b>point_and_velocity_to_Frenet_RTN</b> (in P, in V)</td></tr>
+<tr class="memitem:a1df77945db087e79a4e7dcd76299a120" id="r_a1df77945db087e79a4e7dcd76299a120"><td class="memItemLeft"><a id="a1df77945db087e79a4e7dcd76299a120" name="a1df77945db087e79a4e7dcd76299a120"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_to_Frenet_RTN</b> (in EQ, in L)</td></tr>
+<tr class="memitem:a96db9c36e2cc3e7ee42e4c8eab6ebd27" id="r_a96db9c36e2cc3e7ee42e4c8eab6ebd27"><td class="memItemLeft"><a id="a96db9c36e2cc3e7ee42e4c8eab6ebd27" name="a96db9c36e2cc3e7ee42e4c8eab6ebd27"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_to_RTN_matrix</b> (in EQ, in L)</td></tr>
+<tr class="memitem:a67a5e464f2418cb2f7fc9cac5e932207" id="r_a67a5e464f2418cb2f7fc9cac5e932207"><td class="memItemLeft"><a id="a67a5e464f2418cb2f7fc9cac5e932207" name="a67a5e464f2418cb2f7fc9cac5e932207"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_Trtn_to_Txyz</b> (in EQ, in L, in Trtn)</td></tr>
+<tr class="memitem:a5005c365a72255b484d43f6fe544d891" id="r_a5005c365a72255b484d43f6fe544d891"><td class="memItemLeft"><a id="a5005c365a72255b484d43f6fe544d891" name="a5005c365a72255b484d43f6fe544d891"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_Txyz_to_Trtn</b> (in EQ, in L, in Txyz)</td></tr>
+<tr class="memitem:a188312587d64b5f5e53b5d32b9807eab" id="r_a188312587d64b5f5e53b5d32b9807eab"><td class="memItemLeft"><a id="a188312587d64b5f5e53b5d32b9807eab" name="a188312587d64b5f5e53b5d32b9807eab"></a>
+static function&#160;</td><td class="memItemRight"><b>point_and_velocity_Trtn_to_Txyz</b> (in P, in V, in Trtn)</td></tr>
+<tr class="memitem:af6a1b861c97be287c7fea992987f0064" id="r_af6a1b861c97be287c7fea992987f0064"><td class="memItemLeft"><a id="af6a1b861c97be287c7fea992987f0064" name="af6a1b861c97be287c7fea992987f0064"></a>
+static function&#160;</td><td class="memItemRight"><b>point_and_velocity_Txyz_to_Trtn</b> (in P, in V, in Txyz)</td></tr>
+<tr class="memitem:a1600ef44c5f7eddb59b6720c27dedb85" id="r_a1600ef44c5f7eddb59b6720c27dedb85"><td class="memItemLeft"><a id="a1600ef44c5f7eddb59b6720c27dedb85" name="a1600ef44c5f7eddb59b6720c27dedb85"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_matrix</b> (in EQ, in L, in muS)</td></tr>
+<tr class="memitem:a599d9effc26ca400849391dea08e9619" id="r_a599d9effc26ca400849391dea08e9619"><td class="memItemLeft"><a id="a599d9effc26ca400849391dea08e9619" name="a599d9effc26ca400849391dea08e9619"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_sanity_check</b> (in EQ)</td></tr>
+<tr class="memitem:a725edc42da704dfe550950f7c83d1d7d" id="r_a725edc42da704dfe550950f7c83d1d7d"><td class="memItemLeft"><a id="a725edc42da704dfe550950f7c83d1d7d" name="a725edc42da704dfe550950f7c83d1d7d"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_is_singular</b> (in EQ, in varargin)</td></tr>
+<tr class="memitem:a131414148a635e318641d7707f2443b7" id="r_a131414148a635e318641d7707f2443b7"><td class="memItemLeft"><a id="a131414148a635e318641d7707f2443b7" name="a131414148a635e318641d7707f2443b7"></a>
+static function&#160;</td><td class="memItemRight"><b>keplerian_sanity_check</b> (in K, in varargin)</td></tr>
+<tr class="memitem:a9a7eb16f02b4f275af02634a26107a4c" id="r_a9a7eb16f02b4f275af02634a26107a4c"><td class="memItemLeft"><a id="a9a7eb16f02b4f275af02634a26107a4c" name="a9a7eb16f02b4f275af02634a26107a4c"></a>
+static function&#160;</td><td class="memItemRight"><b>keplerian_is_singular</b> (in K, in varargin)</td></tr>
+<tr class="memitem:a00c6f2ec88f32177edfd39111a0157bb" id="r_a00c6f2ec88f32177edfd39111a0157bb"><td class="memItemLeft"><a id="a00c6f2ec88f32177edfd39111a0157bb" name="a00c6f2ec88f32177edfd39111a0157bb"></a>
+static function&#160;</td><td class="memItemRight"><b>equinoctial_info</b> (in EQ)</td></tr>
+<tr class="memitem:a09ee02206d42935eb093eb0ce1581a22" id="r_a09ee02206d42935eb093eb0ce1581a22"><td class="memItemLeft"><a id="a09ee02206d42935eb093eb0ce1581a22" name="a09ee02206d42935eb093eb0ce1581a22"></a>
+static function&#160;</td><td class="memItemRight"><b>keplerian_info</b> (in K)</td></tr>
+</table>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>toolbox/lib/<b>AstroKepler.m</b></li>
+</ul>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

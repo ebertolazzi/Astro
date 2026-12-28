@@ -1,0 +1,14 @@
+.. meta::ad0654c4f4801f12a44b4eee738ab2eb9dfec64ae6bf43d847d879ddf4a9624e545ca20eeac461cc142564b2d3a2adf65a63b95608f50c265fe3fea5e7a3a8e4
+
+:orphan:
+
+.. title:: Astro: AstroLib::Quaternionic Struct Reference
+
+Quaternionic Struct Reference
+=============================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: struct_astro_lib_1_1_quaternionic.html

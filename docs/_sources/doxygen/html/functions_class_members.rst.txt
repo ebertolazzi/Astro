@@ -12,7 +12,7 @@ Class Members
    .. toctree::
       :maxdepth: 4
 
-      All <functions>
+      All <functions_all>
       Functions <functions_func>
       Variables <functions_vars>
 
